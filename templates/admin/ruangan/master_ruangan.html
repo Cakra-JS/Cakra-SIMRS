@@ -1,0 +1,193 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/ruangan/master_ruangan.css') }}?v=1.1.1">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Master Ruangan (Mapping SATUSEHAT)</h2>
+
+<div class="top-controls">
+    <div class="top-controls-left">
+        <button class="btn-add-ruangan" onclick="openTambahModal()">
+            + Tambah Ruangan
+        </button>
+        <button class="btn-primary" onclick="init()">
+            🔄 Refresh
+        </button>
+        <button class="btn-secondary" onclick="validasiData()">
+            ✅ Validasi
+        </button>
+    </div>
+
+    <div class="top-controls-right">
+        <select id="filterInstalasi" class="top-filter-select">
+            <option value="">Semua Instalasi</option>
+        </select>
+        <input type="text" id="searchRuangan" class="top-search-input" placeholder="Cari nama ruangan...">
+    </div>
+</div>
+
+<div class="table-container">
+
+<table class="ruangan-table">
+
+    <thead>
+        <tr>
+            <th style="width:50px;">No</th>
+            <th>Ruangan</th>
+            <th>Instalasi</th>
+            <th>Kelas Pelayanan</th>
+            <th>Satusehat ID</th>
+            <th>Status</th>
+            <th style="width:100px;">Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody id="tbodyRuangan"></tbody>
+
+</table>
+
+
+</div>
+
+<div class="info-box">
+    <b>Keterangan:</b>
+    <ul>
+        <li>Semua field wajib diisi sebelum kirim ke SATUSEHAT</li>
+        <li>Baris merah = data belum lengkap</li>
+        <li>Status "Siap" = sudah bisa dikirim ke SATUSEHAT</li>
+    </ul>
+</div>
+
+<!-- ================= POPUP ================= -->
+
+<div id="popupRuangan" class="popup-overlay hidden">
+
+
+<div class="popup-content">
+
+    <div class="popup-header">
+        <h3>Edit Ruangan</h3>
+        <button onclick="closePopup()">×</button>
+    </div>
+
+    <div class="popup-body">
+
+        <div class="form-row-horizontal">
+            <label>Ruangan</label>
+                
+            <input type="text" id="edit_ruangan_nama">
+                
+            <div class="satusehat-group">
+                <input type="text" id="edit_satusehat" placeholder="Opsional / Generate SATUSEHAT">
+            
+                <button id="btnGenerateRuangan" class="btn-generate" onclick="generateOrgRuangan()">
+                    Generate
+                </button>
+            </div>
+        </div>
+
+        <div class="form-row-horizontal multi-field">
+            <label>Instalasi</label>
+            <select id="edit_instalasi"></select>
+            <input type="text" id="edit_org_id" readonly>
+            <button id="btn_generate_org" class="btn-generate hidden"
+               onclick="generateOrgId()">
+               Generate
+            </button>
+        </div>
+
+        
+
+        <div class="form-row-horizontal">
+            <label>Kelas</label>
+            <select id="edit_kelas"></select>
+        </div>
+
+        <div class="form-row-horizontal">
+            <label>Status Aktif</label>
+            <label class="toggle-aktif-label">
+                <input type="checkbox" id="edit_status" checked>
+                <span>Aktif (tampil di Pendaftaran &amp; Daftar Pasien)</span>
+            </label>
+        </div>
+
+        <div class="form-row-horizontal form-row-top">
+            <label>Dokter / PPA</label>
+            <div id="editDokterList" class="dokter-check-grid"></div>
+        </div>
+
+    </div>
+
+    <div class="popup-footer">
+        <button class="btn-primary" onclick="saveEdit()">Simpan</button>
+        <button class="btn-cancel" onclick="closePopup()">Batal</button>
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================= MODAL TAMBAH RUANGAN ================= -->
+<div id="modalTambahRuangan" class="popup-overlay hidden">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>+ Tambah Ruangan Baru</h3>
+            <button onclick="closeTambahModal()">×</button>
+        </div>
+
+        <div class="popup-body">
+            <div class="form-row-horizontal">
+                <label>Nama Ruangan <span class="req">*</span></label>
+                <input type="text" id="add_ruangan_nama" placeholder="Contoh: KLINIK GIGI, KLINIK ANAK">
+            </div>
+
+            <div class="form-row-horizontal">
+                <label>Instalasi <span class="req">*</span></label>
+                <select id="add_instalasi"></select>
+            </div>
+
+            <div class="form-row-horizontal">
+                <label>Kelas Pelayanan <span class="req">*</span></label>
+                <select id="add_kelas"></select>
+            </div>
+
+            <div class="form-row-horizontal">
+                <label>Satusehat ID</label>
+                <input type="text" id="add_satusehat" placeholder="Opsional — kosongkan jika belum dibuat (status Belum Lengkap)">
+            </div>
+
+            <div class="form-row-horizontal">
+                <label>Status Aktif</label>
+                <label class="toggle-aktif-label">
+                    <input type="checkbox" id="add_status" checked>
+                    <span>Aktif (langsung tampil di Pendaftaran &amp; Daftar Pasien)</span>
+                </label>
+            </div>
+
+            <div class="form-row-horizontal form-row-top">
+                <label>Pemetaan Dokter / PPA</label>
+                <div id="addDokterList" class="dokter-check-grid"></div>
+            </div>
+        </div>
+
+        <div class="popup-footer">
+            <button class="btn-add-ruangan" id="btnSimpanTambahRuangan" onclick="saveTambahRuangan()">💾 Simpan Ruangan</button>
+            <button class="btn-cancel" onclick="closeTambahModal()">Batal</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const ICON_EDIT = "{{ url_for('static', filename='icons/pencil.png') }}"
+</script>
+
+<script src="{{ url_for('static', filename='js/admin/ruangan/master_ruangan.js') }}?v=1.1.0"></script>
+
+
+
+{% endblock %}

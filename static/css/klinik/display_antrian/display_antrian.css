@@ -1,0 +1,559 @@
+/* ==============================================
+   DISPLAY ANTRIAN POLIKLINIK — Multi-Room TV Layout
+   v2.0.0
+   Theme: Navy (#182848) + Orange (#e88b4f)
+   ============================================== */
+
+/* ---- RESET & BASE ---- */
+* { box-sizing: border-box; }
+
+body {
+    background: #0d1b2a;
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.da-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---- HEADER ---- */
+.da-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #182848 0%, #1e3a5f 100%);
+    border-bottom: 3px solid #e88b4f;
+    flex-shrink: 0;
+}
+
+.da-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.da-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+    padding: 4px;
+}
+
+.da-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.da-subtitle {
+    font-size: 14px;
+    color: #f8a060;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.da-header-right {
+    text-align: right;
+}
+
+.da-clock {
+    font-size: 36px;
+    font-weight: 800;
+    color: #e88b4f;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(232, 139, 79,0.4);
+}
+
+.da-date {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+}
+
+/* ---- STATS BAR ---- */
+.da-stats-bar {
+    display: flex;
+    gap: 12px;
+    padding: 10px 30px;
+    background: rgba(24,40,72,0.6);
+    border-bottom: 1px solid rgba(232, 139, 79,0.2);
+    flex-shrink: 0;
+}
+
+.da-stat-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30,58,95,0.5);
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.da-stat-icon {
+    font-size: 22px;
+}
+
+.da-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+}
+
+.da-stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-menunggu .da-stat-value { color: #ffc107; }
+.stat-dilayani .da-stat-value { color: #00bcd4; }
+.stat-selesai .da-stat-value { color: #4caf50; }
+
+/* ---- GRID POLIKLINIK ---- */
+.da-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+    padding: 16px 30px;
+    overflow-y: auto;
+    align-content: start;
+}
+
+/* Scrollbar styling */
+.da-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.da-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+.da-grid::-webkit-scrollbar-thumb {
+    background: rgba(232, 139, 79,0.3);
+    border-radius: 3px;
+}
+
+/* ---- EMPTY STATE ---- */
+.da-empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    gap: 10px;
+}
+
+.da-empty-icon {
+    font-size: 60px;
+    opacity: 0.3;
+}
+
+.da-empty-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+}
+
+.da-empty-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.25);
+}
+
+/* ---- KARTU POLIKLINIK ---- */
+.da-card {
+    background: linear-gradient(145deg, #1a2d50 0%, #142240 100%);
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.da-card.has-call {
+    border-color: #e88b4f;
+    box-shadow: 0 0 20px rgba(232, 139, 79,0.25), inset 0 0 30px rgba(232, 139, 79,0.05);
+}
+
+/* -- Card Header -- */
+.da-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: linear-gradient(90deg, #182848 0%, #1e3a5f 100%);
+    border-bottom: 2px solid rgba(232, 139, 79,0.3);
+}
+
+.da-card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.da-card-ruangan {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.da-card-dokter {
+    font-size: 12px;
+    color: #f8a060;
+    font-weight: 500;
+}
+
+.da-card-stats {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.da-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.da-badge-menunggu {
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255,193,7,0.3);
+}
+
+.da-badge-selesai {
+    background: rgba(76,175,80,0.15);
+    color: #4caf50;
+    border: 1px solid rgba(76,175,80,0.3);
+}
+
+.da-badge-total {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* -- Dipanggil Section -- */
+.da-card-calling {
+    padding: 16px 18px;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+}
+
+.da-calling-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 600;
+}
+
+.da-calling-number {
+    font-size: 72px;
+    font-weight: 900;
+    color: #e88b4f;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(232, 139, 79,0.4);
+    font-variant-numeric: tabular-nums;
+}
+
+.da-calling-nama {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 4px;
+}
+
+.da-calling-rm {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+}
+
+/* No patient called state */
+.da-no-call {
+    color: rgba(255,255,255,0.2);
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.da-no-call-icon {
+    font-size: 36px;
+    opacity: 0.3;
+}
+
+/* -- Waiting List Section -- */
+.da-card-waiting {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 14px;
+    max-height: 160px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.da-card-waiting::-webkit-scrollbar {
+    width: 4px;
+}
+.da-card-waiting::-webkit-scrollbar-thumb {
+    background: rgba(232, 139, 79,0.2);
+    border-radius: 2px;
+}
+
+.da-waiting-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.da-waiting-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.da-waiting-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    transition: background 0.2s;
+}
+
+.da-waiting-item.status-menunggu {
+    border-left-color: #ffc107;
+}
+
+.da-waiting-item.status-dipanggil {
+    border-left-color: #e88b4f;
+    background: rgba(232, 139, 79,0.08);
+}
+
+.da-waiting-item.status-dilayani {
+    border-left-color: #00bcd4;
+    background: rgba(0,188,212,0.06);
+}
+
+.da-w-no {
+    font-size: 16px;
+    font-weight: 800;
+    color: #e88b4f;
+    min-width: 32px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.da-w-nama {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.da-w-status {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.da-w-status.st-menunggu {
+    background: rgba(255,193,7,0.15);
+    color: #ffc107;
+}
+
+.da-w-status.st-dipanggil {
+    background: rgba(232, 139, 79,0.2);
+    color: #e88b4f;
+}
+
+.da-w-status.st-dilayani {
+    background: rgba(0,188,212,0.15);
+    color: #00bcd4;
+}
+
+.da-no-waiting {
+    text-align: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    padding: 10px;
+}
+
+/* ---- FOOTER MARQUEE ---- */
+.da-footer {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #182848, #0d1b2a, #182848);
+    border-top: 3px solid #e88b4f;
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.da-marquee {
+    white-space: nowrap;
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f8a060;
+    animation: daMarquee 30s linear infinite;
+}
+
+@keyframes daMarquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes daPulse {
+    0% { transform: scale(0.8); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes daGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(232, 139, 79,0.2); }
+    50% { box-shadow: 0 0 25px rgba(232, 139, 79,0.5); }
+}
+
+@keyframes daBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.da-animate-call .da-calling-number {
+    animation: daPulse 0.6s ease-out;
+}
+
+.da-card.has-call {
+    animation: daGlow 2s ease-in-out infinite;
+}
+
+.da-calling-label.active {
+    animation: daBlink 1.5s ease-in-out infinite;
+}
+
+/* Card entrance animation */
+@keyframes daSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.da-card {
+    animation: daSlideIn 0.4s ease-out;
+}
+
+/* ---- RESPONSIVE ---- */
+
+/* TV Landscape (default: 1920x1080) */
+@media (min-width: 1600px) {
+    .da-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .da-calling-number {
+        font-size: 80px;
+    }
+    .da-title {
+        font-size: 32px;
+    }
+}
+
+/* Large Desktop / TV */
+@media (min-width: 1200px) and (max-width: 1599px) {
+    .da-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Medium Desktop */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .da-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .da-calling-number {
+        font-size: 56px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 899px) {
+    .da-grid {
+        grid-template-columns: 1fr;
+        padding: 10px 15px;
+    }
+    .da-header {
+        padding: 10px 15px;
+    }
+    .da-title {
+        font-size: 20px;
+    }
+    .da-clock {
+        font-size: 24px;
+    }
+    .da-stats-bar {
+        padding: 8px 15px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .da-stat-item {
+        padding: 6px 10px;
+    }
+    .da-stat-value {
+        font-size: 18px;
+    }
+    .da-calling-number {
+        font-size: 48px;
+    }
+}
+
+/* ---- SPECIAL: 4x2 grid for 8 poliklinik on TV ---- */
+@media (min-width: 1600px) {
+    .da-grid.grid-4col {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

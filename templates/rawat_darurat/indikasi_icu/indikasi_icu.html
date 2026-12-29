@@ -1,0 +1,174 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_darurat/indikasi_icu/indikasi_icu.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Indikasi Pasien Masuk ICU (RM. 048)</h2>
+
+<div class="icu-toolbar">
+    <div class="icu-toolbar-left">
+        <input type="date" id="icuStartDate" class="icu-select" title="Tanggal Mulai">
+        <span style="font-size:13px; color:#475569;">s/d</span>
+        <input type="date" id="icuEndDate" class="icu-select" title="Tanggal Selesai">
+        <input type="text" id="icuSearchInput" class="icu-search-input" placeholder="Cari No. RM, Nama Pasien, No. Kunjungan...">
+        <select id="icuStatusFilter" class="icu-select">
+            <option value="">Semua Status</option>
+            <option value="sudah">Sudah Diisi Indikasi ICU</option>
+            <option value="belum">Belum Diisi</option>
+        </select>
+        <select id="icuPerPage" class="icu-select">
+            <option value="20" selected>20 / hal</option>
+            <option value="50">50 / hal</option>
+            <option value="100">100 / hal</option>
+        </select>
+        <button type="button" id="btnRefreshIcuList" class="icu-btn-secondary">🔍 Tampilkan</button>
+    </div>
+</div>
+
+<div class="icu-table-card">
+    <table class="icu-table">
+        <thead>
+            <tr>
+                <th style="width:48px; text-align:center;">No</th>
+                <th style="width:145px;">No. Kunjungan</th>
+                <th style="width:135px;">Tgl. Kunjungan</th>
+                <th style="width:95px;">No. RM</th>
+                <th>Nama Pasien</th>
+                <th>Diagnosa Medis</th>
+                <th style="width:160px;">Dokter</th>
+                <th style="width:165px;">Kriteria / Status</th>
+                <th style="width:185px; text-align:center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyIndikasiIcu">
+            <tr><td colspan="9" class="icu-empty">Memuat daftar pasien IGD...</td></tr>
+        </tbody>
+    </table>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; font-size:12.5px; color:#334155;">
+        <span id="icuListInfo">Menampilkan 0 data</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="btnIcuPrev" class="icu-btn-secondary" style="padding:5px 12px;">« Sebelumnya</button>
+            <span id="icuPageInfo" style="font-weight:600;">Halaman 1 / 1</span>
+            <button type="button" id="btnIcuNext" class="icu-btn-secondary" style="padding:5px 12px;">Berikutnya »</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL INDIKASI PASIEN MASUK ICU (RM. 048/FORM/RM/VI/2022) -->
+<div id="modalIndikasiICU" class="icu-modal-overlay hidden">
+    <div class="icu-modal-box">
+        <div class="icu-modal-header">
+            <div>
+                <h3 style="margin:0;">Indikasi Pasien Masuk ICU</h3>
+                <small style="opacity:0.85;">RM. 048/FORM/RM/VI/2022 — Diisi oleh Dokter</small>
+            </div>
+            <button type="button" class="icu-close-btn" id="btnCloseICUModal">✖</button>
+        </div>
+
+        <div class="icu-modal-body">
+            <input type="hidden" id="icu_kunjungan_id">
+            <input type="hidden" id="icu_pasien_id">
+
+            <div class="icu-patient-banner">
+                <div><strong>No. RM:</strong> <span id="icu_no_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="icu_nama">-</span></div>
+                <div><strong>Tgl. Lahir/Umur:</strong> <span id="icu_tgl_lahir">-</span> (<span id="icu_jk">-</span>)</div>
+                <div><strong>Ruang:</strong> <span id="icu_ruang">-</span></div>
+            </div>
+
+            <div class="icu-grid-2">
+                <div class="icu-field">
+                    <label>Diagnosa Medis</label>
+                    <input type="text" id="icu_diagnosa_medis" placeholder="Diagnosa medis pasien...">
+                </div>
+                <div class="icu-field">
+                    <label>Dokter Penanggung Jawab</label>
+                    <input type="text" id="icu_dokter_pj" placeholder="Nama dokter penanggung jawab...">
+                </div>
+            </div>
+
+            <div class="icu-section-title">Kriteria Golongan Pasien Masuk ICU (Centang sesuai kondisi pasien)</div>
+
+            <div class="icu-prio-stack">
+                <label class="icu-prio-card prio-1">
+                    <div class="icu-prio-head">
+                        <input type="checkbox" id="icu_prioritas_1">
+                        <span>PRIORITAS 1 (SATU)</span>
+                    </div>
+                    <div class="icu-prio-desc">
+                        Pasien sakit kritis, memerlukan terapi intensif dan titrasi, dukungan/bantuan Ventilasi, alat penunjang sistem organ/sistem lain, infus obat-obat vasoaktif/inotropik, obat anti aritmia, serta pengobatan lain secara kontinyu dan tertitrasi.<br>
+                        <small>Contoh: Paska bedah kardiotorasik, Sepsis berat, Gangguan asam basa (PaO2 &lt; 50 dan pH &lt; 7,1 atau &gt; 7,7), gangguan elektrolit mengancam jiwa (Na &lt; 110 / &gt; 170, K &lt; 2,0 / &gt; 7,0, Ca &gt; 5 mg/dL).</small>
+                    </div>
+                </label>
+
+                <label class="icu-prio-card prio-2">
+                    <div class="icu-prio-head">
+                        <input type="checkbox" id="icu_prioritas_2">
+                        <span>PRIORITAS 2 (DUA)</span>
+                    </div>
+                    <div class="icu-prio-desc">
+                        Pasien yang memerlukan pemantauan canggih di ICU, misal pemantauan intensif menggunakan pulmonary arterial kateter. Sebab sangat beresiko bila tidak mendapatkan terapi intensif segera.<br>
+                        <small>Contoh: Penyakit dasar jantung-paru, Gagal ginjal akut dan berat, Pasien yang telah mengalami pembedahan mayor.</small>
+                    </div>
+                </label>
+
+                <label class="icu-prio-card prio-3">
+                    <div class="icu-prio-head">
+                        <input type="checkbox" id="icu_prioritas_3">
+                        <span>PRIORITAS 3 (TIGA)</span>
+                    </div>
+                    <div class="icu-prio-desc">
+                        Pasien sakit kritis, yang tidak stabil status kesehatan sebelumnya, yang disebabkan penyakit yang mendasarinya atau penyakit akutnya, secara sendirian atau kombinasi.<br>
+                        <small>Contoh: Keganasan disertai penyulit infeksi, Pericardial tamponade, Sumbatan jalan nafas, Penyakit jantung/paru disertai komplikasi penyakit akut berat.</small>
+                    </div>
+                </label>
+            </div>
+
+            <div class="icu-section-title">Pengecualian / Tidak Indikasi</div>
+            <div class="icu-exc-box">
+                <label class="icu-exc-item">
+                    <input type="checkbox" id="icu_pengecualian_dnr">
+                    <span>Pasien yang memenuhi kriteria masuk tetapi menolak tunjangan hidup yang agresif dan hanya demi perawatan yang aman (DNR).</span>
+                </label>
+                <label class="icu-exc-item">
+                    <input type="checkbox" id="icu_pengecualian_vegetatif">
+                    <span>Pasien dalam keadaan vegetatif permanen.</span>
+                </label>
+            </div>
+
+            <div class="icu-grid-3">
+                <div class="icu-field">
+                    <label>Cilacap, Tanggal</label>
+                    <input type="date" id="icu_tanggal_periksa">
+                </div>
+                <div class="icu-field">
+                    <label>Pukul (WIB)</label>
+                    <input type="time" id="icu_pukul_periksa">
+                </div>
+                <div class="icu-field">
+                    <label>Dokter yang Memeriksa</label>
+                    <input type="text" id="icu_dokter_pemeriksa" placeholder="Nama dokter pemeriksa...">
+                </div>
+            </div>
+
+            <div class="icu-sign-card">
+                <div class="icu-pad-header">
+                    <span><strong>Tanda Tangan Dokter Pemeriksa</strong></span>
+                    <button type="button" class="icu-btn-clear" id="btnClearICUPad">Bersihkan</button>
+                </div>
+                <canvas id="icuPadDokter" class="icu-canvas" width="400" height="100"></canvas>
+            </div>
+        </div>
+
+        <div class="icu-modal-footer">
+            <button type="button" id="btnBatalICU" class="icu-btn-secondary">Batal</button>
+            <button type="button" id="btnPrintICU" class="icu-btn-print">🖨️ Cetak Form (RM. 048)</button>
+            <button type="button" id="btnSimpanICU" class="icu-btn-save">💾 Simpan Indikasi ICU</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/rawat_darurat/indikasi_icu/indikasi_icu.js') }}?v=1.0.1"></script>
+{% endblock %}

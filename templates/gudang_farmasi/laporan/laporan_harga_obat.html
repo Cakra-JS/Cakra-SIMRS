@@ -1,0 +1,87 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static',
+        filename='css/gudang_farmasi/laporan/laporan_harga_obat.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for(
+    'static',
+    filename='js/gudang_farmasi/laporan/laporan_harga_obat.js'
+) }}"></script>
+{% endblock %}
+
+
+{% block content %}
+
+<h2 class="page-title">Laporan Harga Obat per Batch</h2>
+
+<!-- ================= FILTER HEADER ================= -->
+<div class="top-controls">
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari Nama / Kode Obat / Batch">
+
+    <select id="filterRuangan" class="input-select">
+        <option value="">-- Pilih Ruangan --</option>
+    </select>
+
+    <button type="button"
+            class="btn-primary"
+            id="btnTampilkan">
+        🔍 Tampilkan
+    </button>
+
+    <div class="export-buttons">
+        <button class="btn-secondary" id="btnPdf">🖨️ PDF</button>
+        <button class="btn-success" id="btnExcel">📊 Excel</button>
+    </div>
+
+</div>
+
+
+<!-- ================= TABLE ================= -->
+<div class="table-container">
+
+    <div class="table-wrapper">
+
+        <table class="list-table">
+
+            <thead>
+                <tr>
+                    <th style="width:60px">No</th>
+                    <th style="width:140px">Ruangan</th>
+                    <th style="width:140px">Kode Obat</th>
+                    <th style="min-width:380px">Nama Obat</th>
+                    <th style="width:140px">Nomor Batch</th>
+                    <th style="width:140px">Exp Date</th>
+
+                    <th style="width:120px; text-align:right">Qty Sisa</th>
+                    <th style="width:140px; text-align:right">Harga Beli</th>
+                    <th style="width:100px; text-align:right">Margin %</th>
+                    <th style="width:100px; text-align:right">PPN %</th>
+                    <th style="width:160px; text-align:right">Harga Jual</th>
+                    <th style="width:160px; text-align:right">Nilai Batch</th>
+                </tr>
+            </thead>
+
+            <tbody id="listHargaObat">
+                <!-- data dari JS -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div id="emptyState"
+         class="empty-state"
+         style="display:none;">
+        Tidak ada data harga obat.
+    </div>
+
+</div>
+
+{% endblock %}

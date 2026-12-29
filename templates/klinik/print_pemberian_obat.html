@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Pemberian Obat (RM. 023) — {{ pasien.nama_lengkap }}</title>
+    <style>
+        @page { size: A4 landscape; margin: 10mm; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 14px;
+        }
+        .no-print {
+            max-width: 277mm;
+            margin: 0 auto 10px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 277mm;
+            min-height: 190mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 8mm 10mm;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+        .form-code {
+            text-align: right;
+            font-size: 9.5px;
+            margin-bottom: 3px;
+        }
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+        }
+        .header-table td {
+            border: 1px solid #000;
+            padding: 3px 6px;
+            vertical-align: middle;
+        }
+        .rs-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rs-wrap img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+        .rs-name { font-size: 12px; font-weight: 700; text-align: center; }
+        .rs-addr { font-size: 8px; text-align: center; line-height: 1.3; }
+        .doc-title { font-size: 13px; font-weight: 700; text-align: center; }
+        .mini-table { width: 100%; border-collapse: collapse; }
+        .mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 2px 5px;
+            font-size: 9.5px;
+        }
+        .mini-table tr:last-child td { border-bottom: none; }
+        .sub-note {
+            text-align: center;
+            font-size: 8.5px;
+            margin: 3px 0;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            table-layout: fixed;
+        }
+        .matrix-table th, .matrix-table td {
+            border: 1px solid #000;
+            padding: 2px 3px;
+            font-size: 9px;
+            vertical-align: middle;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .matrix-table th {
+            background: #f8fafc;
+            font-weight: 700;
+            text-align: center;
+        }
+        .group-row td {
+            background: #e2e8f0;
+            font-weight: 700;
+            font-size: 9.5px;
+            padding: 3px 6px;
+        }
+        .slot-cell {
+            text-align: center;
+            font-size: 8px;
+            height: 16px;
+        }
+        .slot-lbl {
+            text-align: center;
+            font-weight: 600;
+            font-size: 8.5px;
+            background: #f8fafc;
+        }
+        .st-tunda { color: #b45309; font-weight: 700; }
+        .st-tolak { color: #b91c1c; font-weight: 700; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; width: 100%; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button type="button" class="btn-action btn-close" onclick="window.close()">✕ Tutup</button>
+        <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="page">
+        <div class="form-code">RM. 023/FORM/RM/VI/2022</div>
+        <table class="header-table">
+            <tr>
+                <td style="width:36%;">
+                    <div class="rs-wrap">
+                        {% if profil.logo_url %}
+                        <img src="{{ profil.logo_url }}" alt="Logo">
+                        {% endif %}
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ profil.nama_rs }}</div>
+                            <div class="rs-addr">{{ profil.alamat }}{% if profil.telepon %}<br>Telp. {{ profil.telepon }}{% endif %}</div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width:28%;">
+                    <div class="doc-title">CATATAN PEMBERIAN OBAT</div>
+                </td>
+                <td style="width:36%; padding:0;">
+                    <table class="mini-table">
+                        <tr>
+                            <td style="width:55%;">No RM : <strong>{{ pasien.no_rm }}</strong></td>
+                            <td style="width:45%;">Ruang : <strong>{{ pasien.ruangan_nama }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Nama : <strong>{{ pasien.nama_lengkap }}</strong></td>
+                            <td>Alergi : <strong style="color:#b91c1c;">{{ pasien.alergi }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Tgl Lahir : {{ pasien.tanggal_lahir or '-' }} ({{ pasien.jenis_kelamin }})</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="sub-note">(di isi oleh pemberi pelayanan)</div>
+
+        {% set display_dates = dates[:4] %}
+        {% set pad_dates = display_dates + ([''] * (4 - display_dates|length)) %}
+        {% set groups = [('INJEKSI', 'Injeksi :'), ('PO', 'P/O :'), ('LAIN_LAIN', 'Lain-lain :')] %}
+
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th style="width:26px;">No</th>
+                    <th style="width:155px;">Nama Obat</th>
+                    <th style="width:75px;">Dosis</th>
+                    <th style="width:36px;"></th>
+                    {% for d in pad_dates %}
+                    <th colspan="6" style="text-align:left; padding-left:5px;">Tgl : {{ d }}</th>
+                    {% endfor %}
+                    <th style="width:85px;">Ket.</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g_code, g_title in groups %}
+                <tr class="group-row">
+                    <td></td>
+                    <td colspan="28">{{ g_title }}</td>
+                </tr>
+                {% set g_items = items | selectattr('kelompok_rute', 'equalto', g_code) | list %}
+                {% if g_items %}
+                    {% for item in g_items %}
+                    <tr>
+                        <td rowspan="2" style="text-align:center;">{{ loop.index }}</td>
+                        <td rowspan="2"><strong>{{ item.nama_obat }}</strong></td>
+                        <td rowspan="2" style="text-align:center;">{{ item.dosis or '-' }}</td>
+                        <td class="slot-lbl">Jam</td>
+                        {% for d in pad_dates %}
+                            {% set d_logs = item.logs | selectattr('tanggal', 'equalto', d) | list if d else [] %}
+                            {% for i in range(6) %}
+                            <td class="slot-cell">
+                                {% if i < d_logs|length %}
+                                    {% set lg = d_logs[i] %}
+                                    <span class="{% if lg.status_pemberian == 'DITUNDA' %}st-tunda{% elif lg.status_pemberian == 'DITOLAK' %}st-tolak{% endif %}">{{ lg.jam }}</span>
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        {% endfor %}
+                        <td rowspan="2" style="font-size:8px;">{{ item.keterangan or '' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="slot-lbl">Paraf</td>
+                        {% for d in pad_dates %}
+                            {% set d_logs = item.logs | selectattr('tanggal', 'equalto', d) | list if d else [] %}
+                            {% for i in range(6) %}
+                            <td class="slot-cell" title="{{ d_logs[i].petugas if i < d_logs|length else '' }}">
+                                {% if i < d_logs|length %}{{ d_logs[i].paraf }}{% endif %}
+                            </td>
+                            {% endfor %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td rowspan="2" style="text-align:center;">&nbsp;</td>
+                        <td rowspan="2">&nbsp;</td>
+                        <td rowspan="2">&nbsp;</td>
+                        <td class="slot-lbl">Jam</td>
+                        {% for _ in range(24) %}<td class="slot-cell">&nbsp;</td>{% endfor %}
+                        <td rowspan="2">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="slot-lbl">Paraf</td>
+                        {% for _ in range(24) %}<td class="slot-cell">&nbsp;</td>{% endfor %}
+                    </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

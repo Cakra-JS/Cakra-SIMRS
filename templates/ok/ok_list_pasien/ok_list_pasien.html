@@ -1,0 +1,327 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_list_pasien.css') }}?v=2.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_verifikasi_rencana_operasi.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_sign_in.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_time_out.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_sign_out.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_catatan_anestesi.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_penerimaan_pasien.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_asesmen_pra_bedah.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_asesmen_pra_anestesi.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_pengkajian_pra_induksi.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/ok/ok_list_pasien/ok_checklist_pre_operasi.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="ok-page">
+
+    <!-- HEADER HALAMAN -->
+    <div class="ok-page-header">
+        <div class="ok-header-icon">
+            <i class="fas fa-procedures"></i>
+        </div>
+
+        <div class="ok-header-info">
+            <h2>Daftar Pasien Kamar Operasi</h2>
+            <p>Pengelolaan daftar pasien dan rencana tindakan operasi</p>
+        </div>
+    </div>
+
+
+    <!-- RINGKASAN -->
+    <div class="ok-summary-grid">
+
+        <div class="ok-summary-card">
+            <div class="ok-summary-icon ok-icon-blue">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="ok-summary-info">
+                <span>Total Pasien</span>
+                <strong id="okSummaryTotal">-</strong>
+                <small>Daftar pasien operasi</small>
+            </div>
+        </div>
+
+        <div class="ok-summary-card">
+            <div class="ok-summary-icon ok-icon-orange">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="ok-summary-info">
+                <span>Rencana Operasi</span>
+                <strong id="okSummaryRencana">-</strong>
+                <small>Pasien dengan status rencana</small>
+            </div>
+        </div>
+
+        <div class="ok-summary-card">
+            <div class="ok-summary-icon ok-icon-green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="ok-summary-info">
+                <span>Operasi Selesai</span>
+                <strong id="okSummarySelesai">-</strong>
+                <small>Pasien selesai operasi</small>
+            </div>
+        </div>
+
+        <div class="ok-summary-card">
+            <div class="ok-summary-icon ok-icon-purple">
+                <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="ok-summary-info">
+                <span>Jadwal Hari Ini</span>
+                <strong id="okSummaryHariIni">-</strong>
+                <small>Rencana operasi hari ini</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- FILTER DATA PASIEN -->
+    <div class="ok-filter-card">
+
+        <div class="ok-filter-header">
+            <div class="ok-filter-title">
+                <i class="fas fa-filter"></i>
+                <span>Filter Daftar Pasien</span>
+            </div>
+
+            <span class="ok-filter-description">
+                Cari dan tampilkan data pasien operasi
+            </span>
+        </div>
+
+        <div class="ok-filter-body">
+
+            <div class="ok-filter-item ok-filter-date">
+                <label for="okFilterTanggalMulai">
+                    Tanggal Rencana
+                </label>
+
+                <div class="ok-date-range">
+                    <input type="date" id="okFilterTanggalMulai">
+                    <span>s/d</span>
+                    <input type="date" id="okFilterTanggalSelesai">
+                </div>
+            </div>
+
+            <div class="ok-filter-item ok-filter-search">
+                <label for="okFilterPencarian">
+                    Pencarian Pasien
+                </label>
+
+                <div class="ok-search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        id="okFilterPencarian"
+                        placeholder="Cari No RM / Nama Pasien / No Rencana / Kunjungan..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div class="ok-filter-item">
+                <label for="okFilterStatus">
+                    Status Operasi
+                </label>
+
+                <select id="okFilterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="RENCANA">RENCANA</option>
+                    <option value="PROSES">PROSES</option>
+                    <option value="SELESAI">SELESAI</option>
+                    <option value="BATAL">BATAL</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="ok-filter-actions">
+
+            <button
+                type="button"
+                id="btnOkFilter"
+                class="ok-btn ok-btn-primary"
+            >
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnOkResetFilter"
+                class="ok-btn ok-btn-light"
+            >
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- DAFTAR PASIEN OPERASI -->
+    <div class="ok-patient-list-panel">
+
+        <!-- HEADER DAFTAR -->
+        <div class="ok-list-header">
+
+            <div class="ok-list-heading">
+                <div class="ok-list-heading-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+
+                <div>
+                    <h3>Daftar Pasien Operasi</h3>
+                    <p>Data pasien berdasarkan rencana tindakan kamar operasi</p>
+                </div>
+            </div>
+
+            <div class="ok-list-header-actions">
+                <button
+                    type="button"
+                    id="btnOkRefresh"
+                    class="ok-btn ok-btn-refresh"
+                >
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- INFORMASI JUMLAH DATA -->
+        <div class="ok-list-information">
+
+            <div class="ok-list-total">
+                <i class="fas fa-database"></i>
+                <span>
+                    Total data:
+                    <strong id="okJumlahData">0</strong>
+                </span>
+            </div>
+
+            <div class="ok-list-note">
+                <i class="fas fa-info-circle"></i>
+                Daftar rencana tindakan kamar operasi
+            </div>
+
+        </div>
+
+
+        <!-- CONTAINER CARD PASIEN -->
+        <div
+            id="okTbodyPasien"
+            class="ok-patient-list"
+        >
+
+            <div class="ok-empty-state">
+
+                <div class="ok-empty-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+
+                <strong>Belum ada data pasien</strong>
+
+                <span>
+                    Data pasien rencana operasi akan ditampilkan di sini.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER / PAGINATION -->
+        <div class="ok-list-footer">
+
+            <div class="ok-list-showing">
+                Menampilkan
+                <strong id="okDataAwal">0</strong>
+                -
+                <strong id="okDataAkhir">0</strong>
+                dari
+                <strong id="okDataTotal">0</strong>
+                data
+            </div>
+
+            <div class="ok-pagination" id="okPagination">
+
+                <button
+                    type="button"
+                    class="ok-page-btn"
+                    id="btnOkPrev"
+                    disabled
+                    title="Sebelumnya"
+                >
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <span class="ok-page-number" id="okHalamanAktif">
+                    1
+                </span>
+
+                <button
+                    type="button"
+                    class="ok-page-btn"
+                    id="btnOkNext"
+                    disabled
+                    title="Selanjutnya"
+                >
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PERMISSION & ICON -->
+<script>
+
+    const ICON_DETAIL = "{{ url_for('static', filename='icons/view.png') }}";
+    const ICON_EDIT   = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add    | default(false) | tojson }};
+    const CAN_VIEW   = {{ permissions.can_view   | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit   | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+
+</script>
+
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_list_pasien.js') }}?v=2.1.1"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_verifikasi_rencana_operasi.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_sign_in.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_time_out.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_sign_out.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_catatan_anestesi.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_penerimaan_pasien.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_asesmen_pra_bedah.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_asesmen_pra_anestesi.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_pengkajian_pra_induksi.js') }}?v=2.1.2"></script>
+<script src="{{ url_for('static', filename='js/ok/ok_list_pasien/ok_checklist_pre_operasi.js') }}?v=2.1.2"></script>
+{% endblock %}

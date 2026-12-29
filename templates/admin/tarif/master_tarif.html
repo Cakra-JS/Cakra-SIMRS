@@ -1,0 +1,356 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/tarif/master_tarif.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Master Tarif Tindakan</h2>
+
+<div class="top-controls">
+
+    <input
+        type="text"
+        id="filterSearch"
+        placeholder="Cari tindakan..."
+    >
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="true">Aktif</option>
+        <option value="false">Nonaktif</option>
+    </select>
+
+    <button
+        class="btn-primary"
+        id="btnTambahTarif"
+        onclick="openTarifModal()"
+    >
+        + Tambah Tarif
+    </button>
+
+</div>
+
+
+<!-- ================= TABLE MASTER TARIF ================= -->
+
+<div class="table-container">
+
+    <table class="tarif-table">
+
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tindakan</th>
+                <th>Kelas Pelayanan</th>
+                <th>Cara Bayar</th>
+                <th>Total Tarif</th>
+                <th>Status</th>
+                <th style="width:120px;">Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyTarif">
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    Memuat data...
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ================= END TABLE ================= -->
+
+
+<!-- ================= POPUP MASTER TARIF ================= -->
+
+<div id="popupTarif" class="popup-overlay hidden">
+
+    <div class="popup-content popup-tarif">
+
+        <div class="popup-header">
+            <h3>Master Tarif</h3>
+
+            <button
+                class="close-btn"
+                onclick="closeTarifModal()"
+            >
+                ×
+            </button>
+        </div>
+
+
+        <div class="popup-body">
+
+            <!-- ================= HEADER TARIF ================= -->
+
+            <div class="form-grid">
+
+                <div class="form-row-horizontal">
+                    <label>Tindakan</label>
+                                
+                    <div class="tindakan-wrapper autocomplete-wrapper">
+                    
+                        <!-- Input pencarian tindakan -->
+                        <input
+                            type="text"
+                            id="tindakan_search"
+                            placeholder="Ketik nama atau ID tindakan..."
+                            autocomplete="off"
+                        >
+                    
+                        <!-- Menyimpan ID tindakan yang dipilih -->
+                        <input
+                            type="hidden"
+                            id="tindakan_id"
+                        >
+                    
+                        <!-- Hasil autocomplete -->
+                        <div
+                            id="tindakan_suggestions"
+                            class="autocomplete-list hidden">
+                        </div>
+                    
+                        <!-- Tambah tindakan baru -->
+                        <button
+                            type="button"
+                            class="btn-add-tindakan"
+                            onclick="openTambahTindakan()"
+                            title="Tambah tindakan baru">
+                            +
+                        </button>
+                    
+                    </div>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kelas Pelayanan</label>
+                    <select id="kelas_pelayanan_id">
+                        <option value="">-- Pilih Kelas --</option>
+                    </select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Cara Bayar</label>
+                    <select id="cara_bayar_id">
+                        <option value="">-- Pilih Cara Bayar --</option>
+                    </select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kategori Tindakan</label>
+                    <select id="kategori_tindakan_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kelompok BPJS</label>
+                    <select id="kelompok_bpjs_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kelompok Keuangan</label>
+                    <select id="kelompok_keuangan_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Auto Charge</label>
+                                
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <input
+                            type="checkbox"
+                            id="auto_charge"
+                            style="width:18px; height:18px; cursor:pointer;"
+                        >
+                        <span>Aktifkan Auto Charge</span>
+                    </div>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Status</label>
+                    <select id="status_tarif">
+                        <option value="true">Aktif</option>
+                        <option value="false">Nonaktif</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <hr>
+            <div class="form-row">
+                <label>Ruangan</label>
+
+                <div id="ruanganList" class="ruangan-list">
+
+                </div>
+
+                
+
+
+            <!-- ================= KOMPONEN TARIF ================= -->
+
+            <h4>Komponen Tarif</h4>
+
+            <div class="table-wrapper">
+
+                <table class="table-komponen">
+
+                    <thead>
+                        <tr>
+                            <th>Komponen Tarif</th>
+                            <th style="width:200px">Jumlah</th>
+                            <th style="width:40px"></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbodyKomponen">
+
+                        <tr>
+
+                            <td>
+                                <select class="komponen_id">
+                                    <option value="">-- Pilih Komponen --</option>
+                                </select>
+                            </td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    class="input-jumlah"
+                                    placeholder="0"
+                                >
+                            </td>
+
+                            <td style="text-align:center">
+                                <button
+                                    class="btn-delete-row"
+                                    onclick="hapusKomponen(this)"
+                                >
+                                    ✖
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="komponen-controls">
+
+                <button
+                    class="btn-add-komponen"
+                    onclick="tambahKomponen()">
+                    + Tambah Komponen
+                    </button>
+                </div>
+
+
+            <!-- ================= TOTAL TARIF ================= -->
+
+            <div class="total-wrapper">
+
+                <div class="total-box">
+
+                    <div class="row">
+                        <span>Total Tarif</span>
+                        <span id="totalTarif">0</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="popup-footer">
+
+            <button
+                class="btn-primary"
+                onclick="simpanTarif()"
+            >
+                Simpan
+            </button>
+
+            <button
+            class="btn-cancel"
+            onclick="closeTarifModal()">
+            Batal
+            </button>
+
+        </div>
+
+    </div>
+
+<div id="popupTambahTindakan" class="popup-overlay hidden">
+
+<div class="popup-content" style="max-width:500px">
+
+<div class="popup-header">
+<h3>Tambah Tindakan</h3>
+<button onclick="closeTambahTindakan()">×</button>
+</div>
+
+<div class="popup-body">
+
+<div class="form-row-horizontal">
+<label>Nama Tindakan</label>
+<input type="text" id="tindakan_nama">
+</div>
+
+<div class="form-row-horizontal">
+<label>Kategori Tindakan</label>
+<select id="tindakan_kategori"></select>
+</div>
+
+<div class="form-row-horizontal">
+<label>Kelompok BPJS</label>
+<select id="tindakan_bpjs"></select>
+</div>
+
+<div class="form-row-horizontal">
+<label>Kelompok Keuangan</label>
+<select id="tindakan_keuangan"></select>
+</div>
+
+</div>
+
+<div class="popup-footer">
+
+<button class="btn-primary" onclick="simpanTindakanBaru()">
+Simpan
+</button>
+
+<button class="btn-cancel" onclick="closeTambahTindakan()">
+Batal
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ================= END POPUP ================= -->
+
+
+<script>
+const ICON_EDIT   = "{{ url_for('static', filename='icons/pencil.png') }}";
+const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+const CAN_ADD    = {{ permissions.can_add    | default(false) | tojson }};
+const CAN_EDIT   = {{ permissions.can_edit   | default(false) | tojson }};
+const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/admin/tarif/master_tarif.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

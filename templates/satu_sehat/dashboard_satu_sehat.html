@@ -1,0 +1,80 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/satu_sehat/dashboard_satu_sehat.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Dashboard SATUSEHAT</h2>
+
+<div class="top-controls">
+
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart" value="{{ today }}">
+        <span>s/d</span>
+        <input type="date" id="filterEnd" value="{{ today }}">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama / No Kunjungan...">
+
+</div>
+
+<div class="filter-box">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="success">Success</option>
+        <option value="failed">Failed</option>
+        <option value="pending">Pending</option>
+    </select>
+
+    <button id="btnReload" class="btn-export">🔄 Refresh</button>
+
+</div>
+
+<div class="table-container">
+    <div class="table-scroll">
+
+        <table class="kunjungan-table">
+            <thead>
+                <tr>
+                    <th style="width:40px;">No</th>
+                    <th>No Kunjungan</th>
+                    <th>No RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Encounter</th>
+                    <th>Keluhan</th>
+                    <th>Alergi Obat</th>
+                    <th>Alergi Makanan</th>
+                    <th>Diagnosis</th>
+                    <th>Procedure</th>
+                    <th>Pemeriksaan</th>
+                    <th>E-Resep</th>
+                    <th>Dispense</th>
+                    <th>Service Request</th>
+                    <th>Specimen</th>
+                    <th>Observation</th>
+                    <th>Diagnostic Report</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="satusehatTableBody">
+                <!-- diisi JS -->
+            </tbody>
+        </table>
+
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+        Tidak ada data SATUSEHAT untuk filter ini.
+    </div>
+</div>
+
+<!-- JS External -->
+<script src="{{ url_for('static', filename='js/satu_sehat/dashboard_satu_sehat.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

@@ -1,0 +1,1371 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   BANK DARAH - VERIFIKASI & CROSSMATCH
+   SWEETALERT2
+========================================================= */
+
+/* =========================================================
+   SWEETALERT2 MODAL
+========================================================= */
+
+.swal2-popup.swal2-modal {
+    border-radius: 12px;
+    padding: 22px;
+    font-family: inherit;
+}
+
+.swal2-popup .swal2-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    padding: 0;
+    margin-bottom: 18px;
+}
+
+.swal2-popup .swal2-html-container {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    color: #334155;
+    overflow-x: hidden;
+}
+
+.swal2-popup .swal2-actions {
+    margin-top: 22px;
+    gap: 8px;
+}
+
+.swal2-popup .swal2-styled {
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.swal2-popup .swal2-confirm {
+    background: #2563eb;
+}
+
+.swal2-popup .swal2-cancel {
+    background: #64748b;
+}
+
+.swal2-popup .swal2-close {
+    color: #64748b;
+    font-size: 28px;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.bd-verifikasi-loading {
+    padding: 35px 15px;
+    text-align: center;
+    color: #64748b;
+}
+
+.bd-verifikasi-loading i {
+    font-size: 30px;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.bd-verifikasi-loading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.bd-verifikasi-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    text-align: left;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.bd-verifikasi-section {
+    width: 100%;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+.bd-verifikasi-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bd-verifikasi-section-title i {
+    width: 18px;
+    color: #2563eb;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* =========================================================
+   INFORMASI PASIEN
+========================================================= */
+
+.bd-verifikasi-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.bd-verifikasi-info-item {
+    display: grid;
+    grid-template-columns: minmax(100px, 42%) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bd-verifikasi-info-item label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.bd-verifikasi-info-item strong {
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CATATAN INFORMASI
+========================================================= */
+
+.bd-verifikasi-note {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    color: #1e40af;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.bd-verifikasi-container .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bd-verifikasi-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.bd-verifikasi-container table thead th {
+    padding: 10px 11px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.bd-verifikasi-container table tbody td {
+    padding: 10px 11px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.bd-verifikasi-container table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bd-verifikasi-container table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.bd-verifikasi-container .text-center {
+    text-align: center;
+}
+
+.bd-verifikasi-container .empty-cell {
+    padding: 20px 12px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================================================
+   CROSSMATCH KOMPONEN
+========================================================= */
+
+.bd-crossmatch-komponen {
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.bd-crossmatch-komponen:last-child {
+    margin-bottom: 0;
+}
+
+.bd-crossmatch-komponen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.bd-crossmatch-komponen-header strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bd-crossmatch-komponen-header small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =========================================================
+   CROSSMATCH TABLE
+========================================================= */
+
+.bd-crossmatch-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.bd-crossmatch-table {
+    min-width: 720px;
+}
+
+.bd-crossmatch-table thead th {
+    background: #f1f5f9;
+}
+
+.bd-crossmatch-table tbody td {
+    background: #ffffff;
+}
+
+/* =========================================================
+   TOMBOL TAMBAH KANTONG
+========================================================= */
+
+.bd-crossmatch-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.bd-crossmatch-action small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.bd-crossmatch-action button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bd-crossmatch-action button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   CATATAN PETUGAS
+========================================================= */
+
+.bd-verifikasi-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.bd-verifikasi-form-group label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bd-verifikasi-form-group textarea {
+    width: 100%;
+    min-height: 85px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bd-verifikasi-form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.bd-verifikasi-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .swal2-popup.swal2-modal {
+        width: 95% !important;
+        padding: 18px;
+    }
+
+    .bd-verifikasi-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .swal2-popup.swal2-modal {
+        width: 96% !important;
+        padding: 14px;
+    }
+
+    .swal2-popup .swal2-title {
+        font-size: 17px;
+    }
+
+    .bd-verifikasi-section {
+        padding: 12px;
+    }
+
+    .bd-verifikasi-info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .bd-verifikasi-info-item {
+        grid-template-columns: 125px minmax(0, 1fr);
+    }
+
+    .bd-crossmatch-action {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .swal2-popup .swal2-actions {
+        width: 100%;
+        flex-direction: column-reverse;
+    }
+
+    .swal2-popup .swal2-styled {
+        width: 100%;
+        margin: 3px 0;
+    }
+
+}
+
+
+/* Form penolakan tersembunyi sebelum tombol diklik */
+#bdFormPenolakan[hidden] {
+    display: none !important;
+}
+
+/* Form penolakan tampil setelah dibuka */
+#bdFormPenolakan:not([hidden]) {
+    display: block;
+}
+.bd-penolakan-section {
+    border: 1px solid #fecaca;
+    background: #fffafa;
+}
+
+
+/* =========================================================
+   POPUP OVERLAY PENOLAKAN
+========================================================= */
+
+.swal2-popup {
+    position: relative;
+}
+
+.bd-popup-penolakan {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(15, 23, 42, 0.55);
+    border-radius: 8px;
+}
+
+.bd-popup-penolakan-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+    text-align: left;
+    animation: bdPopupMasuk .2s ease-out;
+}
+
+@keyframes bdPopupMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.bd-popup-penolakan-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.bd-popup-penolakan-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.bd-popup-penolakan-header h3 {
+    margin: 0 0 4px;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bd-popup-penolakan-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.bd-popup-penolakan-info {
+    padding: 13px;
+    margin-bottom: 18px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+.bd-popup-penolakan-info strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.bd-popup-penolakan-info p {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+}
+
+.bd-popup-penolakan-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bd-popup-penolakan-form label span {
+    color: #dc2626;
+}
+
+.bd-popup-penolakan-form textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 11px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.bd-popup-penolakan-form textarea:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .10);
+}
+
+.bd-popup-penolakan-form small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bd-validasi-penolakan {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 6px;
+    color: #9a3412;
+    font-size: 12px;
+}
+
+.bd-popup-penolakan-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.bd-popup-penolakan-actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bd-btn-batal-penolakan {
+    background: #64748b;
+    color: #ffffff;
+}
+
+.bd-btn-konfirmasi-penolakan {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.bd-btn-konfirmasi-penolakan:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .bd-popup-penolakan {
+        padding: 10px;
+    }
+
+    .bd-popup-penolakan-card {
+        padding: 16px;
+    }
+
+    .bd-popup-penolakan-actions {
+        flex-direction: column-reverse;
+    }
+
+    .bd-popup-penolakan-actions button {
+        width: 100%;
+    }
+}
+
+
+.bd-penolakan-info {
+    padding: 12px;
+    margin-bottom: 14px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+}
+
+.bd-penolakan-info strong {
+    display: block;
+    color: #991b1b;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.bd-penolakan-info p {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+}
+
+.bd-penolakan-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+}
+
+.bd-penolakan-section textarea:focus {
+    outline: none;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .10);
+}
+
+
+/* =========================================================
+   FORM PENOLAKAN PERMINTAAN - FINAL
+========================================================= */
+
+#bdFormPenolakan {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-top: 0;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fffafa;
+}
+
+/* Judul section penolakan */
+#bdFormPenolakan .bd-verifikasi-section-title {
+    color: #991b1b;
+    border-bottom-color: #fee2e2;
+}
+
+#bdFormPenolakan .bd-verifikasi-section-title i {
+    color: #dc2626 !important;
+}
+
+/* Informasi penolakan */
+#bdFormPenolakan .bd-penolakan-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+}
+
+#bdFormPenolakan .bd-penolakan-info strong {
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#bdFormPenolakan .bd-penolakan-info p {
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Label alasan */
+#bdFormPenolakan .bd-verifikasi-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#bdFormPenolakan .bd-verifikasi-form-group label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#bdFormPenolakan .bd-required {
+    color: #dc2626;
+    margin-left: 3px;
+}
+
+/* Textarea alasan */
+#bdFormPenolakan textarea {
+    display: block;
+    width: 100%;
+    min-height: 95px;
+    padding: 11px 12px;
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+
+    resize: vertical;
+    outline: none;
+
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#bdFormPenolakan textarea:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .10);
+}
+
+#bdFormPenolakan textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Tombol penolakan */
+.swal2-popup .swal2-deny {
+    background: #dc2626 !important;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.swal2-popup .swal2-deny:hover {
+    background: #b91c1c !important;
+}
+
+/* Pesan validasi */
+.swal2-popup .swal2-validation-message {
+    margin: 12px 0 0;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #bdFormPenolakan {
+        padding: 12px;
+    }
+
+    #bdFormPenolakan textarea {
+        min-height: 110px;
+    }
+}
+
+
+/* =========================================================
+   PERMINTAAN DARI RUANGAN & PENENTUAN KANTONG
+========================================================= */
+
+.bd-verifikasi-container .bd-verifikasi-section {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.bd-verifikasi-container .bd-verifikasi-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bd-verifikasi-info {
+    padding: 10px 12px;
+    margin-bottom: 13px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    color: #1e40af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Area daftar kantong */
+
+#bdDaftarKantongDipilih {
+    min-height: 115px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.bd-kantong-empty {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    color: #64748b;
+}
+
+.bd-kantong-empty i {
+    color: #94a3b8;
+    font-size: 25px;
+}
+
+.bd-kantong-empty strong {
+    color: #475569;
+    font-size: 12px;
+}
+
+.bd-kantong-empty span {
+    font-size: 11px;
+}
+
+/* Toolbar tambah kantong */
+
+.bd-kantong-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.bd-kantong-toolbar span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bd-btn-tambah-kantong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.bd-btn-tambah-kantong:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.bd-btn-tambah-kantong:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Responsif */
+
+@media (max-width: 600px) {
+    .bd-verifikasi-container .bd-verifikasi-section {
+        padding: 12px;
+    }
+
+    .bd-kantong-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+/* =========================================================
+   POPUP PILIH KANTONG DARAH - FINAL UI
+========================================================= */
+
+.bd-popup-pilih-kantong {
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.58);
+    border-radius: 10px;
+}
+
+.bd-popup-pilih-kantong-card {
+    width: 100%;
+    max-width: 900px;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+/* HEADER */
+
+.bd-popup-pilih-kantong-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.bd-popup-pilih-kantong-header h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bd-popup-pilih-kantong-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bd-popup-pilih-kantong-close {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.bd-popup-pilih-kantong-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* BODY SCROLL */
+
+.bd-popup-pilih-kantong-body {
+    padding: 16px 22px;
+    min-height: 120px;
+    max-height: 65vh;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* LIST MASTER */
+
+.bd-list-komponen-kantong {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bd-komponen-accordion {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.bd-komponen-accordion-header {
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border: none;
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.bd-komponen-accordion-header:hover {
+    background: #f1f5f9;
+}
+
+.bd-komponen-accordion-header.active {
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+}
+
+.bd-komponen-accordion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bd-komponen-accordion-info strong {
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bd-komponen-accordion-info small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.bd-komponen-accordion-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bd-komponen-accordion-right i {
+    color: #64748b;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.bd-komponen-accordion-header.active
+.bd-komponen-accordion-right i {
+    transform: rotate(180deg);
+}
+
+/* BADGE JUMLAH KANTONG */
+
+.bd-komponen-jumlah {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bd-komponen-jumlah.tersedia {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bd-komponen-jumlah.kosong {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ACCORDION CONTENT */
+
+.bd-komponen-accordion-content {
+    display: none;
+    padding: 12px;
+    background: #fff;
+}
+
+.bd-komponen-accordion-content.active {
+    display: block;
+}
+
+/* HEADER TABEL */
+
+.bd-list-kantong-header {
+    display: grid;
+    grid-template-columns:
+        minmax(150px, 1.4fr)
+        0.7fr
+        0.7fr
+        1fr
+        0.8fr;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ITEM KANTONG */
+
+.bd-item-pilih-kantong {
+    position: relative;
+    display: grid;
+    grid-template-columns:
+        minmax(150px, 1.4fr)
+        0.7fr
+        0.7fr
+        1fr
+        0.8fr;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.bd-item-pilih-kantong:hover {
+    background: #f8fafc;
+}
+
+.bd-item-pilih-kantong input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 8px 0 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.bd-item-kantong-nomor {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.bd-item-kantong-status {
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.bd-item-pilih-kantong.sudah-dipilih {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.bd-item-pilih-kantong.sudah-dipilih .bd-item-kantong-nomor {
+    color: #94a3b8;
+}
+
+.bd-item-pilih-kantong.sudah-dipilih .bd-item-kantong-status {
+    color: #dc2626;
+}
+
+/* KOMPONEN TANPA STOK */
+
+.bd-komponen-tanpa-stok {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.bd-popup-pilih-kantong-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.bd-jumlah-pilihan-kantong {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bd-jumlah-pilihan-kantong strong {
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.bd-popup-pilih-kantong-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.bd-popup-pilih-kantong-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bd-btn-konfirmasi-pilih-kantong {
+    background: #2563eb;
+    color: #fff;
+}
+
+.bd-btn-konfirmasi-pilih-kantong:hover {
+    background: #1d4ed8;
+}
+
+.bd-btn-batal-pilih-kantong {
+    background: #64748b;
+    color: #fff;
+}
+
+.bd-btn-batal-pilih-kantong:hover {
+    background: #475569;
+}
+
+/* NOTIFIKASI */
+
+.bd-pilih-kantong-notifikasi {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .bd-popup-pilih-kantong {
+        padding: 8px;
+    }
+
+    .bd-popup-pilih-kantong-header,
+    .bd-popup-pilih-kantong-body {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .bd-list-kantong-header,
+    .bd-item-pilih-kantong {
+        grid-template-columns: 1.3fr 0.7fr 0.7fr;
+    }
+
+    .bd-list-kantong-header span:nth-child(4),
+    .bd-list-kantong-header span:nth-child(5),
+    .bd-item-pilih-kantong span:nth-last-child(-n+2) {
+        display: none;
+    }
+
+    .bd-popup-pilih-kantong-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bd-popup-pilih-kantong-actions {
+        width: 100%;
+    }
+
+    .bd-popup-pilih-kantong-actions button {
+        flex: 1;
+    }
+}
+
+/* Scroll khusus daftar komponen darah */
+.bd-popup-pilih-kantong-body {
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+}
+
+/* Tampilan scrollbar */
+.bd-popup-pilih-kantong-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+
+.bd-popup-pilih-kantong-body::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Firefox */
+.bd-popup-pilih-kantong-body {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+}

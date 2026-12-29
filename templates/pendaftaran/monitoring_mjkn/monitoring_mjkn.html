@@ -1,0 +1,306 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/monitoring_mjkn/monitoring_mjkn.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="mjkn-page">
+    <div class="mjkn-breadcrumb no-print">
+        <span>Pendaftaran</span>
+        <span>/</span>
+        <span>Monitoring</span>
+        <span>/</span>
+        <strong>Monitoring Web Service MJKN</strong>
+    </div>
+
+    <div class="mjkn-header-row">
+        <div>
+            <div class="mjkn-title-line">
+                <h2 class="mjkn-title">Monitoring Web Service MJKN / BPJS Antrol</h2>
+                <span class="mjkn-overall-pill tone-muted" id="mjknOverallPill">Belum Diuji</span>
+            </div>
+            <p class="mjkn-subtitle">
+                Diagnostic &amp; Self-Check batas timeout resmi BPJS (GetToken 2s, GetStatus 2s, GetSisa 2s, PostAntrean 10s, Batal/PasienBaru/Checkin 5s), validitas SSL, dan kecocokan URL HFIS.
+            </p>
+        </div>
+
+        <div class="mjkn-header-actions no-print">
+            <button type="button" class="mjkn-btn mjkn-btn-outline" id="btnMjknConfig">
+                ⚙ Konfigurasi &amp; Alert
+            </button>
+            <button type="button" class="mjkn-btn mjkn-btn-secondary" id="btnMjknPrint">
+                🖨 Cetak / PDF
+            </button>
+            <button type="button" class="mjkn-btn mjkn-btn-secondary" id="btnMjknExport">
+                📄 Bukti BPJS (.txt)
+            </button>
+            <button type="button" class="mjkn-btn mjkn-btn-primary" id="btnMjknRunNow">
+                ▶ Jalankan Pengecekan Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Banner info saat dicetak -->
+    <div class="mjkn-print-meta" id="mjknPrintMeta">
+        <div><strong>Waktu Pengecekan Terakhir:</strong> <span id="mjknLastCheckedAt">-</span></div>
+        <div><strong>Base URL Aktif RS:</strong> <span id="mjknActiveBaseUrl">-</span></div>
+        <div><strong>Base URL HFIS:</strong> <span id="mjknActiveHfisUrl">-</span></div>
+    </div>
+
+    <!-- =========================================================
+         1. EMPAT KARTU KPI MONITORING
+         ========================================================= -->
+    <section class="mjkn-kpi-grid" aria-label="KPI Kesehatan Web Service MJKN">
+        <div class="mjkn-kpi-card">
+            <div class="mjkn-kpi-top">
+                <span class="mjkn-kpi-label">Uptime 24 Jam Terakhir</span>
+                <span class="mjkn-kpi-ico">📈</span>
+            </div>
+            <strong class="mjkn-kpi-val" id="kpiMjknUptime">-</strong>
+            <span class="mjkn-kpi-hint" id="kpiMjknChecks">0 kali pengecekan dalam 24 jam</span>
+        </div>
+
+        <div class="mjkn-kpi-card">
+            <div class="mjkn-kpi-top">
+                <span class="mjkn-kpi-label">Sisa Hari SSL Certificate</span>
+                <span class="mjkn-kpi-ico">🔒</span>
+            </div>
+            <strong class="mjkn-kpi-val" id="kpiMjknSsl">-</strong>
+            <span class="mjkn-kpi-hint" id="kpiMjknSslHint">Standar aman: &gt; 14 hari aktif</span>
+        </div>
+
+        <div class="mjkn-kpi-card">
+            <div class="mjkn-kpi-top">
+                <span class="mjkn-kpi-label">Status Login GetToken</span>
+                <span class="mjkn-kpi-ico">🔑</span>
+            </div>
+            <strong class="mjkn-kpi-val" id="kpiMjknToken">-</strong>
+            <span class="mjkn-kpi-hint" id="kpiMjknTokenHint">Batas timeout BPJS: 2 detik</span>
+        </div>
+
+        <div class="mjkn-kpi-card">
+            <div class="mjkn-kpi-top">
+                <span class="mjkn-kpi-label">Rata-rata Response Time</span>
+                <span class="mjkn-kpi-ico">⚡</span>
+            </div>
+            <strong class="mjkn-kpi-val" id="kpiMjknAvgMs">-</strong>
+            <span class="mjkn-kpi-hint" id="kpiMjknSchedulerHint">Auto-Monitor: Nonaktif</span>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. TABEL HASIL DIAGNOSTIC 9 KOMPONEN BPJS
+         ========================================================= -->
+    <section class="mjkn-card">
+        <div class="mjkn-card-header">
+            <span>Hasil Uji Komponen Web Service RS &amp; Batas Timeout BPJS</span>
+            <span class="mjkn-summary-pill" id="mjknSummaryPill">Menunggu pengecekan...</span>
+        </div>
+        <div class="mjkn-table-wrap">
+            <table class="mjkn-table">
+                <thead>
+                    <tr>
+                        <th style="width:42px;">No</th>
+                        <th style="width:205px;">Komponen / Endpoint</th>
+                        <th>Target URL &amp; Catatan</th>
+                        <th style="width:110px;" class="num">Batas BPJS</th>
+                        <th style="width:115px;" class="num">Response</th>
+                        <th style="width:105px;" class="center">HTTP / Code</th>
+                        <th style="width:120px;" class="center">Status</th>
+                        <th style="width:80px;" class="center no-print">Payload</th>
+                    </tr>
+                </thead>
+                <tbody id="mjknDetailBody">
+                    <tr>
+                        <td colspan="8" class="mjkn-empty-cell">
+                            Klik <strong>▶ Jalankan Pengecekan Sekarang</strong> untuk menguji seluruh 9 komponen Mobile JKN.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. RIWAYAT PENGECEKAN (MANUAL & BACKGROUND SCHEDULER)
+         ========================================================= -->
+    <section class="mjkn-card no-print">
+        <div class="mjkn-card-header">
+            <span>Riwayat Eksekusi Health Check (25 Terakhir)</span>
+            <span class="mjkn-summary-pill" id="mjknHistoryCount">0 riwayat</span>
+        </div>
+        <div class="mjkn-table-wrap">
+            <table class="mjkn-table">
+                <thead>
+                    <tr>
+                        <th style="width:65px;">Run</th>
+                        <th style="width:155px;">Waktu</th>
+                        <th style="width:105px;">Mode</th>
+                        <th style="width:140px;">Dijalankan Oleh</th>
+                        <th style="width:105px;" class="center">Status</th>
+                        <th style="width:90px;" class="num">SSL</th>
+                        <th style="width:95px;" class="center">Token</th>
+                        <th style="width:105px;" class="num">Avg Latency</th>
+                        <th>Ringkasan Hasil</th>
+                    </tr>
+                </thead>
+                <tbody id="mjknHistoryBody">
+                    <tr>
+                        <td colspan="9" class="mjkn-empty-cell">Belum ada riwayat pengecekan.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- =========================================================
+     MODAL 1: KONFIGURASI WEB SERVICE, DRY-RUN & ALERT TELEGRAM
+     ========================================================= -->
+<div class="mjkn-modal-backdrop" id="modalMjknConfig" style="display:none;">
+    <div class="mjkn-modal mjkn-modal-lg">
+        <div class="mjkn-modal-header">
+            <h3>Konfigurasi Web Service MJKN &amp; Alert Monitoring</h3>
+            <button type="button" class="mjkn-modal-close" data-close-modal="modalMjknConfig">&times;</button>
+        </div>
+        <div class="mjkn-modal-body">
+            <div class="mjkn-sec-title">1. Kesesuaian Base URL &amp; Kredensial GetToken</div>
+            <div class="mjkn-form-grid">
+                <div class="mjkn-field">
+                    <label for="cfgRsBaseUrl">Base URL Web Service RS (Aktif) *</label>
+                    <input type="text" id="cfgRsBaseUrl" class="mjkn-control" placeholder="https://mjkn.rs-anda.go.id/api">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgHfisBaseUrl">Base URL Terdaftar di HFIS / BPJS *</label>
+                    <input type="text" id="cfgHfisBaseUrl" class="mjkn-control" placeholder="https://mjkn.rs-anda.go.id/api">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgWsUsername">Username Login GetToken</label>
+                    <input type="text" id="cfgWsUsername" class="mjkn-control" placeholder="Username WS BPJS">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgWsPassword">Password Login GetToken</label>
+                    <input type="password" id="cfgWsPassword" class="mjkn-control" placeholder="Password WS BPJS">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgTokenMethod">HTTP Method GetToken</label>
+                    <select id="cfgTokenMethod" class="mjkn-control">
+                        <option value="GET">GET (Header x-username &amp; x-password)</option>
+                        <option value="POST">POST (JSON &amp; Header)</option>
+                    </select>
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgSslMinDays">Ambang Warning Sisa Hari SSL</label>
+                    <input type="number" id="cfgSslMinDays" class="mjkn-control" min="1" max="90" value="14">
+                </div>
+            </div>
+
+            <div class="mjkn-sec-title" style="margin-top:14px;">2. Path 7 Endpoint Layanan MJKN &amp; Mode Dry-Run</div>
+            <div class="mjkn-form-grid mjkn-grid-3">
+                <div class="mjkn-field">
+                    <label for="cfgEpToken">Path GetToken (2s)</label>
+                    <input type="text" id="cfgEpToken" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpStatus">Path GetStatus (2s)</label>
+                    <input type="text" id="cfgEpStatus" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpSisa">Path GetSisa (2s)</label>
+                    <input type="text" id="cfgEpSisa" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpPost">Path PostAntrean (10s)</label>
+                    <input type="text" id="cfgEpPost" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpBatal">Path Batal (5s)</label>
+                    <input type="text" id="cfgEpBatal" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpPasienBaru">Path PasienBaru (5s)</label>
+                    <input type="text" id="cfgEpPasienBaru" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgEpCheckin">Path Checkin (5s)</label>
+                    <input type="text" id="cfgEpCheckin" class="mjkn-control">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgTestPoli">Kode Poli Uji</label>
+                    <input type="text" id="cfgTestPoli" class="mjkn-control" placeholder="INT">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgTestBooking">Kode Booking Uji</label>
+                    <input type="text" id="cfgTestBooking" class="mjkn-control" placeholder="HC-TEST-MJKN">
+                </div>
+            </div>
+            <label class="mjkn-check-row" style="margin-top:8px;">
+                <input type="checkbox" id="cfgUseHealthHeader" checked>
+                <span>Kirim header <code>X-HEALTH-CHECK: 1</code> pada endpoint tulis (PostAntrean, Batal, PasienBaru, Checkin) agar tidak membuat data pasien sungguhan.</span>
+            </label>
+
+            <div class="mjkn-sec-title" style="margin-top:14px;">3. Background Monitoring &amp; Alert Telegram Tim IT</div>
+            <div class="mjkn-form-grid">
+                <div class="mjkn-field">
+                    <label class="mjkn-check-row">
+                        <input type="checkbox" id="cfgAutoEnabled">
+                        <span>Aktifkan Background Auto-Check Berkala</span>
+                    </label>
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgIntervalMin">Interval Pengecekan Otomatis</label>
+                    <select id="cfgIntervalMin" class="mjkn-control">
+                        <option value="5">Setiap 5 Menit</option>
+                        <option value="10">Setiap 10 Menit</option>
+                        <option value="15">Setiap 15 Menit</option>
+                        <option value="30">Setiap 30 Menit</option>
+                    </select>
+                </div>
+                <div class="mjkn-field mjkn-field-full">
+                    <label class="mjkn-check-row">
+                        <input type="checkbox" id="cfgTelegramEnabled">
+                        <span>Kirim Alert Telegram saat status berubah (OK &harr; FAILED / TIMEOUT) — anti-spam</span>
+                    </label>
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgTelegramToken">Telegram Bot Token</label>
+                    <input type="password" id="cfgTelegramToken" class="mjkn-control" placeholder="123456:ABC-DEF...">
+                </div>
+                <div class="mjkn-field">
+                    <label for="cfgTelegramChatId">Telegram Chat ID Tim IT</label>
+                    <input type="text" id="cfgTelegramChatId" class="mjkn-control" placeholder="-100xxxxxxxxxx">
+                </div>
+            </div>
+        </div>
+        <div class="mjkn-modal-footer">
+            <button type="button" class="mjkn-btn mjkn-btn-secondary" data-close-modal="modalMjknConfig">Batal</button>
+            <button type="button" class="mjkn-btn mjkn-btn-primary" id="btnMjknSaveConfig">💾 Simpan Konfigurasi</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: INSPECT RAW RESPONSE SNIPPET
+     ========================================================= -->
+<div class="mjkn-modal-backdrop" id="modalMjknSnippet" style="display:none;">
+    <div class="mjkn-modal">
+        <div class="mjkn-modal-header">
+            <h3 id="mjknSnippetTitle">Cuplikan Respons Endpoint</h3>
+            <button type="button" class="mjkn-modal-close" data-close-modal="modalMjknSnippet">&times;</button>
+        </div>
+        <div class="mjkn-modal-body">
+            <pre class="mjkn-pre" id="mjknSnippetPre">-</pre>
+        </div>
+        <div class="mjkn-modal-footer">
+            <button type="button" class="mjkn-btn mjkn-btn-secondary" data-close-modal="modalMjknSnippet">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<div class="mjkn-toast" id="mjknToast" style="display:none;"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pendaftaran/monitoring_mjkn/monitoring_mjkn.js') }}?v=1.0.0"></script>
+{% endblock %}

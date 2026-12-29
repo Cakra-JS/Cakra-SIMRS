@@ -1,0 +1,154 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/monitoring_bpjs/monitoring_bpjs.css') }}?v=1.0.1">
+{% endblock %}
+
+{% block content %}
+<div class="bpjs-page-header">
+    <div>
+        <h2 class="page-title" style="margin:0;">Dashboard Monitoring Bridging BPJS</h2>
+        <div class="bpjs-subtitle">Menara pengawas transaksi SEP, Surat Kontrol, Rujukan, Antrean &amp; konektivitas API BPJS</div>
+    </div>
+    <div class="bpjs-header-actions">
+        <button type="button" id="btnTestPingBpjs" class="btn-bpjs-ping">🩺 Test Ping BPJS</button>
+        <button type="button" id="btnRefreshBpjs" class="btn-bpjs-refresh">🔄 Refresh</button>
+    </div>
+</div>
+
+<!-- PENANDA GANGGUAN AKTIF -->
+<div id="bpjsAlertBanner" class="bpjs-alert-banner hidden">
+    <span class="bpjs-alert-icon">⚠️</span>
+    <div>
+        <strong>Peringatan Gangguan Bridging BPJS</strong>
+        <div id="bpjsAlertText">-</div>
+    </div>
+</div>
+
+<!-- LIVE ENDPOINT HEALTH CHECK (5 SERVER BPJS + SPARKLINE) -->
+<div class="bpjs-health-section">
+    <div class="bpjs-health-head">
+        <div>
+            <strong>Status Endpoint Server BPJS (Live)</strong>
+            <span class="bpjs-health-sub">Pantau respons &amp; riwayat latensi 12 pengecekan terakhir per URL BPJS</span>
+        </div>
+        <button type="button" id="btnRunHealthCheck" class="btn-bpjs-health-run">⚡ Cek Semua Server BPJS</button>
+    </div>
+    <div id="bpjsHealthCardsGrid" class="bpjs-health-grid"></div>
+</div>
+
+<!-- FILTER CEPAT -->
+<div class="bpjs-filter-bar">
+    <div class="bpjs-date-group">
+        <span>Periode:</span>
+        <input type="date" id="bpjsStartDate">
+        <span>s/d</span>
+        <input type="date" id="bpjsEndDate">
+    </div>
+    <select id="bpjsFilterStatus" class="bpjs-select">
+        <option value="">Semua Status</option>
+        <option value="GAGAL">Gagal / Error</option>
+        <option value="TIMEOUT">Timeout</option>
+        <option value="SUKSES">Sukses</option>
+    </select>
+    <select id="bpjsFilterLayanan" class="bpjs-select">
+        <option value="">Semua Layanan</option>
+        <option value="SEP">SEP</option>
+        <option value="SURAT_KONTROL">Surat Kontrol</option>
+        <option value="RUJUKAN">Rujukan</option>
+        <option value="PESERTA">Peserta</option>
+        <option value="ANTREAN">Antrean</option>
+        <option value="KONEKSI">Koneksi</option>
+    </select>
+    <input type="text" id="bpjsFilterSearch" class="bpjs-search" placeholder="Cari No. RM, pasien, No. SEP, atau kode error...">
+</div>
+
+<!-- KPI CARDS -->
+<div class="bpjs-kpi-grid">
+    <div class="bpjs-kpi-card">
+        <small>Total Request</small>
+        <strong id="kpiBpjsTotal">0</strong>
+        <span class="kpi-sub">Rata-rata respons: <b id="kpiBpjsAvgMs">0 ms</b></span>
+    </div>
+    <div class="bpjs-kpi-card kpi-ok">
+        <small>Berhasil (200 / Sukses)</small>
+        <strong id="kpiBpjsSukses">0</strong>
+        <span class="kpi-sub">Bridging normal</span>
+    </div>
+    <div class="bpjs-kpi-card kpi-err">
+        <small>Gagal / Error</small>
+        <strong id="kpiBpjsGagal">0</strong>
+        <span class="kpi-sub">Validasi / kode error BPJS</span>
+    </div>
+    <div class="bpjs-kpi-card kpi-warn">
+        <small>Timeout / Gangguan</small>
+        <strong id="kpiBpjsTimeout">0</strong>
+        <span class="kpi-sub">Respons lambat / putus</span>
+    </div>
+</div>
+
+<!-- GRAFIK TREN -->
+<div class="bpjs-charts-grid">
+    <div class="bpjs-card">
+        <div class="bpjs-card-title">Tren Request &amp; Error per Jam</div>
+        <div style="height:220px;"><canvas id="chartBpjsHourly"></canvas></div>
+    </div>
+    <div class="bpjs-card">
+        <div class="bpjs-card-title">Status per Jenis Layanan BPJS</div>
+        <div style="height:220px;"><canvas id="chartBpjsService"></canvas></div>
+    </div>
+</div>
+
+<!-- TABEL LOG TRANSAKSI -->
+<div class="bpjs-card">
+    <div class="bpjs-card-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Log Transaksi Bridging BPJS (Terbaru)</span>
+        <span id="bpjsLogCountLabel" style="font-size:12px; color:#64748B; font-weight:500;">0 baris</span>
+    </div>
+    <div class="bpjs-table-wrap">
+        <table class="bpjs-table">
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Layanan / Endpoint</th>
+                    <th>Pasien / No. Kunjungan / Kartu</th>
+                    <th>Status / Kode</th>
+                    <th>Pesan Singkat</th>
+                    <th>Percobaan</th>
+                    <th style="width:155px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyBpjsLogs"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- MODAL INSPECT PAYLOAD & RESPONS -->
+<div id="modalInspectBpjs" class="bpjs-modal-overlay hidden">
+    <div class="bpjs-modal-box">
+        <div class="bpjs-modal-header">
+            <h3 style="margin:0;">Detail Bridging BPJS</h3>
+            <button type="button" id="btnCloseInspectBpjs" class="bpjs-modal-close">✕</button>
+        </div>
+        <div class="bpjs-modal-body">
+            <div class="bpjs-inspect-summary" id="inspectSummaryBox"></div>
+            <div class="bpjs-inspect-grid">
+                <div>
+                    <label class="bpjs-code-label">Request Payload (Masked)</label>
+                    <pre id="inspectReqPayload" class="bpjs-code-pre"></pre>
+                </div>
+                <div>
+                    <label class="bpjs-code-label">Response Payload</label>
+                    <pre id="inspectResPayload" class="bpjs-code-pre"></pre>
+                </div>
+            </div>
+        </div>
+        <div class="bpjs-modal-footer">
+            <button type="button" id="btnInspectRetry" class="btn-bpjs-retry hidden">🔁 Kirim Ulang (Retry)</button>
+            <button type="button" id="btnCancelInspectBpjs" class="btn-bpjs-refresh">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/monitoring_bpjs/monitoring_bpjs.js') }}?v=1.0.1"></script>
+{% endblock %}

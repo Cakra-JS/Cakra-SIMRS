@@ -1,0 +1,320 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/indikator_sirs/indikator_sirs.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="sirs-page">
+    <div class="sirs-breadcrumb">
+        <span>Rawat Inap</span>
+        <span>/</span>
+        <span>Laporan</span>
+        <span>/</span>
+        <strong>Indikator Rawat Inap (SIRS)</strong>
+    </div>
+
+    <div class="sirs-header-row">
+        <div>
+            <h2 class="sirs-title">Dashboard Indikator Rawat Inap (SIRS RL 1.2)</h2>
+            <p class="sirs-subtitle" id="sirsHospitalSubtitle">
+                Rekap otomatis BOR, ALOS, TOI, BTO, NDR, dan GDR sesuai standar Kemenkes RI &amp; manajemen RS.
+            </p>
+        </div>
+        <div class="sirs-header-actions no-print">
+            <button type="button" class="sirs-btn sirs-btn-outline" id="btnSirsPrint">
+                🖨 Cetak / PDF
+            </button>
+            <button type="button" class="sirs-btn sirs-btn-primary" id="btnSirsExcel">
+                📊 Export Excel (.xlsx)
+            </button>
+        </div>
+    </div>
+
+    <!-- Header khusus cetak -->
+    <div class="sirs-print-banner">
+        <strong id="sirsPrintHospital">-</strong>
+        <span id="sirsPrintPeriode">-</span>
+    </div>
+
+    <!-- =========================================================
+         1. FILTER PERIODE & BANGSAL
+         ========================================================= -->
+    <section class="sirs-card sirs-filter-card no-print">
+        <div class="sirs-preset-bar">
+            <span class="sirs-preset-label">Periode Cepat:</span>
+            <button type="button" class="sirs-preset-btn is-active" data-preset="this_month">Bulan Ini</button>
+            <button type="button" class="sirs-preset-btn" data-preset="last_month">Bulan Lalu</button>
+            <button type="button" class="sirs-preset-btn" data-preset="quarter">3 Bulan Terakhir</button>
+            <button type="button" class="sirs-preset-btn" data-preset="this_year">Tahun Berjalan</button>
+        </div>
+
+        <form id="sirsFilterForm" class="sirs-filter-grid">
+            <div class="sirs-filter-group">
+                <label for="sirsStartDate">Tanggal Mulai</label>
+                <input type="date" id="sirsStartDate" class="sirs-control">
+            </div>
+            <div class="sirs-filter-group">
+                <label for="sirsEndDate">Tanggal Akhir</label>
+                <input type="date" id="sirsEndDate" class="sirs-control">
+            </div>
+            <div class="sirs-filter-group">
+                <label for="sirsFilterRuangan">Ruangan / Bangsal</label>
+                <select id="sirsFilterRuangan" class="sirs-control">
+                    <option value="">-- Semua Ruangan --</option>
+                </select>
+            </div>
+            <div class="sirs-filter-group">
+                <label for="sirsFilterKelas">Kelas Pelayanan</label>
+                <select id="sirsFilterKelas" class="sirs-control">
+                    <option value="">-- Semua Kelas --</option>
+                </select>
+            </div>
+            <div class="sirs-filter-group">
+                <label for="sirsTrendMonths">Rentang Grafik Tren</label>
+                <select id="sirsTrendMonths" class="sirs-control">
+                    <option value="6" selected>6 Bulan Terakhir</option>
+                    <option value="12">12 Bulan Terakhir</option>
+                </select>
+            </div>
+            <div class="sirs-filter-btns">
+                <button type="submit" class="sirs-btn sirs-btn-primary" id="btnSirsApply">
+                    🔄 Hitung Ulang
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- =========================================================
+         2. RINGKASAN SENSUS RAWAT INAP
+         ========================================================= -->
+    <section class="sirs-census-strip" aria-label="Ringkasan Sensus Rawat Inap">
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Tempat Tidur Aktif (A)</span>
+            <strong class="sirs-census-val" id="censusBeds">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Hari Periode (t)</span>
+            <strong class="sirs-census-val" id="censusDays">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Hari Perawatan (HP)</span>
+            <strong class="sirs-census-val" id="censusHP">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Pasien Masuk</span>
+            <strong class="sirs-census-val" id="censusMasuk">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Pasien Keluar (D)</span>
+            <strong class="sirs-census-val" id="censusKeluar">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Masih Dirawat</span>
+            <strong class="sirs-census-val" id="censusAktif">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Mati &lt; 48 Jam</span>
+            <strong class="sirs-census-val sirs-txt-warn" id="censusMatiLt48">0</strong>
+        </div>
+        <div class="sirs-census-item">
+            <span class="sirs-census-label">Mati &ge; 48 Jam</span>
+            <strong class="sirs-census-val sirs-txt-danger" id="censusMatiGe48">0</strong>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. ENAM KARTU INDIKATOR SIRS UTAMA (BOR, ALOS, TOI, BTO, NDR, GDR)
+         ========================================================= -->
+    <section class="sirs-kpi-6" aria-label="6 Indikator Kemenkes SIRS">
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">BOR</span>
+                <span class="sirs-status-badge tone-muted" id="badgeBOR">-</span>
+            </div>
+            <div class="sirs-kpi-name">Bed Occupancy Rate</div>
+            <div class="sirs-kpi-num"><span id="valBOR">0.00</span><small>%</small></div>
+            <div class="sirs-kpi-meta" id="metaBOR">HP: 0 | TT&times;Hari: 0</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>60% - 85%</strong></div>
+        </article>
+
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">ALOS</span>
+                <span class="sirs-status-badge tone-muted" id="badgeALOS">-</span>
+            </div>
+            <div class="sirs-kpi-name">Average Length of Stay</div>
+            <div class="sirs-kpi-num"><span id="valALOS">0.00</span><small>hari</small></div>
+            <div class="sirs-kpi-meta" id="metaALOS">LD: 0 hr | Keluar: 0</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>6 - 9 hari</strong></div>
+        </article>
+
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">TOI</span>
+                <span class="sirs-status-badge tone-muted" id="badgeTOI">-</span>
+            </div>
+            <div class="sirs-kpi-name">Turn Over Interval</div>
+            <div class="sirs-kpi-num"><span id="valTOI">0.00</span><small>hari</small></div>
+            <div class="sirs-kpi-meta" id="metaTOI">TT Kosong-Hr: 0 | Keluar: 0</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>1 - 3 hari</strong></div>
+        </article>
+
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">BTO</span>
+                <span class="sirs-status-badge tone-muted" id="badgeBTO">-</span>
+            </div>
+            <div class="sirs-kpi-name">Bed Turn Over</div>
+            <div class="sirs-kpi-num"><span id="valBTO">0.00</span><small>kali</small></div>
+            <div class="sirs-kpi-meta" id="metaBTO">Proyeksi Tahunan: ~0x/thn</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>40 - 50 kali/thn</strong></div>
+        </article>
+
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">NDR</span>
+                <span class="sirs-status-badge tone-muted" id="badgeNDR">-</span>
+            </div>
+            <div class="sirs-kpi-name">Net Death Rate (&ge;48 Jam)</div>
+            <div class="sirs-kpi-num"><span id="valNDR">0.00</span><small>&permil;</small></div>
+            <div class="sirs-kpi-meta" id="metaNDR">Mati &ge;48j: 0 | Keluar: 0</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>&lt; 25 &permil;</strong></div>
+        </article>
+
+        <article class="sirs-kpi-card">
+            <div class="sirs-kpi-top">
+                <span class="sirs-kpi-code">GDR</span>
+                <span class="sirs-status-badge tone-muted" id="badgeGDR">-</span>
+            </div>
+            <div class="sirs-kpi-name">Gross Death Rate (Umum)</div>
+            <div class="sirs-kpi-num"><span id="valGDR">0.00</span><small>&permil;</small></div>
+            <div class="sirs-kpi-meta" id="metaGDR">Total Mati: 0 | Keluar: 0</div>
+            <div class="sirs-kpi-std">Ideal Kemenkes: <strong>&lt; 45 &permil;</strong></div>
+        </article>
+    </section>
+
+    <!-- =========================================================
+         4. GRAFIK ANALITIK (CHART.JS)
+         ========================================================= -->
+    <section class="sirs-charts-grid">
+        <div class="sirs-card">
+            <div class="sirs-card-header">
+                <span>Tren Bulanan BOR (%), ALOS &amp; TOI</span>
+                <span class="sirs-header-note">Standar Ideal BOR: 60% - 85%</span>
+            </div>
+            <div class="sirs-chart-wrap">
+                <canvas id="chartSirsTrend"></canvas>
+            </div>
+        </div>
+
+        <div class="sirs-card">
+            <div class="sirs-card-header">
+                <span>Perbandingan BOR (%) &amp; Pasien Keluar per Ruangan</span>
+                <span class="sirs-header-note">Periode Terpilih</span>
+            </div>
+            <div class="sirs-chart-wrap">
+                <canvas id="chartSirsRooms"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. TABEL REKAP PER RUANGAN / BANGSAL
+         ========================================================= -->
+    <section class="sirs-card">
+        <div class="sirs-card-header">
+            <span>Rekapitulasi Indikator SIRS per Ruangan / Bangsal</span>
+            <span class="sirs-count-pill" id="sirsRoomCountPill">0 ruangan</span>
+        </div>
+        <div class="sirs-table-wrap">
+            <table class="sirs-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Ruangan / Bangsal</th>
+                        <th>Kelas</th>
+                        <th class="num">TT (A)</th>
+                        <th class="num">Hari Prwt (HP)</th>
+                        <th class="num">Pasien Keluar (D)</th>
+                        <th class="num">Lama Rwt (LD)</th>
+                        <th class="num">Mati &lt;48j</th>
+                        <th class="num">Mati &ge;48j</th>
+                        <th class="num">BOR (%)</th>
+                        <th class="num">ALOS (hr)</th>
+                        <th class="num">TOI (hr)</th>
+                        <th class="num">BTO (x)</th>
+                        <th class="num">NDR (&permil;)</th>
+                        <th class="num">GDR (&permil;)</th>
+                    </tr>
+                </thead>
+                <tbody id="sirsRoomBody">
+                    <tr>
+                        <td colspan="15" class="sirs-empty-cell">Memuat rekap indikator rawat inap...</td>
+                    </tr>
+                </tbody>
+                <tfoot id="sirsRoomFoot"></tfoot>
+            </table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. DETAIL PASIEN KELUAR (AUDIT & TRACEABILITY)
+         ========================================================= -->
+    <section class="sirs-card">
+        <div class="sirs-card-header">
+            <span>Daftar Pasien Keluar &amp; Kematian (Sumber Data ALOS, NDR, GDR)</span>
+            <div class="sirs-detail-tools no-print">
+                <select id="sirsDetailFilter" class="sirs-control sirs-control-xs">
+                    <option value="ALL">Semua Pasien Keluar</option>
+                    <option value="DEAD">Hanya Pasien Meninggal (NDR/GDR)</option>
+                    <option value="LONG">Lama Dirawat &ge; 10 Hari</option>
+                </select>
+                <span class="sirs-count-pill" id="sirsPatientCountPill">0 pasien</span>
+            </div>
+        </div>
+        <div class="sirs-table-wrap">
+            <table class="sirs-table">
+                <thead>
+                    <tr>
+                        <th style="width:45px;">No</th>
+                        <th>No. RM &amp; Kunjungan</th>
+                        <th>Nama Pasien</th>
+                        <th>Ruangan / DPJP</th>
+                        <th>Tgl Masuk &rarr; Keluar</th>
+                        <th class="num">Lama Dirawat</th>
+                        <th>Cara &amp; Kondisi Keluar</th>
+                        <th>Kategori SIRS</th>
+                    </tr>
+                </thead>
+                <tbody id="sirsPatientBody">
+                    <tr>
+                        <td colspan="8" class="sirs-empty-cell">Memuat data pasien keluar...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. REFERENSI RUMUS KEMENKES RI
+         ========================================================= -->
+    <section class="sirs-formula-box">
+        <h4>Catatan Rumus Standar SIRS (Kemenkes RI / Barber-Johnson)</h4>
+        <div class="sirs-formula-grid">
+            <div><strong>BOR:</strong> (Hari Perawatan / (Jumlah TT &times; Hari Periode)) &times; 100% <em>(Ideal: 60-85%)</em></div>
+            <div><strong>ALOS:</strong> Jumlah Lama Dirawat / Jumlah Pasien Keluar Hidup+Mati <em>(Ideal: 6-9 hari)</em></div>
+            <div><strong>TOI:</strong> ((Jumlah TT &times; Hari Periode) &minus; Hari Perawatan) / Pasien Keluar <em>(Ideal: 1-3 hari)</em></div>
+            <div><strong>BTO:</strong> Jumlah Pasien Keluar / Jumlah TT <em>(Ideal: 40-50 kali/tahun)</em></div>
+            <div><strong>NDR:</strong> (Pasien Mati &ge; 48 Jam / Jumlah Pasien Keluar) &times; 1000&permil; <em>(Ideal: &lt; 25&permil;)</em></div>
+            <div><strong>GDR:</strong> (Total Pasien Mati / Jumlah Pasien Keluar) &times; 1000&permil; <em>(Ideal: &lt; 45&permil;)</em></div>
+        </div>
+    </section>
+</div>
+
+<div class="sirs-toast" id="sirsToast" style="display:none;"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/indikator_sirs/indikator_sirs.js') }}?v=1.0.0"></script>
+{% endblock %}

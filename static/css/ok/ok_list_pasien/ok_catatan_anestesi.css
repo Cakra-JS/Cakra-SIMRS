@@ -1,0 +1,141 @@
+/* ===============================
+   FOOTER
+================================ */
+.oka-footer {
+    padding: 13px 22px;
+    background: #ffffff;
+    border-top: 1px solid #dce6ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.oka-footer-note {
+    font-size: 12px;
+    color: #748694;
+}
+
+.oka-footer-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ===============================
+   RESPONSIVE TABLET
+================================ */
+@media (max-width: 1100px) {
+    .oka-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oka-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oka-dialog {
+        width: 98vw;
+    }
+}
+
+/* ===============================
+   RESPONSIVE MOBILE
+================================ */
+@media (max-width: 600px) {
+    #modalOkCatatanAnestesi {
+        padding: 0;
+    }
+
+    .oka-dialog {
+        width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+
+    .oka-header {
+        padding: 14px;
+    }
+
+    .oka-header h3 {
+        font-size: 17px;
+    }
+
+    .oka-header p {
+        font-size: 11px;
+    }
+
+    .oka-patient {
+        padding: 10px 14px;
+        gap: 8px 15px;
+        font-size: 12px;
+    }
+
+    .oka-tabs {
+        padding: 8px 8px 0;
+    }
+
+    .oka-tab {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .oka-body {
+        padding: 14px;
+    }
+
+    .oka-grid-2,
+    .oka-grid-3,
+    .oka-grid-4,
+    .oka-check-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .oka-card {
+        padding: 14px;
+    }
+
+    .oka-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .oka-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 14px;
+    }
+
+    .oka-footer-actions {
+        width: 100%;
+    }
+
+    .oka-footer-actions button {
+        flex: 1;
+    }
+}
+
+/* ===============================
+   SMALL SCREEN
+================================ */
+@media (max-width: 380px) {
+    .oka-header h3 {
+        font-size: 15px;
+    }
+
+    .oka-section-title h4 {
+        font-size: 17px;
+    }
+
+    .oka-tab {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .oka-field input,
+    .oka-field select,
+    .oka-field textarea {
+        font-size: 13px;
+    }
+}

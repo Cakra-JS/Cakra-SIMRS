@@ -1,0 +1,227 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/akuntansi/buku_besar.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="buku-besar-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Laporan Buku Besar</h2>
+        </div>
+    </div>
+
+
+    <!-- FILTER LAPORAN -->
+    <div class="buku-besar-filter">
+
+        <div class="filter-group">
+            <label for="filterStart">Tanggal Awal</label>
+            <input type="date" id="filterStart">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterEnd">Tanggal Akhir</label>
+            <input type="date" id="filterEnd">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterCOA">Rekening COA</label>
+            <select id="filterCOA">
+                <option value="">Semua Rekening</option>
+            </select>
+        </div>
+
+        <div class="filter-group filter-search-group">
+            <label for="filterSearch">Pencarian</label>
+            <input
+                type="text"
+                id="filterSearch"
+                placeholder="Cari kode rekening, nama rekening, atau keterangan...">
+        </div>
+
+        <div class="filter-actions">
+            <button
+                type="button"
+                id="btnFilterBukuBesar"
+                class="btn-filter">
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetBukuBesar"
+                class="btn-reset">
+                Reset
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI PERIODE -->
+    <div class="buku-besar-info">
+
+        <div class="info-item">
+            <span class="info-label">Periode Laporan</span>
+            <strong id="infoPeriode">-</strong>
+        </div>
+
+        <div class="info-item">
+            <span class="info-label">Jumlah Rekening</span>
+            <strong id="infoJumlahRekening">0</strong>
+        </div>
+
+    </div>
+
+
+    <!-- CONTAINER BUKU BESAR -->
+    <div id="containerBukuBesar"
+         class="buku-besar-container">
+
+        <!-- LOADING -->
+        <div class="buku-besar-loading"
+             id="loadingBukuBesar"
+             style="display:none;">
+
+            <div class="loading-spinner"></div>
+
+            <span>Memuat laporan buku besar...</span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="buku-besar-empty"
+             id="emptyBukuBesar"
+             style="display:none;">
+
+            <div class="empty-icon">
+                <i class="fas fa-book"></i>
+            </div>
+
+            <h3>Data Buku Besar Tidak Ditemukan</h3>
+
+            <p>
+                Tidak terdapat transaksi jurnal pada periode yang dipilih.
+            </p>
+
+        </div>
+
+
+        <!-- LIST GRID REKENING -->
+        <div id="listBukuBesar"
+             class="buku-besar-list">
+
+            <!--
+                GRID REKENING AKAN DIBENTUK DARI DATA DATABASE
+                MELALUI JAVASCRIPT.
+
+                STRUKTUR GRID:
+
+                buku-besar-card
+                    rekening-header
+                    buku-besar-table-wrapper
+                        buku-besar-table
+                            thead
+                            tbody
+                            tfoot
+
+                TIDAK ADA DATA TRANSAKSI HARDCODE.
+            -->
+
+        </div>
+
+    </div>
+
+
+    <!-- RINGKASAN BUKU BESAR -->
+    <div class="buku-besar-grand-total"
+         id="grandTotalBukuBesar">
+
+        <div class="grand-total-header">
+            <h3>Ringkasan Buku Besar</h3>
+        </div>
+
+        <div class="grand-total-content">
+
+            <div class="grand-total-item">
+                <span>Total Saldo Awal</span>
+                <strong id="totalSaldoAwal">-</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Debit</span>
+                <strong id="totalDebit">-</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Kredit</span>
+                <strong id="totalKredit">-</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Saldo Akhir</span>
+                <strong id="totalSaldoAkhir">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="buku-besar-footer">
+
+        <span id="footerJumlahRekening">
+            0 rekening ditampilkan
+        </span>
+
+        <div class="footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakBukuBesar"
+                class="btn-cetak">
+                <i class="fas fa-file-pdf"></i>
+                Cetak PDF
+            </button>
+
+            <button
+                type="button"
+                id="btnExportBukuBesar"
+                class="btn-export">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KONFIGURASI PERMISSION -->
+<script>
+    const CAN_VIEW_BUKU_BESAR =
+        {{ permissions.can_view | default(false) | tojson }};
+
+</script>
+
+<script src="{{ url_for('static', filename='js/jspdf.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/jspdf.plugin.autotable.min.js') }}"></script>
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/buku_besar/buku_besar.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

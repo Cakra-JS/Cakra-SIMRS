@@ -1,0 +1,1201 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/akuntansi/informasi_jurnal.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Informasi Jurnal</h2>
+
+<!-- FILTER -->
+<div class="top-controls">
+    <div class="filter-group">
+        <label>Tanggal Jurnal:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input
+        type="text"
+        id="filterSearch"
+        placeholder="Cari No Jurnal / No Kunjungan / Pasien / COA...">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="DRAFT_INCOMPLETE">Draft Incomplete</option>
+        <option value="DRAFT_COMPLETE">Draft Complete</option>
+        <option value="POSTED">Posted</option>
+    </select>
+
+    <select id="filterJenis" class="filter-select">
+        <option value="">Semua Jenis</option>
+    </select>
+
+     <button
+        type="button"
+        id="btnCariJurnal"
+        class="btn btn-primary"
+    >
+        <i class="fas fa-search"></i> Cari
+    </button>
+
+</div>
+
+<!-- TABEL JURNAL -->
+<div class="table-container">
+    <div class="table-scroll">
+        <table class="eresep-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal Jurnal</th>
+                    <th>Jenis Jurnal</th>
+                    <th>Keterangan</th>
+                    <th>Referensi</th>
+                    <th>Kode COA</th>
+                    <th>Nama COA</th>
+                    <th>Debit</th>
+                    <th>Kredit</th>
+                    <th style="width:140px;">
+                        <div class="aksi-header">
+                            Aksi
+                            {% if permissions.can_add %}
+                            <input
+                                type="checkbox"
+                                id="checkSemuaJurnal"
+                                title="Pilih semua jurnal siap posting">
+                            {% endif %}
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyJurnal">
+                <tr>
+                    <td colspan="10" style="text-align:center;">
+                        Klik Cari Untuk Menampilkan Data
+                    </td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr class="total-posting-row">
+                    <td colspan="7" style="text-align:right;">
+                        TOTAL JURNAL TERPILIH
+                    </td>
+                    <td class="nilai-cell">
+                        <span id="totalDebitPosting">Rp 0,00</span>
+                    </td>
+                    <td class="nilai-cell">
+                        <span id="totalKreditPosting">Rp 0,00</span>
+                    </td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<!-- TOOLBAR POSTING -->
+<div class="posting-toolbar">
+    <div id="jumlahJurnalTerpilih">
+        0 jurnal dipilih
+    </div>
+
+    {% if permissions.can_add %}
+    <button
+        type="button"
+        id="btnPostingTerpilih"
+        class="btn-posting"
+        disabled
+        onclick="postingJurnalTerpilih()">
+        <img src="{{ url_for('static', filename='icons/check.png') }}">
+        Posting Terpilih
+    </button>
+    {% endif %}
+</div>
+
+
+<!-- ===============================
+     MODAL MAPPING COA PERSEDIAAN
+================================ -->
+<div id="modalMappingPersediaan" class="modal-mapping-overlay" style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Persediaan</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPersediaan()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-mapping-body">
+
+            <input type="hidden" id="mappingJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingJenisTransaksi">-</strong>
+                </div>
+
+                <div>
+                    <label>Ruangan</label>
+                    <strong id="mappingRuangan">-</strong>
+                </div>
+
+                <div>
+                    <label>Obat</label>
+                    <strong id="mappingKategoriObat">-</strong>
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingJenisJurnal">
+                    <option value="">Pilih Jenis Jurnal</option>
+                </select>
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+                <label>COA Debit</label>
+
+                <div class="mapping-autocomplete">
+                    <input
+                        type="text"
+                        id="mappingCoaDebitSearch"
+                        placeholder="Cari kode atau nama COA Debit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingCoaDebit">
+
+                    <div
+                        id="mappingCoaDebitList"
+                        class="mapping-autocomplete-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+                <label>COA Kredit</label>
+
+                <div class="mapping-autocomplete">
+                    <input
+                        type="text"
+                        id="mappingCoaKreditSearch"
+                        placeholder="Cari kode atau nama COA Kredit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingCoaKredit">
+
+                    <div
+                        id="mappingCoaKreditList"
+                        class="mapping-autocomplete-list">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPersediaan()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPersediaan()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL MAPPING COA PIUTANG
+===================================================== -->
+<div id="modalMappingPiutang" class="modal-mapping-overlay" style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Piutang</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPiutang()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-mapping-body">
+
+            <input type="hidden" id="mappingPiutangJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingPiutangJenisTransaksi">-</strong>
+                </div>
+
+                <div>
+                    <label>Ruangan</label>
+                    <strong id="mappingPiutangRuangan">-</strong>
+                </div>
+
+                <div>
+                    <label>Tindakan</label>
+                    <strong id="mappingPiutangTindakan">-</strong>
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingPiutangJenisJurnal">
+                    <option value="">Pilih Jenis Jurnal</option>
+                </select>
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+                <label>COA Debit</label>
+
+                <div class="mapping-autocomplete">
+                    <input
+                        type="text"
+                        id="mappingPiutangCoaDebitSearch"
+                        placeholder="Cari kode atau nama COA Debit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPiutangCoaDebit">
+
+                    <div
+                        id="mappingPiutangCoaDebitList"
+                        class="mapping-autocomplete-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+                <label>COA Kredit</label>
+
+                <div class="mapping-autocomplete">
+                    <input
+                        type="text"
+                        id="mappingPiutangCoaKreditSearch"
+                        placeholder="Cari kode atau nama COA Kredit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPiutangCoaKredit">
+
+                    <div
+                        id="mappingPiutangCoaKreditList"
+                        class="mapping-autocomplete-list">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPiutang()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPiutang()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- =====================================================
+     MODAL MAPPING COA PIUTANG OBAT
+===================================================== -->
+<div id="modalMappingPiutangObat"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Piutang Obat</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPiutangObat()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-mapping-body">
+
+            <input type="hidden"
+                   id="mappingPiutangObatJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingPiutangObatJenisTransaksi">-</strong>
+                </div>
+
+                <div>
+                    <label>Ruangan</label>
+                    <strong id="mappingPiutangObatRuangan">-</strong>
+                </div>
+
+                <div>
+                    <label>Obat</label>
+                    <strong id="mappingPiutangObatNama">-</strong>
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingPiutangObatJenisJurnal">
+                    <option value="">Pilih Jenis Jurnal</option>
+                </select>
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+                <label>COA Debit (Piutang)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input type="text"
+                           id="mappingPiutangObatCoaDebitSearch"
+                           placeholder="Cari kode atau nama COA Debit..."
+                           autocomplete="off">
+
+                    <input type="hidden"
+                           id="mappingPiutangObatCoaDebit">
+
+                    <div id="mappingPiutangObatCoaDebitList"
+                         class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+                <label>COA Kredit (Pendapatan Obat)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input type="text"
+                           id="mappingPiutangObatCoaKreditSearch"
+                           placeholder="Cari kode atau nama COA Kredit..."
+                           autocomplete="off">
+
+                    <input type="hidden"
+                           id="mappingPiutangObatCoaKredit">
+
+                    <div id="mappingPiutangObatCoaKreditList"
+                         class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- COA PPN: DINAMIS -->
+            <div id="mappingPiutangObatPpnGroup"
+                 class="mapping-form-group"
+                 style="display:none;">
+
+                <label>COA PPN Keluaran</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input type="text"
+                           id="mappingPiutangObatCoaPpnSearch"
+                           placeholder="Cari kode atau nama COA PPN..."
+                           autocomplete="off">
+
+                    <input type="hidden"
+                           id="mappingPiutangObatCoaPpn">
+
+                    <div id="mappingPiutangObatCoaPpnList"
+                         class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPiutangObat()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPiutangObat()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     MODAL MAPPING COA PERSEDIAAN PENJUALAN
+===================================================== -->
+<div id="modalMappingPersediaanPenjualan"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Persediaan Penjualan</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPersediaanPenjualan()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-mapping-body">
+
+            <input type="hidden"
+                   id="mappingPersediaanPenjualanJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingPersediaanPenjualanJenisTransaksi">-</strong>
+                </div>
+
+                <div>
+                    <label>Ruangan</label>
+                    <strong id="mappingPersediaanPenjualanRuangan">-</strong>
+                </div>
+
+                <div>
+                    <label>Obat</label>
+                    <strong id="mappingPersediaanPenjualanObat">-</strong>
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingPersediaanPenjualanJenisJurnal">
+                    <option value="">Pilih Jenis Jurnal</option>
+                </select>
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+                <label>COA Debit (HPP Penjualan)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingPersediaanPenjualanCoaDebitSearch"
+                        placeholder="Cari kode atau nama COA Debit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPersediaanPenjualanCoaDebit">
+
+                    <div
+                        id="mappingPersediaanPenjualanCoaDebitList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+                <label>COA Kredit (Persediaan Obat)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingPersediaanPenjualanCoaKreditSearch"
+                        placeholder="Cari kode atau nama COA Kredit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPersediaanPenjualanCoaKredit">
+
+                    <div
+                        id="mappingPersediaanPenjualanCoaKreditList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPersediaanPenjualan()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPersediaanPenjualan()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL MAPPING PENJUALAN TAMBAHAN
+     TUSLAH / EMBALASE
+===================================================== -->
+<div id="modalMappingPenjualanTambahan"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <!-- HEADER -->
+        <div class="modal-header">
+            <h3>Mapping COA Penjualan Tambahan</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPenjualanTambahan()">
+                &times;
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+            <input type="hidden"
+                   id="mappingPenjualanTambahanJurnalId">
+
+            <input type="hidden"
+                   id="mappingPenjualanTambahanJenis">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingPenjualanTambahanJenisTransaksi">
+                        -
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Ruangan Farmasi</label>
+                    <strong id="mappingPenjualanTambahanRuangan">
+                        -
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Jenis Jurnal</label>
+                    <strong id="mappingPenjualanTambahanJenisJurnalText">
+                        -
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="form-group">
+
+                <label for="mappingPenjualanTambahanJenisJurnal">
+                    Jenis Jurnal
+                </label>
+
+                <select id="mappingPenjualanTambahanJenisJurnal"
+                        class="form-control">
+
+                    <option value="">
+                        Pilih Jenis Jurnal
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="form-group">
+
+                <label for="mappingPenjualanTambahanCoaDebitSearch">
+                    COA Debit (Piutang Pasien)
+                </label>
+
+                <div class="mapping-autocomplete">
+
+                    <input type="hidden"
+                           id="mappingPenjualanTambahanCoaDebit">
+
+                    <input type="text"
+                           id="mappingPenjualanTambahanCoaDebitSearch"
+                           class="form-control"
+                           placeholder="Cari kode atau nama COA Debit..."
+                           autocomplete="off">
+
+                    <div id="mappingPenjualanTambahanCoaDebitList"
+                         class="mapping-autocomplete-list"
+                         style="display:none;">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="form-group">
+
+                <label for="mappingPenjualanTambahanCoaKreditSearch">
+                    COA Kredit (Pendapatan Tuslah / Embalase)
+                </label>
+
+                <div class="mapping-autocomplete">
+
+                    <input type="hidden"
+                           id="mappingPenjualanTambahanCoaKredit">
+
+                    <input type="text"
+                           id="mappingPenjualanTambahanCoaKreditSearch"
+                           class="form-control"
+                           placeholder="Cari kode atau nama COA Kredit..."
+                           autocomplete="off">
+
+                    <div id="mappingPenjualanTambahanCoaKreditList"
+                         class="mapping-autocomplete-list"
+                         style="display:none;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="tutupMappingPenjualanTambahan()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    onclick="simpanMappingPenjualanTambahan()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL MAPPING JURNAL PEMBAYARAN
+===================================================== -->
+
+<div id="modalMappingPembayaran"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <!-- HEADER -->
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Pembayaran</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPembayaran()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-mapping-body">
+
+            <input type="hidden"
+                   id="mappingPembayaranJurnalId">
+
+            <!-- INFORMASI PEMBAYARAN -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingPembayaranJenisTransaksi">-</strong>
+                </div>
+
+                <div>
+                    <label>Nomor Pembayaran</label>
+                    <strong id="mappingPembayaranNomor">-</strong>
+                </div>
+
+                <div>
+                    <label>Nomor Kunjungan</label>
+                    <strong id="mappingPembayaranKunjungan">-</strong>
+                </div>
+
+                <div>
+                    <label>Pasien</label>
+                    <strong id="mappingPembayaranPasien">-</strong>
+                </div>
+
+                <div>
+                    <label>Ruangan</label>
+                    <strong id="mappingPembayaranRuangan">-</strong>
+                </div>
+
+            </div>
+
+            <!-- DETAIL JURNAL DAN AUTOCOMPLETE -->
+            <div id="mappingPembayaranDetail">
+
+                <div class="mapping-empty">
+                    Detail mapping pembayaran akan ditampilkan di sini.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPembayaran()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPembayaran()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL MAPPING COA MUTASI PERSEDIAAN
+===================================================== -->
+<div id="modalMappingMutasi"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <!-- HEADER -->
+        <div class="modal-mapping-header">
+            <h3>Mapping COA Mutasi Persediaan</h3>
+
+            <button type="button"
+                    onclick="tutupMappingMutasi()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-mapping-body">
+
+            <input type="hidden"
+                   id="mappingMutasiJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+                    <strong id="mappingMutasiJenisTransaksi">
+                        Mutasi Persediaan
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Nomor Mutasi</label>
+                    <strong id="mappingMutasiNomor">
+                        -
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Ruangan Asal</label>
+                    <strong id="mappingMutasiRuanganAsal">
+                        -
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Ruangan Tujuan</label>
+                    <strong id="mappingMutasiRuanganTujuan">
+                        -
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- DAFTAR OBAT MUTASI -->
+            <div class="mapping-form-group">
+
+                <label>Daftar Obat Mutasi</label>
+
+                <div id="mappingMutasiDaftarObat"
+                     class="mapping-empty">
+                    Data obat mutasi akan ditampilkan di sini.
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingMutasiJenisJurnal">
+                    <option value="">
+                        Pilih Jenis Jurnal
+                    </option>
+                </select>
+
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+
+                <label>COA Debit (Persediaan Ruangan Tujuan)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingMutasiCoaDebitSearch"
+                        placeholder="Cari kode atau nama COA Debit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingMutasiCoaDebit">
+
+                    <div
+                        id="mappingMutasiCoaDebitList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+
+                <label>COA Kredit (Persediaan Ruangan Asal)</label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingMutasiCoaKreditSearch"
+                        placeholder="Cari kode atau nama COA Kredit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingMutasiCoaKredit">
+
+                    <div
+                        id="mappingMutasiCoaKreditList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingMutasi()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingMutasi()">
+                Simpan Mapping
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     MODAL MAPPING COA PEMAKAIAN OBAT RUANGAN
+===================================================== -->
+<div id="modalMappingPemakaian"
+     class="modal-mapping-overlay"
+     style="display:none;">
+
+    <div class="modal-mapping-content">
+
+        <!-- HEADER -->
+        <div class="modal-mapping-header">
+
+            <h3>Mapping COA Pemakaian Obat Ruangan</h3>
+
+            <button type="button"
+                    onclick="tutupMappingPemakaian()"
+                    class="btn-close-mapping">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-mapping-body">
+
+            <input type="hidden"
+                   id="mappingPemakaianJurnalId">
+
+            <!-- INFORMASI TRANSAKSI -->
+            <div class="mapping-info">
+
+                <div>
+                    <label>Jenis Transaksi</label>
+
+                    <strong id="mappingPemakaianJenisTransaksi">
+                        Pemakaian Obat Ruangan
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Nomor Pemakaian</label>
+
+                    <strong id="mappingPemakaianNomor">
+                        -
+                    </strong>
+                </div>
+
+                <div>
+                    <label>Ruangan Pemakaian</label>
+
+                    <strong id="mappingPemakaianRuangan">
+                        -
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- DAFTAR OBAT PEMAKAIAN -->
+            <div class="mapping-form-group">
+
+                <label>Daftar Obat Pemakaian</label>
+
+                <div id="mappingPemakaianDaftarObat"
+                     class="mapping-empty">
+
+                    Data obat pemakaian akan ditampilkan di sini.
+
+                </div>
+
+            </div>
+
+            <!-- JENIS JURNAL -->
+            <div class="mapping-form-group">
+
+                <label>Jenis Jurnal</label>
+
+                <select id="mappingPemakaianJenisJurnal">
+
+                    <option value="">
+                        Pilih Jenis Jurnal
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- COA DEBIT -->
+            <div class="mapping-form-group">
+
+                <label>
+                    COA Debit (Beban Pemakaian Obat)
+                </label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingPemakaianCoaDebitSearch"
+                        placeholder="Cari kode atau nama COA Debit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPemakaianCoaDebit">
+
+                    <div
+                        id="mappingPemakaianCoaDebitList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COA KREDIT -->
+            <div class="mapping-form-group">
+
+                <label>
+                    COA Kredit (Persediaan Obat Ruangan)
+                </label>
+
+                <div class="mapping-autocomplete">
+
+                    <input
+                        type="text"
+                        id="mappingPemakaianCoaKreditSearch"
+                        placeholder="Cari kode atau nama COA Kredit..."
+                        autocomplete="off">
+
+                    <input
+                        type="hidden"
+                        id="mappingPemakaianCoaKredit">
+
+                    <div
+                        id="mappingPemakaianCoaKreditList"
+                        class="mapping-autocomplete-list">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-mapping-footer">
+
+            <button type="button"
+                    class="btn-batal-mapping"
+                    onclick="tutupMappingPemakaian()">
+
+                Batal
+
+            </button>
+
+            <button type="button"
+                    class="btn-simpan-mapping"
+                    onclick="simpanMappingPemakaian()">
+
+                Simpan Mapping
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ICON & PERMISSION -->
+<script>
+    const ICON_DETAIL = "{{ url_for('static', filename='icons/view.png') }}";
+    const ICON_EDIT = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_POSTING = "{{ url_for('static', filename='icons/check.png') }}";
+
+    const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+    const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/akuntansi/informasi_jurnal/informasi_jurnal.js') }}?v=1.0.0"></script>
+
+{% endblock %}

@@ -1,0 +1,1034 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   BEDAH CENTRAL - PENGKAJIAN PRA INDUKSI
+========================================================= */
+
+:root {
+    --pra-primary: #0879b9;
+    --pra-primary-dark: #07527f;
+    --pra-secondary: #10a5dc;
+    --pra-bg: #f3f7fd;
+    --pra-border: #d8e4f0;
+    --pra-text: #17334d;
+    --pra-muted: #718096;
+    --pra-header: #e2effd;
+    --pra-white: #ffffff;
+}
+
+/* =========================================================
+   OVERLAY DAN MODAL
+========================================================= */
+
+.ok-pra-induksi-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(10, 24, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.ok-pra-induksi-overlay.show {
+    display: flex;
+}
+
+body.ok-pra-induksi-open {
+    overflow: hidden;
+}
+
+.ok-pra-induksi-modal {
+    width: min(1500px, 98vw);
+    height: min(94vh, 1050px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--pra-bg);
+    border-radius: 13px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    animation: praModalIn 0.2s ease-out;
+}
+
+@keyframes praModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ok-pra-induksi-header {
+    flex-shrink: 0;
+    min-height: 68px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    background: linear-gradient(
+        105deg,
+        #07517e 0%,
+        #087eb9 55%,
+        #10a5df 100%
+    );
+}
+
+.ok-pra-induksi-header-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.ok-pra-induksi-header-title h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 750;
+    color: #fff;
+}
+
+.ok-pra-induksi-header-title span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ok-pra-induksi-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 21px;
+}
+
+.ok-pra-induksi-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-pra-induksi-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.ok-pra-induksi-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 13px 15px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #9db2c8 transparent;
+}
+
+.ok-pra-induksi-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ok-pra-induksi-body::-webkit-scrollbar-thumb {
+    background: #9db2c8;
+    border-radius: 10px;
+}
+
+.ok-pra-induksi-body.loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+#formPraInduksi {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* =========================================================
+   SECTION / CARD
+========================================================= */
+
+.ok-pra-section {
+    min-width: 0;
+    overflow: visible;
+    background: var(--pra-white);
+    border: 1px solid var(--pra-border);
+    border-radius: 11px;
+    box-shadow: 0 2px 5px rgba(25, 70, 110, 0.045);
+}
+
+.ok-pra-section-title {
+    min-height: 37px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #12446c;
+    font-size: 12px;
+    font-weight: 750;
+    background: linear-gradient(
+        90deg,
+        #dcecff,
+        #e9f3ff
+    );
+    border-bottom: 1px solid #d8e7f7;
+    border-radius: 10px 10px 0 0;
+}
+
+.ok-pra-section-title i {
+    width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, #0879b9, #12a9d9);
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TOP GRID
+========================================================= */
+
+.ok-pra-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.ok-pra-identity-grid,
+.ok-pra-operation-grid {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 15px;
+}
+
+.ok-pra-inline-field {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(100px, 36%) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.ok-pra-inline-field label,
+.ok-pra-row > label,
+.ok-pra-choice-row > label {
+    margin: 0;
+    color: #33475b;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ok-pra-inline-field.full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   INPUT GLOBAL
+========================================================= */
+
+.ok-pra-induksi-modal input:not([type="radio"]):not([type="checkbox"]),
+.ok-pra-induksi-modal select,
+.ok-pra-induksi-modal textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    color: #25394d;
+    background: #fff;
+    border: 1px solid #cbd7e3;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.ok-pra-induksi-modal input:not([type="radio"]):not([type="checkbox"]),
+.ok-pra-induksi-modal select {
+    height: 32px;
+}
+
+.ok-pra-induksi-modal textarea {
+    min-height: 54px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.ok-pra-induksi-modal input:focus,
+.ok-pra-induksi-modal select:focus,
+.ok-pra-induksi-modal textarea:focus {
+    border-color: #159bd1;
+    box-shadow: 0 0 0 3px rgba(14, 165, 210, 0.11);
+}
+
+.ok-pra-induksi-modal input[readonly] {
+    background: #f0f4f8 !important;
+    color: #4b6074;
+    cursor: default;
+}
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.ok-pra-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 13px;
+}
+
+.ok-pra-main-grid > .ok-pra-section {
+    height: 100%;
+}
+
+.ok-pra-right-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.ok-pra-form-rows {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* =========================================================
+   LABEL KIRI - INPUT KANAN
+========================================================= */
+
+.ok-pra-row {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(125px, 32%) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.ok-pra-row > label {
+    align-self: center;
+}
+
+.ok-pra-row textarea {
+    min-height: 48px;
+}
+
+/* =========================================================
+   CHOICE / RADIO
+========================================================= */
+
+.ok-pra-choice-row {
+    padding: 9px 12px;
+    display: grid;
+    grid-template-columns: minmax(115px, 27%) minmax(115px, 27%) minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid #edf1f5;
+}
+
+.ok-pra-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ok-pra-radio label,
+.ok-pra-check-group label {
+    min-height: 29px;
+    padding: 5px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #44576b;
+    background: #f8fafc;
+    border: 1px solid #dce5ed;
+    border-radius: 6px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.ok-pra-radio input[type="radio"],
+.ok-pra-check-group input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: #078dc5;
+}
+
+/* =========================================================
+   PEMERIKSAAN FISIK
+========================================================= */
+
+.ok-pra-physical-grid {
+    padding: 11px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 13px;
+}
+
+.ok-pra-physical-grid .ok-pra-row {
+    grid-template-columns: minmax(90px, 31%) minmax(0, 1fr);
+    gap: 7px;
+}
+
+.ok-pra-physical-grid textarea {
+    min-height: 47px;
+}
+
+/* =========================================================
+   TANDA VITAL
+========================================================= */
+
+.ok-pra-vital-grid {
+    padding: 11px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 15px;
+}
+
+.ok-pra-vital-grid .ok-pra-inline-field {
+    grid-template-columns: minmax(95px, 38%) minmax(0, 1fr);
+}
+
+.ok-pra-bp {
+    display: grid;
+    grid-template-columns: 1fr 12px 1fr auto;
+    align-items: center;
+    gap: 5px;
+}
+
+.ok-pra-bp span {
+    text-align: center;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ok-pra-bp small {
+    font-size: 9px;
+    color: #718096;
+}
+
+/* =========================================================
+   PEMERIKSAAN PENUNJANG
+========================================================= */
+
+.ok-pra-penunjang-section {
+    width: 100%;
+}
+
+.ok-pra-penunjang-grid {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.ok-pra-penunjang-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ok-pra-penunjang-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ok-pra-penunjang-item > label {
+    color: #33475b;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.ok-pra-penunjang-item textarea {
+    min-height: 70px;
+}
+
+.ok-pra-hasil-container {
+    min-width: 0;
+    min-height: 60px;
+}
+
+.ok-pra-empty,
+.ok-pra-loading,
+.ok-pra-error {
+    padding: 12px;
+    color: #718096;
+    background: #f8fafc;
+    border: 1px dashed #d4e0eb;
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+.ok-pra-loading {
+    text-align: center;
+    color: #0879b9;
+}
+
+.ok-pra-error {
+    color: #b42318;
+    background: #fff5f4;
+    border-color: #f4c7c3;
+}
+
+
+
+/* =========================================================
+   KARTU HASIL PENUNJANG LABORATORIUM DAN RADIOLOGI
+========================================================= */
+
+.ok-pra-penunjang-card {
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 9px;
+}
+
+.ok-pra-penunjang-heading {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #15547d;
+    background: #edf5ff;
+    border-bottom: 1px solid #dce8f5;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+/* =========================================================
+   LABORATORIUM
+========================================================= */
+
+.ok-pra-lab-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ok-pra-lab-header,
+.ok-pra-lab-row {
+    min-width: 430px;
+    display: grid;
+    grid-template-columns:
+        minmax(130px, 1.5fr)
+        minmax(85px, 1fr)
+        minmax(110px, 1fr)
+        55px;
+    align-items: center;
+    gap: 8px;
+}
+
+.ok-pra-lab-header {
+    padding: 9px 10px;
+    color: #31506c;
+    background: #edf5ff;
+    border-bottom: 1px solid #dce8f5;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.ok-pra-lab-group {
+    padding: 9px 10px;
+    color: #075985;
+    background: #eaf5ff;
+    border-bottom: 1px solid #d9eaf8;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.ok-pra-lab-pemeriksaan {
+    padding: 7px 10px;
+    color: #334e68;
+    background: #f8fafc;
+    border-bottom: 1px solid #e8eef4;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ok-pra-lab-row {
+    padding: 8px 10px;
+    color: #475569;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 10px;
+}
+
+.ok-pra-lab-row:last-child {
+    border-bottom: none;
+}
+
+.ok-pra-lab-nama {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ok-pra-lab-nilai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.ok-pra-lab-nilai strong {
+    color: #263f55;
+    font-size: 11px;
+}
+
+.ok-pra-lab-normal {
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.ok-pra-lab-flag {
+    width: fit-content;
+    min-width: 22px;
+    padding: 3px 5px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Flag hasil laboratorium */
+
+.ok-pra-lab-row.lab-high .ok-pra-lab-nilai strong,
+.ok-pra-lab-row.lab-high .ok-pra-lab-flag {
+    color: #b42318;
+}
+
+.ok-pra-lab-row.lab-high .ok-pra-lab-flag {
+    background: #fee4e2;
+}
+
+.ok-pra-lab-row.lab-low .ok-pra-lab-nilai strong,
+.ok-pra-lab-row.lab-low .ok-pra-lab-flag {
+    color: #b54708;
+}
+
+.ok-pra-lab-row.lab-low .ok-pra-lab-flag {
+    background: #fef0c7;
+}
+
+.ok-pra-lab-row.lab-normal .ok-pra-lab-flag {
+    color: #027a48;
+    background: #dcfae6;
+}
+
+/* =========================================================
+   RADIOLOGI
+========================================================= */
+
+.ok-pra-rad-card {
+    padding: 0;
+}
+
+.ok-pra-rad-wrapper {
+    padding: 10px;
+}
+
+.ok-pra-rad-detail {
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e0e8f0;
+    border-radius: 8px;
+}
+
+.ok-pra-rad-detail:last-child {
+    margin-bottom: 0;
+}
+
+.ok-pra-rad-title {
+    display: block;
+    padding: 9px 10px;
+    color: #15547d;
+    background: #edf5ff;
+    border-bottom: 1px solid #dce8f5;
+    font-size: 11px;
+}
+
+.ok-pra-rad-result {
+    padding: 10px;
+    color: #536579;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.ok-pra-rad-line {
+    margin-bottom: 10px;
+}
+
+.ok-pra-rad-line:last-child {
+    margin-bottom: 0;
+}
+
+.ok-pra-rad-line strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #29465e;
+    font-size: 10px;
+}
+
+.ok-pra-rad-line p {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FOTO RADIOLOGI
+========================================================= */
+
+.ok-pra-rad-images {
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #edf1f5;
+    background: #fafcff;
+}
+
+.ok-pra-rad-image {
+    width: 110px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ok-pra-rad-image a {
+    width: 110px;
+    height: 110px;
+    padding: 4px;
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.ok-pra-rad-image a:hover {
+    border-color: #159bd1;
+    box-shadow: 0 3px 10px rgba(8, 121, 185, 0.15);
+}
+
+.ok-pra-rad-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ok-pra-rad-image small {
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   STATUS LOADING, ERROR, DAN EMPTY
+========================================================= */
+
+.ok-pra-loading,
+.ok-pra-empty {
+    padding: 12px;
+    color: #64748b;
+    font-size: 10px;
+    text-align: center;
+}
+
+.ok-pra-error {
+    margin-top: 6px;
+    padding: 9px 10px;
+    color: #b42318;
+    background: #fff1f0;
+    border: 1px solid #fecdca;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+/* =========================================================
+   RESPONSIVE HASIL PENUNJANG
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .ok-pra-lab-header,
+    .ok-pra-lab-row {
+        min-width: 430px;
+    }
+
+    .ok-pra-rad-wrapper {
+        padding: 8px;
+    }
+
+    .ok-pra-rad-image {
+        width: 90px;
+    }
+
+    .ok-pra-rad-image a {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+/* =========================================================
+   PENILAIAN DAN RENCANA
+========================================================= */
+
+.ok-pra-bottom-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 13px;
+}
+
+.ok-pra-check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.ok-pra-induksi-footer {
+    flex-shrink: 0;
+    min-height: 58px;
+    padding: 9px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    background: #fff;
+    border-top: 1px solid #dce5ee;
+}
+
+.ok-pra-btn {
+    min-width: 105px;
+    height: 36px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-pra-btn.secondary {
+    color: #40566b;
+    background: #e9eef4;
+}
+
+.ok-pra-btn.secondary:hover {
+    background: #dce5ed;
+}
+
+.ok-pra-btn.primary {
+    color: #fff;
+    background: linear-gradient(110deg, #0875ad, #0ba4d5);
+    box-shadow: 0 3px 8px rgba(8, 121, 185, 0.2);
+}
+
+.ok-pra-btn.primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.ok-pra-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ok-pra-btn.loading::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: praSpin 0.7s linear infinite;
+}
+
+@keyframes praSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+    .ok-pra-top-grid,
+    .ok-pra-main-grid,
+    .ok-pra-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-pra-main-grid > .ok-pra-section {
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .ok-pra-induksi-overlay {
+        padding: 0;
+    }
+
+    .ok-pra-induksi-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+    }
+
+    .ok-pra-induksi-header {
+        min-height: 60px;
+        padding: 9px 12px;
+    }
+
+    .ok-pra-induksi-header-title h3 {
+        font-size: 14px;
+    }
+
+    .ok-pra-induksi-body {
+        padding: 10px;
+    }
+
+    .ok-pra-identity-grid,
+    .ok-pra-operation-grid,
+    .ok-pra-physical-grid,
+    .ok-pra-vital-grid,
+    .ok-pra-penunjang-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-pra-inline-field {
+        grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .ok-pra-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .ok-pra-choice-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .ok-pra-physical-grid .ok-pra-row,
+    .ok-pra-vital-grid .ok-pra-inline-field {
+        grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .ok-pra-induksi-footer {
+        padding: 8px 10px;
+    }
+
+    .ok-pra-btn {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .ok-pra-inline-field,
+    .ok-pra-physical-grid .ok-pra-row,
+    .ok-pra-vital-grid .ok-pra-inline-field {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-pra-induksi-footer {
+        gap: 6px;
+    }
+
+    .ok-pra-btn {
+        padding: 0 8px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   PERBAIKAN POSISI FIELD FULL
+   Alamat, Nomor Rencana Operasi,
+   dan Rencana Tindakan
+========================================= */
+
+.ok-pra-inline-field.full {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ok-pra-inline-field.full label {
+    text-align: left;
+    margin: 0;
+}
+
+.ok-pra-inline-field.full input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Khusus grid identitas dan rencana operasi */
+.ok-pra-identity-grid .ok-pra-inline-field.full,
+.ok-pra-operation-grid .ok-pra-inline-field.full {
+    grid-column: 1 / -1;
+}
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+.swal-pra-induksi-container {
+    z-index: 99999 !important;
+}

@@ -1,0 +1,657 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/bank_darah/bd_permintaan_darah/bd_permintaan_darah.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/bank_darah/bd_permintaan_darah/bd_verifikasi_permintaan.css') }}?v=1.0.0">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/bank_darah/bd_permintaan_darah/bd_crossmatch_permintaan.css') }}?v=1.0.0">
+
+
+      <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="bd-pemintaan-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Permintaan Darah Pasien</h2>
+            <p class="page-subtitle">
+                Pengelolaan permintaan komponen darah pasien dan proses pelayanan Bank Darah.
+            </p>
+        </div>
+
+        {% if permissions.can_plan %}
+        <button type="button" id="btnTambahPermintaan" class="btn-primary">
+            <span class="btn-icon">＋</span> Buat Permintaan
+        </button>
+        {% endif %}
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon summary-blue">🩸</div>
+            <div>
+                <span>Total Permintaan</span>
+                <strong id="totalPermintaan">0</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon summary-orange">◷</div>
+            <div>
+                <span>Menunggu Verifikasi</span>
+                <strong id="totalMenunggu">0</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon summary-purple">⚕</div>
+            <div>
+                <span>Proses Crossmatch</span>
+                <strong id="totalCrossmatch">0</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon summary-green">✓</div>
+            <div>
+                <span>Selesai</span>
+                <strong id="totalSelesai">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FILTER -->
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Filter Permintaan</h3>
+                <p>Gunakan filter untuk mencari data permintaan darah.</p>
+            </div>
+
+            <button type="button" id="btnResetFilter" class="btn-secondary">
+                ↻ Reset
+            </button>
+        </div>
+
+        <div class="top-controls">
+
+            <div class="filter-group">
+                <label for="filterTanggalMulai">Tanggal Mulai</label>
+                <input type="date" id="filterTanggalMulai">
+            </div>
+
+            <div class="filter-group">
+                <label for="filterTanggalAkhir">Tanggal Akhir</label>
+                <input type="date" id="filterTanggalAkhir">
+            </div>
+
+            <div class="filter-group">
+                
+                <label for="filterStatus">Status Permintaan</label>
+                <select id="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="DRAFT">Draft</option>
+                    <option value="DIAJUKAN">Diajukan</option>
+                    <option value="VERIFIKASI">Verifikasi</option>
+                    <option value="CROSSMATCH">Crossmatch</option>
+                    <option value="SIAP_DISTRIBUSI">Siap Distribusi</option>
+                    <option value="DISTRIBUSI">Distribusi</option>
+                    <option value="DITERIMA">Diterima</option>
+                    <option value="SELESAI">Selesai</option>
+                    <option value="DITOLAK">Ditolak</option>
+                </select>
+            </div>
+
+            <div class="filter-group filter-search">
+                <label for="filterPencarian">Pencarian</label>
+                <input type="text"
+                       id="filterPencarian"
+                       placeholder="No. permintaan / RM / nama pasien">
+            </div>
+
+            <div class="filter-actions">
+                <button type="button" id="btnCariPermintaan" class="btn-primary">
+                    Cari Data
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DAFTAR PERMINTAAN -->
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Daftar Permintaan Darah</h3>
+                <p>Daftar permintaan darah berdasarkan hak akses pengguna.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>No. Permintaan</th>
+                        <th>Tanggal</th>
+                        <th>Pasien</th>
+                        <th>Instalasi Asal</th>
+                        <th>Ruangan</th>
+                        <th>Komponen Darah</th>
+                        <th>Jumlah</th>
+                        <th>Urgensi</th>
+                        <th>Pegawai Mengajukan</th>
+                        <th>Status</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+            
+                <tbody id="tbodyPermintaanDarah">
+                    <tr>
+                        <td colspan="12" class="empty-cell">
+                            Memuat data permintaan darah...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="infoJumlahData">Menampilkan 0 data</span>
+            <div id="paginationPermintaanDarah" class="pagination"></div>
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL FORM PERMINTAAN DARAH
+===================================================== -->
+<div id="modalPermintaanDarah" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="judulModalPermintaan">Buat Permintaan Darah</h3>
+                <p>Lengkapi informasi pasien dan kebutuhan darah.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="btnCloseModalPermintaan"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <form id="formPermintaanDarah" novalidate>
+                <input type="hidden" id="permintaanId">
+
+                <!-- 01 IDENTITAS PASIEN -->
+                <section class="section-box">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Identitas Pasien</h3>
+                            <p>Data pasien yang membutuhkan transfusi darah.</p>
+                        </div>
+                        <span class="section-step">01</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-row autocomplete-wrapper">
+                            <label for="pasienNoRm">Nomor Rekam Medis</label>
+                            <input type="text"
+                                   id="pasienNoRm"
+                                   autocomplete="off"
+                                   placeholder="Cari nomor RM"
+                                   required>
+                            <div id="suggestPasien" class="suggest-box"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="pasienNama">Nama Pasien</label>
+                            <input type="text" id="pasienNama" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="pasienTanggalLahir">Tanggal Lahir</label>
+                            <input type="text" id="pasienTanggalLahir" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="pasienJenisKelamin">Jenis Kelamin</label>
+                            <input type="text" id="pasienJenisKelamin" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="pasienGolonganDarah">Golongan Darah Pasien</label>
+                            <input type="text"
+                                   id="pasienGolonganDarah"
+                                   placeholder="Belum diketahui"
+                                   readonly>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 02 INFORMASI KUNJUNGAN -->
+                <section class="section-box">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Informasi Kunjungan</h3>
+                            <p>Informasi pelayanan dan dokter penanggung jawab.</p>
+                        </div>
+                        <span class="section-step">02</span>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-row">
+                            <label for="kunjunganId">Nomor Kunjungan</label>
+                            <input
+                                type="text"
+                                id="kunjunganId"
+                                name="nomor_kunjungan"
+                                placeholder="Terisi otomatis setelah pasien dipilih"
+                                autocomplete="off"
+                                readonly
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <label for="jenisPelayanan">Jenis Pelayanan</label>
+                            <input type="text" id="jenisPelayanan" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="ruanganAsal">Ruangan Asal</label>
+                            <input type="text" id="ruanganAsal" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="dokterPj">Dokter Penanggung Jawab</label>
+                            <input type="text" id="dokterPj" readonly>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 03 DETAIL KEBUTUHAN DARAH -->
+                <section class="section-box">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Detail Kebutuhan Darah</h3>
+                            <p>Tambahkan satu atau beberapa komponen darah.</p>
+                        </div>
+                        <span class="section-step">03</span>
+                    </div>
+                
+                    <div class="detail-toolbar">
+                        <div>
+                            <strong>Komponen yang diminta</strong>
+                            <small>
+                                Tentukan komponen darah, golongan ABO, rhesus,
+                                dan jumlah kantong yang dibutuhkan.
+                            </small>
+                        </div>
+                    
+                        <button type="button"
+                                id="btnTambahKomponen"
+                                class="btn-outline">
+                            ＋ Tambah Komponen
+                        </button>
+                    </div>
+                
+                    <div class="table-container">
+                        <table class="table-detail">
+                            <thead>
+                                <tr>
+                                    <th>Komponen Darah</th>
+                                    <th>Jumlah Kantong</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody id="tbodyDetailKomponen">
+                                <tr class="empty-row">
+                                    <td colspan="3">
+                                        Belum ada komponen darah ditambahkan.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                
+                    <div class="form-grid form-grid-two">
+                    
+                        <div class="form-row">
+                            <label for="prioritasPermintaan">
+                                Prioritas Permintaan
+                            </label>
+                            <select id="prioritasPermintaan" required>
+                                <option value="BIASA">Biasa</option>
+                                <option value="SEGERA">Segera</option>
+                                <option value="CITO">CITO / Darurat</option>
+                            </select>
+                        </div>
+                    
+                        <div class="form-row">
+                            <label for="targetWaktu">
+                                Target Waktu Dibutuhkan
+                            </label>
+                            <input type="datetime-local" id="targetWaktu">
+                        </div>
+                    
+                    </div>
+                
+                </section>
+
+                
+                <!-- 04 INFORMASI KLINIS -->
+                <section class="section-box">
+                
+                    <div class="section-heading">
+                        <div>
+                            <h3>Informasi Klinis</h3>
+                            <p>Informasi pendukung kebutuhan transfusi.</p>
+                        </div>
+                        <span class="section-step">04</span>
+                    </div>
+                
+                    <div class="form-grid">
+                    
+                        <div class="form-row">
+                            <label for="nilaiHb">Hemoglobin (Hb)</label>
+                            <div class="input-suffix">
+                                <input type="number"
+                                       id="nilaiHb"
+                                       step="0.1"
+                                       min="0"
+                                       placeholder="Contoh: 7.5">
+                                <span>g/dL</span>
+                            </div>
+                        </div>
+                    
+                        <div class="form-row">
+                            <label for="nilaiHt">Hematokrit (Ht)</label>
+                            <div class="input-suffix">
+                                <input type="number"
+                                       id="nilaiHt"
+                                       step="0.1"
+                                       min="0"
+                                       placeholder="Contoh: 24">
+                                <span>%</span>
+                            </div>
+                        </div>
+                    
+                        <div class="form-row">
+                            <label for="nilaiTrombosit">Trombosit</label>
+                            <div class="input-suffix">
+                                <input type="number"
+                                       id="nilaiTrombosit"
+                                       min="0"
+                                       placeholder="Nilai trombosit">
+                                <span>/µL</span>
+                            </div>
+                        </div>
+                    
+                        <div class="form-row">
+                            <label for="diagnosisPasien">Diagnosis</label>
+                            <input type="text"
+                                   id="diagnosisPasien"
+                                   placeholder="Diagnosis klinis">
+                        </div>
+                    
+                        <!-- RIWAYAT TRANSFUSI -->
+                        <div class="form-row form-full form-row-inline">
+                            <label>Pernah transfusi sebelumnya?</label>
+                        
+                            <div class="radio-inline-group">
+                                <label>
+                                    <input type="radio" name="pernahTransfusi"
+                                           value="YA">
+                                    Ya
+                                </label>
+                                <label>
+                                    <input type="radio" name="pernahTransfusi"
+                                           value="TIDAK">
+                                    Tidak
+                                </label>
+                                <label>
+                                    <input type="radio" name="pernahTransfusi"
+                                           value="TIDAK_TAHU" checked>
+                                    Tidak Tahu
+                                </label>
+                            </div>
+                        </div>
+                    
+                        <!-- REAKSI TRANSFUSI -->
+                        <div class="form-row form-full form-row-inline">
+                            <label>Pernah mengalami reaksi transfusi?</label>
+                        
+                            <div class="radio-inline-group">
+                                <label>
+                                    <input type="radio" name="reaksiTransfusi"
+                                           value="YA">
+                                    Ya
+                                </label>
+                                <label>
+                                    <input type="radio" name="reaksiTransfusi"
+                                           value="TIDAK">
+                                    Tidak
+                                </label>
+                                <label>
+                                    <input type="radio" name="reaksiTransfusi"
+                                           value="TIDAK_TAHU" checked>
+                                    Tidak Tahu
+                                </label>
+                            </div>
+                        </div>
+                    
+                        <div class="form-row form-full">
+                            <label for="gejalaReaksiTransfusi">
+                                Keterangan Reaksi Transfusi
+                            </label>
+                            <textarea id="gejalaReaksiTransfusi"
+                                      rows="2"
+                                      placeholder="Jelaskan reaksi transfusi sebelumnya jika ada..."></textarea>
+                        </div>
+                    
+                        <!-- RIWAYAT ALERGI -->
+                        <div class="form-row form-full form-row-inline">
+                            <label>Memiliki riwayat alergi?</label>
+                        
+                            <div class="radio-inline-group">
+                                <label>
+                                    <input type="radio" name="riwayatAlergi"
+                                           value="YA">
+                                    Ya
+                                </label>
+                                <label>
+                                    <input type="radio" name="riwayatAlergi"
+                                           value="TIDAK">
+                                    Tidak
+                                </label>
+                                <label>
+                                    <input type="radio" name="riwayatAlergi"
+                                           value="TIDAK_TAHU" checked>
+                                    Tidak Tahu
+                                </label>
+                            </div>
+                        </div>
+                    
+                        <div class="form-row form-full">
+                            <label for="keteranganAlergi">Keterangan Alergi</label>
+                            <textarea id="keteranganAlergi"
+                                      rows="2"
+                                      placeholder="Jelaskan riwayat alergi jika ada..."></textarea>
+                        </div>
+                    
+                        <!-- INDIKASI TRANSFUSI -->
+                        <div class="form-row form-full">
+                            <label for="indikasiTransfusi">Indikasi Transfusi</label>
+                            <textarea id="indikasiTransfusi"
+                                      rows="3"
+                                      placeholder="Jelaskan indikasi kebutuhan transfusi..."
+                                      required></textarea>
+                        </div>
+                    
+                        <div class="form-row form-full">
+                            <label for="catatanPermintaan">Catatan Tambahan</label>
+                            <textarea id="catatanPermintaan"
+                                      rows="2"
+                                      placeholder="Catatan tambahan jika ada..."></textarea>
+                        </div>
+                    
+                    </div>
+                </section>
+
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="btnBatalPermintaan" class="btn-secondary">
+                Batal
+            </button>
+
+            <button type="submit"
+                    form="formPermintaanDarah"
+                    id="btnSimpanPermintaan"
+                    class="btn-primary">
+                Simpan Permintaan
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL DETAIL PERMINTAAN
+===================================================== -->
+<div id="modalDetailPermintaan" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3>Detail Permintaan Darah</h3>
+                <p>Informasi lengkap permintaan darah pasien.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="btnCloseDetailPermintaan"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body" id="detailPermintaanContent">
+            <div class="empty-state">
+                <strong>Memuat detail permintaan...</strong>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button"
+                    id="btnTutupDetailPermintaan"
+                    class="btn-secondary">
+                Tutup
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL TAMBAH KOMPONEN
+===================================================== -->
+<div id="modalKomponenDarah" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-small">
+
+        <div class="modal-header">
+            <div>
+                <h3>Tambah Komponen Darah</h3>
+                <p>Pilih komponen yang dibutuhkan pasien.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="btnCloseKomponen"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="header-daftar-komponen">
+                <label for="cariKomponenDarah">Komponen Darah</label>
+
+                <input
+                    type="search"
+                    id="cariKomponenDarah"
+                    placeholder="Cari nama komponen darah..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="komponenDarah" class="daftar-komponen-darah"></div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="btnBatalKomponen" class="btn-secondary">
+                Batal
+            </button>
+
+            <button type="button" id="btnSimpanKomponen" class="btn-primary">
+                Tambahkan
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- PERMISSION -->
+<script>
+    window.BD_PERMISSION = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }},
+        can_plan: {{ permissions.can_plan | default(false) | tojson }},
+        can_verify: {{ permissions.can_verify | default(false) | tojson }},
+        can_crossmatch: {{ permissions.can_crossmatch | default(false) | tojson }},
+        can_distribute: {{ permissions.can_distribute | default(false) | tojson }},
+        can_receive: {{ permissions.can_receive | default(false) | tojson }}
+    };
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/bank_darah/bd_permintaan_darah/bd_permintaan_darah.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/bank_darah/bd_permintaan_darah/bd_verifikasi_permintaan.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/bank_darah/bd_permintaan_darah/bd_crossmatch_permintaan.js') }}?v=1.0.0"></script>
+
+{% endblock %}

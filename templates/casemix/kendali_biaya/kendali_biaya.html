@@ -1,0 +1,120 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/casemix/kendali_biaya/kendali_biaya.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="kbd-page">
+    <div class="kbd-breadcrumb">
+        <span>Casemix</span>
+        <span>/</span>
+        <strong>Kendali Biaya (Billing vs. INA-CBGs)</strong>
+    </div>
+
+    <div class="kbd-header">
+        <div>
+            <h2 class="kbd-title">Dashboard Kendali Biaya (Early Warning Billing vs. INA-CBGs)</h2>
+            <p class="kbd-sub">
+                Deteksi dini pasien BPJS dengan billing berjalan mendekati (80%) atau melebihi (&gt;100%) estimasi klaim INA-CBGs.
+            </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="kbd-btn kbd-btn-primary" id="btnKbdRefresh">
+                🔄 Refresh Data
+            </button>
+        </div>
+    </div>
+
+    <section class="kbd-kpi-4" aria-label="Ringkasan Kendali Biaya BPJS">
+        <button type="button" class="kbd-kpi-card is-active" data-kb-status="">
+            <span class="kbd-kpi-lbl">Total Pasien BPJS</span>
+            <strong class="kbd-kpi-val" id="kbdKpiTotal">0</strong>
+            <span class="kbd-kpi-hint">Klik untuk tampilkan semua</span>
+        </button>
+
+        <button type="button" class="kbd-kpi-card" data-kb-status="AMAN">
+            <span class="kbd-kpi-lbl">Aman (&lt; 80%)</span>
+            <strong class="kbd-kpi-val" style="color:#0f766e;" id="kbdKpiAman">0</strong>
+            <span class="kbd-kpi-hint">Billing terkendali</span>
+        </button>
+
+        <button type="button" class="kbd-kpi-card" data-kb-status="WASPADA">
+            <span class="kbd-kpi-lbl">Waspada (80% – 100%)</span>
+            <strong class="kbd-kpi-val" style="color:#d97706;" id="kbdKpiWaspada">0</strong>
+            <span class="kbd-kpi-hint">Peringatan kuning — mendekati plafon</span>
+        </button>
+
+        <button type="button" class="kbd-kpi-card" data-kb-status="OVER_LIMIT">
+            <span class="kbd-kpi-lbl">Over-Limit (&gt; 100%)</span>
+            <strong class="kbd-kpi-val" style="color:#dc2626;" id="kbdKpiOver">0</strong>
+            <span class="kbd-kpi-hint">Potensi defisit: <strong id="kbdKpiDefisit">Rp 0</strong></span>
+        </button>
+    </section>
+
+    <section class="kbd-card">
+        <form id="kbdFilterForm" class="kbd-filter-bar">
+            <div class="kbd-fg">
+                <label for="kbdScope">Status Perawatan</label>
+                <select id="kbdScope" class="kbd-control">
+                    <option value="SEMUA" selected>Semua Pasien BPJS</option>
+                    <option value="AKTIF">Sedang Dirawat</option>
+                    <option value="PULANG">Sudah Pulang</option>
+                </select>
+            </div>
+            <div class="kbd-fg">
+                <label for="kbdRuangan">Ruangan</label>
+                <select id="kbdRuangan" class="kbd-control">
+                    <option value="">-- Semua Ruangan --</option>
+                </select>
+            </div>
+            <div class="kbd-fg">
+                <label for="kbdStatus">Status Ambang</label>
+                <select id="kbdStatus" class="kbd-control">
+                    <option value="">Semua Status</option>
+                    <option value="OVER_LIMIT">Over-Limit (&gt;100%)</option>
+                    <option value="WASPADA">Waspada (80-100%)</option>
+                    <option value="AMAN">Aman (&lt;80%)</option>
+                    <option value="NO_CBG">Belum Ada ICD-10</option>
+                </select>
+            </div>
+            <div class="kbd-fg">
+                <label for="kbdSearch">Pencarian Cepat</label>
+                <input type="text" id="kbdSearch" class="kbd-control" placeholder="No. RM / Nama Pasien / No. Kunjungan...">
+            </div>
+            <button type="submit" class="kbd-btn kbd-btn-primary">🔍 Terapkan</button>
+        </form>
+    </section>
+
+    <section class="kbd-card">
+        <div class="kbd-card-head">
+            <span>Monitoring Billing Berjalan vs. Estimasi INA-CBGs (Diurutkan dari Rasio Tertinggi)</span>
+            <span id="kbdCountPill" style="font-size:11.5px;background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:999px;">0 pasien</span>
+        </div>
+        <div class="kbd-table-wrap">
+            <table class="kbd-table">
+                <thead>
+                    <tr>
+                        <th style="width:42px;">No</th>
+                        <th style="width:210px;">Pasien &amp; Ruangan</th>
+                        <th style="width:170px;">DPJP &amp; Diagnosa</th>
+                        <th class="num" style="width:130px;">Billing Berjalan</th>
+                        <th class="num" style="width:145px;">Est. INA-CBGs</th>
+                        <th style="width:220px;">Rasio Plafon</th>
+                        <th class="num" style="width:125px;">Margin / Defisit</th>
+                        <th style="width:110px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="kbdTableBody">
+                    <tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">Memuat data kendali biaya...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/casemix/kendali_biaya/kendali_biaya_shared.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/casemix/kendali_biaya/kendali_biaya.js') }}?v=1.0.0"></script>
+{% endblock %}

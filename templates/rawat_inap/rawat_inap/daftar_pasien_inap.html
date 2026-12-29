@@ -1,0 +1,1949 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/daftar_pasien_inap/daftar_pasien_inap.css') }}?v=1.2.7">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/klinik/daftar_pasien/bedah_central.css') }}?v=1.8.4">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/klinik/panel_tabs_shared.css') }}?v=1.0.3">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/klinik/ews_observasi.css') }}?v=1.0.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/klinik/inform_consent_modal.css') }}?v=1.0.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_darurat/surat_kronologi/surat_kronologi.css') }}?v=1.0.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/casemix/kendali_biaya/kendali_biaya.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Daftar Pasien Rawat Inap</h2>
+
+<div class="top-controls">
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama Pasien...">
+
+    <select id="filterRuangan" class="filter-select">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <select id="filterDokter" class="filter-select">
+        <option value="">Semua Dokter</option>
+    </select>
+
+    <select id="filterPenjamin" class="filter-select">
+        <option value="">Semua Penjamin</option>
+    </select>
+
+    <button id="btnExportExcel" class="btn-export">
+    📊 Export Excel
+    </button>
+</div>
+
+<!-- 📌 TABLE PASIEN -->
+<div class="table-container">
+    <table class="kunjungan-table">
+        <thead>
+            <tr>
+                <th style="width:35px; text-align:center;">P</th>
+                <th id="thNoAntrian" style="cursor:pointer;">No Antrian <span id="sortIcon">↑</span></th>
+                <th>Tgl Masuk Kamar</th>
+                <th>Tgl Kunjungan</th>
+                <th>No Kunjungan</th>
+                <th>Ruangan</th>
+                <th>No RM</th>
+                <th>Nama Pasien</th>
+                <th>Umur</th>
+                <th>Dokter</th>
+                <th>Penjamin Pasien</th>
+                <th style="text-align:center;">Inform Consent</th>
+                <th>Antrian</th>
+                <th style="text-align:center;">Tindak Lanjut</th>
+                <th style="text-align:center; width:110px;">Aksi</th>
+                <th style="text-align:center;">Batal Rawat Inap</th>
+            </tr>
+        </thead>
+        <tbody id="pasienKlinikTableBody"></tbody>
+    </table>
+</div>
+
+<!-- 📌 PANEL PEMERIKSAAN -->
+<div id="panelPeriksa" class="panel-periksa hidden">
+
+    <div class="panel-header">
+        <span id="panelPasienNama">Nama Pasien</span>
+        <button id="closePanelBtn" class="close-btn">✖</button>
+    </div>
+
+    <div class="panel-info-grid">
+        <div class="info-box">
+            <label>No RM</label>
+            <span id="panelPasienRM">-</span>
+        </div>
+        <div class="info-box">
+            <label>Nomor Kunjungan</label>
+            <span id="panelPasienKunjungan">-</span>
+        </div>
+        <div class="info-box">
+            <label>Tanggal Kunjungan</label>
+            <span id="panelPasienTanggal">-</span>
+        </div>
+        <div class="info-box">
+            <label>Ruangan</label>
+            <span id="panelPasienRuangan">-</span>
+        </div>
+        <div class="info-box">
+            <label>Dokter</label>
+            <span id="panelPasienDokter">-</span>
+        </div>
+        <div class="info-box">
+            <label>Cara Bayar</label>
+            <span id="panelPasienCaraBayar">-</span>
+        </div>
+        <div class="info-box">
+            <label>Penjamin</label>
+            <span id="panelPasienPenjamin">-</span>
+        </div>
+        <div class="info-box">
+            <label>Umur</label>
+            <span id="panelPasienUmur">-</span>
+        </div>
+    </div>
+
+    <!-- KENDALI BIAYA EARLY WARNING (KHUSUS PASIEN BPJS) -->
+    <div id="kbInapBanner" class="kb-strip hidden"></div>
+
+    <div class="tab-container">
+        <button class="tab-btn" data-tab="tabAsesmenAwal">
+            Asesmen Awal <span id="tabBadgeAsesmen" class="tab-badge tab-badge-empty">Belum Diisi</span>
+        </button>
+        <button class="tab-btn active" data-tab="tabCatatan">CPPT</button>
+        <button class="tab-btn" data-tab="tabDiagnosa">
+            Diagnosa <span id="tabBadgeDiagnosa" class="tab-badge tab-badge-empty">0</span>
+        </button>
+        <button class="tab-btn" data-tab="tabOrderPenunjang">
+            Order Penunjang &amp; Resep <span id="tabBadgeOrders" class="tab-badge tab-badge-empty">0</span>
+        </button>
+        <button class="tab-btn" data-tab="tabTindakan">Daftar Tindakan</button>
+        <button class="tab-btn" data-tab="tabBedahCentral">Bedah Central</button>
+        <button class="tab-btn" data-tab="tabResume">
+            Resume Medis <span id="tabBadgeResume" class="tab-badge tab-badge-empty">Belum Diisi</span>
+        </button>
+    </div>
+
+    {% include "klinik/_tab_asesmen_awal.html" %}
+
+    <!-- TAB CATATAN -->
+    <div id="tabCatatan" class="tab-content active">
+        <div class="form-block">
+            <div class="form-block-header soap-toolbar-header">
+                <div class="soap-toolbar-title">
+                    <h3>Ringkasan Catatan Kunjungan Ini</h3>
+                    <span class="soap-toolbar-sub">Pilih aksi di samping untuk mencatat SOAP, melihat riwayat, atau membuat surat keterangan</span>
+                </div>
+                <div class="soap-action-toolbar">
+                    <button id="iconViewSOAP" type="button" class="soap-action-btn soap-action-outline hidden" title="Lihat CPPT">
+                        <img src="{{ url_for('static', filename='icons/view.png') }}" alt="Lihat CPPT">
+                        <span>Lihat CPPT</span>
+                    </button>
+
+                    <button id="btnAddSOAP" type="button" class="soap-action-btn soap-action-primary" title="Periksa">
+                        <span class="soap-btn-plus">+</span>
+                        <span>Periksa</span>
+                    </button>
+
+                    <button id="btnRiwayat" type="button" class="soap-action-btn soap-action-outline" title="Riwayat Kunjungan Pasien">
+                        <span aria-hidden="true">🕘</span>
+                        <span>Riwayat Kunjungan</span>
+                    </button>
+
+                    <button id="btnSuratSehat" type="button" class="soap-action-btn soap-action-outline" title="Buat Surat Keterangan Sehat">
+                        <img src="{{ url_for('static', filename='icons/surat_sehat.png') }}" alt="Surat Sehat">
+                        <span>Surat Sehat</span>
+                    </button>
+
+                    <button id="btnSuratSakit" type="button" class="soap-action-btn soap-action-outline" title="Buat Surat Keterangan Sakit">
+                        <img src="{{ url_for('static', filename='icons/surat_sakit.png') }}" alt="Surat Sakit">
+                        <span>Surat Sakit</span>
+                    </button>
+
+                    <button id="btnToggleEwsSubtab" type="button" class="soap-action-btn soap-action-outline"
+                        title="Lembar Observasi Early Warning System (RM. 051)">
+                        <span aria-hidden="true">📊</span>
+                        <span>Observasi EWS</span>
+                        <span id="badgeEwsCount" class="ews-risk-badge ews-risk-none" style="padding:1px 6px; font-size:10px;">0</span>
+                    </button>
+
+                    <button id="btnTogglePemberianObatSubtab" type="button" class="soap-action-btn soap-action-outline"
+                        title="Catatan Pemberian Obat (RM. 023)">
+                        <span aria-hidden="true">💊</span>
+                        <span>Pemberian Obat</span>
+                        <span id="badgePemberianObatCount" class="ews-risk-badge ews-risk-none" style="padding:1px 6px; font-size:10px;">0</span>
+                    </button>
+                </div>
+            </div>
+            <div id="cpptSoapPane">
+                <p class="placeholder-note">Belum ada catatan yang tersimpan untuk kunjungan ini. Klik <strong>+ Periksa</strong> untuk mulai mengisi catatan pemeriksaan.</p>
+                <div id="soapListContainer"></div>
+            </div>
+        </div>
+
+        {% include "klinik/_ews_observasi_block.html" %}
+
+        <!-- ================= BLOK CATATAN PEMBERIAN OBAT (RM. 023) ================= -->
+        <div class="form-block ews-block hidden" id="pemberianObatBlock" style="margin-top:12px;">
+            <div class="ews-header-bar">
+                <div>
+                    <h3 style="margin:0; font-size:15.5px; color:#0f172a;">💊 Catatan Pemberian Obat (RM. 023)</h3>
+                    <small style="color:#64748b;">RM. 023/FORM/RM/VI/2022 — Pencatatan jam &amp; paraf pemberian obat berkala (Injeksi, P/O, Lain-lain)</small>
+                </div>
+                <div class="ews-header-actions">
+                    <button type="button" id="btnTarikEresepPemberian" class="p-btn-outline">📥 Tarik dari E-Resep</button>
+                    <button type="button" id="btnTambahObatPemberian" class="p-btn-pa" style="background:#1d4ed8; color:#fff;">+ Tambah Obat</button>
+                    <button type="button" id="btnPemberianPrint" class="ic-btn-print">🖨️ Cetak RM. 023</button>
+                </div>
+            </div>
+
+            <div style="margin:10px 0; padding:10px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fecaca; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:250px;">
+                    <strong style="color:#b91c1c; font-size:13px; white-space:nowrap;">⚠️ Alergi Obat:</strong>
+                    <input type="text" id="po_catatan_alergi" placeholder="Tidak ada alergi tercatat (atau tulis alergi obat pasien)..." style="flex:1; padding:6px 10px; border:1px solid #fca5a5; border-radius:6px; font-size:13px; background:#fff;">
+                </div>
+                <button type="button" id="btnSimpanAlergiPemberian" class="sk-btn-mini" style="background:#b91c1c; color:#fff; border-color:#b91c1c;">Simpan Alergi</button>
+            </div>
+
+            <div id="pemberianObatMatrixContainer">
+                <div class="ews-empty">Memuat Catatan Pemberian Obat...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB DIAGNOSA (ICD-10 & ICD-9) -->
+    <div id="tabDiagnosa" class="tab-content">
+        <div class="ord-page-header">
+            <div>
+                <h3 class="ord-page-title">Diagnosa Pasien (ICD-10 &amp; ICD-9)</h3>
+                <p class="ord-page-subtitle">Input diagnosa penyakit (ICD-10) dan tindakan/prosedur (ICD-9) per kunjungan agar konsisten untuk klaim, Resume Medis &amp; SatuSehat, lalu tarik ke CPPT.</p>
+            </div>
+            <div class="ord-header-actions">
+                <button type="button" id="btnRefreshRIDiagnosa" class="soap-action-btn soap-action-outline" title="Muat ulang daftar diagnosa kunjungan ini">
+                    🔄 Refresh Diagnosa
+                </button>
+            </div>
+        </div>
+
+        <div class="ord-subtabs" id="diagSubtabsBar">
+            <button type="button" class="ord-subtab-btn active" data-diagsubtab="diagSubIcd10">
+                🩺 ICD-10 (Penyakit) <span id="diagSubBadgeIcd10" class="ord-sub-count">0</span>
+            </button>
+            <button type="button" class="ord-subtab-btn" data-diagsubtab="diagSubIcd9">
+                🛠️ ICD-9 (Tindakan / Prosedur) <span id="diagSubBadgeIcd9" class="ord-sub-count">0</span>
+            </button>
+        </div>
+
+        <!-- SUB-TAB 1: ICD-10 -->
+        <div id="diagSubIcd10" class="diag-subpane">
+            <div class="sub-section p-subcard ord-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">🩺 Draft Diagnosa ICD-10 (Penyakit)</label>
+                    <span class="ord-submit-hint">Maksimal 1 Diagnosa Primer / Utama per kunjungan.</span>
+                </div>
+
+                <div class="tindakan-row-inline p-penunjang-row">
+                    <label>Cari ICD-10</label>
+                    <div class="diagnosa-input-wrapper" style="flex:2.2;">
+                        <input type="text" id="diagInputIcd10" placeholder="Ketik kode atau nama penyakit ICD-10 (min. 2 huruf)..." autocomplete="off">
+                        <div id="diagDropdownIcd10" class="diag-dropdown"></div>
+                    </div>
+                    <label style="min-width:auto;">Kelompok</label>
+                    <select id="diagKelompokIcd10" class="diag-kelompok-select">
+                        <option value="utama">Primer / Utama</option>
+                        <option value="sekunder">Sekunder</option>
+                        <option value="komplikasi">Komplikasi</option>
+                    </select>
+                </div>
+
+                <table class="tindakan-table" style="margin-top:10px;">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">No</th>
+                            <th style="width:110px;">Kode</th>
+                            <th>Nama Diagnosa</th>
+                            <th style="width:170px;">Kelompok</th>
+                            <th style="width:84px;">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagTableDraftIcd10Body">
+                        <tr><td colspan="5" style="text-align:center;">Belum ada draft ICD-10. Cari lalu pilih diagnosa dari kolom di atas.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="ord-submit-bar">
+                    <span class="ord-submit-hint">Setelah disimpan, diagnosa dapat ditarik ke catatan CPPT kapan saja.</span>
+                    <button type="button" id="diagBtnSaveIcd10" class="btn-simpan ord-btn-send">
+                        💾 Simpan Diagnosa ICD-10
+                    </button>
+                </div>
+            </div>
+
+            <div class="sub-section p-subcard ord-history-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">📜 Riwayat Diagnosa ICD-10 Kunjungan Ini</label>
+                </div>
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:46px;">No</th>
+                            <th style="width:95px;">Kode</th>
+                            <th>Nama Diagnosa</th>
+                            <th style="width:130px;">Kelompok</th>
+                            <th style="width:170px;">Tgl / PPA Penginput</th>
+                            <th style="width:155px;">Tautan CPPT</th>
+                            <th style="width:185px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagHistoryIcd10Body">
+                        <tr><td colspan="7" style="text-align:center;">Memuat riwayat diagnosa ICD-10...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 2: ICD-9 -->
+        <div id="diagSubIcd9" class="diag-subpane hidden">
+            <div class="sub-section p-subcard ord-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">🛠️ Draft Prosedur / Tindakan ICD-9</label>
+                    <span class="ord-submit-hint">Maksimal 1 Prosedur Utama (Primer) per kunjungan.</span>
+                </div>
+
+                <div class="tindakan-row-inline p-penunjang-row">
+                    <label>Cari ICD-9</label>
+                    <div class="diagnosa-input-wrapper" style="flex:2.2;">
+                        <input type="text" id="diagInputIcd9" placeholder="Ketik kode atau nama tindakan ICD-9 (min. 2 huruf)..." autocomplete="off">
+                        <div id="diagDropdownIcd9" class="diag-dropdown"></div>
+                    </div>
+                    <label style="min-width:auto;">Kelompok</label>
+                    <select id="diagKelompokIcd9" class="diag-kelompok-select">
+                        <option value="utama">Primer / Utama</option>
+                        <option value="sekunder">Sekunder</option>
+                        <option value="komplikasi">Komplikasi</option>
+                    </select>
+                </div>
+
+                <table class="tindakan-table" style="margin-top:10px;">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">No</th>
+                            <th style="width:110px;">Kode</th>
+                            <th>Nama Tindakan / Prosedur</th>
+                            <th style="width:170px;">Kelompok</th>
+                            <th style="width:84px;">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagTableDraftIcd9Body">
+                        <tr><td colspan="5" style="text-align:center;">Belum ada draft ICD-9. Cari lalu pilih tindakan ICD-9 dari kolom di atas.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="ord-submit-bar">
+                    <span class="ord-submit-hint">Setelah disimpan, prosedur ICD-9 dapat ditarik ke catatan CPPT kapan saja.</span>
+                    <button type="button" id="diagBtnSaveIcd9" class="btn-simpan ord-btn-send">
+                        💾 Simpan Tindakan ICD-9
+                    </button>
+                </div>
+            </div>
+
+            <div class="sub-section p-subcard ord-history-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">📜 Riwayat Prosedur ICD-9 Kunjungan Ini</label>
+                </div>
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:46px;">No</th>
+                            <th style="width:95px;">Kode</th>
+                            <th>Nama Tindakan / Prosedur</th>
+                            <th style="width:130px;">Kelompok</th>
+                            <th style="width:170px;">Tgl / PPA Penginput</th>
+                            <th style="width:155px;">Tautan CPPT</th>
+                            <th style="width:185px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diagHistoryIcd9Body">
+                        <tr><td colspan="7" style="text-align:center;">Memuat riwayat prosedur ICD-9...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB ORDER PENUNJANG & RESEP -->
+    <div id="tabOrderPenunjang" class="tab-content">
+        <div class="ord-page-header">
+            <div>
+                <h3 class="ord-page-title">Order Penunjang &amp; E-Resep</h3>
+                <p class="ord-page-subtitle">Input order E-Resep, Laboratorium / Patologi Anatomi, dan Radiologi secara terpisah dari CPPT. Order yang dikirim dapat ditarik ke catatan CPPT.</p>
+            </div>
+            <div class="ord-header-actions">
+                <button type="button" id="btnRefreshRIOrders" class="soap-action-btn soap-action-outline" title="Muat ulang daftar order kunjungan ini">
+                    🔄 Refresh Order
+                </button>
+            </div>
+        </div>
+
+        <div class="ord-subtabs" id="ordSubtabsBar">
+            <button type="button" class="ord-subtab-btn active" data-ordsubtab="ordSubResep">
+                💊 E-Resep <span id="ordSubBadgeResep" class="ord-sub-count">0</span>
+            </button>
+            <button type="button" class="ord-subtab-btn" data-ordsubtab="ordSubLab">
+                🧪 Laboratorium &amp; PA <span id="ordSubBadgeLab" class="ord-sub-count">0</span>
+            </button>
+            <button type="button" class="ord-subtab-btn" data-ordsubtab="ordSubRad">
+                🩻 Radiologi <span id="ordSubBadgeRad" class="ord-sub-count">0</span>
+            </button>
+        </div>
+
+        <!-- SUB-TAB 1: E-RESEP -->
+        <div id="ordSubResep" class="ord-subpane">
+            <div class="sub-section p-subcard ord-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">💊 Draft Order E-Resep Baru</label>
+                    <div class="jenis-radio">
+                        <label>
+                            <input type="radio" name="ord_jenis_obat" value="non" checked>
+                            Non Racikan
+                        </label>
+                        <label style="margin-left:14px;">
+                            <input type="radio" name="ord_jenis_obat" value="racikan">
+                            Racikan
+                        </label>
+                    </div>
+                </div>
+
+                <div id="ordFormNonRacikan">
+                    <div class="tindakan-row-inline p-resep-row">
+                        <label>Nama Obat</label>
+                        <div class="diagnosa-input-wrapper" style="flex:2.2;">
+                            <input type="text" id="ordInputNamaObat" placeholder="Cari nama obat..." autocomplete="off">
+                            <div id="ordDropdownObat" class="autocomplete-dropdown"></div>
+                        </div>
+                        <button type="button" id="ordBtnOpenObatModal" class="p-btn-outline" title="Buka tabel daftar obat dengan paging">
+                            📋 Daftar Obat
+                        </button>
+                        <input type="number" id="ordInputJumlahObat" placeholder="Qty" min="1" style="max-width:95px;">
+                        <input type="text" id="ordInputDosis" placeholder="Signa (mis: 3x1 sesudah makan)" style="flex:1.4; text-transform: uppercase;">
+                        <button type="button" id="ordBtnTambahObatNonRacik" class="p-btn-add">
+                            + Tambah
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ordFormRacikan" class="hidden">
+                    <div class="tindakan-row-inline">
+                        <label>Nama Racikan</label>
+                        <input type="text" id="ordInputNamaRacikan" placeholder="Contoh: Puyer Demam" style="flex:2; text-transform: uppercase;">
+                        <input type="number" id="ordInputJumlahRacikan" placeholder="Jumlah" min="1" style="flex:1;">
+                        <input type="text" id="ordInputSignaRacikan" placeholder="Signa" style="flex:2; text-transform: uppercase;">
+                    </div>
+                    <hr style="margin:10px 0;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                        <strong>Komposisi Racikan</strong>
+                        <button type="button" class="btn-add" id="ordBtnTambahKomposisi">
+                            + Tambah Obat Racikan
+                        </button>
+                    </div>
+                    <div id="ordRacikanKomposisiList"></div>
+                    <div style="margin-top:10px;">
+                        <button type="button" class="btn-add" id="ordBtnSimpanRacikan">
+                            ✔ Tambahkan Racikan ke Draft
+                        </button>
+                    </div>
+                </div>
+
+                <table class="tindakan-table" style="margin-top:10px;">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">No</th>
+                            <th>Nama Obat / Racikan</th>
+                            <th style="width:90px;">Qty</th>
+                            <th>Signa</th>
+                            <th style="width:84px;">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordTableDraftResepBody">
+                        <tr><td colspan="5" style="text-align:center;">Belum ada draft obat. Tambahkan obat lalu klik Kirim Order ke Farmasi.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="ord-submit-bar">
+                    <span class="ord-submit-hint">Order dikirim ke antrian Farmasi dan dapat ditarik ke CPPT.</span>
+                    <button type="button" id="ordBtnKirimResep" class="btn-simpan ord-btn-send">
+                        📤 Kirim Order E-Resep ke Farmasi
+                    </button>
+                </div>
+            </div>
+
+            <div class="sub-section p-subcard ord-history-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">📜 Riwayat Order E-Resep Kunjungan Ini</label>
+                </div>
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:165px;">No. E-Resep / Tanggal</th>
+                            <th>Rincian Obat</th>
+                            <th style="width:140px;">Status Farmasi</th>
+                            <th style="width:160px;">Tautan CPPT</th>
+                            <th style="width:86px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordHistoryResepBody">
+                        <tr><td colspan="5" style="text-align:center;">Memuat riwayat order resep...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 2: LABORATORIUM & PA -->
+        <div id="ordSubLab" class="ord-subpane hidden">
+            <div class="sub-section p-subcard ord-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">🧪 Draft Order Laboratorium &amp; Patologi Anatomi Baru</label>
+                </div>
+                <div class="tindakan-row-inline p-penunjang-row">
+                    <label>Pemeriksaan</label>
+                    <div class="diagnosa-input-wrapper" style="flex:1;">
+                        <input type="text" id="ordInputLab" placeholder="Cari cepat pemeriksaan lab klinik..." autocomplete="off">
+                        <div id="ordDropdownLab" class="autocomplete-dropdown"></div>
+                    </div>
+                    <button type="button" id="ordBtnOpenLabList" class="p-btn-outline" title="Pilih dari daftar pemeriksaan lab rutin">
+                        📋 Daftar Lab Klinik
+                    </button>
+                    <button type="button" id="ordBtnOpenPAList" class="p-btn-pa" title="Buat order Patologi Anatomi (Histopatologi, Sitologi, FNAC, dll.)">
+                        🔬 Order Patologi Anatomi (PA)
+                    </button>
+                </div>
+
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">No</th>
+                            <th style="width:180px;">Kelompok</th>
+                            <th>Nama Pemeriksaan</th>
+                            <th style="width:92px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordTableDraftLabBody">
+                        <tr><td colspan="4" style="text-align:center;">Belum ada draft order lab / PA.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="ord-submit-bar">
+                    <span class="ord-submit-hint">Order dikirim ke antrian Laboratorium / PA dan dapat ditarik ke CPPT.</span>
+                    <button type="button" id="ordBtnKirimLab" class="btn-simpan ord-btn-send">
+                        📤 Kirim Order Lab / PA
+                    </button>
+                </div>
+            </div>
+
+            <div class="sub-section p-subcard ord-history-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">📜 Riwayat Order Laboratorium &amp; PA Kunjungan Ini</label>
+                </div>
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:165px;">No. Order / Jenis</th>
+                            <th>Pemeriksaan</th>
+                            <th style="width:140px;">Status Lab</th>
+                            <th style="width:160px;">Tautan CPPT</th>
+                            <th style="width:86px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordHistoryLabBody">
+                        <tr><td colspan="5" style="text-align:center;">Memuat riwayat order lab &amp; PA...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 3: RADIOLOGI -->
+        <div id="ordSubRad" class="ord-subpane hidden">
+            <div class="sub-section p-subcard ord-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">🩻 Draft Order Radiologi Baru</label>
+                </div>
+                <div class="tindakan-row-inline p-penunjang-row">
+                    <label>Pemeriksaan</label>
+                    <div class="tindakan-input-wrapper" style="flex:1;">
+                        <input type="text" id="ordInputRad" placeholder="Cari pemeriksaan radiologi (mis: Thorax PA, USG, CT Scan)..." autocomplete="off">
+                        <div id="ordDropdownRad" class="autocomplete-dropdown"></div>
+                    </div>
+                    <button type="button" id="ordBtnOpenRadModal" class="p-btn-outline" title="Buka tabel daftar tindakan radiologi dengan paging">
+                        📋 Daftar Radiologi
+                    </button>
+                </div>
+
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">No</th>
+                            <th>Nama Pemeriksaan</th>
+                            <th style="width:84px;">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordTableDraftRadBody">
+                        <tr><td colspan="3" style="text-align:center;">Belum ada draft order radiologi.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="ord-submit-bar">
+                    <span class="ord-submit-hint">Order dikirim ke antrian Radiologi dan dapat ditarik ke CPPT.</span>
+                    <button type="button" id="ordBtnKirimRad" class="btn-simpan ord-btn-send">
+                        📤 Kirim Order Radiologi
+                    </button>
+                </div>
+            </div>
+
+            <div class="sub-section p-subcard ord-history-card">
+                <div class="p-subcard-header">
+                    <label class="sub-title">📜 Riwayat Order Radiologi Kunjungan Ini</label>
+                </div>
+                <table class="tindakan-table p-compact-table">
+                    <thead>
+                        <tr>
+                            <th style="width:165px;">No. Order / Tanggal</th>
+                            <th>Pemeriksaan Radiologi</th>
+                            <th style="width:140px;">Status Radiologi</th>
+                            <th style="width:160px;">Tautan CPPT</th>
+                            <th style="width:86px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordHistoryRadBody">
+                        <tr><td colspan="5" style="text-align:center;">Memuat riwayat order radiologi...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+<!-- TAB TINDAKAN -->
+<div id="tabTindakan" class="tab-content">
+
+    <div class="form-section">
+        <div class="form-section-title">Input Tarif Tindakan</div>
+
+        <table id="tableTindakan" class="tindakan-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tgl Tindakan</th>
+                    <th>Nama Tindakan</th>
+                    <th>Dokter</th>
+                    <th>Qty</th>
+                    <th>Tarif</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyTindakan">
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <input type="datetime-local" id="tgl_1" class="input-tgl">
+                    </td>
+                   <td style="position:relative;">
+    <input type="text" id="tindakan_1" class="input-tindakan" placeholder="Nama tindakan...">
+    <div class="autocomplete-dropdown" style="display:none;"></div>
+</td>
+
+                    <td>
+                        <input type="text" id="dokter_1" class="input-dokter" placeholder="Pilih dokter...">
+                    </td>
+                    <td>
+                        <input type="number" id="qty_1" class="input-qty" min="1" value="1">
+                    </td>
+                    <td class="text-right">-</td>
+                    <td class="text-right">-</td>
+                    <td>
+                        <button class="btn-del-row">🗑</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin:12px;font-weight:bold;" class="total-biaya-container">
+            Total Biaya: Rp <span id="totalBiayaTindakan">0</span>
+        </div>
+    </div>
+
+    <!-- Input BMHP — Coming Soon -->
+    <div class="form-section" style="opacity:0.5;">
+        <div class="form-section-title">Input BMHP (Coming Soon)</div>
+        <p>Form ini akan diaktifkan setelah tarif tindakan selesai ⚙</p>
+    </div>
+
+</div>
+
+    {% include "klinik/_tab_bedah_central_and_resume.html" %}
+
+</div>
+
+<!-- =====================================================
+     MODAL MUTASI / PINDAH RAWAT INAP
+===================================================== -->
+<div id="modalMutasiInap" class="modal-mutasi-overlay" style="display:none;">
+
+    <div class="modal-mutasi-container">
+
+        <!-- HEADER -->
+        <div class="modal-mutasi-header">
+            <div>
+                <h2>↔ Mutasi Rawat Inap</h2>
+                <p>Pemindahan pasien antar ruangan atau kamar rawat inap</p>
+            </div>
+
+            <button type="button"
+                    class="btn-close-mutasi"
+                    id="btnCloseMutasi">
+                &times;
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-mutasi-body">
+
+            <!-- INFORMASI PASIEN -->
+            <div class="mutasi-section">
+                <div class="mutasi-section-title">
+                    <span>👤</span> Informasi Pasien
+                </div>
+
+                <div class="mutasi-pasien-grid">
+
+                    <div class="mutasi-info">
+                        <label>No. Rekam Medis</label>
+                        <strong id="mutasiNoRM">-</strong>
+                    </div>
+
+                    <div class="mutasi-info">
+                        <label>Nama Pasien</label>
+                        <strong id="mutasiNamaPasien">-</strong>
+                    </div>
+
+                    <div class="mutasi-info">
+                        <label>No. Kunjungan</label>
+                        <strong id="mutasiNoKunjungan">-</strong>
+                    </div>
+
+                    <div class="mutasi-info">
+                        <label>Dokter Penanggung Jawab</label>
+                        <strong id="mutasiDokter">-</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <!-- RIWAYAT RUANGAN -->
+<div class="mutasi-section">
+
+    <div class="mutasi-section-title">
+        <span>📍</span> Riwayat Ruangan
+    </div>
+
+    <div id="mutasiRiwayatRuangan">
+        <p>Memuat riwayat ruangan...</p>
+    </div>
+
+</div>
+
+
+            <!-- RUANGAN TUJUAN -->
+            <div class="mutasi-section">
+
+                <div class="mutasi-section-title">
+                    <span>🏥</span> Tujuan Pemindahan
+                </div>
+
+                <div class="mutasi-form-grid">
+
+
+                    <div class="mutasi-form-group">
+                        <label>Ruangan Tujuan <span>*</span></label>
+
+                        <select id="mutasiRuanganTujuan">
+                            <option value="">-- Pilih Ruangan --</option>
+                        </select>
+                    </div>
+
+                    <div class="mutasi-form-group">
+                        <label>Kelas Perawatan <span>*</span></label>
+
+                        <select id="mutasiKelasTujuan">
+                            <option value="">-- Pilih Kelas --</option>
+                        </select>
+                    </div>
+
+                    <div class="mutasi-form-group full-width">
+                        <label>Kamar / Bed Tujuan <span>*</span></label>
+
+                        <select id="mutasiBedTujuan">
+                            <option value="">-- Pilih Kamar / Bed --</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMASI PEMINDAHAN -->
+            <div class="mutasi-section">
+
+                <div class="mutasi-section-title">
+                    <span>📅</span> Informasi Pemindahan
+                </div>
+
+                <div class="mutasi-form-grid">
+
+                    <div class="mutasi-form-group">
+                        <label>Tanggal Pindah <span>*</span></label>
+                        <input type="date" id="mutasiTanggal">
+                    </div>
+
+                    <div class="mutasi-form-group">
+                        <label>Jam Pindah <span>*</span></label>
+                        <input type="time" id="mutasiJam" step="60">
+                    </div>
+
+                    <div class="mutasi-form-group full-width">
+                        <label>Alasan Pemindahan</label>
+
+                        <textarea id="mutasiAlasan"
+                                  rows="3"
+                                  placeholder="Masukkan alasan pemindahan pasien..."></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-mutasi-footer">
+
+            <button type="button"
+                    class="btn-mutasi-batal"
+                    id="btnBatalMutasi">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="btn-mutasi-simpan"
+                    id="btnProsesMutasi">
+                ↔ Proses Mutasi
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- END MODAL MUTASI RAWAT INAP -->
+
+<!-- ================= POPUP SOAP ================= -->
+<div id="popupSOAP" class="popup-soap hidden">
+
+    <!-- 🔥 LOADING OVERLAY (WAJIB PALING ATAS) -->
+    <div id="soap-loading" class="soap-loading-overlay" style="display:none;">
+        <div class="soap-loading-box">
+            <div class="soap-spinner"></div>
+            <span>Menyimpan SOAP...</span>
+        </div>
+    </div>
+
+    <div class="popup-content">
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Tambah CPPT</h3>
+            <button id="btnCloseSOAP" class="popup-close">✖</button>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div id="popupSOAPBody">
+
+            <!-- 1. HEADER KONTEKS PASIEN & KUNJUNGAN -->
+            <div id="soapPatientContextBar" class="soap-context-bar">
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">Pasien</span><strong id="soapCtxNama">-</strong>
+                </div>
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">No. RM / Kunjungan</span><strong
+                        id="soapCtxRM">-</strong></div>
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">Umur</span><strong id="soapCtxUmur">-</strong>
+                </div>
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">Ruangan</span><strong
+                        id="soapCtxRuangan">-</strong></div>
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">Dokter</span><strong id="soapCtxDokter">-</strong>
+                </div>
+                <div class="soap-ctx-item"><span class="soap-ctx-lbl">Cara Bayar</span><strong
+                        id="soapCtxBayar">-</strong></div>
+            </div>
+
+            <!-- BAR TANGGAL + PPA + NAVIGASI CEPAT S, O, A, P -->
+            <div class="soap-top-toolbar">
+                <div class="soap-tgl-wrap">
+                    <label for="inputTanggalSOAP">Tanggal SOAP</label>
+                    <input type="datetime-local" id="inputTanggalSOAP" class="input-tgl">
+                </div>
+                <div class="soap-ppa-wrap">
+                    <label for="inputPPAPegawai">PPA</label>
+                    <select id="inputPPAPegawai" class="input-ppa-select">
+                        <option value="">-- Pilih PPA (Dokter / Perawat) --</option>
+                    </select>
+                </div>
+                <div class="soap-quick-nav">
+                    <button type="button" class="soap-nav-pill" data-jump-sec="secS">S • Anamnesa</button>
+                    <button type="button" class="soap-nav-pill" data-jump-sec="secO">O • Fisik</button>
+                    <button type="button" class="soap-nav-pill" data-jump-sec="secA">A • Diagnosa</button>
+                    <button type="button" class="soap-nav-pill" data-jump-sec="secP">P • Plan</button>
+                    <span class="soap-nav-divider"></span>
+                    <button type="button" id="btnTarikAsesmenKeSOAP" class="soap-copy-prev-btn"
+                        title="Tarik data keluhan, riwayat, alergi, TTV &amp; edukasi dari Asesmen Awal">⬇ Tarik
+                        Asesmen</button>
+                    <button type="button" id="btnSoapModalExpandAll" class="soap-nav-action">Buka Semua</button>
+                    <button type="button" id="btnSoapModalCollapseAll" class="soap-nav-action">Tutup Semua</button>
+                </div>
+            </div>
+
+            <!-- ================= ANAMNESA ================= -->
+            <div id="secS" class="form-section collapsible active" data-sec="S">
+                <div class="form-section-title toggle-section">
+                    <span>Anamnesa &amp; Alergi (S)</span>
+                    <span class="soap-sec-badge badge-empty" id="badgeSecS">Kosong</span>
+                </div>
+                <div class="form-content">
+                    <div class="soap-s-toolbar">
+                        <span class="soap-s-hint">Keluhan utama, riwayat singkat &amp; skrining alergi</span>
+                        <button type="button" id="btnCopyPrevSOAP" class="soap-copy-prev-btn"
+                            title="Salin Anamnesa &amp; Alergi dari catatan SOAP sebelumnya">
+                            📋 Salin dari SOAP Sebelumnya
+                        </button>
+                    </div>
+
+                    <textarea
+                        id="inputAnamnesa"
+                        rows="2"
+                        placeholder="Keluhan utama pasien..."
+                    ></textarea>
+
+                    <div class="soap-riwayat-grid">
+                        <div class="soap-riwayat-field">
+                            <label for="inputRiwayatPenyakit">Riwayat Penyakit Sekarang / Dahulu</label>
+                            <textarea id="inputRiwayatPenyakit" rows="2"
+                                placeholder="Contoh: Hipertensi sejak 2020, DM (-)..."></textarea>
+                        </div>
+                        <div class="soap-riwayat-field">
+                            <label for="inputRiwayatPengobatan">Riwayat Pengobatan</label>
+                            <textarea id="inputRiwayatPengobatan" rows="2"
+                                placeholder="Contoh: Amlodipin 5mg 1x1 rutin..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="alergi-grid">
+
+                        <div class="alergi-item">
+                            <div class="radio-row">
+                                <h3>Alergi Obat</h3>
+                                <label><input type="radio" name="alergiObat" value="ya"> Ya</label>
+                                <label><input type="radio" name="alergiObat" value="tidak" checked> Tidak</label>
+                            </div>
+                            <textarea id="inputAlergiObat" class="hidden soap-alergi-detail" rows="2"
+                                placeholder="Sebutkan nama obat &amp; reaksinya (mis: Amoxicillin — ruam, gatal, sesak)..."></textarea>
+                        </div>
+
+                        <div class="alergi-item">
+                            <div class="radio-row">
+                                <h3>Alergi Makanan</h3>
+                                <label><input type="radio" name="alergiMakanan" value="ya"> Ya</label>
+                                <label><input type="radio" name="alergiMakanan" value="tidak" checked> Tidak</label>
+                            </div>
+                            <textarea id="inputAlergiMakanan" class="hidden soap-alergi-detail" rows="2"
+                                placeholder="Sebutkan nama makanan &amp; reaksinya (mis: Udang — gatal, bengkak)..."></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= PEMERIKSAAN FISIK ================= -->
+            <div id="secO" class="form-section collapsible active" data-sec="O">
+                <div class="form-section-title toggle-section">
+                    <span>Pemeriksaan Fisik (O)</span>
+                    <span class="soap-sec-badge badge-optional" id="badgeSecO">Opsional</span>
+                </div>
+                <div class="form-content">
+
+                <div class="fisik-row">
+
+                    <!-- KOLOM KIRI -->
+                    <div class="fisik-col">
+
+                        <div class="field">
+                           <label>Kesadaran</label>
+                           <select id="inputKesadaran">
+                               <option value="">-- Pilih --</option>
+                           </select>
+                        </div>
+
+                        <div class="field">
+                            <label>GCS (E V M)</label>
+                            <div style="display:flex; gap:6px;">
+                                <input type="text" id="inputGCS_E" placeholder="E" style="width:40px;">
+                                <input type="text" id="inputGCS_V" placeholder="V" style="width:40px;">
+                                <input type="text" id="inputGCS_M" placeholder="M" style="width:40px;">
+                            </div>
+                        </div>
+
+                        <div class="field td-field">
+                            <label>TD (mmHg)</label>
+                            <div class="td-wrapper">
+                                <input type="text" id="inputTD_Sistolik">
+                                <span>/</span>
+                                <input type="text" id="inputTD_Diastolik">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>RR</label>
+                            <input type="text" id="inputRR">
+                        </div>
+
+                        <div class="field">
+                            <label>BB (kg)</label>
+                            <input type="text" id="inputBB">
+                        </div>
+
+                    </div>
+
+                    <!-- KOLOM KANAN -->
+                    <div class="fisik-col">
+
+                        <div class="field">
+                            <label>Saturasi (%)</label>
+                            <input type="text" id="inputSaturasi">
+                        </div>
+
+                        <div class="field">
+                            <label>Skala Nyeri (0-10)</label>
+                            <input type="text" id="inputSkalaNyeri">
+                        </div>
+
+                        <div class="field">
+                            <label>Nadi (x/menit)</label>
+                            <input type="text" id="inputNadi">
+                        </div>
+
+                        <div class="field">
+                            <label>Suhu</label>
+                            <input type="text" id="inputSuhu">
+                        </div>
+
+                        <div class="field">
+                            <label>TB (cm)</label>
+                            <input type="text" id="inputTB">
+                        </div>
+
+                        <div class="field">
+                            <label>IMT (kg/m²)</label>
+                            <input type="text" id="inputIMT" readonly placeholder="auto">
+                            <span id="imtStatus" class="imt-status"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- JANGAN DISENTUH -->
+                <div class="field-catatan-fisik">
+                    <label>Keterangan Fisik</label>
+                    <textarea id="inputCatatanFisik"></textarea>
+                </div>
+                </div>
+            </div>
+
+            <!-- ================= DIAGNOSA (A) ================= -->
+            <div id="secA" class="form-section diagnosa-section collapsible" data-sec="A">
+                <div class="form-section-title toggle-section">
+                    <span>Diagnosa (A) — Tarik Data</span>
+                    <span class="soap-sec-badge badge-optional" id="badgeSecA">Opsional</span>
+                </div>
+                <div class="form-content">
+                    <div id="cpptPullDiagnosaBox" class="sub-section p-subcard">
+                        <div class="p-subcard-header cppt-pull-header">
+                            <div>
+                                <label class="sub-title">📥 Tarik Data Diagnosa (ICD-10 &amp; ICD-9)</label>
+                                <div class="cppt-pull-subtitle">Centang diagnosa dari tab <strong>Diagnosa</strong> untuk ditautkan ke CPPT ini (tanpa duplikasi).</div>
+                            </div>
+                            <div class="cppt-pull-actions">
+                                <button type="button" id="btnRefreshPullDiagnosa" class="p-btn-outline" title="Muat ulang daftar diagnosa terbaru">
+                                    🔄 Refresh
+                                </button>
+                                <button type="button" id="btnJumpToDiagnosaTab" class="p-btn-add" title="Tutup popup ini dan buka tab Diagnosa">
+                                    ➕ Tambah Diagnosa Baru
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="cpptPullDiagnosaList" class="cppt-pull-list">
+                            <div class="cppt-pull-empty">Memuat daftar diagnosa kunjungan ini...</div>
+                        </div>
+                    </div>
+
+                    <div class="sub-section p-subcard" style="margin-top:12px;">
+                        <div class="p-subcard-header">
+                            <label class="sub-title" for="inputCatatanAssessment">📝 Catatan Assessment / Klinis (A)</label>
+                        </div>
+                        <div class="tindakan-row-inline">
+                            <textarea
+                                id="inputCatatanAssessment"
+                                rows="3"
+                                placeholder="Tulis catatan klinis, evaluasi perkembangan, atau diagnosa banding harian (mis: Demam hari ke-3 perbaikan, lanjutkan observasi)..."
+                                style="width:100%; resize:vertical;"
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TINDAKAN (P) ================= -->
+            <div id="secP" class="form-section tindakan-wrapper collapsible" data-sec="P">
+                <div class="form-section-title toggle-section">
+                    <span>Terapi (Tarik Order), Penunjang &amp; Edukasi (P)</span>
+                    <span class="soap-sec-badge badge-optional" id="badgeSecP">Opsional</span>
+                </div>
+                <div class="form-content p-cards-stack">
+
+                <!-- TARIK DATA ORDER PENUNJANG & RESEP -->
+                <div id="cpptPullOrdersBox" class="sub-section p-subcard">
+                    <div class="p-subcard-header cppt-pull-header">
+                        <div>
+                            <label class="sub-title">📥 Tarik Data Order Penunjang &amp; E-Resep</label>
+                            <div class="cppt-pull-subtitle">Centang order E-Resep, Laboratorium/PA, atau Radiologi dari tab <strong>Order Penunjang &amp; Resep</strong> untuk ditautkan ke CPPT ini (tanpa duplikasi antrian).</div>
+                        </div>
+                        <div class="cppt-pull-actions">
+                            <button type="button" id="btnRefreshPullOrders" class="p-btn-outline" title="Muat ulang order terbaru">
+                                🔄 Refresh
+                            </button>
+                            <button type="button" id="btnJumpToOrderTab" class="p-btn-add" title="Tutup popup ini dan buka tab Order Penunjang & Resep">
+                                ➕ Buat Order Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="cpptPullOrdersList" class="cppt-pull-list">
+                        <div class="cppt-pull-empty">Memuat daftar order penunjang &amp; resep...</div>
+                    </div>
+                </div>
+
+                <!-- Instruksi / Edukasi -->
+                <div class="sub-section p-subcard">
+                    <div class="p-subcard-header">
+                        <label class="sub-title">📝 Instruksi / Edukasi</label>
+                    </div>
+
+                    <div class="tindakan-row-inline">
+                        <textarea
+                            id="inputInstruksiEdukasi"
+                            rows="3"
+                            placeholder="Contoh: Istirahat cukup, minum obat teratur, kontrol 3 hari lagi..."
+                            style="width:100%; resize:vertical;"
+                        ></textarea>
+                    </div>
+                </div>
+
+                </div>
+
+            </div>
+
+        </div><!-- /popupSOAPBody -->
+
+        <!-- FOOTER -->
+        <div class="popup-footer soap-popup-footer">
+            <div class="soap-verif-modal-box">
+                <span class="soap-ppa-info" id="soapPpaInfo">PPA: {{ session.get('display_name') or
+                    session.get('username') or 'Petugas' }}</span>
+                <label class="soap-verif-check" id="lblVerifDokter">
+                    <input type="checkbox" id="chkVerifDokter">
+                    <span>✔ Verifikasi Dokter</span>
+                </label>
+                <label class="soap-verif-check" id="lblVerifPerawat">
+                    <input type="checkbox" id="chkVerifPerawat">
+                    <span>✔ Verifikasi Perawat</span>
+                </label>
+            </div>
+            <div class="soap-footer-actions">
+                <button id="btnSaveSOAP" class="btn-simpan">Simpan SOAP</button>
+                <button id="btnUpdateSOAP" class="btn-simpan hidden">Update SOAP</button>
+            </div>
+        </div>
+
+    </div><!-- /popup-content -->
+
+</div><!-- /popupSOAP -->
+<!-- POPUP LAB LIST (FULL SOAP SIZE) -->
+<div id="modalLabList" class="popup-soap hidden">
+    <div class="popup-content popup-content-wide lab-modal-wide">
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Daftar Pemeriksaan Lab</h3>
+            <button id="btnCloseLabList" class="popup-close">✖</button>
+        </div>
+
+        <!-- TAB BAR: LAB KLINIK vs PATOLOGI ANATOMI -->
+        <div class="lab-modal-tabs">
+            <button type="button" class="lab-modal-tab-btn active" data-labtab="labTabKlinik">
+                🧪 Lab Klinik / Rutin
+            </button>
+            <button type="button" class="lab-modal-tab-btn" data-labtab="labTabPA">
+                🔬 Patologi Anatomi (PA)
+            </button>
+        </div>
+
+        <!-- TAB 1: LAB KLINIK / RUTIN -->
+        <div id="labTabKlinik" class="lab-tab-pane">
+            <div id="labListContainer" class="popup-body lab-grid">
+                <!-- diisi oleh JS -->
+            </div>
+        </div>
+
+        <!-- TAB 2: PATOLOGI ANATOMI -->
+        <div id="labTabPA" class="lab-tab-pane hidden">
+            <div class="popup-body pa-body-wrap">
+                <div class="pa-section-label">1. Pilih Jenis Pemeriksaan Patologi Anatomi</div>
+                <div class="pa-exam-grid" id="paExamGrid">
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="Histopatologi (Jaringan Kecil / Sedang / Besar)">
+                        <span>Histopatologi (Jaringan)</span>
+                    </label>
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="Sitologi (Cairan Tubuh / Sputum / Urine)">
+                        <span>Sitologi (Cairan Tubuh)</span>
+                    </label>
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="FNAC / BAJAH (Biopsi Aspirasi Jarum Halus)">
+                        <span>FNAC / BAJAH</span>
+                    </label>
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="Imunohistokimia (IHK)">
+                        <span>Imunohistokimia (IHK)</span>
+                    </label>
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="Pap Smear">
+                        <span>Pap Smear</span>
+                    </label>
+                    <label class="pa-exam-chip">
+                        <input type="checkbox" class="pa-exam-chk" value="Potong Beku (Frozen Section)">
+                        <span>Potong Beku (Frozen Section)</span>
+                    </label>
+                </div>
+
+                <div class="pa-detail-card">
+                    <div class="pa-section-label" style="margin-bottom:8px;">2. Detail Sampel Jaringan &amp; Keterangan Klinis</div>
+                    <div class="pa-grid-2">
+                        <div class="pa-field">
+                            <label>Lokasi Jaringan / Organ *</label>
+                            <input type="text" id="paLokasiJaringan" placeholder="Contoh: Mammae dextra, Appendix, Serviks, Kelenjar getah bening...">
+                        </div>
+                        <div class="pa-field">
+                            <label>Cara Pengambilan Sampel</label>
+                            <select id="paCaraPengambilan">
+                                <option value="Biopsi Eksisi">Biopsi Eksisi</option>
+                                <option value="Biopsi Insisi">Biopsi Insisi</option>
+                                <option value="Reseksi / Operasi">Reseksi / Operasi</option>
+                                <option value="Aspirasi / FNAC">Aspirasi / FNAC</option>
+                                <option value="Kuretase">Kuretase</option>
+                                <option value="Apusan / Pap Smear">Apusan / Pap Smear</option>
+                                <option value="Pungsi Cairan">Pungsi Cairan</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="pa-field">
+                            <label>Cairan Fiksasi</label>
+                            <select id="paCairanFiksasi">
+                                <option value="Formalin Buffer 10%">Formalin Buffer 10%</option>
+                                <option value="Alkohol 96%">Alkohol 96%</option>
+                                <option value="Segar / Tanpa Fiksasi">Segar / Tanpa Fiksasi</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="pa-field">
+                            <label>Waktu Pengambilan Sampel</label>
+                            <input type="datetime-local" id="paWaktuPengambilan">
+                        </div>
+                        <div class="pa-field">
+                            <label>Diagnosis Klinis</label>
+                            <input type="text" id="paDiagnosisKlinis" placeholder="Diagnosis kerja / suspek klinis...">
+                        </div>
+                        <div class="pa-field">
+                            <label>Keterangan Klinis / Riwayat Terapi</label>
+                            <input type="text" id="paKeteranganKlinis" placeholder="Lama keluhan, riwayat operasi/kemo/radiasi...">
+                        </div>
+                    </div>
+                    <div class="pa-actions-row" style="gap: 8px;">
+                        <button type="button" id="btnPrintDraftPA" class="ic-btn-print">
+                            🖨️ Cetak Form (RM. 065)
+                        </button>
+                        <button type="button" id="btnTambahOrderPA" class="pa-btn-add">
+                            + Tambahkan Order Patologi Anatomi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP PILIH OBAT (PAGINATED SERVER-SIDE) -->
+<div id="modalPilihObat" class="popup-soap hidden" style="z-index:10100;">
+    <div class="popup-content popup-content-wide obat-modal-box">
+        <div class="popup-header">
+            <h3>Daftar Obat (Apotek)</h3>
+            <button type="button" id="btnCloseObatModal" class="popup-close">✖</button>
+        </div>
+
+        <div class="obat-modal-toolbar">
+            <div class="obat-search-group">
+                <input type="text" id="obatModalSearch" placeholder="Ketik min. 2 huruf nama/kode obat...">
+                <button type="button" id="btnObatTriggerSearch" class="p-btn-add" style="padding:7px 12px;">🔍 Tampilkan</button>
+                <label class="obat-stok-toggle">
+                    <input type="checkbox" id="obatModalStokOnly" checked>
+                    <span>Hanya Stok &gt; 0</span>
+                </label>
+            </div>
+            <div class="obat-meta-right">
+                <span id="obatModalInfo" class="obat-modal-info">Memuat...</span>
+                <select id="obatModalPerPage" class="obat-perpage-select">
+                    <option value="15" selected>15 / hal</option>
+                    <option value="25">25 / hal</option>
+                    <option value="50">50 / hal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="obat-table-wrap">
+            <table class="tindakan-table p-compact-table obat-picker-table">
+                <thead>
+                    <tr>
+                        <th style="width:48px;">No</th>
+                        <th style="width:110px;">Kode</th>
+                        <th>Nama Obat</th>
+                        <th style="width:130px;">Kekuatan</th>
+                        <th style="width:105px; text-align:center;">Stok</th>
+                        <th style="width:90px; text-align:center;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="obatModalTableBody">
+                    <tr><td colspan="6" style="text-align:center; padding:18px;">Memuat daftar obat...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="obat-modal-pagination">
+            <button type="button" id="btnObatPrev" class="obat-page-btn">« Sebelumnya</button>
+            <span id="obatModalPageInfo" class="obat-page-info">Halaman 1 / 1</span>
+            <button type="button" id="btnObatNext" class="obat-page-btn">Berikutnya »</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP PILIH RADIOLOGI (PAGINATED SERVER-SIDE) -->
+<div id="modalPilihRadiologi" class="popup-soap hidden" style="z-index:10100;">
+    <div class="popup-content popup-content-wide obat-modal-box">
+        <div class="popup-header">
+            <h3>Daftar Tindakan Radiologi</h3>
+            <button type="button" id="btnCloseRadModal" class="popup-close">✖</button>
+        </div>
+
+        <div class="obat-modal-toolbar">
+            <div class="obat-search-group">
+                <input type="text" id="radModalSearch" placeholder="Cari nama tindakan atau modalitas...">
+                <select id="radModalModalitas" class="obat-perpage-select">
+                    <option value="">Semua Modalitas</option>
+                </select>
+            </div>
+            <div class="obat-meta-right">
+                <span id="radModalInfo" class="obat-modal-info">Memuat...</span>
+                <select id="radModalPerPage" class="obat-perpage-select">
+                    <option value="15" selected>15 / hal</option>
+                    <option value="25">25 / hal</option>
+                    <option value="50">50 / hal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="obat-table-wrap">
+            <table class="tindakan-table p-compact-table obat-picker-table">
+                <thead>
+                    <tr>
+                        <th style="width:48px;">No</th>
+                        <th style="width:150px;">Modalitas</th>
+                        <th>Nama Pemeriksaan</th>
+                        <th style="width:90px; text-align:center;">DICOM</th>
+                        <th style="width:120px; text-align:right;">Tarif</th>
+                        <th style="width:110px; text-align:center;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="radModalTableBody">
+                    <tr><td colspan="6" style="text-align:center; padding:18px;">Memuat daftar radiologi...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="obat-modal-pagination">
+            <button type="button" id="btnRadPrev" class="obat-page-btn">« Sebelumnya</button>
+            <span id="radModalPageInfo" class="obat-page-info">Halaman 1 / 1</span>
+            <button type="button" id="btnRadNext" class="obat-page-btn">Berikutnya »</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MODAL DAFTAR RADIOLOGI ================= -->
+<div id="modalRadList" class="modal-lab-list hidden">
+    <div class="modal-lab-content">
+
+        <div class="modal-lab-header">
+            <h3>Daftar Pemeriksaan Radiologi</h3>
+            <button type="button" id="btnCloseRadList">&times;</button>
+        </div>
+
+        <div class="modal-lab-body">
+            <div id="radListContainer">
+                Memuat daftar pemeriksaan...
+            </div>
+        </div>
+
+        <div class="modal-lab-footer">
+            <button type="button" id="btnCloseRadListBottom">
+                Selesai
+            </button>
+        </div>
+
+    </div>
+</div>
+<!-- END MODAL RADIOLOGI -->
+
+
+
+<div id="popupRencanaPulang" class="popup hidden">
+    <div class="popup-content">
+        <h3>Rencana Pulang Pasien</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>No RM</label>
+                <span id="infoRM"></span>
+            </div>
+        
+            <div class="info-item">
+                <label>Nama Pasien</label>
+                <span id="infoNama"></span>
+            </div>
+        
+            <div class="info-item">
+                <label>Dokter</label>
+                <span id="infoDokter"></span>
+            </div>
+        
+            <div class="info-item">
+                <label>No Kunjungan</label>
+                <span id="infoKunjungan"></span>
+            </div>
+        
+            <div class="info-item">
+                <label>Ruangan</label>
+                <span id="infoRuangan"></span>
+            </div>
+        
+            <div class="info-item">
+                <label>Tanggal</label>
+                <span id="infoTanggal"></span>
+            </div>
+
+             <div class="info-item">
+                <label>Penjamin</label>
+                <span id="infoPenjamin"></span>
+            </div>
+        </div>
+
+    
+       <div class="rencana-split">
+
+            <div class="rencana-row">
+                <label>Cara Pulang</label>
+                <select id="selectCaraPulang"></select>
+            </div>
+        
+            <div class="rencana-row" id="rowKondisi">
+                <label>Kondisi</label>
+                <select id="selectKondisiPulang"></select>
+            </div>
+        
+        </div>
+
+        <div id="rujukanSection" style="display:none; margin-top:10px;">
+
+            <div class="rencana-row">
+                <label>Jenis Rujukan</label>
+                <select id="jenisRujukanSelect">
+                    <option value="">-- Pilih Jenis --</option>
+                </select>
+            </div>
+        
+            <div class="rencana-row">
+                <label>Tujuan Rujukan</label>
+                <select id="rujukanKeluarSelect">
+                    <option value="">-- Pilih Tujuan --</option>
+                </select>
+            </div>
+        
+        </div>
+    
+
+        <div id="kontrolSection" style="display:none; margin-top:10px;">
+
+    <!-- 🔹 ATAS (2 kolom) -->
+    <div class="rencana-grid">
+
+        <!-- KIRI -->
+        <div class="rencana-col">
+            <div class="rencana-row">
+                <label>Rencana Kontrol</label>
+                <select id="ruanganKontrol">
+                    <option value="">-- Pilih Ruangan --</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- KANAN -->
+        <div class="rencana-col">
+            <div class="rencana-row">
+                <label>Tanggal Kontrol</label>
+                <input type="date" id="tanggalKontrol">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 DOKTER (FULL WIDTH) -->
+    <div class="rencana-row full">
+        <label>Dokter</label>
+        <select id="dokterKontrol">
+            <option value="">-- Pilih Dokter --</option>
+        </select>
+    </div>
+
+    <!-- 🔹 CARA BAYAR + PENJAMIN -->
+    <div class="rencana-split">
+
+        <div class="rencana-half">
+            <label>Cara Bayar</label>
+            <select id="carabayarRujukan">
+                <option value="">-- Pilih Cara Bayar --</option>
+            </select>
+        </div>
+
+        <div class="rencana-half">
+            <label>Penjamin</label>
+            <select id="penjaminRujukan">
+                <option value="">-- Pilih Penjamin --</option>
+            </select>
+        </div>
+
+        <div class="rencana-row" id="rowNoSuratKontrol" style="display:none;">
+            <label>No Surat Kontrol</label>
+            <input type="text" id="noSuratKontrol" placeholder="Masukkan No Surat Kontrol">
+        </div>
+
+    </div>
+
+</div>
+
+
+        <div class="rencana-row">
+            <label>Keterangan</label>
+            <textarea id="keteranganPulang" rows="2" placeholder="Masukkan keterangan..."></textarea>
+        </div>
+        
+        <div class="rencana-row">
+            <label id="labelTanggal">Tanggal</label>
+            <input type="datetime-local" id="tanggalPulang">
+        </div>
+
+        <div class="rencana-actions">
+            <button id="btnSimpanRencana" class="btn-simpan-rencana">Simpan</button>
+            <button onclick="closeRencanaPulang()" class="btn-batal-rencana">Batal</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= VIEW SOAP POPUP ================= -->
+<div id="viewSOAPPopup" class="popup-overlay hidden">
+    <div class="popup-content view-soap-content">
+
+        <div class="popup-header">
+            <h2>Riwayat SOAP - Kunjungan Ini</h2>
+            <button id="btnCloseViewSOAP" class="close-btn">✖</button>
+        </div>
+
+        <div id="viewSOAPBody" class="soap-view-body">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= POPUP RIWAYAT KUNJUNGAN PASIEN ================= -->
+<div id="popupRiwayat" class="popup-soap hidden">
+    <div class="popup-content" style="max-width:800px;">
+
+        <div class="popup-header">
+            <h3>Riwayat Kunjungan Pasien</h3>
+            <button class="popup-close" onclick="closeRiwayatPopup()">✕</button>
+        </div>
+
+        <div id="riwayatContainer">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= POPUP SURAT SEHAT ================= -->
+<div id="popupSuratSehat" class="popup hidden">
+
+    <div class="popup-content" style="width: 800px; max-height: 90vh; overflow:auto;">
+
+        <button onclick="closeSuratSehat()" style="float:right;">✖</button>
+
+        <!-- 🔥 ISI SURAT (PUNYA LU) -->
+        <div id="suratContainer">
+
+            <!-- 🔥 GANTI paper -->
+            <div class="resume-paper">
+
+                <!-- 🔥 HEADER BARU (SAMA DENGAN RESUME MEDIS) -->
+                <div class="resume-header">
+
+                    <div class="resume-klinik">
+
+                        <div class="resume-logo-wrapper">
+                            <img id="ssLogoRS" class="resume-logo">
+                        </div>
+
+                        <div class="resume-klinik-text">
+                            <div class="klinik-title" id="ssNamaKlinik"></div>
+                            <div class="klinik-alamat" id="ssAlamatKlinik"></div>
+                            <div class="klinik-kelurahan" id="ssKelurahanKlinik"></div>
+                        </div>
+                       
+
+                    </div>
+                    
+
+                    <!-- kanan kosong -->
+                    <div class="resume-identitas"></div>
+
+                </div>
+
+                <!-- 🔥 JUDUL TETAP -->
+                <div class="title">SURAT KETERANGAN SEHAT</div>
+
+                <div class="content">
+
+                    <p>Yang bertanda tangan di bawah ini menerangkan bahwa:</p>
+
+                    <table class="table-identitas">
+                        <tr>
+                            <td style="width:140px;">Nama</td>
+                            <td style="width:10px;">:</td>
+                            <td><span id="p_nama"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Umur</td>
+                            <td>:</td>
+                            <td><span id="p_umur"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Pekerjaan</td>
+                            <td>:</td>
+                            <td><span id="p_pekerjaan"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>:</td>
+                            <td><span id="p_alamat"></span></td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <p>Setelah dilakukan pemeriksaan diperoleh hasil sebagai berikut:</p>
+
+                    <table class="table-data" style="width:100%">
+                        <tr>
+                            <!-- KIRI -->
+                            <td style="width:50%; vertical-align:top;">
+                                <table style="width:100%">
+
+                                    <tr><td>Tekanan Darah</td><td>:</td><td><span id="p_td"></span> mmHg</td></tr>
+                                    <tr><td>Nadi</td><td>:</td><td><span id="p_nadi"></span></td></tr>
+                                    <tr><td style="width:140px;">Tinggi Badan</td><td style="width:10px;">:</td><td><span id="p_tb"></span> cm</td></tr>
+                                    <tr><td>Berat Badan</td><td>:</td><td><span id="p_bb"></span> kg</td></tr>
+                                
+
+                                </table>
+                            </td>
+                        
+                            <!-- KANAN -->
+                            <td style="width:50%; vertical-align:top;">
+                                <table style="width:100%">
+                                    <tr><td>RR</td><td>:</td><td><span id="p_rr"></span></td></tr>
+                                    <tr><td style="width:140px;">Saturasi</td><td style="width:10px;">:</td><td><span id="p_saturasi"></span> %</td></tr>
+                                    <tr><td>Suhu</td><td>:</td><td><span id="p_suhu"></span> °C</td></tr>
+                                    <tr><td>IMT</td><td>:</td><td><span id="p_imt"></span></td></tr>
+                                </table>
+                            </td>
+                        </tr>
+                    
+                        <!-- 🔥 KETERANGAN FULL WIDTH -->
+                        <tr>
+                            <td colspan="2" style="padding-top:10px;">
+                                <table style="width:100%">
+                                    <tr>
+                                        <td style="width:140px;">Keterangan</td>
+                                        <td style="width:10px;">:</td>
+                                        <td><span id="p_keterangan"></span></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <!-- HASIL DI SURAT -->
+                    <p>
+                        Dengan ini dinyatakan bahwa yang bersangkutan dalam kondisi 
+                        <b>SEHAT</b>. Surat keterangan ini dipergunakan untuk
+                    
+                        <label>Keperluan:</label><br>
+                        <input 
+                            type="text" 
+                            id="input_keperluan" 
+                            placeholder="Contoh: melamar pekerjaan"
+                            style="width:100%; padding:6px;"
+                        >
+                    
+                    </p>
+
+                    <p>
+                        Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
+                    </p>
+
+                </div>
+
+                <div class="ttd-container">
+
+                    <div class="ttd-box">
+                    
+                        <div class="ttd-tanggal" id="p_tanggal"></div>              
+                        <div class="ttd-sign">
+                            <img id="p_ttd">
+                        </div>
+                    
+                        <div class="ttd-nama" id="p_dokter"></div>
+                    
+                    </div>
+                     
+                
+                </div>
+                <div class="popup-footer">
+        <button onclick="printSuratSehat()">Print</button>
+    </div>
+
+            </div>
+             
+
+        </div>
+
+       
+
+    </div>
+</div>
+<!-- ================= POPUP SURAT SAKIT ================= -->
+<div id="popupSuratSakit" class="popup hidden">
+
+    <div class="popup-content" style="width: 800px; max-height: 90vh; overflow:auto;">
+
+        <button onclick="closeSuratSakit()" style="float:right;">✖</button>
+
+        <div id="suratSakitContainer">
+
+            <div class="resume-paper">
+
+                <!-- 🔥 HEADER -->
+                <div class="resume-header">
+
+                    <div class="resume-klinik">
+
+                        <div class="resume-logo-wrapper">
+                            <img id="ssLogoRS_sakit" class="resume-logo">
+                        </div>
+
+                        <div class="resume-klinik-text">
+                            <div class="klinik-title" id="ssNamaKlinik_sakit"></div>
+                            <div class="klinik-alamat" id="ssAlamatKlinik_sakit"></div>
+                            <div class="klinik-kelurahan" id="ssKelurahanKlinik_sakit"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="resume-identitas"></div>
+
+                </div>
+
+                <!-- 🔥 JUDUL -->
+                <div class="title">SURAT KETERANGAN SAKIT</div>
+
+                <div class="content">
+
+                    <p>Yang bertanda tangan di bawah ini menerangkan bahwa:</p>
+
+                    <!-- IDENTITAS -->
+                    <table class="table-identitas">
+                        <tr>
+                            <td style="width:140px;">Nama</td>
+                            <td style="width:10px;">:</td>
+                            <td><span id="ss_nama"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Umur</td>
+                            <td>:</td>
+                            <td><span id="ss_umur"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Pekerjaan</td>
+                            <td>:</td>
+                            <td><span id="ss_pekerjaan"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>:</td>
+                            <td><span id="ss_alamat"></span></td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <!-- 🔥 ISI SURAT SAKIT -->
+                    <p>
+                        Memerlukan istirahat selama 
+                        <input id="ss_hari" style="width:30px;"> hari,
+                        terhitung tanggal 
+                        <input id="ss_tgl_mulai" type="date">
+                        s/d 
+                        <input id="ss_tgl_selesai" type="date">
+                        karena sakit dengan diagnosa:
+                    </p>
+
+                    <p><b id="ss_diagnosa"></b></p>
+
+                    <br>
+
+                    <p>
+                        Demikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
+                    </p>
+
+                </div>
+
+                <!-- TTD -->
+                <div class="ttd-container">
+                    <div class="ttd-box">
+                        <div class="ttd-tanggal" id="ss_tanggal"></div>              
+                        <div class="ttd-sign">
+                            <img id="ss_ttd">
+                        </div>
+                        <div class="ttd-nama" id="ss_dokter"></div>
+                    </div>
+                </div>
+
+                <div class="popup-footer">
+                    <button onclick="printSuratSakit()">Print</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- POPUP RADIOLOGI LIST -->
+<div id="modalRadList" class="popup-soap hidden">
+    <div class="popup-content popup-content-wide">
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h3>Daftar Pemeriksaan Radiologi</h3>
+            <button id="btnCloseRadList" class="popup-close">✖</button>
+        </div>
+
+        <!-- BODY -->
+        <div
+            id="radListContainer"
+            class="popup-body lab-grid"
+        >
+            <!-- Diisi oleh JavaScript -->
+        </div>
+
+    </div>
+</div>
+
+{% include "klinik/_modal_inform_consent.html" %}
+{% include "klinik/_modal_batal_periksa.html" %}
+{% include "klinik/_modal_asesmen_awal.html" %}
+{% include "rawat_darurat/daftar_pasien_rd/_pemberian_obat_modals.html" %}
+
+<script>
+
+    const ICON_PENCIL = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_HAPUS  = "{{ url_for('static', filename='icons/hapus.png') }}";
+    const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+    const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/casemix/kendali_biaya/kendali_biaya_shared.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/rawat_inap/daftar_pasien_inap/diagnosa_inap.js') }}?v=1.0.2"></script>
+<script src="{{ url_for('static', filename='js/rawat_inap/daftar_pasien_inap/order_penunjang_resep.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/rawat_inap/daftar_pasien_inap/daftar_pasien_inap.js') }}?v=1.2.9"></script>
+<script src="{{ url_for('static', filename='js/klinik/ews_observasi_panel.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/klinik/daftar_pasien/bedah_central.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/klinik/asesmen_awal_panel.js') }}?v=1.0.1"></script>
+<script src="{{ url_for('static', filename='js/klinik/resume_medis_panel.js') }}?v=1.0.1"></script>
+<script src="{{ url_for('static', filename='js/klinik/inform_consent_modal.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/klinik/batal_periksa_modal.js') }}?v=1.0.0"></script>
+<script src="{{ url_for('static', filename='js/rawat_darurat/daftar_pasien_rd/pemberian_obat.js') }}?v=1.0.0"></script>
+
+{% endblock %}

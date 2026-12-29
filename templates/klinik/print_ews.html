@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembar Observasi EWS — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 14px;
+        }
+        .no-print {
+            max-width: 297mm;
+            margin: 0 auto 10px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 9mm 11mm;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        }
+        .form-code {
+            text-align: right;
+            font-size: 9.5px;
+            margin-bottom: 3px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+        }
+        .doc-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8px;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 2.5px 5px;
+            font-size: 10px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 6px;
+            margin: 7px 0;
+        }
+        .ews-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            font-size: 9px;
+            table-layout: fixed;
+        }
+        .ews-matrix th, .ews-matrix td {
+            border: 1px solid #000;
+            padding: 2.5px 3px;
+            text-align: center;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+        .ews-matrix .param-name {
+            font-weight: 700;
+            text-align: center;
+            font-size: 9px;
+        }
+        .ews-matrix .cell-hit {
+            background: #e2e8f0;
+            font-weight: 700;
+        }
+        .ews-matrix .cell-hit-3 {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 700;
+        }
+        .ews-matrix .total-row td {
+            font-weight: 700;
+            background: #f8fafc;
+            font-size: 9.5px;
+        }
+        .sig-footer {
+            width: 100%;
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sig-box {
+            width: 240px;
+            text-align: center;
+            font-size: 10.5px;
+            line-height: 1.45;
+        }
+        .sig-space {
+            height: 56px;
+        }
+        .footer-tagline {
+            text-align: right;
+            color: #0284c7;
+            font-style: italic;
+            font-family: Georgia, serif;
+            font-size: 10.5px;
+            margin-top: 10px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                padding: 6mm 9mm;
+            }
+            .title-bar, .ews-matrix .cell-hit, .ews-matrix .cell-hit-3 {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak RM. 051</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'Priscilla Medical Center' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    {% set total_cols = 14 %}
+    {% set awal_list = details | selectattr('is_pengkajian_awal') | list %}
+    {% set obs_list = details | rejectattr('is_pengkajian_awal') | list %}
+    {% set awal_col = awal_list[0] if awal_list else None %}
+
+    <div class="page">
+        <div class="form-code">RM. 051/FORM/RM/VI/2022</div>
+
+        <table class="doc-table">
+            <tr>
+                <td style="width: 62%; padding: 5px 8px;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp. {{ telp_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 38%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 80px;">No. RM</td>
+                            <td>: {{ pasien.no_rm }}</td>
+                        </tr>
+                        <tr>
+                            <td>Nama</td>
+                            <td>: {{ pasien.nama_lengkap }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tgl. Lahir/Umur</td>
+                            <td style="display:flex; justify-content:space-between;">
+                                <span>: {{ pasien.tanggal_lahir }}</span>
+                                <span>{{ 'L' if pasien.jk_code == 'L' else ('P' if pasien.jk_code == 'P' else 'L / P') }}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ruang</td>
+                            <td>: {{ pasien.ruangan_nama }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-bar">LEMBAR OBSERVASI <em>EARLY WARNING SYSTEM (EWS)</em></div>
+
+        <table class="ews-matrix">
+            <colgroup>
+                <col style="width: 78px;">
+                <col style="width: 52px;">
+                <col style="width: 32px;">
+                <col style="width: 52px;">
+                {% for i in range(total_cols) %}
+                <col>
+                {% endfor %}
+            </colgroup>
+            <tr>
+                <th rowspan="2">TTV</th>
+                <th>Tanggal</th>
+                <th colspan="2" rowspan="2">Pengkajian<br>awal</th>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <th style="font-size:7.5px;">{{ d.tgl_short if d else '' }}</th>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Jam</th>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <th style="font-size:7.5px;">{{ d.jam_short if d else '' }}</th>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th colspan="2">PARAMETER</th>
+                <th colspan="2">SCORE EWS</th>
+                {% for i in range(total_cols) %}<th></th>{% endfor %}
+            </tr>
+
+            <!-- PERNAFASAN (5 baris) -->
+            {% set rr_bands = [
+                ('>= 25', 3, 'ge25'),
+                ('21 - 24', 2, '21_24'),
+                ('12 - 20', 0, '12_20'),
+                ('9 - 11', 1, '9_11'),
+                ('<= 8', 3, 'le8')
+            ] %}
+            {% for label, sc, band in rr_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="5" class="param-name">PERNAFASAN</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_rr == band) else '' }}">
+                    {{ awal_col.pernapasan if (awal_col and awal_col.band_rr == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_rr == band) else '' }}">
+                        {{ d.pernapasan if (d and d.band_rr == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- SATURASI OKSIGEN (4 baris) -->
+            {% set spo2_bands = [
+                ('>= 96', 0, 'ge96'),
+                ('94 - 95', 1, '94_95'),
+                ('92 - 93', 2, '92_93'),
+                ('<= 91', 3, 'le91')
+            ] %}
+            {% for label, sc, band in spo2_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="4" class="param-name">SATURASI<br>OKSIGEN</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_spo2 == band) else '' }}">
+                    {{ awal_col.saturasi_oksigen if (awal_col and awal_col.band_spo2 == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_spo2 == band) else '' }}">
+                        {{ d.saturasi_oksigen if (d and d.band_spo2 == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- PEMBERIAN OKSIGEN (2 baris) -->
+            {% set o2_bands = [('YA', 2, True), ('TIDAK', 0, False)] %}
+            {% for label, sc, val_bool in o2_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="2" class="param-name">PEMBERIAN<br>OKSIGEN</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ 'cell-hit' if (awal_col and awal_col.pemberian_oksigen == val_bool) else '' }}">
+                    {{ '✓' if (awal_col and awal_col.pemberian_oksigen == val_bool) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ 'cell-hit' if (d and d.pemberian_oksigen == val_bool) else '' }}">
+                        {{ '✓' if (d and d.pemberian_oksigen == val_bool) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- TEKANAN DARAH SISTOLIK (5 baris) -->
+            {% set td_bands = [
+                ('>= 220', 3, 'ge220'),
+                ('111 - 219', 0, '111_219'),
+                ('101 - 110', 1, '101_110'),
+                ('91 - 100', 2, '91_100'),
+                ('<= 90', 3, 'le90')
+            ] %}
+            {% for label, sc, band in td_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="5" class="param-name">TEKANAN<br>DARAH<br>SISTOLIK</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_td == band) else '' }}">
+                    {{ awal_col.td_sistolik if (awal_col and awal_col.band_td == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_td == band) else '' }}">
+                        {{ d.td_sistolik if (d and d.band_td == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- NADI (6 baris) -->
+            {% set nadi_bands = [
+                ('>= 131', 3, 'ge131'),
+                ('111 - 130', 2, '111_130'),
+                ('91 - 110', 1, '91_110'),
+                ('51 - 90', 0, '51_90'),
+                ('41 - 50', 1, '41_50'),
+                ('<= 40', 3, 'le40')
+            ] %}
+            {% for label, sc, band in nadi_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="6" class="param-name">NADI</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_nadi == band) else '' }}">
+                    {{ awal_col.nadi if (awal_col and awal_col.band_nadi == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_nadi == band) else '' }}">
+                        {{ d.nadi if (d and d.band_nadi == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- KESADARAN (2 baris) -->
+            {% set kes_bands = [('A', 0, 'A'), ('P,V,U', 3, 'PVU')] %}
+            {% for label, sc, band in kes_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="2" class="param-name">KESADARAN</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_kesadaran == band) else '' }}">
+                    {{ awal_col.kesadaran_kode if (awal_col and awal_col.band_kesadaran == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_kesadaran == band) else '' }}">
+                        {{ d.kesadaran_kode if (d and d.band_kesadaran == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- SUHU (5 baris) -->
+            {% set suhu_bands = [
+                ('>= 39.1', 2, 'ge391'),
+                ('38.1 - 39.0', 1, '381_390'),
+                ('36.1 - 38.0', 0, '361_380'),
+                ('35.1 - 36.0', 1, '351_360'),
+                ('<= 35', 3, 'le35')
+            ] %}
+            {% for label, sc, band in suhu_bands %}
+            <tr>
+                {% if loop.first %}<td rowspan="5" class="param-name">SUHU</td>{% endif %}
+                <td>{{ label }}</td>
+                <td>{{ sc }}</td>
+                <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (awal_col and awal_col.band_suhu == band) else '' }}">
+                    {{ awal_col.suhu if (awal_col and awal_col.band_suhu == band) else '' }}
+                </td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td class="{{ ('cell-hit-3' if sc == 3 else 'cell-hit') if (d and d.band_suhu == band) else '' }}">
+                        {{ d.suhu if (d and d.band_suhu == band) else '' }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+
+            <!-- TOTAL SCORE -->
+            <tr class="total-row">
+                <td colspan="2" style="text-align:left; padding-left:6px;">TOTAL SCORE</td>
+                <td></td>
+                <td>{{ awal_col.total_score if awal_col else '' }}</td>
+                {% for i in range(total_cols) %}
+                    {% set d = obs_list[i] if i < obs_list|length else None %}
+                    <td>{{ d.total_score if d else '' }}</td>
+                {% endfor %}
+            </tr>
+        </table>
+
+        <div class="sig-footer">
+            <div class="sig-box">
+                <div>Cilacap, {{ tanggal_cetak or '.....................................' }}</div>
+                <div>Dokter Pemeriksa</div>
+                <div class="sig-space"></div>
+                <div>({{ pasien.nama_dokter or '..............................................' }})</div>
+                <div>Tanda tangan, nama dan gelar</div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

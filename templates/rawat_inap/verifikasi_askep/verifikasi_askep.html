@@ -1,0 +1,264 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/verifikasi_askep/verifikasi_askep.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="va-page">
+    <div class="va-breadcrumb">
+        <span>Rawat Inap</span>
+        <span>/</span>
+        <span>Informasi</span>
+        <span>/</span>
+        <strong>Informasi Verifikasi Keperawatan</strong>
+    </div>
+
+    <div class="va-header-row">
+        <div>
+            <h2 class="va-title">Informasi Verifikasi Keperawatan</h2>
+            <p class="va-subtitle">
+                Kontrol mutu &amp; supervisi Asuhan Keperawatan pasien Rawat Inap oleh Kepala Ruang / Ketua Tim.
+            </p>
+        </div>
+        <div class="va-header-actions">
+            <span class="va-role-badge" id="vaRbacBadge">
+                <span class="va-dot"></span> Memuat hak akses...
+            </span>
+            <a href="{{ url_for('rawat_inap.transaksi_askep') }}" class="va-btn va-btn-outline">
+                📋 Buka Transaksi Askep
+            </a>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. MINI KPI CARDS (KLIK UNTUK FILTER CEPAT)
+         ========================================================= -->
+    <section class="va-kpi-grid" aria-label="Ringkasan Status Verifikasi Askep">
+        <button type="button" class="va-kpi-card va-kpi-total is-active" data-kpi-status="" id="kpiCardTotal">
+            <div class="va-kpi-icon">📊</div>
+            <div class="va-kpi-info">
+                <span class="va-kpi-label">Total Askep</span>
+                <strong class="va-kpi-value" id="kpiTotalVal">0</strong>
+                <span class="va-kpi-hint">Klik untuk tampilkan semua</span>
+            </div>
+        </button>
+
+        <button type="button" class="va-kpi-card va-kpi-pending" data-kpi-status="UNVERIFIED" id="kpiCardPending">
+            <div class="va-kpi-icon">⏳</div>
+            <div class="va-kpi-info">
+                <span class="va-kpi-label">Menunggu Verifikasi</span>
+                <strong class="va-kpi-value" id="kpiPendingVal">0</strong>
+                <span class="va-kpi-hint">Klik untuk filter belum terverifikasi</span>
+            </div>
+        </button>
+
+        <button type="button" class="va-kpi-card va-kpi-verified" data-kpi-status="TERVERIFIKASI" id="kpiCardVerified">
+            <div class="va-kpi-icon">✓</div>
+            <div class="va-kpi-info">
+                <span class="va-kpi-label">Telah Diverifikasi</span>
+                <strong class="va-kpi-value" id="kpiVerifiedVal">0</strong>
+                <span class="va-kpi-hint">Klik untuk filter sudah terverifikasi</span>
+            </div>
+        </button>
+    </section>
+
+    <!-- =========================================================
+         2. PANEL FILTER
+         ========================================================= -->
+    <section class="va-card va-filter-card">
+        <form id="vaFilterForm" class="va-filter-grid">
+            <div class="va-filter-group">
+                <label for="vaFilterStart">Tanggal Mulai</label>
+                <input type="date" id="vaFilterStart" class="va-control">
+            </div>
+            <div class="va-filter-group">
+                <label for="vaFilterEnd">Tanggal Akhir</label>
+                <input type="date" id="vaFilterEnd" class="va-control">
+            </div>
+            <div class="va-filter-group">
+                <label for="vaFilterRuangan">
+                    Ruangan
+                    <span class="va-lock-tag" id="vaRuanganLockTag" style="display:none;">Terkunci</span>
+                </label>
+                <select id="vaFilterRuangan" class="va-control">
+                    <option value="">-- Semua Ruangan --</option>
+                </select>
+            </div>
+            <div class="va-filter-group">
+                <label for="vaFilterStatus">Status Verifikasi</label>
+                <select id="vaFilterStatus" class="va-control">
+                    <option value="">Semua Status</option>
+                    <option value="UNVERIFIED">Belum Diverifikasi / Menunggu</option>
+                    <option value="DRAFT">Belum Diverifikasi (Draft)</option>
+                    <option value="MENUNGGU_MENGETAHUI">Menunggu Mengetahui</option>
+                    <option value="TERVERIFIKASI">Telah Diverifikasi</option>
+                </select>
+            </div>
+            <div class="va-filter-group va-filter-search">
+                <label for="vaFilterSearch">Pencarian Cepat</label>
+                <input type="text" id="vaFilterSearch" class="va-control"
+                    placeholder="No. RM / No. Kunjungan / Nama Pasien / Nama Perawat..." autocomplete="off">
+            </div>
+            <div class="va-filter-btns">
+                <button type="submit" class="va-btn va-btn-primary" id="btnVaSearch">
+                    🔍 Cari
+                </button>
+                <button type="button" class="va-btn va-btn-secondary" id="btnVaReset">
+                    ↺ Reset
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- =========================================================
+         3. TABEL INFORMASI VERIFIKASI KEPERAWATAN
+         ========================================================= -->
+    <section class="va-card">
+        <div class="va-card-header">
+            <span>Daftar Pengkajian &amp; Asuhan Keperawatan Rawat Inap</span>
+            <span class="va-count-pill" id="vaTableCountPill">0 data</span>
+        </div>
+        <div class="va-table-wrap">
+            <table class="va-table">
+                <thead>
+                    <tr>
+                        <th style="width:46px;">No</th>
+                        <th style="width:155px;">Tgl &amp; No. Pengkajian</th>
+                        <th style="width:210px;">Pasien &amp; Ruangan</th>
+                        <th style="width:265px;">Perawat &amp; Ringkasan Askep</th>
+                        <th style="width:240px;">Status Verifikasi &amp; Supervisi</th>
+                        <th style="width:165px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="vaTableBody">
+                    <tr>
+                        <td colspan="6" class="va-empty-cell">Memuat data verifikasi keperawatan...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- =========================================================
+     MODAL 1: DETAIL ASKEP & AUDIT VERIFIKASI
+     ========================================================= -->
+<div class="va-modal-backdrop" id="modalVaDetail" style="display:none;">
+    <div class="va-modal va-modal-lg">
+        <div class="va-modal-header">
+            <h3>Detail Asuhan &amp; Supervisi Keperawatan</h3>
+            <button type="button" class="va-modal-close" data-close-modal="modalVaDetail">&times;</button>
+        </div>
+        <div class="va-modal-body" id="vaDetailBody">
+            Memuat detail...
+        </div>
+        <div class="va-modal-footer">
+            <a href="#" id="btnDetailOpenTransaksi" class="va-btn va-btn-outline" target="_self">
+                📄 Lihat di Transaksi Askep
+            </a>
+            <button type="button" class="va-btn va-btn-secondary" data-close-modal="modalVaDetail">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: VERIFIKASI & CATATAN SUPERVISI (KARU / KATIM)
+     ========================================================= -->
+<div class="va-modal-backdrop" id="modalVaVerify" style="display:none;">
+    <div class="va-modal">
+        <div class="va-modal-header">
+            <h3>Verifikasi &amp; Supervisi Asuhan Keperawatan</h3>
+            <button type="button" class="va-modal-close" data-close-modal="modalVaVerify">&times;</button>
+        </div>
+        <div class="va-modal-body">
+            <input type="hidden" id="vaVerifyAskepId">
+            <div class="va-summary-box" id="vaVerifyPatientSummary">-</div>
+
+            <div class="va-form-grid">
+                <div class="va-field">
+                    <label for="vaVerifyNo">No. Verifikasi</label>
+                    <input type="text" id="vaVerifyNo" class="va-control" readonly>
+                </div>
+                <div class="va-field">
+                    <label for="vaVerifyPetugas">Petugas Verifikasi</label>
+                    <input type="text" id="vaVerifyPetugas" class="va-control" readonly>
+                </div>
+                <div class="va-field">
+                    <label for="vaVerifyTahap">Tahap / Status Verifikasi</label>
+                    <select id="vaVerifyTahap" class="va-control">
+                        <option value="TERVERIFIKASI">✓ Telah Di Verifikasi (Final &amp; Kunci Data)</option>
+                        <option value="MENUNGGU_MENGETAHUI">⏳ Menunggu Mengetahui (Paraf Katim/Karu)</option>
+                    </select>
+                </div>
+                <div class="va-field">
+                    <label for="vaVerifyMengetahui">Mengetahui (Kepala Ruang / Katim / DPJP Kep.)</label>
+                    <select id="vaVerifyMengetahui" class="va-control">
+                        <option value="">-- Pilih Pejabat Mengetahui --</option>
+                    </select>
+                </div>
+                <div class="va-field va-field-full">
+                    <label for="vaVerifySupervisi">Catatan Supervisi Kepala Ruang / Katim</label>
+                    <textarea id="vaVerifySupervisi" rows="3" class="va-control"
+                        placeholder="Contoh: Dokumentasi SDKI-SLKI-SIKI sesuai kondisi pasien, evaluasi SOAP lengkap..."></textarea>
+                </div>
+                <div class="va-field va-field-full">
+                    <label for="vaVerifyKeterangan">Keterangan Tambahan (Opsional)</label>
+                    <textarea id="vaVerifyKeterangan" rows="2" class="va-control"
+                        placeholder="Contoh: Pasien BLPL / APS / lanjutkan observasi shift berikutnya..."></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="va-modal-footer">
+            <button type="button" class="va-btn va-btn-secondary" data-close-modal="modalVaVerify">Batal</button>
+            <button type="button" class="va-btn va-btn-primary" id="btnVaVerifySubmit">
+                ✓ Simpan Verifikasi
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: BATALKAN VERIFIKASI (UNTUK REVISI PERAWAT)
+     ========================================================= -->
+<div class="va-modal-backdrop" id="modalVaCancel" style="display:none;">
+    <div class="va-modal va-modal-sm">
+        <div class="va-modal-header va-modal-header-warn">
+            <h3>Batalkan Verifikasi Askep</h3>
+            <button type="button" class="va-modal-close" data-close-modal="modalVaCancel">&times;</button>
+        </div>
+        <div class="va-modal-body">
+            <input type="hidden" id="vaCancelAskepId">
+            <p class="va-cancel-note">
+                Pembatalan akan mengembalikan status ke <strong>Belum Diverifikasi (Draft)</strong> agar perawat dapat melakukan revisi di menu Transaksi Askep.
+            </p>
+            <div class="va-summary-box" id="vaCancelSummary">-</div>
+            <div class="va-field" style="margin-top:10px;">
+                <label for="vaCancelReason">Alasan Pembatalan / Instruksi Revisi *</label>
+                <textarea id="vaCancelReason" rows="3" class="va-control"
+                    placeholder="Tuliskan bagian yang perlu direvisi oleh perawat..."></textarea>
+            </div>
+        </div>
+        <div class="va-modal-footer">
+            <button type="button" class="va-btn va-btn-secondary" data-close-modal="modalVaCancel">Tutup</button>
+            <button type="button" class="va-btn va-btn-danger" id="btnVaCancelSubmit">
+                ↺ Ya, Batalkan Verifikasi
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="va-toast" id="vaToast" style="display:none;"></div>
+
+<script>
+    const VERIFIKASI_ASKEP_PERMISSIONS = {
+        can_view: {{ (permissions.can_view or session.get('role_id') == 1) | tojson }},
+        can_edit: {{ (permissions.can_edit or session.get('role_id') == 1) | tojson }},
+        can_delete: {{ (permissions.can_delete or session.get('role_id') == 1) | tojson }}
+    };
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/verifikasi_askep/verifikasi_askep.js') }}?v=1.0.0"></script>
+{% endblock %}

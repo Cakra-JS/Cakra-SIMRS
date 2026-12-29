@@ -1,0 +1,3929 @@
+/* =========================================================
+
+   MODUL DAFTAR ORDER RADIOLOGI
+
+   Mengikuti pola visual daftar_orderlab.css
+
+\========================================================= */
+
+
+
+/* ================= GLOBAL ================= */
+
+.page-title {
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    margin-bottom: 16px;
+
+}
+
+
+
+/* ================= FILTER ================= */
+
+.top-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+
+    flex-wrap: wrap;
+
+}
+
+
+
+.filter-group {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+
+.top-controls input[type="date"],
+
+.top-controls input[type="text"],
+
+.filter-select {
+
+    padding: 7px 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    background: #fff;
+
+}
+
+
+
+.top-controls input[type="text"] { width: 240px; }
+
+
+
+/* ================= TABLE ================= */
+
+.table-container {
+
+    background: #fff;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+
+}
+
+
+
+.table-scroll {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding-bottom: 6px;
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+.eresep-table {
+
+    width: 100%;
+
+    min-width: 1100px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+
+
+.eresep-table thead {
+
+    background: #0d5c8f;
+
+    color: #fff;
+
+}
+
+
+
+.eresep-table th,
+
+.eresep-table td {
+
+    padding: 8px 10px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    text-align: left;
+
+    vertical-align: middle;
+
+}
+
+
+
+.eresep-table thead tr:first-child th:first-child { border-top-left-radius: 12px; }
+
+.eresep-table thead tr:first-child th:last-child { border-top-right-radius: 12px; }
+
+.eresep-table tbody tr:hover { background: #f5faff; }
+
+
+
+/* ================= STATUS ================= */
+
+.status-antrian,
+
+.status-proses,
+
+.status-selesai,
+
+.status-batal {
+
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.status-antrian { color: #856404; background: #fff3cd; }
+
+.status-proses  { color: #004085; background: #cce5ff; }
+
+.status-selesai { color: #155724; background: #d4edda; }
+
+.status-batal   { color: #721c24; background: #f8d7da; }
+
+
+
+/* ================= ACTION ICON ================= */
+
+.aksi-cell {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+}
+
+.action-icon {
+
+    width: 18px;
+
+    height: 18px;
+
+    margin: 0 4px;
+
+    cursor: pointer;
+
+    vertical-align: middle;
+
+    transition: transform .15s ease, opacity .15s ease;
+
+}
+
+.action-icon:hover { opacity: .75; transform: scale(1.12); }
+
+.action-icon.danger:hover { filter: saturate(1.4); }
+
+
+
+/* ================= POPUP HASIL RADIOLOGI ================= */
+
+.popup-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,0,.45);
+
+}
+
+.popup-overlay.hidden { display: none; }
+
+
+
+.popup-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 96vw;
+
+    height: 92vh;
+
+    max-width: none;
+
+    max-height: none;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    border-radius: 18px;
+
+}
+
+
+
+.popup-header {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 12px 16px;
+
+    color: #fff;
+
+    background: #0d5c8f;
+
+    border-radius: 18px 18px 0 0;
+
+}
+
+.popup-header h3 { margin: 0; font-size: 16px; }
+
+.close-btn {
+
+    padding: 0;
+
+    color: #fff;
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+}
+
+
+
+/* ================= INFO PASIEN ================= */
+
+#popupRadiologi .info-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-auto-flow: column;
+
+    gap: 8px 24px;
+
+    flex-shrink: 0;
+
+    padding: 12px 16px;
+
+    color: #263445;
+
+    background: #f7f9fb;
+
+    border-bottom: 1px solid #ddd;
+
+    font-size: 13px;
+
+}
+
+#popupRadiologi .info-col div { margin: 3px 0; white-space: normal; }
+
+
+
+/* ================= POPUP BODY ================= */
+
+.popup-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 14px 16px;
+
+    overflow-y: auto;
+
+}
+
+
+
+.penjualan-header {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 12px;
+
+}
+
+.header-left, .header-right { min-width: 0; }
+
+.form-row {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin-bottom: 10px;
+
+}
+
+.form-row label { font-size: 13px; font-weight: 500; }
+
+.form-row input,
+
+.form-row textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 7px 9px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font: inherit;
+
+    font-size: 13px;
+
+}
+
+.form-row textarea { resize: vertical; }
+
+.form-row-inline {
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.form-row-inline label { min-width: 150px; margin: 0; }
+
+.form-row-inline input { max-width: 260px; }
+
+.form-row-inline textarea { max-width: 520px; }
+
+.hide-on-detail { display: none; }
+
+
+
+/* ================= TABLE PEMERIKSAAN ================= */
+
+.table-wrapper { width: 100%; margin-top: 10px; overflow-x: auto; }
+
+.table-obat {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.table-obat th {
+
+    padding: 9px 8px;
+
+    text-align: center;
+
+    background: #eef3f8;
+
+    border-bottom: 1px solid #ccc;
+
+}
+
+.table-obat td {
+
+    padding: 8px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    vertical-align: top;
+
+}
+
+.table-obat tbody tr:hover { background: #f8fbff; }
+
+
+
+/* ================= FORM HASIL RADIOLOGI ================= */
+
+.hasil-radiologi-form {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+}
+
+.hasil-radiologi-form .form-row { margin: 0; }
+
+.hasil-radiologi-form label {
+
+    color: #243447;
+
+    font-weight: 600;
+
+}
+
+.hasil-radiologi-form textarea {
+
+    min-height: 48px;
+
+    padding: 10px;
+
+    background: #fff;
+
+    line-height: 1.5;
+
+}
+
+#rad_deskripsi { min-height: 150px; }
+
+#rad_kesan { min-height: 80px; }
+
+#rad_saran { min-height: 60px; }
+
+
+
+/* ================= POPUP FOOTER ================= */
+
+.popup-footer {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: #f7f7f7;
+
+    border-top: 1px solid #ddd;
+
+    border-radius: 0 0 18px 18px;
+
+}
+
+.btn-primary, .btn-secondary, .btn {
+
+    padding: 8px 16px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+.btn-primary { color: #fff; background: #0d5c8f; }
+
+.btn-primary:hover { background: #094c75; }
+
+.btn-secondary { color: #fff; background: #6c757d; }
+
+.btn-secondary:hover { background: #5a6268; }
+
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+
+
+/* ================= MODAL BASE ================= */
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(0,0,0,.45);
+
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    height: calc(100vh - 48px);
+
+    overflow: hidden;
+
+    background: #fff;
+
+    border-radius: 18px;
+
+}
+
+.modal-header {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 16px 24px;
+
+    color: #fff;
+
+    background: #0d5c8f;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+.modal-close {
+
+    color: #fff;
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+}
+
+.modal-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 20px 24px;
+
+    overflow-y: auto;
+
+}
+
+.modal-body > .info-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px 20px;
+
+    margin-bottom: 20px;
+
+    padding: 16px;
+
+    background: #f7f9fb;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+
+}
+
+.modal-body > .info-grid div { white-space: normal; }
+
+.modal-footer {
+
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 16px 24px;
+
+    background: #fafafa;
+
+    border-top: 1px solid #e5e7eb;
+
+}
+
+
+
+/* ================= PENANGGUNG JAWAB ================= */
+
+.penanggung-jawab-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 18px 24px;
+
+    margin: 10px 0 14px;
+
+    padding: 12px 16px;
+
+    background: #f7f9fb;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+}
+
+.pj-item { display: flex; align-items: center; gap: 8px; }
+
+.pj-item label { font-size: 14px; white-space: nowrap; }
+
+.pj-item select, .pj-item input {
+
+    min-width: 190px;
+
+    padding: 7px 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    background: #fff;
+
+    font-size: 14px;
+
+}
+
+#tgl_verifikasi_radiologi { width: 190px; min-width: 190px; }
+
+
+
+/* ================= GRID PEMERIKSAAN TERPILIH ================= */
+
+.grid-total-wrapper {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+}
+
+.grid-area { flex: 0 0 calc(100% - 220px); min-width: 0; }
+
+#selectedRadiologiContainer { padding: 12px; }
+
+#selectedRadiologiTable { min-width: 850px; }
+
+#selectedRadiologiTable th:nth-child(3),
+
+#selectedRadiologiTable td:nth-child(3) {
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+.total-area-outside {
+
+    width: 200px;
+
+    flex: 0 0 200px;
+
+    padding-top: 42px;
+
+}
+
+.total-label { margin-bottom: 4px; color: #666; font-size: 13px; }
+
+.total-value {
+
+    color: #0d5c8f;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+
+/* ================= MASTER GRID RADIOLOGI ================= */
+
+#radiologiGroupContainer { margin-top: 18px; }
+
+.radiologi-group {
+
+    margin-bottom: 14px;
+
+    padding: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+}
+
+.radiologi-group-title {
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+    color: #243447;
+
+}
+
+.radiologi-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px 14px;
+
+}
+
+.radiologi-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 8px 10px;
+
+    background: #fafafa;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+}
+
+.radiologi-item input[type="checkbox"] { flex-shrink: 0; }
+
+.radiologi-nama { min-width: 0; }
+
+.radiologi-harga {
+
+    margin-left: auto;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+
+/* ================= ORDER SEPARATOR & ALERT ================= */
+
+.order-separator { margin: 0 6px; color: #999; }
+
+#v_rad_tgl_permintaan { color: #555; font-size: 13px; }
+
+.swal2-container { z-index: 999999 !important; }
+
+
+
+/* ================= PRINT HEADER ================= */
+
+.radiologi-print-header { display: none; margin-bottom: 16px; font-size: 13px; }
+
+.print-title { margin-bottom: 12px; text-align: center; }
+
+.print-subtitle { margin-top: 4px; font-size: 18px; font-weight: 700; }
+
+.print-info {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    padding: 12px;
+
+    border: 1px solid #000;
+
+}
+
+.print-col { display: flex; flex-direction: column; gap: 3px; }
+
+.print-row {
+
+    display: grid;
+
+    grid-template-columns: 90px 8px auto;
+
+    font-size: 10px;
+
+    line-height: 1.25;
+
+}
+
+.print-row .label { font-weight: 400; white-space: nowrap; }
+
+.print-row .colon { text-align: center; }
+
+.print-row .value { font-weight: 600; white-space: nowrap; }
+
+
+
+/* ================= HEADER KLINIK & TTD PRINT ================= */
+
+.print-klinik-header { display: none; }
+
+.print-ttd { display: none; }
+
+.ttd-space { height: 32px; }
+
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .radiologi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .grid-total-wrapper { flex-direction: column; align-items: stretch; }
+
+    .grid-area { flex: 1 1 auto; width: 100%; }
+
+    .total-area-outside { width: 100%; flex: 1 1 auto; padding-top: 0; text-align: right; }
+
+    .total-value { text-align: right; }
+
+}
+
+
+
+@media (max-width: 768px) {
+
+    .penanggung-jawab-row { flex-direction: column; align-items: flex-start; }
+
+    .pj-item { width: 100%; flex-wrap: wrap; }
+
+    .pj-item select, .pj-item input { flex: 1; min-width: 0; }
+
+    .modal-overlay { padding: 10px; }
+
+    .modal-box { height: calc(100vh - 20px); }
+
+    .modal-header, .modal-body, .modal-footer { padding-left: 14px; padding-right: 14px; }
+
+    .modal-body > .info-grid { grid-template-columns: 1fr 1fr; }
+
+    .penjualan-header { grid-template-columns: 1fr; gap: 0; }
+
+    .form-row-inline { align-items: flex-start; flex-direction: column; gap: 5px; }
+
+    .form-row-inline label { min-width: 0; }
+
+    .form-row-inline input, .form-row-inline textarea { max-width: none; }
+
+}
+
+
+
+@media (max-width: 600px) {
+
+    .radiologi-grid { grid-template-columns: 1fr; }
+
+    .top-controls, .filter-group { align-items: stretch; flex-direction: column; }
+
+    .top-controls input[type="text"] { width: 100%; box-sizing: border-box; }
+
+    .filter-group input[type="date"] { width: 100%; box-sizing: border-box; }
+
+    #popupRadiologi .info-grid { grid-template-columns: 1fr; grid-auto-flow: row; }
+
+    .modal-body > .info-grid { grid-template-columns: 1fr; }
+
+    .popup-overlay { padding: 6px; }
+
+    .popup-content { width: 100%; height: 96vh; border-radius: 12px; }
+
+    .popup-footer { flex-wrap: wrap; }
+
+}
+
+
+
+GRID KELOMPOK MASTER RADIOLOGI
+
+\========================================== */
+
+
+
+#radiologiGroupContainer {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+}
+
+
+
+/* KARTU KELOMPOK */
+
+
+
+.radiologi-group {
+
+    border: 1px solid #dce3eb;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    background: #fff;
+
+    min-width: 0;
+
+}
+
+
+
+/* JUDUL KELOMPOK */
+
+
+
+.radiologi-group-title {
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    color: #084772;
+
+    margin-bottom: 10px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+
+/* DAFTAR TINDAKAN */
+
+
+
+.radiologi-group-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+
+/* ITEM TINDAKAN */
+
+
+
+.radiologi-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 7px;
+
+    background: #f9fafb;
+
+    cursor: pointer;
+
+    min-width: 0;
+
+}
+
+
+
+.radiologi-item:hover {
+
+    background: #eff6ff;
+
+    border-color: #0e6395;
+
+}
+
+
+
+.radiologi-item-name {
+
+    flex: 1;
+
+    font-size: 13px;
+
+    min-width: 0;
+
+}
+
+
+
+.radiologi-item strong {
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+}
+
+
+
+/* RESPONSIVE */
+
+
+
+@media (max-width: 900px) {
+
+    #radiologiGroupContainer {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+
+@media (max-width: 600px) {
+
+    #radiologiGroupContainer {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+
+   POPUP HASIL RADIOLOGI
+
+\========================================== */
+
+
+
+.modal-radiologi-hasil {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100000;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(3px);
+
+}
+
+
+
+.modal-hasil-content {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    max-height: 92vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: hasilModalShow 0.2s ease-out;
+
+}
+
+
+
+@keyframes hasilModalShow {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+
+/* ==========================================
+
+   POPUP HASIL RADIOLOGI
+
+\========================================== */
+
+
+
+.modal-radiologi-hasil {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100000;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(3px);
+
+}
+
+
+
+/* ==========================================
+
+   MODAL CONTENT
+
+\========================================== */
+
+
+
+.modal-hasil-content {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    height: 92vh;
+
+    max-height: 92vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: hasilModalShow 0.2s ease-out;
+
+}
+
+
+
+@keyframes hasilModalShow {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.98);
+
+    }
+
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+
+/* ==========================================
+
+   HEADER POPUP
+
+\========================================== */
+
+
+
+.modal-hasil-header {
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 15px 24px;
+
+    color: #ffffff;
+
+    background: linear-gradient(to right, #084772 0%, #0EA5E9 100%);
+
+}
+
+
+
+.modal-hasil-header h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 0;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+
+
+.modal-hasil-header p {
+
+    margin: 5px 0 0;
+
+    font-size: 12px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+}
+
+
+
+.btn-close-hasil {
+
+    flex-shrink: 0;
+
+    width: 36px;
+
+    height: 36px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    color: #ffffff;
+
+    font-size: 26px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+
+.btn-close-hasil:hover {
+
+    background: rgba(255, 255, 255, 0.3);
+
+}
+
+
+
+/* ==========================================
+
+   HEADER INFORMASI PASIEN
+
+\========================================== */
+
+
+
+.rad-info-header {
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr 1fr 1fr;
+
+    gap: 0;
+
+    padding: 15px 20px;
+
+    background: #f1f5f9;
+
+    border-bottom: 1px solid #dbe3ec;
+
+}
+
+
+
+.rad-info-column {
+
+    min-width: 0;
+
+    padding: 0 16px;
+
+    border-right: 1px solid #d5dee8;
+
+}
+
+
+
+.rad-info-column:first-child {
+
+    padding-left: 0;
+
+}
+
+
+
+.rad-info-column:last-child {
+
+    padding-right: 0;
+
+    border-right: none;
+
+}
+
+
+
+.rad-info-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #d5dee8;
+
+    color: #084772;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+
+.rad-info-title i {
+
+    color: #0ea5e9;
+
+    font-size: 14px;
+
+}
+
+
+
+.rad-info-item {
+
+    display: grid;
+
+    grid-template-columns: 105px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 6px;
+
+}
+
+
+
+.rad-info-item:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.rad-info-item label {
+
+    color: #475569;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+
+.rad-info-item input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 27px;
+
+    padding: 4px 7px;
+
+    border: 1px solid #dbe3ec;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    outline: none;
+
+}
+
+
+
+/* ==========================================
+
+   BODY POPUP
+
+\========================================== */
+
+
+
+.modal-hasil-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 18px 22px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    background: #f8fafc;
+
+}
+
+
+
+/* Scrollbar */
+
+.modal-hasil-body::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+
+.modal-hasil-body::-webkit-scrollbar-track {
+
+    background: #f1f5f9;
+
+}
+
+
+
+.modal-hasil-body::-webkit-scrollbar-thumb {
+
+    background: #94a3b8;
+
+    border-radius: 10px;
+
+}
+
+
+
+.modal-hasil-body::-webkit-scrollbar-thumb:hover {
+
+    background: #64748b;
+
+}
+
+
+
+/* ==========================================
+
+   SECTION
+
+\========================================== */
+
+
+
+.hasil-section {
+
+    padding: 17px;
+
+    margin-bottom: 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+}
+
+
+
+.hasil-section:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.hasil-section h4 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 0 14px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    color: #084772;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+
+.hasil-section h4 i {
+
+    color: #0ea5e9;
+
+}
+
+
+
+/* ==========================================
+
+   TABEL PEMERIKSAAN
+
+\========================================== */
+
+
+
+.table-responsive {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+
+.table-hasil-radiologi {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+
+
+.table-hasil-radiologi thead {
+
+    background: #eaf5fc;
+
+}
+
+
+
+.table-hasil-radiologi th {
+
+    padding: 11px 12px;
+
+    color: #084772;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    border: 1px solid #dbeafe;
+
+    white-space: nowrap;
+
+}
+
+
+
+.table-hasil-radiologi td {
+
+    padding: 10px 12px;
+
+    color: #334155;
+
+    border: 1px solid #e2e8f0;
+
+}
+
+
+
+.table-hasil-radiologi tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+
+/* ==========================================
+
+   FORM HASIL PEMERIKSAAN
+
+\========================================== */
+
+
+
+.hasil-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.hasil-form-group:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.hasil-form-group label {
+
+    color: #475569;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+
+.hasil-form-group textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 80px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.hasil-form-group textarea:focus {
+
+    border-color: #0ea5e9;
+
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+
+}
+
+
+
+.hasil-form-group textarea::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+
+/* ==========================================
+
+   FOOTER
+
+\========================================== */
+
+
+
+.modal-hasil-footer {
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding: 12px 22px;
+
+    background: #ffffff;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+
+.modal-hasil-footer button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 38px;
+
+    padding: 9px 17px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+
+.btn-hasil-secondary {
+
+    background: #e2e8f0;
+
+    color: #334155;
+
+}
+
+
+
+.btn-hasil-secondary:hover {
+
+    background: #cbd5e1;
+
+}
+
+
+
+.btn-hasil-primary {
+
+    background: #084772;
+
+    color: #ffffff;
+
+}
+
+
+
+.btn-hasil-primary:hover {
+
+    background: #063858;
+
+}
+
+
+
+.btn-hasil-primary:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+
+.btn-hasil-print {
+
+    background: #0ea5e9;
+
+    color: #ffffff;
+
+}
+
+
+
+.btn-hasil-print:hover {
+
+    background: #0284c7;
+
+}
+
+
+
+/* ==========================================
+
+   RESPONSIVE TABLET
+
+\========================================== */
+
+
+
+@media (max-width: 900px) {
+
+
+
+    .rad-info-header {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        row-gap: 15px;
+
+    }
+
+
+
+    .rad-info-column:nth-child(2) {
+
+        border-right: none;
+
+    }
+
+
+
+    .rad-info-column:last-child {
+
+        grid-column: 1 / -1;
+
+        padding: 12px 0 0;
+
+        border-top: 1px solid #d5dee8;
+
+    }
+
+
+
+}
+
+
+
+/* ==========================================
+
+   RESPONSIVE MOBILE
+
+\========================================== */
+
+
+
+@media (max-width: 600px) {
+
+
+
+    .modal-radiologi-hasil {
+
+        padding: 8px;
+
+    }
+
+
+
+    .modal-hasil-content {
+
+        height: 96vh;
+
+        max-height: 96vh;
+
+    }
+
+
+
+    .modal-hasil-header {
+
+        padding: 13px 15px;
+
+    }
+
+
+
+    .modal-hasil-header h3 {
+
+        font-size: 16px;
+
+    }
+
+
+
+    .rad-info-header {
+
+        grid-template-columns: 1fr;
+
+        padding: 12px;
+
+    }
+
+
+
+    .rad-info-column,
+
+    .rad-info-column:first-child,
+
+    .rad-info-column:last-child {
+
+        grid-column: auto;
+
+        padding: 12px 0;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d5dee8;
+
+    }
+
+
+
+    .rad-info-column:first-child {
+
+        padding-top: 0;
+
+    }
+
+
+
+    .rad-info-column:last-child {
+
+        padding-bottom: 0;
+
+        border-bottom: none;
+
+    }
+
+
+
+    .modal-hasil-body {
+
+        padding: 12px;
+
+    }
+
+
+
+    .hasil-section {
+
+        padding: 13px;
+
+    }
+
+
+
+    .modal-hasil-footer {
+
+        padding: 10px;
+
+        gap: 6px;
+
+    }
+
+
+
+    .modal-hasil-footer button {
+
+        flex: 1;
+
+        padding: 9px 8px;
+
+        font-size: 11px;
+
+    }
+
+
+
+}
+
+
+
+
+
+/* ==========================================
+
+   FIX HEADER INFORMASI RADIOLOGI
+
+   LETAKKAN PALING BAWAH CSS
+
+\========================================== */
+
+
+
+#popupHasilRadiologi .rad-info-header {
+
+    flex-shrink: 0 !important;
+
+    display: grid !important;
+
+    grid-template-columns: 1.1fr 1fr 1fr !important;
+
+    gap: 0 !important;
+
+    padding: 15px 20px !important;
+
+    background: #f1f5f9 !important;
+
+    border-bottom: 1px solid #dbe3ec !important;
+
+    box-sizing: border-box;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-column {
+
+    min-width: 0;
+
+    padding: 0 16px;
+
+    border-right: 1px solid #d5dee8;
+
+    box-sizing: border-box;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-column:first-child {
+
+    padding-left: 0;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-column:last-child {
+
+    padding-right: 0;
+
+    border-right: none;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-title {
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid #d5dee8;
+
+    color: #084772 !important;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-title i {
+
+    color: #0ea5e9;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-item {
+
+    display: grid !important;
+
+    grid-template-columns: 105px minmax(0, 1fr) !important;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 7px;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-item label {
+
+    display: block;
+
+    margin: 0;
+
+    color: #475569 !important;
+
+    font-size: 10px !important;
+
+    font-weight: 600;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-item input {
+
+    display: block;
+
+    width: 100% !important;
+
+    min-width: 0;
+
+    height: 27px !important;
+
+    padding: 4px 7px !important;
+
+    border: 1px solid #dbe3ec !important;
+
+    border-radius: 5px !important;
+
+    background: #ffffff !important;
+
+    color: #1e293b !important;
+
+    font-family: inherit;
+
+    font-size: 10px !important;
+
+    box-sizing: border-box;
+
+}
+
+
+
+#popupHasilRadiologi .rad-info-item input[readonly] {
+
+    cursor: default;
+
+}
+
+
+
+#popupHasilRadiologi .modal-hasil-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 0;
+
+}
+
+
+
+#popupHasilRadiologi .modal-hasil-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+}
+
+
+
+/* ==========================================
+
+   RESPONSIVE
+
+\========================================== */
+
+
+
+@media (max-width: 900px) {
+
+
+
+    #popupHasilRadiologi .rad-info-header {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    }
+
+
+
+    #popupHasilRadiologi .rad-info-column:nth-child(2) {
+
+        border-right: none;
+
+    }
+
+
+
+    #popupHasilRadiologi .rad-info-column:last-child {
+
+        grid-column: 1 / -1;
+
+        padding: 12px 0 0;
+
+        margin-top: 12px;
+
+        border-top: 1px solid #d5dee8;
+
+    }
+
+}
+
+
+
+@media (max-width: 600px) {
+
+
+
+    #popupHasilRadiologi .rad-info-header {
+
+        grid-template-columns: 1fr !important;
+
+    }
+
+
+
+    #popupHasilRadiologi .rad-info-column,
+
+    #popupHasilRadiologi .rad-info-column:first-child,
+
+    #popupHasilRadiologi .rad-info-column:last-child {
+
+        grid-column: auto;
+
+        padding: 12px 0;
+
+        border-right: none;
+
+        border-bottom: 1px solid #d5dee8;
+
+    }
+
+
+
+    #popupHasilRadiologi .rad-info-column:last-child {
+
+        border-bottom: none;
+
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+
+   CONTAINER HASIL PER TINDAKAN
+
+\========================================== */
+
+
+
+#containerHasilPerTindakan {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+    padding: 5px 2px 12px;
+
+}
+
+
+
+/* ==========================================
+
+   KARTU SETIAP PEMERIKSAAN
+
+\========================================== */
+
+
+
+#containerHasilPerTindakan .rad-hasil-item {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 2px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe5ef;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.045);
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    box-sizing: border-box;
+
+}
+
+
+
+#containerHasilPerTindakan .rad-hasil-item:hover {
+
+    border-color: #a8cce5;
+
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.075);
+
+}
+
+
+
+/* ==========================================
+
+   HEADER TINDAKAN
+
+\========================================== */
+
+
+
+#containerHasilPerTindakan .rad-hasil-item-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    min-height: 62px;
+
+    padding: 12px 18px;
+
+    background: linear-gradient(
+
+        110deg,
+
+        #edf6fc 0%,
+
+        #f5faff 100%
+
+    );
+
+    border-bottom: 1px solid #dceaf5;
+
+    box-sizing: border-box;
+
+}
+
+
+
+#containerHasilPerTindakan .rad-hasil-item-header > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+
+
+#containerHasilPerTindakan .rad-hasil-nomor {
+
+    display: inline-block;
+
+    color: #0e91c9;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+
+}
+
+
+
+#containerHasilPerTindakan .rad-hasil-item-header strong {
+
+    color: #084772;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+
+
+#containerHasilPerTindakan .rad-hasil-tindakan {
+
+    display: inline-block;
+
+    max-width: 55%;
+
+    padding: 7px 12px;
+
+    border: 1px solid #c9e4f5;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-align: right;
+
+}
+
+
+
+/* ==========================================
+
+   BODY FORM TINDAKAN
+
+\========================================== */
+
+
+
+#containerHasilPerTindakan .rad-hasil-item-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+}
+
+
+
+/* ==========================================
+
+   LABEL FORM
+
+\========================================== */
+
+
+
+#containerHasilPerTindakan .hasil-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+
+
+#containerHasilPerTindakan .hasil-form-group label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+
+#containerHasilPerTindakan .hasil-form-group textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 85px;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d5dfeb;
+
+    border-radius: 8px;
+
+    background: #fbfdff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+}
+
+
+
+#containerHasilPerTindakan .hasil-form-group textarea:hover {
+
+    border-color: #a9c7df;
+
+}
+
+
+
+#containerHasilPerTindakan .hasil-form-group textarea:focus {
+
+    border-color: #0ea5e9;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+
+}
+
+
+
+#containerHasilPerTindakan .hasil-form-group textarea::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+
+/* ==========================================
+
+   RESPONSIVE
+
+\========================================== */
+
+
+
+@media (max-width: 768px) {
+
+
+
+    #containerHasilPerTindakan {
+
+        gap: 16px;
+
+    }
+
+
+
+    #containerHasilPerTindakan .rad-hasil-item-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        padding: 13px 15px;
+
+    }
+
+
+
+    #containerHasilPerTindakan .rad-hasil-tindakan {
+
+        max-width: 100%;
+
+        text-align: left;
+
+    }
+
+
+
+    #containerHasilPerTindakan .rad-hasil-item-body {
+
+        padding: 15px;
+
+        gap: 14px;
+
+    }
+
+
+
+}
+
+
+
+
+
+/* ==========================================
+
+   HEADER ACTION RADIOLOGI
+
+\========================================== */
+
+
+
+.rad-header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+
+.btn-rad-gambar {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+
+
+    padding: 9px 14px;
+
+
+
+    background: #ffffff;
+
+    color: #075985;
+
+
+
+    border: 1px solid #bae6fd;
+
+    border-radius: 9px;
+
+
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+}
+
+
+
+.btn-rad-gambar:hover {
+
+    background: #e0f2fe;
+
+    border-color: #38bdf8;
+
+    transform: translateY(-1px);
+
+}
+
+
+
+.btn-rad-gambar i {
+
+    color: #0284c7;
+
+    font-size: 15px;
+
+}
+
+
+
+.rad-gambar-count {
+
+    min-width: 20px;
+
+    height: 20px;
+
+
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+
+
+    padding: 0 5px;
+
+
+
+    background: #0284c7;
+
+    color: white;
+
+
+
+    border-radius: 20px;
+
+
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+
+/* ==========================================
+
+   POPUP UPLOAD RADIOLOGI
+
+\========================================== */
+
+
+
+.rad-popup-upload {
+
+    width: 100%;
+
+    text-align: left;
+
+    color: #334155;
+
+}
+
+
+
+/* AREA UPLOAD */
+
+
+
+.rad-popup-dropzone {
+
+    width: 100%;
+
+    min-height: 190px;
+
+
+
+    box-sizing: border-box;
+
+
+
+    border: 2px dashed #38a5df;
+
+    border-radius: 13px;
+
+
+
+    background: #f0f9ff;
+
+
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+
+
+    gap: 12px;
+
+
+
+    padding: 25px;
+
+
+
+    outline: none;
+
+    cursor: pointer;
+
+
+
+    transition: all 0.2s ease;
+
+}
+
+
+
+.rad-popup-dropzone:hover,
+
+.rad-popup-dropzone:focus,
+
+.rad-popup-dropzone.drag-over {
+
+    background: #e0f2fe;
+
+    border-color: #0284c7;
+
+}
+
+
+
+.rad-popup-dropzone > i {
+
+    font-size: 42px;
+
+    color: #0284c7;
+
+}
+
+
+
+.rad-popup-dropzone strong {
+
+    font-size: 15px;
+
+    color: #075985;
+
+}
+
+
+
+.rad-popup-dropzone span {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+
+.rad-popup-dropzone small {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+}
+
+
+
+/* TOMBOL PILIH GAMBAR */
+
+
+
+.rad-popup-upload-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+
+
+    gap: 8px;
+
+
+
+    padding: 11px 20px;
+
+
+
+    background: #075985;
+
+    color: white;
+
+
+
+    border-radius: 8px;
+
+
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+
+
+    cursor: pointer;
+
+
+
+    transition: .2s;
+
+}
+
+
+
+.rad-popup-upload-btn:hover {
+
+    background: #0369a1;
+
+}
+
+
+
+/* ==========================================
+
+   DAFTAR GAMBAR
+
+\========================================== */
+
+
+
+.rad-popup-list {
+
+    margin-top: 22px;
+
+}
+
+
+
+.rad-popup-list-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+
+
+    margin-bottom: 13px;
+
+
+
+    padding-bottom: 10px;
+
+
+
+    border-bottom: 1px solid #e2e8f0;
+
+
+
+    color: #075985;
+
+    font-size: 14px;
+
+}
+
+
+
+.rad-popup-list-header span {
+
+    background: #e0f2fe;
+
+    color: #0369a1;
+
+
+
+    padding: 5px 11px;
+
+
+
+    border-radius: 20px;
+
+
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+
+/* ==========================================
+
+   GRID PREVIEW
+
+\========================================== */
+
+
+
+.rad-popup-grid {
+
+    display: grid;
+
+
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+
+
+    gap: 13px;
+
+
+
+    max-height: 320px;
+
+    overflow-y: auto;
+
+
+
+    padding: 3px;
+
+}
+
+
+
+.rad-popup-image-card {
+
+    position: relative;
+
+
+
+    min-width: 0;
+
+
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 10px;
+
+
+
+    overflow: hidden;
+
+
+
+    background: #ffffff;
+
+
+
+    transition: .2s;
+
+}
+
+
+
+.rad-popup-image-card:hover {
+
+    border-color: #38a5df;
+
+    box-shadow: 0 3px 12px rgba(0, 80, 130, .10);
+
+}
+
+
+
+.rad-popup-image-card img {
+
+    display: block;
+
+
+
+    width: 100%;
+
+    height: 125px;
+
+
+
+    object-fit: contain;
+
+
+
+    background: #f1f5f9;
+
+}
+
+.rad-popup-image-card {
+
+    position: relative;
+
+}
+
+
+
+.rad-popup-delete {
+
+    position: absolute !important;
+
+    top: 6px;
+
+    right: 6px;
+
+
+
+    width: 20px !important;
+
+    height: 20px !important;
+
+
+
+    cursor: pointer;
+
+    z-index: 10;
+
+}
+
+/* ==========================================
+
+   TOMBOL HAPUS GAMBAR RADIOLOGI
+
+\========================================== */
+
+.rad-popup-delete {
+
+    position: absolute;
+
+    top: 5px;
+
+    right: 5px;
+
+
+
+    width: 25px;
+
+    height: 25px;
+
+
+
+    padding: 0;
+
+    margin: 0;
+
+
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+
+
+    border: none !important;
+
+    background: transparent !important;
+
+
+
+    color: #dc2626 !important;
+
+
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+
+
+    z-index: 10;
+
+
+
+    box-shadow: none !important;
+
+    transition: .2s;
+
+}
+
+
+
+.rad-popup-delete i {
+
+    color: #dc2626 !important;
+
+}
+
+
+
+.rad-popup-delete:hover {
+
+    color: #991b1b !important;
+
+    transform: scale(1.2);
+
+}
+
+
+
+/* NAMA FILE */
+
+
+
+.rad-popup-image-name {
+
+    padding: 8px;
+
+
+
+    font-size: 11px;
+
+    color: #475569;
+
+
+
+    overflow-wrap: anywhere;
+
+
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+
+@media (max-width: 600px) {
+
+
+
+    .rad-header-actions {
+
+        flex-wrap: wrap;
+
+        gap: 7px;
+
+    }
+
+
+
+    .rad-popup-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+
+
+    .rad-popup-dropzone {
+
+        padding: 18px;
+
+    }
+
+
+
+}
+
+
+
+
+
+
+/* =====================================================
+   CETAK HASIL RADIOLOGI
+   TERPISAH DARI CSS POPUP EXISTING
+===================================================== */
+
+.print-radiologi-container {
+    display: none;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ================= HEADER ================= */
+
+.print-rad-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 12px;
+}
+
+.print-rad-logo {
+    width: 75px;
+    min-width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.print-rad-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.print-rad-identitas {
+    flex: 1;
+}
+
+.print-rad-identitas h2 {
+    margin: 0 0 5px;
+    color: #084772;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.print-rad-identitas div {
+    font-size: 11px;
+    color: #444;
+}
+
+/* ================= GARIS HEADER ================= */
+
+.print-rad-garis {
+    height: 3px;
+    background: linear-gradient(to right, #084772, #0EA5E9);
+    margin-bottom: 18px;
+}
+
+/* ================= JUDUL ================= */
+
+.print-rad-judul {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.print-rad-judul h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #084772;
+    font-weight: 700;
+}
+
+.print-rad-judul div {
+    font-size: 11px;
+    color: #555;
+}
+
+/* =====================================================
+   INFORMASI PASIEN - 3 KOLOM
+===================================================== */
+
+.print-rad-info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 12px 0 15px;
+    align-items: stretch;
+}
+
+.print-rad-info-card {
+    min-width: 0;
+    border: 1px solid #d8e1e8;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* JUDUL KARTU */
+
+.print-rad-info-card h3 {
+    margin: 0;
+    min-height: 30px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    background: #eaf5fb;
+    border-bottom: 1px solid #d8e1e8;
+    border-left: 4px solid #0EA5E9;
+    color: #084772;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
+
+/* TABEL INFORMASI */
+
+.print-rad-info-card .print-rad-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    margin: 0;
+    font-size: 9.5px;
+}
+
+.print-rad-info-card .print-rad-table td {
+    border: none;
+    padding: 2px 6px;
+    vertical-align: top;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.print-rad-info-card .print-rad-table td:first-child {
+    width: 38%;
+}
+
+.print-rad-info-card .print-rad-table td:nth-child(2) {
+    width: 5%;
+    text-align: center;
+}
+
+.print-rad-info-card .print-rad-table td:last-child {
+    width: 57%;
+    font-weight: 500;
+}
+
+/* ================= SECTION UMUM ================= */
+
+.print-rad-section {
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+}
+
+.print-rad-section h3 {
+    margin: 0 0 5px;
+    padding: 5px 8px;
+    background: #eaf5fb;
+    border-left: 4px solid #0EA5E9;
+    color: #084772;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.print-rad-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.print-rad-section th,
+.print-rad-section td {
+    padding: 4px 6px;
+    border: 1px solid #d8e1e8;
+    text-align: left;
+    vertical-align: top;
+    font-size: 10px;
+}
+
+.print-rad-section th {
+    background: #f3f7fa;
+    color: #084772;
+    font-weight: 700;
+}
+
+
+
+/* ================= HASIL PEMERIKSAAN ================= */
+
+.print-rad-hasil-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 5px;
+    font-size: 9.5px;
+}
+
+.print-rad-hasil-table th {
+    background: #084772 !important;
+    color: #ffffff !important;
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.print-rad-hasil-table td {
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    font-size: 9.5px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.print-rad-hasil-table .text-center {
+    text-align: center;
+}
+
+.print-rad-hasil-cell {
+    white-space: normal;
+}
+
+.print-rad-hasil-detail {
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.print-rad-hasil-detail:last-child {
+    margin-bottom: 0;
+}
+
+.print-rad-hasil-detail strong {
+    display: block;
+    margin-bottom: 1px;
+    color: #222;
+    font-size: 9.5px;
+}
+
+.print-rad-hasil-detail div {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= FOTO RADIOLOGI ================= */
+
+.print-rad-foto-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.print-rad-foto-item {
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+.print-rad-foto-item img {
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.print-rad-foto-item div {
+    margin-top: 4px;
+    font-size: 10px;
+    color: #555;
+}
+/* ================= TANDA TANGAN ================= */
+
+.print-rad-ttd {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+    page-break-inside: avoid;
+}
+
+.print-rad-ttd-content {
+    width: 260px;
+    text-align: center;
+    position: relative;
+}
+
+#printRadTanggalTtd {
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.print-rad-ttd-label {
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.print-rad-ttd-box {
+    width: 100%;
+    height: 55px;
+    position: relative;
+    background: #fff;
+}
+
+#printRadTtdImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#printRadTtdCanvasWrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.print-rad-ttd-nama {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* =====================================================
+   PRINT MODE
+===================================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #printRadiologiContainer,
+    #printRadiologiContainer * {
+        visibility: visible !important;
+    }
+
+    #printRadiologiContainer {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        color: #222222 !important;
+    }
+
+    .print-rad-info-grid {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+        align-items: stretch;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-rad-info-card {
+        min-width: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-rad-ttd-aksi {
+        display: none !important;
+    }
+
+    .print-rad-section,
+    .print-rad-hasil-item,
+    .print-rad-foto-item,
+    .print-rad-ttd {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

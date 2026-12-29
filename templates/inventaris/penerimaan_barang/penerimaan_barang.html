@@ -1,0 +1,304 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/penerimaan_barang/penerimaan_barang.css') }}?v=1.1.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Penerimaan Barang</h2>
+        <p class="page-subtitle">Pencatatan penerimaan aset dan persediaan inventaris</p>
+    </div>
+    <button type="button" id="barang_btnOpenModal" class="btn-primary">
+        <span class="btn-icon">＋</span> Tambah Penerimaan
+    </button>
+</div>
+
+<!-- FILTER DAN LIST PENERIMAAN -->
+<section class="panel">
+    <div class="top-controls">
+        <div class="filter-group">
+            <label for="barang_filterStart">Dari Tanggal</label>
+            <input type="date" id="barang_filterStart">
+        </div>
+
+        <div class="filter-group">
+            <label for="barang_filterEnd">Sampai Tanggal</label>
+            <input type="date" id="barang_filterEnd">
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="barang_filterSearch">Pencarian</label>
+            <input type="text"
+                   id="barang_filterSearch"
+                   placeholder="Cari No. Penerimaan / Supplier / No. Faktur">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>No. Penerimaan</th>
+                    <th>Tanggal Terima</th>
+                    <th>Supplier</th>
+                    <th>No. Faktur</th>
+                    <th>Total Harga</th>
+                    <th>Total Diskon</th>
+                    <th>Total PPN</th>
+                    <th>Total PPh</th>
+                    <th>Total Nilai</th>
+                    <th>User</th>
+                    <th>Status Bayar</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="barang_listPenerimaan">
+                <!-- Data dari API -->
+            </tbody>
+        </table>
+
+        <div id="barang_emptyState" class="empty-state" style="display:none;">
+            <div class="empty-icon">📦</div>
+            <strong>Belum ada penerimaan barang</strong>
+            <span>Data penerimaan akan tampil di bagian ini.</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL PENERIMAAN -->
+<div id="barang_modalPenerimaan" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3>Tambah Penerimaan Barang</h3>
+                <p>Lengkapi informasi penerimaan dan rincian barang yang diterima.</p>
+            </div>
+            <button type="button" class="modal-close" id="barang_btnCloseModal" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- DATA HEADER -->
+            <form id="barang_formPenerimaan" class="section-box" novalidate>
+                <div class="section-heading">
+                    <div>
+                        <h3>Data Penerimaan</h3>
+                        <p>Informasi dokumen dan pemasok barang.</p>
+                    </div>
+                    <span class="section-step">01</span>
+                </div>
+
+                <div class="penerimaan-grid">
+                    <div class="form-row">
+                        <label for="barang_nomor_penerimaan">No. Penerimaan</label>
+                        <input type="text" id="barang_nomor_penerimaan" readonly placeholder="Otomatis saat disimpan">
+                    </div>
+
+                    <div class="form-row supplier-row">
+                        <label for="barang_supplier_input">Supplier <span class="required">*</span></label>
+                        <input type="text" id="barang_supplier_input" autocomplete="off" placeholder="Cari kode atau nama supplier" required>
+                        <input type="hidden" id="barang_supplier_id">
+                        <div id="barang_supplier_suggestions" class="suggest-box"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="barang_nomor_faktur">Nomor Faktur <span class="required">*</span></label>
+                        <input type="text" id="barang_nomor_faktur" placeholder="Masukkan nomor faktur" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="barang_jenis_pph">Jenis PPh</label>
+                        <select id="barang_jenis_pph">
+                            <option value="">Pilih Jenis PPh dari Master</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="barang_tarif_pph">Tarif PPh (%)</label>
+                        <input type="number" id="barang_tarif_pph" min="0" step="0.01" value="0" readonly placeholder="Otomatis dari master">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="barang_tanggal_masuk">Tanggal Terima <span class="required">*</span></label>
+                        <input type="datetime-local" id="barang_tanggal_masuk" required>
+                    </div>
+
+                    <div class="form-row row-2">
+                        <label for="barang_keterangan">Keterangan</label>
+                        <textarea id="barang_keterangan" class="input-keterangan" rows="2" placeholder="Catatan tambahan penerimaan (opsional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- INFORMASI SUPPLIER TERPILIH -->
+                <div id="barang_supplier_info" class="supplier-info" style="display:none;">
+                    <div class="supplier-info-title">
+                        <span class="supplier-avatar">🏢</span>
+                        <div>
+                            <strong id="barang_supplier_nama">-</strong>
+                            <small id="barang_supplier_kode">-</small>
+                        </div>
+                    </div>
+                    <div class="supplier-info-item">
+                        <span>Alamat</span>
+                        <strong id="barang_supplier_alamat">-</strong>
+                    </div>
+                    <div class="supplier-info-item">
+                        <span>Nomor Telepon</span>
+                        <strong id="barang_supplier_no_telp">-</strong>
+                    </div>
+                </div>
+            </form>
+
+            <!-- DETAIL BARANG -->
+            <section class="section-box">
+                <div class="section-heading">
+                    <div>
+                        <h3>Detail Barang</h3>
+                        <p>Pilih barang dari master inventaris, kemudian isi kuantitas dan nilai pembelian.</p>
+                    </div>
+                    <span class="section-step">02</span>
+                </div>
+
+                <div class="detail-note">
+                    <span class="note-icon">ⓘ</span>
+                    <span>Barang ASET akan dicatat per unit fisik. Barang NON_ASET akan menambah persediaan stok.</span>
+                </div>
+
+                <form id="barang_formDetail">
+                    <div class="table-wrapper">
+                        <table class="table-detail" id="barang_tableDetail">
+                            <colgroup>
+                                <col style="width:48px">
+                                <col style="width:120px">
+                                <col style="width:230px">
+                                <col style="width:105px">
+                                <col style="width:105px">
+                                <col style="width:105px">
+                                <col style="width:90px">
+                                <col style="width:110px">
+                                <col style="width:135px">
+                                <col style="width:95px">
+                                <col style="width:135px">
+                                <col style="width:95px">
+                                <col style="width:135px">
+                                <col style="width:150px">
+                                <col style="width:70px">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Kode Barang</th>
+                                    <th>Nama Barang</th>
+                                    <th>Tipe</th>
+                                    <th>Satuan Besar</th>
+                                    <th>Satuan Kecil</th>
+                                    <th>Konversi</th>
+                                    <th>Qty Masuk</th>
+                                    <th>Harga Satuan (Rp)</th>
+                                    <th>Diskon (%)</th>
+                                    <th>Diskon (Rp)</th>
+                                    <th>PPN (%)</th>
+                                    <th>PPN (Rp)</th>
+                                    <th>Subtotal (Rp)</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="barang_detailBody">
+                                <!-- Baris detail dibuat oleh JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="8" class="label-total">TOTAL</td>
+                                    <td>
+                                        <input id="barang_tot_harga" class="uang readonly" readonly placeholder="0">
+                                    </td>
+                                    <td></td>
+                                    <td>
+                                        <input id="barang_tot_diskon_rp" class="uang readonly" readonly placeholder="0">
+                                    </td>
+                                    <td></td>
+                                    <td>
+                                        <input id="barang_tot_ppn_rp" class="uang readonly" readonly placeholder="0">
+                                    </td>
+                                    <td>
+                                        <input id="barang_tot_subtotal" class="uang readonly" readonly placeholder="0">
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button type="button" id="barang_btnAddBarang" class="btn-outline">
+                            ＋ Tambah Barang
+                        </button>
+                        <span class="table-helper">Geser tabel ke samping untuk melihat seluruh kolom.</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RINGKASAN NILAI -->
+            <section class="summary-panel">
+                <div class="summary-title">
+                    <h3>Ringkasan Penerimaan</h3>
+                    <span>Nilai transaksi</span>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span>Total Harga</span>
+                        <strong id="barang_summary_harga">Rp 0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Diskon</span>
+                        <strong id="barang_summary_diskon">Rp 0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total PPN</span>
+                        <strong id="barang_summary_ppn">Rp 0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total PPh</span>
+                        <strong id="barang_summary_pph">Rp 0</strong>
+                    </div>
+                    <div class="summary-item summary-grand-total">
+                        <span>Total Nilai Penerimaan</span>
+                        <strong id="barang_summary_total">Rp 0</strong>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="barang_btnBatal" class="btn-secondary">Batal</button>
+            <button type="button" id="barang_btnSimpan" class="btn-primary">💾 Simpan Penerimaan</button>
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PERMISSIONS_BARANG = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/inventaris/penerimaan_barang/penerimaan_barang.js'
+) }}?v=1.1.1"></script>
+{% endblock %}

@@ -1,0 +1,409 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/klinik/laporan/kunjungan_dokter.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <h2 class="page-title">
+        Laporan Kunjungan per Dokter
+    </h2>
+
+    <!-- ===================================================== -->
+    <!-- FILTER -->
+    <!-- ===================================================== -->
+    <div class="top-controls">
+
+        <input type="date" id="tglAwal">
+
+        <input type="date" id="tglAkhir">
+
+        <select id="filterRuangan" class="filter-select">
+            <option value="">Semua Poli</option>
+        </select>
+
+        <select id="filterDokter" class="filter-select">
+            <option value="">Semua Dokter</option>
+        </select>
+
+        <select id="filterPenjamin" class="filter-select">
+            <option value="">Semua Penjamin</option>
+        </select>
+
+        <button id="btnCari" class="btn-primary">
+            Cari
+        </button>
+
+        <button id="btnReset" class="btn-secondary">
+            Reset
+        </button>
+
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- SUMMARY -->
+    <!-- ===================================================== -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-title">
+                Total Dokter
+            </div>
+
+            <div id="totalDokter"
+                 class="summary-value">
+
+                0
+
+            </div>
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+
+                Total Kunjungan
+
+            </div>
+
+            <div id="totalKunjungan"
+                 class="summary-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+
+                Pasien Baru
+
+            </div>
+
+            <div id="pasienBaru"
+                 class="summary-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+
+                Pasien Lama
+
+            </div>
+
+            <div id="pasienLama"
+                 class="summary-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+
+                Rata-rata / Hari
+
+            </div>
+
+            <div id="rataHari"
+                 class="summary-value">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- ===================================================== -->
+    <!-- CHART -->
+    <!-- ===================================================== -->
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+
+            <div class="chart-title">
+
+                Kunjungan per Dokter
+
+            </div>
+
+            <div id="chartDokter">
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <div class="chart-title">
+
+                Persentase Poli
+
+            </div>
+
+            <div id="chartPoli">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <div class="chart-grid">
+
+        <div class="chart-card full-width">
+
+            <div class="chart-title">
+
+                Trend Kunjungan Harian
+
+            </div>
+
+            <div id="chartTrend">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ===================================================== -->
+    <!-- TABLE -->
+    <!-- ===================================================== -->
+
+    <div class="table-container">
+
+        <table class="laporan-table">
+
+            <thead>
+
+            <tr>
+
+                <th>No</th>
+
+                <th>Dokter</th>
+
+                <th>Poli</th>
+
+                <th>Pasien Baru</th>
+
+                <th>Pasien Lama</th>
+
+                <th>BPJS</th>
+
+                <th>Umum</th>
+
+                <th>Asuransi</th>
+
+                <th>Total</th>
+
+                <th>Aksi</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="tableBody">
+
+                <tr>
+
+                    <td colspan="10"
+                        style="text-align:center;padding:30px;color:#999;">
+
+                        Belum ada data
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ===================================================== -->
+<!-- MODAL DETAIL -->
+<!-- ===================================================== -->
+
+<div id="modalDetail"
+     class="popup hidden">
+
+    <div class="popup-content modal-lg">
+
+        <h3>
+
+            Detail Kunjungan Dokter
+
+        </h3>
+
+
+        <div class="detail-summary">
+
+            <div class="mini-card">
+
+                <span>Total</span>
+
+                <h2 id="detailTotal">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>Pasien Baru</span>
+
+                <h2 id="detailBaru">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>Pasien Lama</span>
+
+                <h2 id="detailLama">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>BPJS</span>
+
+                <h2 id="detailBpjs">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>Umum</span>
+
+                <h2 id="detailUmum">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+
+        <div class="detail-table-wrapper">
+
+            <div class="table-container">
+            
+                <table class="laporan-table">
+                
+                    <thead>
+                    
+                        <tr>
+                        
+                            <th>No RM</th>
+                            <th>Nama Pasien</th>
+                            <th>Tanggal</th>
+                            <th>Poli</th>
+                            <th>Penjamin</th>
+                        
+                        </tr>
+                    
+                    </thead>
+                
+                    <tbody id="detailTable">
+                    
+                    </tbody>
+                
+                </table>
+            
+            </div>
+        
+        </div>
+
+
+
+        <div class="modal-actions">
+
+            <button id="btnClose"
+                    class="btn-secondary">
+
+                Tutup
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+<script src="{{ url_for('static',
+filename='js/klinik/laporan/kunjungan_dokter.js') }}?v=1.0.0"></script>
+
+
+
+{% endblock %}

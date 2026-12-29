@@ -1,0 +1,1582 @@
+
+/* =========================================================
+   MASTER COA - DSMARTHEALTH
+   FILE: static/css/akuntansi/master_coa.css
+========================================================= */
+
+
+/* =========================================================
+   1. MAIN PAGE
+========================================================= */
+
+.master-coa-page {
+    width: 100%;
+    min-height: calc(100vh - 110px);
+    padding: 16px;
+    box-sizing: border-box;
+    color: #334155;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.master-coa-page * {
+    box-sizing: border-box;
+}
+
+.master-coa-page .page-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #dbe7f3;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15, 60, 100, 0.04);
+}
+
+.master-coa-page .page-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #084772;
+}
+
+
+/* =========================================================
+   2. MAIN CONTAINER
+========================================================= */
+
+.master-coa-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(420px, 48%) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   3. TREE PANEL
+========================================================= */
+
+.coa-tree-panel {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #dce6ef;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 60, 100, 0.05);
+}
+
+
+/* =========================================================
+   4. TREE HEADER
+========================================================= */
+
+.coa-tree-header {
+    min-height: 52px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fbfe;
+    border-bottom: 1px solid #e1eaf2;
+}
+
+.coa-tree-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #084772;
+}
+
+.coa-tree-title i {
+    font-size: 16px;
+    color: #0b6da5;
+}
+
+.coa-tree-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+/* =========================================================
+   5. TREE ICON BUTTON
+========================================================= */
+
+.btn-coa-icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #0877b9;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+    transition: 0.2s ease;
+}
+
+.btn-coa-icon:hover {
+    background: #e5f2fc;
+    color: #064b75;
+    transform: scale(1.08);
+}
+
+.btn-coa-icon:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   6. SEARCH
+========================================================= */
+
+.coa-search-wrapper {
+    padding: 12px 14px 8px;
+}
+
+.coa-search-box {
+    width: 100%;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid #cbd9e7;
+    border-radius: 6px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.coa-search-box:focus-within {
+    border-color: #0b75b5;
+    box-shadow: 0 0 0 3px rgba(11, 117, 181, 0.09);
+}
+
+.coa-search-box > i {
+    color: #7b91a5;
+    font-size: 13px;
+}
+
+.coa-search-box input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 12px;
+}
+
+.coa-search-box input::placeholder {
+    color: #9aaabd;
+}
+
+.coa-search-box button {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #8495a7;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.coa-search-box button:hover {
+    background: #edf2f7;
+    color: #dc3545;
+}
+
+
+/* =========================================================
+   7. FILTER STATUS
+========================================================= */
+
+.coa-filter-wrapper {
+    padding: 0 14px 12px;
+}
+
+.coa-filter-wrapper select {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d5e0ea;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    outline: none;
+}
+
+.coa-filter-wrapper select:focus {
+    border-color: #0b75b5;
+}
+
+
+/* =========================================================
+   8. TREE CONTENT
+========================================================= */
+
+.coa-tree-content {
+    width: 100%;
+    min-height: 420px;
+    max-height: calc(100vh - 300px);
+    overflow: auto;
+    padding: 12px 10px 15px;
+    border-top: 1px solid #edf2f7;
+    scrollbar-width: thin;
+    scrollbar-color: #b6c6d5 #f1f5f9;
+}
+
+.coa-tree-content::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.coa-tree-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.coa-tree-content::-webkit-scrollbar-thumb {
+    background: #b6c6d5;
+    border-radius: 10px;
+}
+
+.coa-tree-content::-webkit-scrollbar-thumb:hover {
+    background: #829bb0;
+}
+
+
+/* =========================================================
+   9. TREE ROOT
+========================================================= */
+
+.coa-tree {
+    width: max-content;
+    min-width: 100%;
+    font-size: 13px;
+    color: #475569;
+}
+
+
+/*
+   Class berikut disiapkan untuk elemen tree
+   yang nantinya dirender melalui JavaScript.
+*/
+
+.coa-tree ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.coa-tree > ul {
+    padding-left: 0;
+}
+
+.coa-tree li {
+    position: relative;
+    margin: 0;
+    padding: 2px 0;
+}
+
+
+/* =========================================================
+   10. TREE ITEM
+========================================================= */
+
+.coa-tree-item {
+    min-height: 29px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+.coa-tree-item:hover {
+    background: #f0f7fc;
+}
+
+.coa-tree-item.active {
+    background: #dceefa;
+    outline: 1px solid #b7d8ed;
+}
+
+.coa-tree-item.selected {
+    background: #dceefa;
+    color: #084772;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   11. TREE TOGGLE
+========================================================= */
+
+.coa-tree-toggle {
+    width: 17px;
+    height: 19px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #71869a;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.coa-tree-toggle:hover {
+    color: #084772;
+}
+
+.coa-tree-toggle.empty {
+    visibility: hidden;
+}
+
+
+/* =========================================================
+   12. TREE ICON
+========================================================= */
+
+.coa-tree-icon {
+    width: 18px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.coa-tree-icon.folder {
+    color: #d99a36;
+}
+
+.coa-tree-icon.file {
+    color: #0b75b5;
+}
+
+
+/* =========================================================
+   13. TREE LABEL
+========================================================= */
+
+.coa-tree-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    color: #475569;
+    cursor: pointer;
+}
+
+.coa-tree-label:hover {
+    color: #075b8d;
+}
+
+.coa-tree-code {
+    font-weight: 600;
+    color: #475569;
+}
+
+.coa-tree-name {
+    font-weight: 400;
+    color: #53677b;
+}
+
+
+/* =========================================================
+   14. TREE ACTIONS
+========================================================= */
+
+.coa-tree-item-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.15s ease;
+}
+
+.coa-tree-item:hover .coa-tree-item-actions,
+.coa-tree-item.active .coa-tree-item-actions,
+.coa-tree-item.selected .coa-tree-item-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* EDIT BUTTON */
+
+.btn-coa-edit,
+.btn-coa-add,
+.btn-coa-delete {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: 0.15s ease;
+}
+
+.btn-coa-edit {
+    color: #d49a32;
+}
+
+.btn-coa-edit:hover {
+    color: #a56b08;
+    background: #fff6df;
+}
+
+.btn-coa-add {
+    color: #16834a;
+}
+
+.btn-coa-add:hover {
+    color: #0d6335;
+    background: #e3f7eb;
+}
+
+.btn-coa-delete {
+    color: #dc3545;
+}
+
+.btn-coa-delete:hover {
+    color: #a71d2a;
+    background: #fde8ea;
+}
+
+
+/* =========================================================
+   15. TREE STATUS
+========================================================= */
+
+.coa-tree-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.coa-tree-status.aktif {
+    background: #e4f6eb;
+    color: #16834a;
+}
+
+.coa-tree-status.nonaktif {
+    background: #f1f3f5;
+    color: #7b8794;
+}
+
+
+/* =========================================================
+   16. TREE LEVEL
+========================================================= */
+
+.coa-level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #edf3f8;
+    color: #54718a;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   17. TREE LOADING / EMPTY / ERROR
+========================================================= */
+
+.coa-tree-loading,
+.coa-tree-empty,
+.coa-tree-error {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: #718096;
+    font-size: 13px;
+    text-align: center;
+}
+
+.coa-tree-loading i {
+    font-size: 24px;
+    color: #0b75b5;
+}
+
+.coa-tree-empty i {
+    font-size: 35px;
+    color: #a5b4c3;
+}
+
+.coa-tree-error i {
+    font-size: 30px;
+    color: #dc3545;
+}
+
+.coa-tree-error button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 5px;
+    background: #084772;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   18. TREE FOOTER
+========================================================= */
+
+.coa-tree-footer {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-top: 1px solid #e5edf4;
+    background: #f8fbfe;
+    color: #718096;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   19. FORM PANEL
+========================================================= */
+
+.coa-form-panel {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #a8e6b0;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 60, 100, 0.06);
+    animation: coaPanelShow 0.2s ease;
+}
+
+@keyframes coaPanelShow {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   20. FORM HEADER
+========================================================= */
+
+.coa-form-header {
+    min-height: 54px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #b8edbc;
+    border-bottom: 1px solid #a8e6b0;
+    color: #14532d;
+}
+
+.coa-form-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.coa-form-title i {
+    font-size: 16px;
+}
+
+.btn-close-coa {
+    width: 29px;
+    height: 29px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #276738;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s ease;
+}
+
+.btn-close-coa:hover {
+    background: rgba(20, 83, 45, 0.12);
+    color: #14532d;
+}
+
+
+/* =========================================================
+   21. FORM BODY
+========================================================= */
+
+.coa-form-body {
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.coa-form-body form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   22. FORM GROUP
+========================================================= */
+
+.coa-form-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.coa-form-group > label {
+    margin: 0;
+    color: #084772;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.coa-form-group .required {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   23. INPUT
+========================================================= */
+
+.coa-form-group input[type="text"],
+.coa-form-group input[type="number"],
+.coa-form-group select,
+.coa-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d5dce4;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #475569;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.coa-form-group input:focus,
+.coa-form-group select:focus,
+.coa-form-group textarea:focus {
+    border-color: #0b75b5;
+    box-shadow: 0 0 0 3px rgba(11, 117, 181, 0.09);
+}
+
+.coa-form-group input::placeholder,
+.coa-form-group textarea::placeholder {
+    color: #a0aec0;
+    font-size: 12px;
+}
+
+.coa-form-group textarea {
+    min-height: 75px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   24. STATUS RADIO
+========================================================= */
+
+.coa-status-options {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.coa-status-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #475569;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.coa-status-options input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #0b75b5;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   25. LEVEL INFO
+========================================================= */
+
+.coa-level-info {
+    width: 100%;
+    margin: 12px 0 16px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    border: 1px solid #cce3f4;
+    border-radius: 5px;
+    background: #f0f8fd;
+    color: #376b8e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.coa-level-info i {
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   26. FORM ACTIONS
+========================================================= */
+
+.coa-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding-left: 167px;
+}
+
+.btn-simpan-coa,
+.btn-batal-coa {
+    min-height: 39px;
+    padding: 9px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.btn-simpan-coa {
+    background: #6c757d;
+    color: #ffffff;
+}
+
+.btn-simpan-coa:hover {
+    background: #545b62;
+}
+
+.btn-batal-coa {
+    background: #edf1f5;
+    color: #475569;
+}
+
+.btn-batal-coa:hover {
+    background: #dfe6ed;
+    color: #1e293b;
+}
+
+.btn-simpan-coa:disabled,
+.btn-batal-coa:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   27. FORM PLACEHOLDER
+========================================================= */
+
+.coa-form-placeholder {
+    width: 100%;
+    min-height: 380px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce6ef;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(15, 60, 100, 0.04);
+}
+
+.coa-placeholder-icon {
+    width: 75px;
+    height: 75px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #edf6fc;
+    color: #0b75b5;
+    font-size: 31px;
+}
+
+.coa-form-placeholder h3 {
+    margin: 0 0 10px;
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.coa-form-placeholder > p {
+    max-width: 390px;
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.coa-placeholder-guide {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.coa-placeholder-guide > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid #e4edf5;
+    border-radius: 6px;
+    background: #f8fbfe;
+    color: #526a7e;
+    font-size: 12px;
+}
+
+.coa-placeholder-guide i {
+    width: 17px;
+    color: #0b75b5;
+}
+
+
+/* =========================================================
+   28. VALIDATION
+========================================================= */
+
+.coa-form-group input.is-invalid,
+.coa-form-group select.is-invalid,
+.coa-form-group textarea.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08);
+}
+
+.coa-validation-message {
+    grid-column: 2;
+    margin-top: -7px;
+    color: #dc3545;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   29. DISABLED INPUT
+========================================================= */
+
+.coa-form-group input:disabled,
+.coa-form-group select:disabled,
+.coa-form-group textarea:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   30. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .master-coa-container {
+        grid-template-columns: minmax(320px, 42%) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .coa-form-body {
+        padding: 16px;
+    }
+
+    .coa-form-group {
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .coa-form-actions {
+        padding-left: 134px;
+    }
+
+}
+
+
+/* =========================================================
+   31. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .master-coa-page {
+        padding: 10px;
+    }
+
+    .master-coa-page .page-header {
+        padding: 12px 14px;
+    }
+
+    .master-coa-page .page-title {
+        font-size: 17px;
+    }
+
+    .master-coa-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .coa-tree-content {
+        max-height: 450px;
+        min-height: 250px;
+    }
+
+    .coa-form-placeholder {
+        min-height: 280px;
+        padding: 25px 15px;
+    }
+
+    .coa-form-group {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .coa-form-group > label {
+        text-align: left;
+    }
+
+    .coa-form-actions {
+        padding-left: 0;
+    }
+
+    .coa-form-body {
+        padding: 15px;
+    }
+
+    .coa-form-title {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================================
+   32. RESPONSIVE SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .master-coa-page {
+        padding: 8px;
+    }
+
+    .coa-tree-header {
+        padding: 9px 11px;
+    }
+
+    .coa-tree-content {
+        padding: 10px 7px;
+    }
+
+    .coa-tree {
+        font-size: 12px;
+    }
+
+    .coa-form-header {
+        padding: 10px 13px;
+    }
+
+    .coa-form-body {
+        padding: 13px;
+    }
+
+    .coa-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .btn-simpan-coa,
+    .btn-batal-coa {
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================================
+   33. PRINT
+========================================================= */
+
+@media print {
+
+    .master-coa-page {
+        padding: 0;
+    }
+
+    .master-coa-page .page-header {
+        box-shadow: none;
+    }
+
+    .master-coa-container {
+        display: block;
+    }
+
+    .coa-tree-panel {
+        width: 100%;
+        box-shadow: none;
+        border: 1px solid #cccccc;
+    }
+
+    .coa-tree-content {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .coa-tree-item-actions,
+    .coa-tree-actions,
+    .coa-search-wrapper,
+    .coa-filter-wrapper,
+    .coa-form-panel,
+    .coa-form-placeholder {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   PERBAIKAN WARNA MASTER COA
+   SAMAKAN DENGAN TEMA BIRU DSMARTHEALTH
+========================================================= */
+
+:root {
+    --coa-primary: #084772;
+    --coa-primary-hover: #063858;
+    --coa-blue: #0b75b5;
+    --coa-blue-light: #eaf5fc;
+    --coa-border: #cbdfee;
+}
+
+
+/* =========================================================
+   FORM PANEL - BORDER BIRU
+========================================================= */
+
+.coa-form-panel {
+    border: 1px solid var(--coa-border) !important;
+}
+
+
+/* =========================================================
+   FORM HEADER - BIRU
+========================================================= */
+
+.coa-form-header {
+    background: linear-gradient(
+        to right,
+        #084772 0%,
+        #0b75b5 100%
+    ) !important;
+
+    border-bottom: 1px solid #075b8d !important;
+    color: #ffffff !important;
+}
+
+.coa-form-title {
+    color: #ffffff !important;
+}
+
+.coa-form-title i {
+    color: #ffffff !important;
+}
+
+.btn-close-coa {
+    color: #ffffff !important;
+}
+
+.btn-close-coa:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================================
+   TOMBOL SIMPAN - BIRU
+========================================================= */
+
+.btn-simpan-coa {
+    background: #084772 !important;
+    color: #ffffff !important;
+    border: 1px solid #084772 !important;
+}
+
+.btn-simpan-coa:hover {
+    background: #063858 !important;
+    border-color: #063858 !important;
+}
+
+
+/* =========================================================
+   TOMBOL BATAL
+========================================================= */
+
+.btn-batal-coa {
+    background: #edf4fa !important;
+    color: #084772 !important;
+    border: 1px solid #d2e3f0 !important;
+}
+
+.btn-batal-coa:hover {
+    background: #dceefa !important;
+    color: #063858 !important;
+}
+
+
+/* =========================================================
+   TOMBOL TAMBAH ROOT
+========================================================= */
+
+.btn-coa-icon {
+    background: #eaf5fc;
+    color: #084772;
+    border: 1px solid #cbdfee;
+}
+
+.btn-coa-icon:hover {
+    background: #084772;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   TOMBOL EDIT / TAMBAH / STATUS
+   SELALU TERLIHAT
+========================================================= */
+
+.coa-tree-item-actions {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* Semua tombol aksi */
+
+.btn-coa-edit,
+.btn-coa-add,
+.btn-coa-delete,
+.btn-coa-status {
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px;
+    padding: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbdfee !important;
+    border-radius: 5px !important;
+
+    background: #ffffff !important;
+    color: #084772 !important;
+
+    cursor: pointer;
+    font-size: 12px !important;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Hover edit */
+
+.btn-coa-edit:hover {
+    background: #084772 !important;
+    color: #ffffff !important;
+    border-color: #084772 !important;
+}
+
+
+/* Hover tambah */
+
+.btn-coa-add:hover {
+    background: #0b75b5 !important;
+    color: #ffffff !important;
+    border-color: #0b75b5 !important;
+}
+
+
+/* Hover status */
+
+.btn-coa-status:hover {
+    background: #eaf5fc !important;
+    color: #084772 !important;
+    border-color: #0b75b5 !important;
+}
+
+
+/* Hover hapus */
+
+.btn-coa-delete:hover {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    border-color: #dc3545 !important;
+}
+
+
+/* =========================================================
+   TREE ITEM HOVER
+========================================================= */
+
+.coa-tree-item:hover {
+    background: #edf6fc !important;
+}
+
+.coa-tree-item.selected,
+.coa-tree-item.active {
+    background: #dceefa !important;
+    outline: 1px solid #b7d8ed;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.coa-tree-status.active {
+    background: #e5f2fc !important;
+    color: #084772 !important;
+}
+
+.coa-tree-status.inactive {
+    background: #f1f3f5 !important;
+    color: #7b8794 !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE TOMBOL TREE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .coa-tree-item-actions {
+        opacity: 1 !important;
+        visibility: visible !important;
+        gap: 3px;
+    }
+
+    .btn-coa-edit,
+    .btn-coa-add,
+    .btn-coa-delete,
+    .btn-coa-status {
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 25px;
+    }
+
+}
+/* ICON ACTION MASTER COA */
+
+.coa-tree-item-actions button {
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbdfee;
+    border-radius: 5px;
+    background: #ffffff;
+
+    cursor: pointer;
+}
+
+.coa-tree-item-actions button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.coa-tree-item-actions button:hover {
+    background: #eaf5fc;
+    border-color: #0b75b5;
+}
+
+.coa-tree-item-actions button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =========================================================
+   MASTER COA - TREE VIEW BERTINGKAT
+========================================================= */
+
+/* Node utama */
+
+.coa-tree-node {
+    position: relative;
+    width: 100%;
+}
+
+
+/* Baris akun */
+
+.coa-tree-item {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    position: relative;
+    gap: 5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+
+/* Area anak akun */
+
+.coa-tree-children {
+    display: block;
+    margin-left: 22px;
+    padding-left: 13px;
+    border-left: 1px dotted #a9bfd0;
+    position: relative;
+}
+
+
+/* Sembunyikan anak saat tertutup */
+
+.coa-tree-children.collapsed {
+    display: none !important;
+}
+
+
+/* Garis penghubung horizontal */
+
+.coa-tree-children > .coa-tree-node > .coa-tree-item::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    width: 12px;
+    border-top: 1px dotted #a9bfd0;
+}
+
+
+/* Garis vertikal tree */
+
+.coa-tree-children > .coa-tree-node:last-child::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #ffffff;
+}
+
+
+/* Tombol expand */
+
+.coa-tree-toggle {
+    width: 20px;
+    height: 22px;
+    min-width: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #084772;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* Hover expand */
+
+.coa-tree-toggle:hover {
+    color: #0b75b5;
+}
+
+
+/* Icon folder */
+
+.coa-tree-icon {
+    width: 19px;
+    min-width: 19px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #0b75b5;
+    font-size: 14px;
+}
+
+
+/* Hover baris */
+
+.coa-tree-item:hover {
+    background: #edf6fc;
+}
+
+
+/* Baris aktif dipilih */
+
+.coa-tree-item.selected {
+    background: #dceefa;
+    outline: 1px solid #b7d8ed;
+}
+
+
+/* Informasi akun */
+
+.coa-tree-label {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Tombol aksi */
+
+.coa-tree-item-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    flex-shrink: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* Ikon tombol aksi */
+
+.coa-tree-item-actions button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* Tampilan mobile */
+
+@media (max-width: 768px) {
+
+    .coa-tree-children {
+        margin-left: 14px;
+        padding-left: 9px;
+    }
+
+    .coa-tree-item {
+        gap: 3px;
+    }
+
+    .coa-tree-item-actions {
+        gap: 3px;
+    }
+
+}
+
+/* ICON GAMBAR TREE COA */
+.coa-tree-icon {
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coa-tree-icon img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    display: block;
+}

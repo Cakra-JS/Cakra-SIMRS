@@ -1,0 +1,90 @@
+    <div id="tabAsesmenAwal" class="tab-content">
+        <div class="resume-action-bar">
+            <div>
+                <h3 class="resume-title">Asesmen Awal Keperawatan &amp; Medis Rawat Inap</h3>
+                <span class="resume-subtitle">Lembar pengkajian keperawatan dan medis pasien Rawat Inap</span>
+            </div>
+            <div class="resume-action-buttons">
+                <button id="btnCetakAsesmen" type="button" class="resume-btn resume-btn-outline hidden"
+                    title="Cetak Asesmen Awal">
+                    🖨 Cetak PDF
+                </button>
+                <button id="btnIsiAsesmen" type="button" class="resume-btn resume-btn-primary"
+                    title="Isi atau edit Asesmen Awal">
+                    + Isi Asesmen Awal
+                </button>
+            </div>
+        </div>
+
+        <div id="asesmenEmptyState" class="resume-empty-card">
+            <div class="resume-empty-icon">📋</div>
+            <div class="resume-empty-title">Asesmen Awal Belum Diisi</div>
+            <div class="resume-empty-sub">Klik tombol <b>+ Isi Asesmen Awal</b> untuk melengkapi pengkajian keperawatan
+                dan medis Rawat Inap.</div>
+        </div>
+
+        <div id="asesmenSummaryCard" class="resume-card hidden">
+            <div class="resume-card-header">
+                <div>
+                    <span class="resume-card-poli" id="aaSumPoli">-</span>
+                    <span class="resume-card-dokter" id="aaSumPPA">-</span>
+                </div>
+                <div class="resume-card-meta">
+                    <span id="aaSumTanggal">-</span>
+                </div>
+            </div>
+
+            <div class="aa-summary-section">I. Pengkajian Keperawatan</div>
+            <div class="resume-grid">
+                <div class="resume-field"><label>Keluhan Utama</label>
+                    <div id="aaSumKeluhan" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Riwayat Alergi</label>
+                    <div id="aaSumAlergi" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Riwayat Penyakit Sekarang</label>
+                    <div id="aaSumRPS" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Riwayat Penyakit Dahulu / Keluarga</label>
+                    <div id="aaSumRPD" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Riwayat Pengobatan</label>
+                    <div id="aaSumObat" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Tanda Vital &amp; Antropometri</label>
+                    <div id="aaSumTTV" class="resume-text-content">-</div>
+                </div>
+            </div>
+
+            <div class="aa-summary-section">II. Skrining Nyeri, Risiko Jatuh, Fungsional &amp; Gizi</div>
+            <div class="resume-grid">
+                <div class="resume-field"><label>Nyeri &amp; Lokasi</label>
+                    <div id="aaSumNyeri" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Risiko Jatuh / Fungsional / Gizi / Psikososial</label>
+                    <div id="aaSumSkrining" class="resume-text-content">-</div>
+                </div>
+            </div>
+
+            <div class="aa-summary-section">III. Pengkajian Medis (Dokter)</div>
+            <div class="resume-grid">
+                <div class="resume-field"><label>Pemeriksaan Fisik Medis</label>
+                    <div id="aaSumFisikMedis" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Diagnosis Kerja &amp; Banding</label>
+                    <div id="aaSumDiagnosis" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Rencana Terapi &amp; Penunjang</label>
+                    <div id="aaSumRencana" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field"><label>Edukasi Dokter</label>
+                    <div id="aaSumEdukasi" class="resume-text-content">-</div>
+                </div>
+            </div>
+
+            <div id="aaSumKhususWrap" class="hidden">
+                <div class="aa-summary-section">IV. Pengkajian Populasi Khusus (Standar Kemenkes)</div>
+                <div id="aaSumKhususGrid" class="resume-grid"></div>
+            </div>
+        </div>
+    </div>

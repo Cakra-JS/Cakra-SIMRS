@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Pernyataan Kronologi Kejadian — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 16px;
+            line-height: 1.45;
+        }
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 12mm 16mm;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .doc-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8.5px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 2.5px 6px;
+            font-size: 10px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+        .section-sub {
+            font-weight: 700;
+            margin: 10px 0 4px 0;
+            font-size: 12px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 6px;
+        }
+        .info-table td {
+            padding: 2.5px 4px;
+            vertical-align: top;
+            font-size: 12px;
+        }
+        .info-label { width: 175px; }
+        .info-sep { width: 12px; text-align: center; }
+        .rincian-box {
+            border: 1px solid #000;
+            padding: 8px 10px;
+            margin: 6px 0 8px 0;
+            background: #fafafa;
+        }
+        .rincian-title {
+            font-weight: 700;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 3px;
+        }
+        .jenis-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 12px;
+            font-size: 11.5px;
+            margin-bottom: 6px;
+        }
+        .chk-box {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 1px solid #000;
+            text-align: center;
+            line-height: 11px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+        .kronologi-box {
+            border: 1px solid #000;
+            min-height: 76px;
+            padding: 8px 10px;
+            margin: 4px 0 10px 0;
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+        .pernyataan-text {
+            text-align: justify;
+            font-size: 11.5px;
+            margin-bottom: 18px;
+        }
+        .ttd-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+        .ttd-col {
+            width: 44%;
+            text-align: center;
+            font-size: 12px;
+        }
+        .materai-box {
+            width: 82px;
+            height: 44px;
+            border: 1px dashed #64748b;
+            margin: 12px auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #475569;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .ttd-space { height: 66px; }
+        .ttd-name {
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; width: 100%; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button type="button" class="btn-action btn-close" onclick="window.close()">✕ Tutup</button>
+        <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="page">
+        <table class="doc-table">
+            <tr>
+                <td style="width: 55%;">
+                    <div class="header-left">
+                        {% if profil.logo_url %}
+                        <img src="{{ profil.logo_url }}" alt="Logo">
+                        {% endif %}
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ profil.nama_rs }}</div>
+                            <div class="rs-addr">{{ profil.alamat }}{% if profil.telepon %}<br>Telp. {{ profil.telepon }}{% endif %}</div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 45%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 92px;">No. RM</td>
+                            <td>: <strong>{{ pasien.no_rm }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>No. Kartu BPJS</td>
+                            <td>: <strong>{{ kronologi.no_kartu_bpjs or pasien.no_kartu_bpjs or '-' }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>No. SEP</td>
+                            <td>: <strong>{{ kronologi.no_sep or pasien.no_sep or '-' }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>No. Kunjungan</td>
+                            <td>: {{ pasien.nomor_kunjungan }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-bar">SURAT PERNYATAAN KRONOLOGI KEJADIAN</div>
+
+        <div class="section-sub">Saya yang bertandatangan di bawah ini :</div>
+        <table class="info-table">
+            <tr>
+                <td class="info-label">Nama Lengkap</td>
+                <td class="info-sep">:</td>
+                <td><strong>{{ kronologi.pembuat_nama or '-' }}</strong></td>
+            </tr>
+            <tr>
+                <td class="info-label">Nomor KTP / NIK</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_nik or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">No. Kartu BPJS</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_no_bpjs or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Tanggal Lahir / Umur</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_tgl_lahir or '-' }} / {{ kronologi.pembuat_umur or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Alamat</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_alamat or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">No. Telepon</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_no_telp or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Hubungan dengan Pasien</td>
+                <td class="info-sep">:</td>
+                <td>{{ kronologi.pembuat_hubungan or '-' }}</td>
+            </tr>
+        </table>
+
+        <div class="section-sub">Sebagai penanggungjawab pasien / identitas pasien :</div>
+        <table class="info-table">
+            <tr>
+                <td class="info-label">Nama Pasien / NIK</td>
+                <td class="info-sep">:</td>
+                <td><strong>{{ pasien.nama_lengkap }}</strong> / {{ pasien.nik or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">No. RM / No. BPJS</td>
+                <td class="info-sep">:</td>
+                <td>{{ pasien.no_rm }} / {{ kronologi.no_kartu_bpjs or pasien.no_kartu_bpjs or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Tanggal Lahir / Umur</td>
+                <td class="info-sep">:</td>
+                <td>{{ pasien.tanggal_lahir or '-' }} / {{ pasien.umur or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Alamat</td>
+                <td class="info-sep">:</td>
+                <td>{{ pasien.alamat or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="info-label">No. Telepon</td>
+                <td class="info-sep">:</td>
+                <td>{{ pasien.no_telepon or '-' }}</td>
+            </tr>
+        </table>
+
+        <!-- Blok Rincian Kejadian Terstruktur -->
+        <div class="rincian-box">
+            <div class="rincian-title">Rincian Kejadian Terstruktur (Klaim BPJS Kesehatan)</div>
+            <div class="jenis-list">
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'KLL_TUNGGAL' %}✓{% endif %}</span>Kecelakaan Lalu Lintas (KLL Tunggal)</div>
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'KLL_GANDA' %}✓{% endif %}</span>Kecelakaan Lalu Lintas (KLL Ganda)</div>
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'KECELAKAAN_KERJA' %}✓{% endif %}</span>Kecelakaan Kerja {% if kronologi.jenis_kejadian == 'KECELAKAAN_KERJA' and kronologi.jenis_kejadian_detail %}({{ kronologi.jenis_kejadian_detail }}){% endif %}</div>
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'RUMAH_TANGGA' %}✓{% endif %}</span>Kecelakaan Rumah Tangga / Jatuh / Terpeleset</div>
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'GIGITAN_KERACUNAN_PENGANIAYAAN' %}✓{% endif %}</span>Gigitan Hewan / Keracunan / Penganiayaan</div>
+                <div><span class="chk-box">{% if kronologi.jenis_kejadian == 'LAINNYA' %}✓{% endif %}</span>Lainnya {% if kronologi.jenis_kejadian == 'LAINNYA' and kronologi.jenis_kejadian_detail %}({{ kronologi.jenis_kejadian_detail }}){% endif %}</div>
+            </div>
+            <table class="info-table" style="margin-bottom:0;">
+                {% if kronologi.jenis_kejadian in ['KLL_TUNGGAL', 'KLL_GANDA'] %}
+                <tr>
+                    <td class="info-label">Status Laporan Polisi</td>
+                    <td class="info-sep">:</td>
+                    <td><strong>{{ kronologi.ada_laporan_polisi }}</strong>{% if kronologi.nomor_laporan_polisi %} — {{ kronologi.nomor_laporan_polisi }}{% endif %}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td class="info-label">Tanggal &amp; Jam Kejadian</td>
+                    <td class="info-sep">:</td>
+                    <td><strong>{{ kronologi.tanggal_kejadian or '-' }}</strong> pukul <strong>{{ kronologi.jam_kejadian or '-' }} WIB</strong></td>
+                </tr>
+                <tr>
+                    <td class="info-label">Lokasi Kejadian</td>
+                    <td class="info-sep">:</td>
+                    <td><strong>{{ kronologi.lokasi_kejadian or '-' }}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section-sub">Dengan kronologi kejadian sebagai berikut :</div>
+        <div class="kronologi-box">{{ kronologi.uraian_kronologi or '-' }}</div>
+
+        <div class="pernyataan-text">
+            Demikian surat pernyataan ini saya buat dengan sebenar-benarnya tanpa paksaan dari pihak manapun.
+            Apabila terdapat ketidak sesuaian dengan fakta maupun kondisi yang sesungguhnya, maka saya siap
+            bertanggungjawab, menerima konsekuensi/risiko yang mungkin terjadi serta sanggup membayar
+            seluruh biaya perawatan jika terdapat penolakan dari pihak asuransi/penanggung biaya.
+        </div>
+
+        <div class="ttd-grid">
+            <div class="ttd-col">
+                <div>&nbsp;</div>
+                <div>Petugas Rumah Sakit</div>
+                <div class="ttd-space"></div>
+                <div class="ttd-name">{{ kronologi.nama_petugas or '-' }}</div>
+            </div>
+            <div class="ttd-col">
+                <div>{{ kronologi.kota_surat or 'CILACAP' }}, {{ kronologi.tanggal_surat or '-' }}</div>
+                <div>Yang Menyatakan</div>
+                <div class="materai-box">Materai<br>Rp 10.000</div>
+                <div class="ttd-name">{{ kronologi.pembuat_nama or '-' }}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

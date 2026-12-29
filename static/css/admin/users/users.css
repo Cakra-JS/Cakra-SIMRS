@@ -1,0 +1,1827 @@
+
+/* ============================================================
+   DSMARTHEALTH - USER MANAGEMENT & ROLE ACCESS
+   Theme: Navy Blue / Sky Blue / White
+============================================================ */
+
+:root {
+    --ds-primary: #084772;
+    --ds-primary-dark: #063653;
+    --ds-secondary: #0c6090;
+    --ds-blue: #0284c7;
+    --ds-cyan: #0EA5E9;
+    --ds-light: #eff8ff;
+    --ds-bg: #f4f7fb;
+    --ds-border: #e2e8f0;
+    --ds-text: #334155;
+    --ds-muted: #94a3b8;
+    --ds-success: #16a34a;
+    --ds-danger: #dc2626;
+    --ds-radius: 12px;
+    --ds-shadow: 0 5px 18px rgba(15, 23, 42, .06);
+}
+
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    color: var(--ds-primary);
+}
+
+.users-tabs,
+.users-tabs * {
+    box-sizing: border-box;
+}
+
+.users-tabs {
+    width: 100%;
+    min-width: 0;
+    color: var(--ds-text);
+}
+
+.users-tabs button,
+.users-tabs input,
+.users-tabs select {
+    font-family: inherit;
+}
+
+.users-tabs button {
+    transition: .2s ease;
+}
+
+.users-tabs input:focus,
+.users-tabs select:focus {
+    outline: none;
+    border-color: var(--ds-cyan);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+}
+
+/* ============================================================
+   TAB NAVIGATION
+============================================================ */
+
+.users-tabs > input[type="radio"] {
+    display: none;
+}
+
+.tabs-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--ds-border);
+    margin-bottom: 20px;
+}
+
+.tabs-navigation label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+    border-radius: 8px 8px 0 0;
+}
+
+.tabs-navigation label:hover {
+    color: var(--ds-primary);
+    background: #f0f9ff;
+}
+
+#tabUser:checked ~ .tabs-navigation label[for="tabUser"],
+#tabRole:checked ~ .tabs-navigation label[for="tabRole"] {
+    color: var(--ds-primary);
+    border-bottom-color: var(--ds-cyan);
+    background: #f8fcff;
+}
+
+.tabs-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.tab-panel {
+    display: none;
+    width: 100%;
+    animation: tabFade .25s ease;
+}
+
+#tabUser:checked ~ .tabs-content .panel-user {
+    display: block;
+}
+
+#tabRole:checked ~ .tabs-content .panel-role {
+    display: block;
+}
+
+@keyframes tabFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   USER TAB - TOP CONTROLS
+============================================================ */
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.top-controls input {
+    width: 220px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d6dce5;
+    border-radius: 10px;
+    background: white;
+    font-size: 13px;
+    color: var(--ds-text);
+    transition: .2s;
+}
+
+.top-controls input:focus {
+    border-color: var(--ds-cyan);
+}
+
+.btn-add-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--ds-cyan), var(--ds-blue));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, .18);
+}
+
+.btn-add-icon img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+}
+
+.btn-add-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(2, 132, 199, .25);
+}
+
+/* ============================================================
+   USER TABLE
+============================================================ */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: var(--ds-shadow);
+    margin-bottom: 25px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    color: var(--ds-text);
+}
+
+.users-table thead th {
+    padding: 13px 12px;
+    background: var(--ds-primary);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.users-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.users-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.users-table tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f3;
+    text-align: center;
+}
+
+.users-table tbody tr:hover {
+    background: #f4faff;
+}
+
+.status-active,
+.status-nonactive {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-nonactive {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-action {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.btn-action img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    transition: .2s;
+}
+
+.btn-action:hover img {
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   ROLE TOOLBAR
+============================================================ */
+
+.role-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.role-toolbar h3 {
+    color: var(--ds-primary);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.role-toolbar p {
+    color: #8793a3;
+    font-size: 12px;
+    margin: 0;
+}
+
+.btn-add-role {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ds-cyan), var(--ds-blue));
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, .16);
+}
+
+.btn-add-role:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(14, 165, 233, .25);
+}
+
+.btn-add-role span {
+    font-size: 18px;
+    line-height: 12px;
+}
+
+/* ============================================================
+   ROLE MAIN LAYOUT
+============================================================ */
+
+.role-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    width: 100%;
+}
+
+.role-list-container,
+.role-detail-container {
+    background: white;
+    border-radius: 17px;
+    box-shadow: var(--ds-shadow);
+    border: 1px solid #edf0f3;
+    min-width: 0;
+}
+
+/* ============================================================
+   ROLE LIST
+============================================================ */
+
+.role-list-container {
+    overflow: hidden;
+}
+
+.role-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 16px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.role-list-header h4 {
+    color: var(--ds-primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.role-list-header span {
+    color: var(--ds-blue);
+    background: #eff8ff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.role-search {
+    padding: 12px;
+}
+
+.role-search input,
+.module-toolbar input,
+.menu-toolbar input,
+.menu-toolbar select,
+.clinic-toolbar input {
+    width: 100%;
+    height: 38px;
+    padding: 9px 12px;
+    border: 1px solid var(--ds-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ds-text);
+    font-size: 12px;
+    transition: .2s;
+}
+
+.role-search input:focus,
+.module-toolbar input:focus,
+.menu-toolbar input:focus,
+.menu-toolbar select:focus,
+.clinic-toolbar input:focus {
+    border-color: var(--ds-cyan);
+    background: #fff;
+}
+
+.role-list {
+    padding: 0 10px 10px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.role-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    border: 1px solid #e8edf2;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.role-item:hover {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.role-item.active {
+    background: #eff8ff;
+    border-color: var(--ds-cyan);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, .08);
+}
+
+.role-avatar {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--ds-cyan), var(--ds-primary));
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.role-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.role-info strong {
+    color: #26384c;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.role-info small {
+    color: var(--ds-muted);
+    font-size: 10px;
+}
+
+.role-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-role-edit,
+.btn-role-delete {
+    width: 27px;
+    height: 27px;
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-role-edit {
+    color: var(--ds-blue);
+}
+
+.btn-role-delete {
+    color: var(--ds-danger);
+}
+
+.btn-role-edit:hover {
+    background: #e0f2fe;
+    border-color: var(--ds-cyan);
+}
+
+.btn-role-delete:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.role-empty {
+    padding: 25px 12px;
+    text-align: center;
+    color: var(--ds-muted);
+    font-size: 12px;
+}
+
+/* ============================================================
+   ROLE DETAIL HEADER
+============================================================ */
+
+.role-detail-container {
+    overflow: hidden;
+}
+
+.role-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 20px;
+    background: linear-gradient(120deg, var(--ds-primary-dark), #0c6698);
+    color: white;
+}
+
+.role-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    opacity: .75;
+    margin-bottom: 7px;
+}
+
+.role-detail-header h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.role-detail-header p {
+    margin: 0;
+    font-size: 11px;
+    opacity: .85;
+}
+
+.role-id {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.14);
+    color: white;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   ACCESS SECTION
+============================================================ */
+
+.access-section {
+    padding: 21px 20px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.access-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.access-heading h4 {
+    margin: 0;
+    color: var(--ds-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.access-heading > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.access-description {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 7px 0 15px;
+}
+
+/* ============================================================
+   TOOLBAR INPUT & BUTTONS
+============================================================ */
+
+.module-toolbar,
+.clinic-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.module-toolbar input,
+.clinic-toolbar input {
+    width: 220px;
+    max-width: 100%;
+}
+
+.btn-select-all,
+.btn-unselect-all {
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-select-all {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+.btn-select-all:hover {
+    background: #bae6fd;
+}
+
+.btn-unselect-all {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+.btn-unselect-all:hover {
+    background: #ffe4e6;
+}
+
+/* ============================================================
+   MODULE ACCESS GRID
+============================================================ */
+
+.module-access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.module-access-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e6ebf0;
+    border-radius: 9px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.module-access-item:hover {
+    background: #eff8ff;
+    border-color: #bae6fd;
+}
+
+.module-access-item:has(input:checked) {
+    background: #eff8ff;
+    border-color: #7dd3fc;
+    color: var(--ds-primary);
+}
+
+.module-access-item input {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    accent-color: var(--ds-blue);
+    cursor: pointer;
+}
+
+.access-loading {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed var(--ds-border);
+    border-radius: 10px;
+    color: var(--ds-muted);
+    font-size: 12px;
+}
+
+.module-access-item.hidden,
+.role-item.hidden {
+    display: none;
+}
+
+/* ============================================================
+   MENU TOOLBAR
+============================================================ */
+
+.menu-toolbar {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) minmax(150px, 240px);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.menu-toolbar select {
+    cursor: pointer;
+}
+
+/* ============================================================
+   MENU ACCESS TABLE
+============================================================ */
+
+.menu-access-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+}
+
+.menu-access-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+}
+
+.menu-access-table thead th {
+    padding: 12px 10px;
+    background: #f1f7fb;
+    color: var(--ds-primary);
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1px solid #dce7ef;
+    white-space: nowrap;
+}
+
+.menu-access-table thead th:first-child {
+    text-align: left;
+    padding-left: 15px;
+}
+
+.menu-access-table tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #edf0f3;
+    text-align: center;
+    color: #475569;
+}
+
+.menu-access-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.menu-access-table tbody tr:hover {
+    background: #f7fbff;
+}
+
+.menu-access-table tbody td:first-child {
+    text-align: left;
+    padding-left: 15px;
+    font-weight: 500;
+}
+
+.menu-access-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ds-blue);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.menu-empty {
+    padding: 28px !important;
+    text-align: center !important;
+    color: var(--ds-muted) !important;
+    font-size: 12px;
+}
+
+/* ============================================================
+   CLINIC ACCESS GRID
+============================================================ */
+
+.clinic-access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.clinic-access-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    min-height: 44px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 9px;
+    color: #475569;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.clinic-access-item:hover {
+    background: #eff8ff;
+    border-color: #bae6fd;
+}
+
+.clinic-access-item:has(input:checked) {
+    background: #eff8ff;
+    border-color: #7dd3fc;
+    color: var(--ds-primary);
+}
+
+.clinic-access-item input {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    accent-color: var(--ds-blue);
+    cursor: pointer;
+}
+
+/* ============================================================
+   ROLE FOOTER
+============================================================ */
+
+.role-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    background: #fafcff;
+}
+
+.role-footer > span {
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.btn-save-role {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--ds-cyan), var(--ds-blue));
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, .15);
+}
+
+.btn-save-role:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(14, 165, 233, .25);
+}
+
+.btn-save-role:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(4px);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    width: 430px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    animation: modalFade .25s ease;
+}
+
+@keyframes modalFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-box h3 {
+    color: var(--ds-primary);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-row label {
+    width: 110px;
+    min-width: 110px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-row input,
+.form-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #dce2e9;
+    border-radius: 9px;
+    color: var(--ds-text);
+    font-size: 12px;
+    background: white;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+    border-color: var(--ds-cyan);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+}
+
+.modal-actions-full {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-save,
+.btn-cancel {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-save {
+    background: var(--ds-cyan);
+    color: white;
+}
+
+.btn-save:hover {
+    background: var(--ds-blue);
+}
+
+.btn-cancel {
+    background: #e5e7eb;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    background: #d1d5db;
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+.role-list::-webkit-scrollbar,
+.menu-access-container::-webkit-scrollbar,
+.table-container::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.role-list::-webkit-scrollbar-thumb,
+.menu-access-container::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.role-list::-webkit-scrollbar-track,
+.menu-access-container::-webkit-scrollbar-track,
+.table-container::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET
+============================================================ */
+
+@media (max-width: 1100px) {
+
+    .role-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .module-access-grid,
+    .clinic-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .access-section {
+        padding: 17px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE - MOBILE
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .page-title {
+        font-size: 18px;
+    }
+
+    .tabs-navigation {
+        gap: 2px;
+    }
+
+    .tabs-navigation label {
+        padding: 12px 10px;
+        font-size: 11px;
+    }
+
+    .role-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .role-list {
+        max-height: 260px;
+    }
+
+    .role-toolbar {
+        align-items: center;
+    }
+
+    .role-toolbar h3 {
+        font-size: 15px;
+    }
+
+    .role-toolbar p {
+        font-size: 11px;
+    }
+
+    .top-controls {
+        align-items: stretch;
+    }
+
+    .top-controls input {
+        flex: 1;
+        width: 100%;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+    .users-table {
+        min-width: 600px;
+    }
+
+    .module-access-grid,
+    .clinic-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .role-detail-header {
+        padding: 18px;
+    }
+
+    .role-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-save-role {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE - SMALL MOBILE
+============================================================ */
+
+@media (max-width: 420px) {
+
+    .tabs-navigation label {
+        flex: 1;
+        padding: 11px 5px;
+        font-size: 10px;
+    }
+
+    .role-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-add-role {
+        width: 100%;
+    }
+
+    .module-access-grid,
+    .clinic-access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .access-section {
+        padding: 14px;
+    }
+
+    .role-detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .role-id {
+        font-size: 10px;
+    }
+
+    .module-toolbar,
+    .clinic-toolbar {
+        align-items: stretch;
+    }
+
+    .module-toolbar input,
+    .clinic-toolbar input {
+        width: 100%;
+    }
+
+    .btn-select-all,
+    .btn-unselect-all {
+        flex: 1;
+    }
+
+    .form-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-row label {
+        width: 100%;
+    }
+
+    .form-row input,
+    .form-row select {
+        width: 100%;
+    }
+
+    .modal-box {
+        padding: 20px;
+    }
+
+    .modal-actions-full {
+        justify-content: stretch;
+    }
+
+    .modal-actions-full button {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   NAVIGASI 4 TAB UTAMA
+========================================================= */
+
+.users-tabs .tabs-navigation {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.users-tabs .tabs-navigation label {
+    padding: 15px 22px;
+    cursor: pointer;
+    color: #64748b;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: all .2s ease;
+    white-space: nowrap;
+}
+
+.users-tabs .tabs-navigation label:hover {
+    color: #084772;
+    background: #f0f9ff;
+}
+
+/* Tab aktif */
+#tabUser:checked ~ .tabs-navigation label[for="tabUser"],
+#tabRole:checked ~ .tabs-navigation label[for="tabRole"],
+#tabModul:checked ~ .tabs-navigation label[for="tabModul"],
+#tabMenu:checked ~ .tabs-navigation label[for="tabMenu"] {
+    color: #084772;
+    border-bottom-color: #0EA5E9;
+    background: #f0f9ff;
+}
+
+/* Sembunyikan radio */
+.users-tabs > input[type="radio"] {
+    display: none;
+}
+
+/* Semua panel disembunyikan dahulu */
+.users-tabs .tabs-content > .tab-panel {
+    display: none;
+}
+
+/* Tampilkan panel sesuai tab */
+#tabUser:checked ~ .tabs-content .panel-user {
+    display: block;
+}
+
+#tabRole:checked ~ .tabs-content .panel-role {
+    display: block;
+}
+
+#tabModul:checked ~ .tabs-content .panel-modul {
+    display: block;
+}
+
+#tabMenu:checked ~ .tabs-content .panel-menu {
+    display: block;
+}
+
+
+/* =========================================================
+   MASTER MODUL & MASTER MENU
+========================================================= */
+
+.panel-modul,
+.panel-menu {
+    animation: masterTabFade .2s ease;
+}
+
+@keyframes masterTabFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-modul .role-toolbar,
+.panel-menu .role-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.panel-modul .role-toolbar h3,
+.panel-menu .role-toolbar h3 {
+    color: #084772;
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+.panel-modul .role-toolbar p,
+.panel-menu .role-toolbar p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   TOOLBAR MASTER MODUL DAN MENU
+========================================================= */
+
+.module-master-toolbar,
+.menu-master-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.module-master-toolbar input,
+.menu-master-toolbar input,
+.menu-master-toolbar select {
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dbe3ea;
+    border-radius: 9px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+    min-width: 230px;
+    transition: .2s ease;
+}
+
+.module-master-toolbar input:focus,
+.menu-master-toolbar input:focus,
+.menu-master-toolbar select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .10);
+}
+
+
+/* =========================================================
+   CONTAINER TABEL MASTER
+========================================================= */
+
+.module-master-container,
+.menu-master-container {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+.module-master-container .table-container,
+.menu-master-container .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.module-master-container .users-table,
+.menu-master-container .users-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.module-master-container .users-table th,
+.menu-master-container .users-table th {
+    background: #f1f7fc;
+    color: #084772;
+    font-weight: 700;
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.module-master-container .users-table td,
+.menu-master-container .users-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf1f5;
+    color: #475569;
+    font-size: 13px;
+}
+
+.module-master-container .users-table tbody tr:hover,
+.menu-master-container .users-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.module-master-container .users-table tbody tr:last-child td,
+.menu-master-container .users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .users-tabs .tabs-navigation {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .users-tabs .tabs-navigation label {
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    .panel-modul .role-toolbar,
+    .panel-menu .role-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .module-master-toolbar,
+    .menu-master-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .module-master-toolbar input,
+    .menu-master-toolbar input,
+    .menu-master-toolbar select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .module-master-container,
+    .menu-master-container {
+        padding: 12px;
+    }
+
+}
+
+/* ============================================================
+   MASTER MENU - MODAL
+============================================================ */
+
+#modalMasterMenu {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#modalMasterMenu .modal-box {
+    width: 680px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+#modalMasterMenu .form-row {
+    min-width: 0;
+}
+
+#modalMasterMenu .form-row input,
+#modalMasterMenu .form-row select {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Baris pemilihan icon */
+#modalMasterMenu .menu-icon-picker-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Preview icon */
+#modalMasterMenu .menu-icon-preview {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#modalMasterMenu .menu-icon-preview img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Tampilan mobile */
+@media (max-width: 600px) {
+    #modalMasterMenu .modal-box {
+        width: 95vw;
+        max-width: 95vw;
+    }
+
+    #modalMasterMenu .menu-icon-picker-row {
+        grid-template-columns: 1fr;
+    }
+
+    #modalMasterMenu .menu-icon-picker-row button {
+        width: 100%;
+    }
+}/* ============================================================
+   MASTER MENU - MODAL
+============================================================ */
+
+#modalMasterMenu {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#modalMasterMenu .modal-box {
+    width: 680px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+#modalMasterMenu .form-row {
+    min-width: 0;
+}
+
+#modalMasterMenu .form-row input,
+#modalMasterMenu .form-row select {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Baris pemilihan icon */
+#modalMasterMenu .menu-icon-picker-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Preview icon */
+#modalMasterMenu .menu-icon-preview {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#modalMasterMenu .menu-icon-preview img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Tampilan mobile */
+@media (max-width: 600px) {
+    #modalMasterMenu .modal-box {
+        width: 95vw;
+        max-width: 95vw;
+    }
+
+    #modalMasterMenu .menu-icon-picker-row {
+        grid-template-columns: 1fr;
+    }
+
+    #modalMasterMenu .menu-icon-picker-row button {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   SWEETALERT2 - SELALU DI ATAS SEMUA MODAL
+============================================================ */
+
+.swal2-container {
+    z-index: 200000 !important;
+}
+
+.swal2-container.swal2-backdrop-show,
+.swal2-container.swal2-noanimation {
+    z-index: 200000 !important;
+}
+
+.swal2-popup {
+    position: relative;
+    z-index: 200001 !important;
+}
+
+/* Modal Master Menu */
+#modalMasterMenu {
+    z-index: 99990 !important;
+}
+
+/* Modal Icon Picker */
+#modalIconPicker {
+    z-index: 100000 !important;
+}
+
+
+/* ============================================================
+   MASTER MODUL & MENU - FINAL MODAL FIX
+   Mengikuti struktur HTML: .modal > .modal-box
+============================================================ */
+
+/* Overlay modal */
+#modalMasterModul,
+#modalMasterMenu {
+    position: fixed !important;
+    inset: 0;
+    z-index: 99990 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* Kontainer modal - override .modal-box global 430px */
+#modalMasterModul .modal-box,
+#modalMasterMenu .modal-box {
+    width: 980px !important;
+    max-width: calc(100vw - 40px) !important;
+    min-width: 0;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+/* Form */
+#modalMasterModul .form-grid,
+#modalMasterMenu .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Baris form */
+#modalMasterModul .form-row,
+#modalMasterMenu .form-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Label */
+#modalMasterModul .form-row > label,
+#modalMasterMenu .form-row > label {
+    width: 120px;
+    min-width: 120px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Input dan select */
+#modalMasterModul .form-row > input,
+#modalMasterModul .form-row > select,
+#modalMasterMenu .form-row > input,
+#modalMasterMenu .form-row > select {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Area pilih icon */
+#modalMasterModul .menu-icon-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+#modalMasterModul .menu-icon-picker-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Preview icon */
+#masterModulIconPreview,
+#masterMenuIconPreview {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Ukuran gambar preview */
+#masterModulIconImage,
+#masterMenuIconImage {
+    display: block;
+    width: 45px !important;
+    height: 45px !important;
+    max-width: 45px;
+    max-height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Nama file icon */
+#masterModulIconName,
+#masterMenuIconName {
+    font-size: 12px;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tombol */
+#modalMasterModul .modal-actions-full,
+#modalMasterMenu .modal-actions-full {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Tombol tidak melebar */
+#modalMasterModul .modal-actions-full button,
+#modalMasterMenu .modal-actions-full button {
+    width: auto;
+    flex-shrink: 0;
+}
+
+/* Seluruh elemen */
+#modalMasterModul *,
+#modalMasterMenu * {
+    box-sizing: border-box;
+}
+
+/* Tablet dan mobile */
+@media (max-width: 768px) {
+    #modalMasterModul,
+    #modalMasterMenu {
+        padding: 12px;
+    }
+
+    #modalMasterModul .modal-box,
+    #modalMasterMenu .modal-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90vh;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    #modalMasterModul .form-row,
+    #modalMasterMenu .form-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #modalMasterModul .form-row > label,
+    #modalMasterMenu .form-row > label {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #modalMasterModul .form-row > input,
+    #modalMasterModul .form-row > select,
+    #modalMasterMenu .form-row > input,
+    #modalMasterMenu .form-row > select {
+        width: 100%;
+    }
+
+    #modalMasterModul .menu-icon-picker-row {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #modalMasterModul .modal-box,
+    #modalMasterMenu .modal-box {
+        padding: 16px;
+    }
+}

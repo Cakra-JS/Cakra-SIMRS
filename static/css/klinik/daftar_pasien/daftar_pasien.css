@@ -1,0 +1,8063 @@
+/* ============================================================
+   TITLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP FILTER BAR
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+}
+
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 225px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.20);
+}
+
+.filter-select:hover {
+    border-color: #0EA5E9;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+.table-container {
+    background: #FFFFFF;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 16px rgba(15, 41, 74, 0.04);
+}
+
+.kunjungan-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.kunjungan-table thead th {
+    padding: 11px 10px;
+    background: #EEF2F6;
+    color: #102A43;
+    font-weight: 700;
+    font-size: 12.5px;
+    border-bottom: 2px solid #CBD5E1;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #EEF2F6;
+    vertical-align: middle;
+}
+
+.kunjungan-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.kunjungan-table tbody tr:hover {
+    background: rgba(239, 246, 255, 0.75);
+}
+
+/* ============================================================
+   STATUS BADGE (SEMANTIK TENANG)
+============================================================ */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-antrian {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.status-dipanggil {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.status-selesai {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status-batal {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* ============================================================
+   ACTION ICON BUTTON
+============================================================ */
+.btn-call,
+.btn-periksa {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 18px;
+    transition: 0.15s;
+}
+
+.btn-call:hover,
+.btn-periksa:hover {
+    transform: scale(1.3);
+}
+
+/* ============================================================
+   FULLSCREEN PANEL
+============================================================ */
+/* ============================================================
+   INLINE PANEL PEMERIKSAAN (SIDEBAR & TOPBAR TETAP TAMPIL)
+   ============================================================ */
+.content:has(#panelPeriksa:not(.hidden))>.page-title,
+.content:has(#panelPeriksa:not(.hidden))>.top-controls,
+.content:has(#panelPeriksa:not(.hidden))>.ruangan-tabs-bar,
+.content:has(#panelPeriksa:not(.hidden))>.table-container {
+    display: none;
+}
+
+.panel-periksa {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 130px);
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 24px rgba(24, 40, 72, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.panel-periksa.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.panel-header {
+    background: linear-gradient(125deg, #101b33 0%, #182848 65%, #243b69 100%);
+    color: #fff;
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e88b4f;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.15s ease;
+}
+
+.close-btn:hover {
+    background: #e88b4f;
+    border-color: #e88b4f;
+}
+
+/* ============================================================
+   INFO PASIEN GRID
+============================================================ */
+.panel-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 24px;
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 960px) {
+    .panel-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-box label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #004B87;
+    min-width: 110px;
+}
+
+.info-box span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FORM BLOCK
+============================================================ */
+.form-block {
+    background: #fff;
+    padding: 14px;
+    margin: 18px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.form-block h3 {
+    font-size: 15px;
+    font-weight: bold;
+    color: #084772;
+    margin-bottom: 10px;
+}
+
+/* header di dalam form-block (judul + tombol di kanan) */
+.form-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* tombol + Tambah SOAP */
+.btn-add-soap {
+    background: #0EA5E9;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-soap:hover {
+    background: #0077b6;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    resize: none;
+}
+
+/* kartu hasil SOAP di Tab Catatan (kalau sudah ada data) */
+
+.soap-card hr {
+    border: none;
+    height: 1px;
+    background: #cfe1f9;
+    margin-top: 8px;
+}
+
+/* ============================================================
+   GRID ALERGI
+============================================================ */
+.alergi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 28px;
+    margin-top: 16px !important;
+}
+
+.alergi-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.radio-row h3 {
+    margin: 0;
+}
+
+.radio-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.alergi-item textarea {
+    margin-top: 10px;
+}
+
+/* ============================================================
+   STICKY FOOTER
+============================================================ */
+.panel-footer {
+    position: sticky;
+    bottom: 0;
+    background: #e7f0ff;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #cde;
+}
+
+.btn-cancel {
+    background: #d1d1d1;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    flex: .5;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-simpan {
+    flex: 1;
+    background: #409EFF;
+    color: #fff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.btn-simpan:hover {
+    background: #1d7fe0;
+}
+
+/* ============================================================
+   TAB SYSTEM
+============================================================ */
+.tab-container {
+    display: flex;
+    gap: 6px;
+    margin: 10px 16px 0;
+    border-bottom: 2px solid #dbe4ec;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #e8f3ff;
+    color: #084772;
+    border-radius: 8px 8px 0 0;
+}
+
+.tab-btn.active {
+    background: #084772;
+    color: #fff;
+}
+
+
+/* ============================================================
+   POPUP SOAP
+============================================================ */
+#popupSOAP {
+    display: none;
+    /* <== WAJIB */
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-soap {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-soap.hidden {
+    display: none;
+}
+
+.popup-content {
+    background: #fff;
+    width: 90%;
+    max-width: 1100px;
+    border-radius: 14px;
+    padding: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeScale .25s ease-in-out;
+}
+
+
+.hidden {
+    display: none !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}
+
+
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Inline layout for Anamnesa */
+.inline-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inline-field textarea {
+    flex: 1;
+    margin: 0;
+}
+
+.label-inline {
+    min-width: 120px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #084772;
+}
+
+
+/* Fix posisi tombol X di Popup SOAP */
+.popup-header {
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.popup-close:hover {
+    color: #000;
+}
+
+/* Terapkan layout fisik juga untuk Tab SOAP utama */
+/* Terapkan layout fisik juga untuk Tab SOAP utama */
+
+
+.diagnosa-section {
+    background: #f6faff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.diagnosa-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #084772;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.diagnosa-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.diagnosa-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+}
+
+.jenis-radio {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.btn-delete-diagnosa {
+    background: #d33;
+    border: none;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-add {
+    margin-top: 8px;
+    background: #0EA5E9;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-add:hover {
+    background: #0077b6;
+}
+
+
+.autocomplete-box {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 999;
+}
+
+.autocomplete-item {
+    padding: 6px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.autocomplete-item:hover {
+    background: #eef7ff;
+}
+
+.diag-dropdown {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    width: 95%;
+    margin-top: 4px;
+    z-index: 9999;
+    display: none;
+}
+
+.diag-item {
+    padding: 8px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.diag-item:hover {
+    background: #eef6ff;
+}
+
+
+.diagnosa-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.diagnosa-tag {
+    background: #E0F2FF;
+    border: 1px solid #66BCEF;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.diagnosa-tag button {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: red;
+    padding: 0 3px;
+}
+
+
+
+.btn-delete-diagnosa {
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.diagnosa-list-tag {
+    background: #cce9ff;
+    padding: 6px 10px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    margin: 4px 6px 4px 0;
+    font-size: 13px;
+    cursor: default;
+}
+
+.diagnosa-list-tag .remove-tag {
+    margin-left: 8px;
+    cursor: pointer;
+    color: red;
+    font-weight: bold;
+}
+
+/* ============================================================
+   FIX AUTO COMPLETE FLOAT / MENGAMBANG
+============================================================ */
+
+
+
+.diagnosa-row-inline label {
+    min-width: 150px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #084772;
+}
+
+
+/* ============================================================
+   BEAUTIFY INPUT DIAGNOSA
+============================================================ */
+.diagnosa-input-wrapper input {
+    width: 280px;
+    padding: 8px 10px;
+    border: 1px solid #cdd6e3;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.diagnosa-input-wrapper input:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+}
+
+
+
+/* ============================================================
+   SECTION SEPARATOR FIX — RAPIH & ELEGAN
+============================================================ */
+.form-section {
+    background: #ffffff;
+    padding: 20px 22px;
+    margin: 26px 16px;
+    border-radius: 16px;
+    border: 1px solid #e4ecf5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Judul Seksi — estetik */
+.form-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #084772;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 12px;
+}
+
+/* Responsive spacing */
+@media(max-width: 768px) {
+    .form-section {
+        margin: 20px 10px;
+        padding: 18px;
+    }
+}
+
+
+
+/* Styling Diagnosa Section Biar Seragam */
+.form-section.diagnosa-section {
+    padding: 20px 22px;
+    margin: 26px 16px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e4ecf5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Judul Diagnosa */
+.form-section.diagnosa-section .form-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #084772;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 12px;
+}
+
+
+
+.diagnosa-row-inline label {
+    min-width: 150px;
+    font-weight: 600;
+    color: #084772;
+}
+
+.diagnosa-input-wrapper input {
+    width: 280px;
+    padding: 8px 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+}
+
+.tindakan-row-inline label {
+    min-width: 120px;
+    font-weight: 600;
+    color: #084772;
+}
+
+.btn-add-tindakan {
+    background: #0EA5E9;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add-tindakan:hover {
+    background: #007bb8;
+}
+
+.tindakan-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.tindakan-table th {
+    background: #084772;
+    color: #fff;
+    padding: 10px;
+}
+
+.tindakan-table td {
+    padding: 8px;
+    border-bottom: 1px solid #e4e7ec;
+}
+
+
+/* Judul dalam setiap tindakan (E-Resep / Lab / Radiologi) */
+.tindakan-section {
+    background: #f9fcff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    border: 1px solid #e1ebf5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
+    transition: 0.2s;
+}
+
+.tindakan-section:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.tindakan-section .form-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border-left: 4px solid #0EA5E9;
+    padding-left: 10px;
+    color: #064a77;
+}
+
+.tindakan-row-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+}
+
+
+.tindakan-row-inline input {
+    border-radius: 10px;
+    border: 1px solid #cbd9e7;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: #fff;
+}
+
+
+/* Table lebih modern */
+.tindakan-table {
+    border-radius: 10px !important;
+}
+
+.tindakan-table th {
+    background: #0C4A6E;
+    border-radius: 0;
+    font-size: 13px;
+}
+
+.tindakan-table tbody tr:hover {
+    background: #f1f9ff;
+    transition: 0.15s;
+}
+
+/* Text kosong lebih estetik */
+.table-placeholder {
+    text-align: center;
+    font-style: italic;
+    color: #8ca1b4;
+}
+
+/* Header tabel lebih soft */
+.tindakan-table thead th {
+    background: linear-gradient(90deg, #0B4C6B, #0D6789);
+    border: none;
+    font-size: 12.8px;
+    font-weight: 600;
+    padding: 10px 8px;
+    letter-spacing: .3px;
+    text-transform: none;
+}
+
+/* Rounded corners for only the first & last column */
+.tindakan-table thead th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.tindakan-table thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+/* Set column background slightly softer in body */
+.tindakan-table tbody tr td {
+    background: #ffffff;
+}
+
+/* Remove heavy line under header */
+.tindakan-table th+th {
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Samakan tabel tindakan dengan tabel diagnosa */
+.tindakan-table,
+.diagnosa-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    overflow: visible;
+    /* ✅ FIX */
+    border-radius: 12px !important;
+}
+
+#tbodyTindakan,
+#tbodyTindakan tr,
+#tbodyTindakan td {
+    overflow: visible !important;
+}
+
+
+/* Header style */
+.tindakan-table thead th,
+.diagnosa-table thead th {
+    background: #084772;
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Rounded edge persis kaya Diagnosa */
+.tindakan-table thead th:first-child,
+.diagnosa-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.tindakan-table thead th:last-child,
+.diagnosa-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* Body cell: pasin tinggi + hover */
+.tindakan-table td,
+.diagnosa-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e3e9ef;
+    background: #ffffff;
+}
+
+.tindakan-table tbody tr:hover,
+.diagnosa-table tbody tr:hover {
+    background: #f3f9ff;
+}
+
+/* 🔹PERLEBAR POPUP UTAMA SAJA — TANPA MENGUBAH ISI FORM */
+#popupSOAP .popup-content {
+    width: 95% !important;
+    max-width: 1300px !important;
+}
+
+/* 🔹RAPIH MARGIN DI DALAM — TANPA SENTUH GRID */
+#popupSOAPBody {
+    padding: 0 20px;
+    /* kanan-kiri sedikit lega */
+}
+
+
+/* 🔥 Sticky Header untuk Popup Tambah SOAP */
+#popupSOAP .popup-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #ffffff;
+    /* Penting biar nutup konten */
+    border-bottom: 1px solid #08080a;
+    padding: 16px 0 12px;
+}
+
+
+/* Tombol X tetap di kanan & sejajar */
+#popupSOAP .popup-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.btn-plus {
+    background: #0EA5E9;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    margin-left: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-plus:hover {
+    background: #0077b6;
+}
+
+.btn-add-obat {
+    background: #007bff;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: .2s;
+    margin-left: 5px;
+}
+
+.btn-add-obat:hover {
+    background: #0056b3;
+}
+
+/* Perkecil kolom Qty dan Hapus */
+.tindakan-table th:nth-child(3),
+.tindakan-table td:nth-child(3) {
+    width: 60px !important;
+    text-align: center;
+}
+
+.tindakan-table th:nth-child(5),
+.tindakan-table td:nth-child(5) {
+    width: 70px !important;
+    text-align: center;
+}
+
+/* Rapiin text qty biar center */
+.tindakan-table td.editable {
+    text-align: center;
+}
+
+/* Input Qty kecil */
+.tindakan-table td.editable input[type="number"] {
+    width: 45px;
+    text-align: center;
+}
+
+/* Kolom Kelompok lebih panjang */
+.diagnosa-table td:nth-child(4),
+.diagnosa-table th:nth-child(4) {
+    width: 180px;
+    text-align: center;
+}
+
+/* Style dropdown Kelompok Diagnosa */
+.diagnosa-table select {
+    width: 160px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #b9c8d7;
+    background: #f8fbff;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Kolom Hapus diperkecil */
+.diagnosa-table td:nth-child(5),
+.diagnosa-table th:nth-child(5) {
+    width: 70px;
+    text-align: center;
+}
+
+/* Tombol hapus lebih kompak */
+.diagnosa-table button {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+
+
+.td-field {
+    grid-column: span 1;
+}
+
+
+
+.td-wrapper input {
+    width: 50px;
+    text-align: center;
+}
+
+/* Radio button spacing */
+.section-alergi label {
+    margin-right: 20px;
+}
+
+
+
+
+
+/* Supaya input Suhu, BB, TB seragam */
+#inputSuhu,
+#inputBB,
+#inputTB {
+    width: 90px !important;
+}
+
+/* 🔥 SweetAlert muncul di dalam popup SOAP */
+#popupSOAP .swal2-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 999999 !important;
+}
+
+/* Pastikan SweetAlert berada di atas konten popup */
+#popupSOAP .swal2-popup {
+    z-index: 1000000 !important;
+}
+
+
+.soap-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #0054a6;
+}
+
+.soap-section {
+    margin-top: 6px;
+}
+
+.empty-soap {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* === FIX AUTOCOMPLETE OBAT === */
+.obat-input-wrapper {
+    position: relative;
+    width: 280px;
+}
+
+#dropdownObat {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #c9d3e0;
+    border-radius: 8px;
+    max-height: 210px;
+    overflow-y: auto;
+    display: none;
+    z-index: 100010 !important;
+    /* 🔥 paling atas */
+}
+
+#dropdownObat .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+#dropdownObat .dropdown-item:hover,
+#dropdownObat .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+/* DAFTAR TINDAKAN WIDTH FIX FINAL */
+#tableTindakan {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* No – kecil */
+#tableTindakan th:nth-child(1),
+#tableTindakan td:nth-child(1) {
+    width: 45px !important;
+    text-align: center;
+}
+
+/* Tgl Tindakan – sedang */
+#tableTindakan th:nth-child(2),
+#tableTindakan td:nth-child(2) {
+    width: 150px !important;
+    text-align: center;
+}
+
+/* Nama Tindakan – panjang */
+#tableTindakan th:nth-child(3),
+#tableTindakan td:nth-child(3) {
+    width: auto !important;
+    text-align: left;
+}
+
+/* Dokter – panjang */
+#tableTindakan th:nth-child(4),
+#tableTindakan td:nth-child(4) {
+    width: 250px !important;
+    text-align: left;
+}
+
+/* Qty – kecil */
+#tableTindakan th:nth-child(5),
+#tableTindakan td:nth-child(5) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* Tarif – sedang */
+#tableTindakan th:nth-child(6),
+#tableTindakan td:nth-child(6) {
+    width: 150px !important;
+    text-align: right;
+}
+
+/* Total – sedang */
+#tableTindakan th:nth-child(7),
+#tableTindakan td:nth-child(7) {
+    width: 150px !important;
+    text-align: right;
+}
+
+/* Aksi – kecil */
+#tableTindakan th:nth-child(8),
+#tableTindakan td:nth-child(8) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* Qty Input kecil */
+#tableTindakan input.qty-input {
+    width: 40px;
+    text-align: center;
+}
+
+/* Styling umum input di tabel */
+#tableTindakan td input,
+#tableTindakan td select {
+    width: 100%;
+    height: 32px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+}
+
+/* Input Nama Tindakan */
+#tableTindakan .nama-tindakan-input {
+    text-align: left;
+}
+
+/* Input Dokter (readonly / auto-filled) */
+#tableTindakan .dokter-input[readonly] {
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+}
+
+/* Input qty kecil & center */
+#tableTindakan .qty-input {
+    width: 100%;
+    text-align: center;
+}
+
+/* Input tarif & total — right align */
+#tableTindakan .tarif-input,
+#tableTindakan .total-input {
+    text-align: right;
+}
+
+/* Hilangkan padding pada sel aksi biar pas */
+#tableTindakan td:nth-child(8) {
+    padding: 4px;
+}
+
+/* Button hapus */
+.btn-hapus-tindakan {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-hapus-tindakan:hover {
+    color: #b52b27;
+}
+
+/* Styling umum input di tabel — versi rounded */
+#tableTindakan td input,
+#tableTindakan td select {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    /* 🔥 Dibulatkan */
+    font-size: 13px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Styling untuk datetime field */
+#tableTindakan td input.input-datetime {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Saat fokus */
+#tableTindakan td input.input-datetime:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+
+
+/* Autocomplete khusus Tindakan */
+.tindakan-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100050;
+    /* paling atas */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    display: none;
+}
+
+.tindakan-dropdown .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.tindakan-dropdown .dropdown-item:hover,
+.tindakan-dropdown .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+#tbodyTindakan tr td {
+    position: relative;
+    overflow: visible !important;
+}
+
+
+.total-biaya-container {
+    margin-top: 12px;
+    margin-right: 20px;
+}
+
+/* Seragamkan input tanggal SOAP */
+.soap-date {
+    width: 250px;
+    height: 38px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Agar align dengan label "Tanggal SOAP" */
+.soap-date-label {
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+.soap-actions {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.soap-actions button {
+    margin-left: 6px;
+    padding: 4px 10px;
+    background: #ddd;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    cursor: pointer;
+}
+
+.soap-actions button:hover {
+    background: #ccc;
+}
+
+.btn-edit-soap img,
+.btn-delete-soap img {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-edit-soap,
+.btn-delete-soap {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-edit-soap:hover img,
+.btn-delete-soap:hover img {
+    transform: scale(1.2);
+}
+
+.soap-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.soap-icon {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+.soap-icon:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.btn-add-soap-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-add-soap-icon img {
+    width: 23px;
+    height: 23px;
+    margin-left: 5px;
+    margin-bottom: -5px;
+    /* sedikit turun biar sejajar teks */
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+.btn-add-soap-icon:hover img {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.icon-view-soap {
+    width: 25px;
+    height: 20px;
+    margin-left: 15px;
+    margin-bottom: -3px;
+    /* sedikit turun biar sejajar teks */
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s ease;
+}
+
+.icon-view-soap:hover {
+    opacity: 1;
+    transform: scale(1.15);
+    transform: scale(1.1);
+    /* efek hover biar elegan */
+}
+
+
+/* PopUP VIEW SOAP */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    z-index: 99999;
+}
+
+.popup-content.view-soap-content {
+    width: 90%;
+    max-height: 85%;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.soap-view-body .soap-card {
+    margin-bottom: 20px;
+}
+
+.soap-card {
+    position: relative;
+    background: #ffffff;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 3px solid #e6e9f2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    font-size: 14px;
+}
+
+/* =============== FULLSCREEN VIEW SOAP POPUP =============== */
+#viewSOAPPopup.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 40px;
+    z-index: 99999;
+}
+
+.view-soap-content {
+    width: 100%;
+    max-width: 1280px;
+    height: 100vh;
+    background: rgb(15, 57, 174);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Header fixed di atas */
+.view-soap-content .popup-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 10px 0;
+    z-index: 2;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Tombol X kanan atas */
+#btnCloseViewSOAP {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #444;
+}
+
+#btnCloseViewSOAP:hover {
+    color: red;
+}
+
+.view-soap-content .popup-header h2 {
+    margin-left: 5px;
+}
+
+.view-soap-content {
+    max-width: 1400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+}
+
+
+
+.soap-loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75);
+    z-index: 99999;
+    /* 🔥 HARUS PALING TINGGI */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.soap-loading-box {
+    background: #fff;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.soap-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #ddd;
+    border-top: 3px solid #1e88e5;
+    border-radius: 50%;
+    animation: soap-spin 0.8s linear infinite;
+}
+
+@keyframes soap-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.soap-loading-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.soap-loading-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.status-lunas {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-periksa.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== FORCE POPUP RIWAYAT MUNCUL ===== */
+#popupRiwayat {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+
+#popupRiwayat.hidden {
+    display: none;
+}
+
+/* TD khusus: dua input + slash */
+.td-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.td-wrapper input {
+    width: 70px;
+    text-align: center;
+}
+
+/* Keterangan fisik FULL WIDTH */
+.field-catatan-fisik {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.field-catatan-fisik textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* ===============================
+   FIX PEMERIKSAAN FISIK (FINAL)
+   TANPA SENTUH KETERANGAN FISIK
+================================ */
+
+.form-section .field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* label kiri */
+.form-section .field>label {
+    width: 140px;
+    font-weight: 600;
+    color: #084772;
+}
+
+/* input normal */
+.form-section .field>input {
+    width: 160px;
+}
+
+/* baris TD khusus */
+.form-section .td-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-section .td-wrapper input {
+    width: 70px;
+    text-align: center;
+}
+
+/* ===== 2 KOLOM ===== */
+.form-section .fisik-row {
+    display: flex;
+    gap: 32px;
+}
+
+/* tiap kolom */
+.form-section .fisik-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Keterangan fisik FULL WIDTH — JANGAN DIUBAH LAGI */
+.field-catatan-fisik {
+    grid-column: 1 / -1;
+}
+
+/* ===============================
+   SERAGAMKAN INPUT PEMERIKSAAN FISIK
+   (STYLE SAJA, BUKAN UKURAN)
+=============================== */
+
+.form-section .field input,
+.form-section .td-wrapper input {
+    height: 34px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* focus sama kaya input lain */
+.form-section .field input:focus,
+.form-section .td-wrapper input:focus {
+    outline: none;
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.soap-text {
+    white-space: pre-line;
+}
+
+.link-riwayat-rm {
+    color: #0d6efd;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.link-riwayat-rm:hover {
+    color: #0a58ca;
+}
+
+.editable-qty {
+    cursor: pointer;
+}
+
+.editable-qty[data-paid="1"] {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.qty-locked {
+    background-color: #f1f5f9;
+    color: #64748b;
+    text-align: center;
+    cursor: not-allowed;
+    font-weight: 600;
+}
+
+/* 🔥 FIX AUTOCOMPLETE DALAM POPUP SOAP */
+
+#popupSOAP .form-section,
+#popupSOAP .diagnosa-section,
+#popupSOAP .diagnosa-input-wrapper,
+#popupSOAP .tindakan-row-inline {
+    overflow: visible !important;
+}
+
+/* ===============================
+   DIAGNOSA LABEL + INPUT INLINE
+=============================== */
+
+.diagnosa-row-inline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+/* label kiri */
+.diagnosa-row-inline label {
+    min-width: 180px;
+    font-weight: 600;
+    color: #084772;
+    margin-bottom: 0;
+    /* penting */
+}
+
+/* wrapper input */
+.diagnosa-row-inline .diagnosa-input-wrapper {
+    position: relative;
+    /* penting buat autocomplete */
+    flex: 1;
+}
+
+.diagnosa-input-wrapper {
+    position: relative;
+}
+
+.diag-item.active {
+    background: #e6f0ff;
+}
+
+/* ===============================
+   AUTOCOMPLETE TINDAKAN – SERAGAM
+================================ */
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    /* 🔥 WAJIB */
+    background: #fff;
+    border: 1px solid #ddd;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+.autocomplete-dropdown .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.autocomplete-dropdown .dropdown-item:hover,
+.autocomplete-dropdown .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+/* ============================================================
+   HORIZONTAL SCROLL TABLE – RESOLUSI KECIL (AMAN, TIDAK BENTROK)
+============================================================ */
+
+/* Wrapper tabel bisa scroll ke kanan */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* smooth di mobile */
+}
+
+/* Paksa tabel tetap lebar agar scroll muncul */
+.kunjungan-table {
+    min-width: 1150px;
+    /* sesuaikan dengan jumlah kolom */
+}
+
+/* Scrollbar cantik (opsional, aman) */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #084772;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #e6eef6;
+}
+
+/* ================= FIX AUTOCOMPLETE RACIKAN ================= */
+.diagnosa-input-wrapper {
+    position: relative;
+    /* 🔥 WAJIB */
+}
+
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 99999;
+    /* 🔥 di atas tabel */
+    background: #fff;
+}
+
+.col-signa {
+    text-align: center;
+    font-weight: 500;
+}
+
+.lab-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lab-list-btn {
+    height: 36px;
+    min-width: 36px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.lab-list-btn:hover {
+    background: #e9ecef;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 GROUP */
+    gap: 16px;
+}
+
+/* tiap kelompok */
+.lab-group {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fafafa;
+}
+
+/* judul kelompok */
+.lab-group h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+}
+
+/* item lab */
+.lab-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 4px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.lab-item:hover {
+    background: #e0f2fe;
+}
+
+/* TABEL ORDER LAB */
+/* =======================
+   TABLE ORDER LAB (FINAL FIX)
+======================= */
+/* ======================
+   TABLE LAB – FINAL FIX
+====================== */
+
+#tableLab {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* RESET padding default yang bikin kolom melebar */
+#tableLab th,
+#tableLab td {
+    padding: 8px 6px;
+}
+
+/* No */
+#tableLab th:nth-child(1),
+#tableLab td:nth-child(1) {
+    width: 5%;
+    text-align: center;
+}
+
+/* Kelompok — HARUS PENDEK */
+#tableLab th:nth-child(2),
+#tableLab td:nth-child(2) {
+    width: 18%;
+    /* 🔥 INI KUNCI */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Nama Pemeriksaan — MAKAN RUANG */
+#tableLab th:nth-child(3),
+#tableLab td:nth-child(3) {
+    width: 67%;
+    /* 🔥 PANJANG DI SINI */
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Hapus */
+#tableLab th:nth-child(4),
+#tableLab td:nth-child(4) {
+    width: 8%;
+    text-align: center;
+}
+
+.badge-farmasi {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #198754;
+    margin-left: 6px;
+}
+
+.badge-farmasi .icon {
+    font-size: 13px;
+}
+
+/* Paksa SweetAlert selalu paling depan */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+/* ============================================================
+   STYLE KHUSUS RIWAYAT KUNJUNGAN (TIDAK GANGGU TAB CATATAN)
+============================================================ */
+.riwayat-soap-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.riwayat-soap-card:not(:last-child) {
+    border-bottom: 1px solid #e6edf5;
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+}
+
+.riwayat-soap-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.riwayat-soap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eef3f9;
+    font-size: 15px;
+    font-weight: 700;
+    color: #084772;
+
+}
+
+.riwayat-soap-section {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.riwayat-soap-section strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #064a77;
+}
+
+.riwayat-soap-section+.riwayat-soap-section {
+    border-top: 1px dashed #e4ecf5;
+    padding-top: 12px;
+}
+
+.kunjungan-group {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #e4ecf5;
+}
+
+.kunjungan-header {
+    margin-bottom: 18px;
+    padding: 0 6px;
+    /* samakan kiri-kanan dengan card */
+}
+
+.kunjungan-meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-weight: 600;
+    color: #084772;
+}
+
+.kunjungan-soap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+/* Header SOAP */
+.riwayat-soap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    /* 🔥 PENTING */
+}
+
+/* Container icon */
+.soap-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Icon styling */
+.soap-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.soap-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Header SOAP riwayat */
+.riwayat-soap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.riwayat-soap-header strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #084772;
+}
+
+.soap-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.soap-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.soap-icon:hover {
+    transform: scale(1.2);
+}
+
+.kunjungan-header {
+    padding: 8px 16px;
+}
+
+.kunjungan-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-weight: 600;
+}
+
+.kunjungan-meta span {
+    display: flex;
+    align-items: center;
+}
+
+.kunjungan-wrapper {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #e4ecf5;
+}
+
+.riwayat-soap-item {
+    padding: 18px 0;
+}
+
+.riwayat-soap-item:not(:last-child) {
+    border-bottom: 1px solid #e6edf5;
+}
+
+.racikan-items {
+    margin-left: 20px;
+}
+
+/* ===============================
+   SOAP LAB RESULT STYLE
+=================================*/
+
+.lab-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 40px;
+    gap: 8px;
+    padding: 6px 8px;
+    margin-left: 20px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+
+.lab-col-nama {
+    font-weight: 500;
+}
+
+.lab-col-nilai {
+    font-weight: 600;
+}
+
+.lab-col-normal {
+    color: #555;
+    font-size: 12px;
+}
+
+.lab-col-flag {
+    font-weight: bold;
+    text-align: center;
+}
+
+/* warna abnormal */
+.lab-high {
+    background: #ffe5e5;
+}
+
+.lab-low {
+    background: #e5f0ff;
+}
+
+.lab-normal .lab-col-nilai,
+.lab-normal .lab-col-flag {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.soap-multiline {
+    white-space: pre-line;
+}
+
+.btn-add-soap-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-add-soap-icon img {
+    width: 23px;
+    height: 23px;
+    margin-left: 5px;
+    margin-bottom: -5px;
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+.btn-export {
+    background: #1d6f42;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===============================
+   FIX SELECT PEMERIKSAAN FISIK
+================================ */
+
+.form-section .field select {
+    height: 34px;
+    border: 1px solid #c9c9c9;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    width: 160px;
+}
+
+/* focus effect sama seperti input */
+.form-section .field select:focus {
+    outline: none;
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.imt-status {
+    margin-left: 10px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* ===============================
+   SOAP VIEW – PEMERIKSAAN FISIK 2 KOLOM
+================================ */
+.soap-fisik-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 40px;
+    margin-top: 6px;
+}
+
+.soap-fisik-grid .fisik-col {
+    line-height: 1.6;
+}
+
+.soap-section strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+
+/* ===============================
+   COLLAPSIBLE SOAP SECTION
+=============================== */
+
+/* default tertutup */
+.form-section.collapsible>*:not(.form-section-title) {
+    display: none;
+}
+
+/* kalau aktif terbuka */
+.form-section.collapsible.active>*:not(.form-section-title) {
+    display: block;
+}
+
+/* cursor klik */
+.toggle-section {
+    cursor: pointer;
+    position: relative;
+}
+
+/* icon panah */
+.toggle-section::after {
+    content: "▼";
+    position: absolute;
+    right: 0;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+/* rotate kalau buka */
+.form-section.active .toggle-section::after {
+    transform: rotate(-180deg);
+}
+
+/* =============================
+   FIX PEMERIKSAAN FISIK LAYOUT
+============================= */
+.fisik-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.fisik-col {
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+/* COLLAPSIBLE FIX */
+.form-section.collapsible .form-content {
+    display: none;
+}
+
+.form-section.collapsible.active .form-content {
+    display: block;
+}
+
+/* biar keliatan bisa diklik */
+.toggle-section {
+    cursor: pointer;
+    position: relative;
+}
+
+/* panah (optional tapi bagus) */
+.toggle-section::after {
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    transition: 0.2s;
+}
+
+.form-section.active .toggle-section::after {
+    transform: rotate(180deg);
+}
+
+.form-section.collapsible .form-content {
+    display: none;
+}
+
+.form-section.collapsible.open .form-content {
+    display: block;
+}
+
+.btn-tindak-lanjut {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-tindak-lanjut:hover {
+    transform: scale(1.2);
+}
+
+/* ================= POPUP RENCANA PULANG (MODAL OVERLAY) ================= */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(2px);
+    z-index: 11000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup.hidden {
+    display: none !important;
+}
+
+#popupRencanaPulang .popup-content {
+    background: #ffffff;
+    flex: 0 1 720px;
+    width: 720px;
+    max-width: 92vw;
+    max-height: 88vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+}
+
+#popupRencanaPulang .rencana-actions {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-simpan-rencana {
+    background: #102A43;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-simpan-rencana:hover {
+    background: #1e3a5f;
+}
+
+.btn-batal-rencana {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-batal-rencana:hover {
+    background: #e2e8f0;
+}
+
+/* Judul popup lebih tegas dan rapi */
+#popupRencanaPulang .popup-content>h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: left;
+}
+
+/* Info pasien rata kiri dan jarak antar baris konsisten */
+#popupRencanaPulang .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    align-items: start;
+}
+
+#popupRencanaPulang .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    min-width: 0;
+}
+
+#popupRencanaPulang .info-item label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+}
+
+#popupRencanaPulang .info-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* Rapikan baris input Cara Pulang & Keterangan */
+#popupRencanaPulang .rencana-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+#popupRencanaPulang .rencana-row>label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    text-align: left;
+}
+
+#popupRencanaPulang .rencana-row select,
+#popupRencanaPulang .rencana-row textarea,
+#popupRencanaPulang .rencana-row input[type="datetime-local"],
+#popupRencanaPulang .rencana-row input[type="date"],
+#popupRencanaPulang .rencana-row input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cegah scroll horizontal di dalam modal */
+#popupRencanaPulang .popup-content {
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+    #popupRencanaPulang .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= RENCANA PULANG INLINE ================= */
+.rencana-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    /* label + field */
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* label kiri */
+.rencana-row label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #084772;
+}
+
+/* field (select + input) */
+.rencana-row select,
+.rencana-row input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    height: 42px;
+    /* 🔥 biar tinggi konsisten */
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+    background: #fff;
+}
+
+/* focus effect */
+.rencana-row select:focus,
+.rencana-row input:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+/* 🔥 penting: biar datetime nurut grid (nggak bandel) */
+.rencana-row input[type="datetime-local"] {
+    min-width: 0;
+}
+
+
+/* 🔥 batasi lebar datetime aja */
+.rencana-row input[type="datetime-local"] {
+    width: 220px;
+    justify-self: start;
+    margin-left: 25px;
+    /* 🔥 ini kuncinya */
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 🔥 2 kolom */
+    gap: 12px 24px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* 🔥 jarak kecil antara label & value */
+    font-size: 14px;
+}
+
+.info-item label {
+    font-weight: 600;
+    color: #334155;
+    min-width: 140px;
+}
+
+.info-item span {
+    color: #111827;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* FORM GROUP (biar konsisten) */
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* LABEL */
+.form-group label {
+    width: 140px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #084772;
+}
+
+/* INPUT DATETIME */
+.form-group input[type="datetime-local"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+/* FOCUS EFFECT */
+.form-group input[type="datetime-local"]:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+#rowKondisi {
+    display: none;
+}
+
+#kontrolSection {
+    margin-top: 8px;
+}
+
+.rencana-row textarea {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 60px;
+}
+
+.rencana-row textarea:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.rencana-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.rencana-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* grid atas */
+.rencana-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* kolom */
+.rencana-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* dokter full */
+.rencana-row.full {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* cara bayar + penjamin */
+.rencana-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.rencana-half {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    /* 🔥 label kiri, input kanan */
+    align-items: center;
+    gap: 16px;
+}
+
+/* label */
+.rencana-half label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #084772;
+    /* 🔥 samain warna */
+}
+
+/* input */
+.rencana-half select {
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+}
+
+.rencana-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+
+
+#popupSuratSehat.hidden {
+    display: none !important;
+}
+
+
+/* ===============================
+   FIX HEADER SURAT SEHAT
+================================ */
+
+/* ===============================
+   CONTAINER
+================================ */
+.resume-paper {
+    width: 700px;
+    margin: auto;
+    padding: 20px 25px;
+    background: #fff;
+    font-family: "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* ===============================
+   HEADER (FIX CENTER KERTAS)
+================================ */
+.resume-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+/* logo keluar dari flow */
+.resume-logo-wrapper {
+    position: absolute;
+    left: 110px;
+    top: 45%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+}
+
+.resume-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* container teks */
+.resume-klinik {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* teks tengah */
+.resume-klinik-text {
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* styling teks */
+.klinik-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.klinik-alamat,
+.klinik-kelurahan {
+    font-size: 12px;
+}
+
+/* matikan kanan */
+.resume-identitas {
+    display: none;
+}
+
+/* ===============================
+   JUDUL SURAT
+================================ */
+.title {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+    text-decoration: underline;
+    font-size: 16px;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.content {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* tabel */
+.table-data td {
+    padding: 3px 6px;
+    vertical-align: top;
+}
+
+.table-data td:first-child {
+    width: 160px;
+}
+
+/* ===============================
+   TTD
+================================ */
+/* ===============================
+   TTD MODEL RESUME MEDIS (FINAL)
+================================ */
+
+.ttd-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 60px;
+    padding-right: 50px;
+    /* 🔥 biar gak nempel kanan */
+}
+
+.ttd-box {
+    width: 260px;
+    text-align: center;
+}
+
+/* tanggal */
+.ttd-tanggal {
+    margin-bottom: 10px;
+}
+
+/* label */
+.ttd-label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* area tanda tangan */
+.ttd-sign {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* gambar */
+.ttd-sign img {
+    max-height: 150px;
+}
+
+/* nama dokter */
+.ttd-nama {
+    margin-top: 18px;
+    font-weight: 500;
+}
+
+.table-data td {
+    padding: 2px 4px;
+    font-size: 14px;
+}
+
+.table-data td:first-child {
+    width: 140px;
+}
+
+.table-data td:nth-child(2) {
+    width: 10px;
+}
+
+.table-identitas td:first-child {
+    width: 140px;
+    vertical-align: top;
+}
+
+.table-identitas td:nth-child(2) {
+    width: 10px;
+}
+
+.table-identitas td {
+    padding: 2px 4px;
+}
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    height: 90vh;
+}
+
+.popup-content {
+    overflow-y: auto;
+    padding: 20px;
+    flex: 1;
+}
+
+.popup-footer {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: #fff;
+    text-align: right;
+}
+
+
+/* 🔥 MODE PRINT */
+@media print {
+
+    * {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* HILANGKAN SEMUA UI */
+    .popup-footer,
+    button,
+    .close-btn {
+        display: none !important;
+    }
+
+    /* RESET POPUP */
+    .popup-container,
+    .popup-content {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        position: static !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        background: white !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* SURAT AREA */
+    #popupSuratSehat {
+        width: 100% !important;
+        max-width: 800px;
+        margin: 0 auto;
+        box-shadow: none !important;
+        border: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        background: white !important;
+    }
+
+    /* BIAR GAK KEPOTONG */
+    * {
+        page-break-inside: avoid;
+    }
+
+    .resume-klinik {
+        border-bottom: 2px solid black !important;
+        padding-bottom: 5px;
+        /* tadi 10 → kecilin */
+        margin-bottom: 8px;
+        /* tadi 15 → kecilin */
+    }
+
+    .title {
+        margin-top: 5px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* 🔧 paragraf umum */
+    .content p {
+        margin: 6px 0 !important;
+        line-height: 1.3 !important;
+    }
+
+    /* 🔧 jarak sebelum tabel */
+    .content table {
+        margin-top: 5px !important;
+    }
+
+}
+
+
+/* 🔥 MODE PRINT - SURAT SAKIT */
+@media print {
+
+    /* RESET GLOBAL */
+    * {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+    }
+
+    /* HILANGKAN UI */
+    .popup-footer,
+    button,
+    .close-btn {
+        display: none !important;
+    }
+
+    /* RESET POPUP */
+    .popup-container,
+    .popup-content {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    /* 🔥 AREA SURAT */
+    #popupSuratSakit {
+        width: 100% !important;
+        max-width: 800px;
+        margin: 0 auto !important;
+        padding-top: 0 !important;
+    }
+
+    /* 🔥 HILANGKAN GAP ATAS (INI YANG KENA DI SCREENSHOT LU) */
+    .resume-paper {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* 🔥 HEADER RAPAT */
+    .resume-klinik {
+        border-bottom: 2px solid black !important;
+        padding-bottom: 5px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .title {
+        margin-top: 5px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* 🔥 INPUT JADI TEXT */
+    #popupSuratSakit input {
+        border: none !important;
+        outline: none !important;
+        padding: 0 !important;
+        margin: 0 3px !important;
+        font: inherit !important;
+        background: transparent !important;
+        appearance: none !important;
+    }
+
+    /* 🔥 BIAR TIDAK KEPOTONG */
+    * {
+        page-break-inside: avoid;
+    }
+
+    #popupSuratSakit #ss_hari #ss_tgl_mulai #ss_tgl_selesai {
+        text-align: center !important;
+    }
+}
+
+#ss_hari {
+    text-align: center;
+}
+
+#ss_tgl_mulai {
+    text-align: center;
+}
+
+#ss_tgl_selesai {
+    text-align: center;
+}
+
+
+.riwayat-toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+.riwayat-toggle:hover {
+    background-color: rgba(14, 165, 233, 0.06);
+}
+
+.riwayat-toggle:focus-visible {
+    outline: 2px solid #0EA5E9;
+    outline-offset: 2px;
+}
+
+.riwayat-toggle-icon {
+    margin-left: auto;
+    font-size: 12px;
+    color: #084772;
+}
+
+.kunjungan-soap-list {
+    padding-top: 12px;
+}
+
+
+
+/* ==========================================
+   RADIOLOGI - AUTOCOMPLETE & INPUT
+========================================== */
+
+.radiologi-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 290px;
+}
+
+#inputRad {
+    width: 100%;
+    height: 36px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 13px;
+    background: #fff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#inputRad:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* Tombol daftar pemeriksaan */
+.radiologi-list-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #084772;
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.radiologi-list-btn:hover {
+    background: #e0f2fe;
+    border-color: #0EA5E9;
+}
+
+/* Dropdown autocomplete */
+#dropdownRad {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    display: none;
+    z-index: 100050;
+}
+
+#dropdownRad .dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #eef2f7;
+    cursor: pointer;
+    color: #1e293b;
+    background: #fff;
+}
+
+#dropdownRad .dropdown-item:last-child {
+    border-bottom: none;
+}
+
+#dropdownRad .dropdown-item:hover,
+#dropdownRad .dropdown-item.active {
+    background: #084772;
+    color: #fff;
+}
+
+#dropdownRad .dropdown-item small {
+    color: #64748b;
+}
+
+#dropdownRad .dropdown-item:hover small,
+#dropdownRad .dropdown-item.active small {
+    color: #e0f2fe;
+}
+
+/* ==========================================
+   TABEL ORDER RADIOLOGI
+========================================== */
+
+#tableRad {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#tableRad th,
+#tableRad td {
+    padding: 9px 10px;
+    vertical-align: middle;
+}
+
+#tableRad tbody tr:hover {
+    background: #f1f9ff;
+}
+
+#tableRad td {
+    font-size: 13px;
+}
+
+#tableRad .btn-hapus {
+    border: 1px solid #fecaca;
+    background: #fff1f2;
+    color: #dc2626;
+    padding: 5px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#tableRad .btn-hapus:hover {
+    background: #fee2e2;
+}
+
+/* POPUP DAFTAR RADIOLOGI */
+#modalRadList {
+    position: fixed;
+    inset: 0;
+    z-index: 100100;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#modalRadList.hidden {
+    display: none;
+}
+
+#modalRadList .modal-lab-content {
+    background: #fff;
+    width: 1100px;
+    max-width: 95%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+#modalRadList .modal-lab-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+/* GRID 3 KOLOM GROUP RADIOLOGI */
+#radListContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
+}
+
+/* GROUP MODALITAS */
+#modalRadList .rad-group {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#modalRadList .rad-group h4 {
+    margin: 0;
+    padding: 10px 12px;
+    background: #eaf4fb;
+    color: #084772;
+}
+
+/* ITEM PEMERIKSAAN */
+#modalRadList .rad-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-top: 1px solid #eee;
+    cursor: pointer;
+}
+
+#modalRadList .rad-list-item small {
+    display: block;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+    #radListContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    #radListContainer {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   TOOLBAR AKSI CATATAN KUNJUNGAN (USER-FRIENDLY BUTTONS)
+   ============================================================ */
+.soap-toolbar-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.soap-toolbar-title h3 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #182848;
+}
+
+.soap-toolbar-sub {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.soap-action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.soap-action-btn img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.soap-btn-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.soap-action-primary {
+    background: #e88b4f;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(232, 139, 79, 0.25);
+}
+
+.soap-action-primary:hover {
+    background: #e05400;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(232, 139, 79, 0.32);
+}
+
+.soap-action-outline {
+    background: #f8fafc;
+    color: #182848;
+    border-color: #cbd5e1;
+}
+
+.soap-action-outline:hover {
+    background: #eef2ff;
+    border-color: #182848;
+    transform: translateY(-1px);
+}
+
+.placeholder-note {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 18px 20px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+    margin: 6px 0 0;
+}
+
+/* ============================================================
+   RINGKASAN SOAP TERSTRUKTUR (S-O-A-P) & RADIOLOGI KOMPAK
+   ============================================================ */
+.soap-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.soap-summary-card {
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(24, 40, 72, 0.05);
+}
+
+.soap-meta-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 14px;
+}
+
+.soap-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.soap-unit-badge {
+    background: #182848;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.soap-meta-date,
+.soap-meta-ppa {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.soap-actions-safe {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.soap-act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    transition: all 0.15s ease;
+}
+
+.soap-act-btn img.soap-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.soap-act-edit:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.soap-act-del:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+/* S - O - A - P Blocks */
+.soap-blocks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+}
+
+.soap-block {
+    display: grid;
+    grid-template-columns: 135px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.soap-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+@media (max-width: 720px) {
+    .soap-block {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}
+
+.soap-block-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #182848;
+    padding-top: 2px;
+}
+
+.soap-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.soap-letter-s {
+    background: #2563eb;
+}
+
+.soap-letter-o {
+    background: #0891b2;
+}
+
+.soap-letter-a {
+    background: #d97706;
+}
+
+.soap-letter-p {
+    background: #e88b4f;
+}
+
+.soap-block-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.soap-prose {
+    max-width: 75ch;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #1e293b;
+}
+
+.soap-prose-muted {
+    color: #475569;
+    font-size: 12.5px;
+}
+
+/* Chips for TTV & Diagnosa */
+.soap-ttv-chips,
+.soap-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.soap-ttv-chips span,
+.soap-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.soap-chip-warn {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #c2410c;
+}
+
+.soap-chip-icd {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.soap-chip-icd9 {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+    color: #5b21b6;
+}
+
+.soap-plan-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.soap-plan-sub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-resep-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.soap-resep-item .muted {
+    color: #64748b;
+}
+
+/* Radiologi Kompak Cards */
+.rad-soap-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.rad-soap-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #182848;
+}
+
+.rad-order-no {
+    font-size: 11.5px;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.rad-status-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.rad-status-done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rad-status-wait {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.rad-soap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 8px;
+}
+
+.rad-soap-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rad-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.rad-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #182848;
+}
+
+.rad-item-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.rad-item-badge.done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rad-item-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-toggle-foto-rad {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-toggle-foto-rad:hover {
+    background: #dbeafe;
+}
+
+.rad-item-empty {
+    font-size: 12px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.rad-item-result {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.rad-collapsible.is-collapsed .rad-result-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rad-expand-btn {
+    background: none;
+    border: none;
+    padding: 2px 0 0;
+    color: #e88b4f;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rad-expand-btn:hover {
+    text-decoration: underline;
+}
+
+/* Collapse / Expand per tanggal SOAP */
+.soap-bulk-toggle-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 4px;
+}
+
+.soap-bulk-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.soap-bulk-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.soap-bulk-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #182848;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.soap-bulk-btn:hover {
+    background: #182848;
+    color: #ffffff;
+    border-color: #182848;
+}
+
+.soap-meta-left.soap-collapse-trigger {
+    cursor: pointer;
+    user-select: none;
+}
+
+.soap-toggle-btn {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #182848;
+}
+
+.soap-toggle-btn:hover {
+    background: #182848;
+    color: #ffffff;
+    border-color: #182848;
+}
+
+.soap-summary-card.is-collapsed .soap-blocks-grid {
+    display: none;
+}
+
+.soap-summary-card.is-collapsed .soap-meta-header {
+    border-bottom: none;
+}
+
+/* ============================================================
+   VERIFIKASI DOKTER & PERAWAT PADA SOAP
+   ============================================================ */
+.soap-popup-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.soap-verif-modal-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.soap-verif-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    color: #182848;
+    cursor: pointer;
+    user-select: none;
+}
+
+.soap-verif-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #16a34a;
+    cursor: pointer;
+}
+
+.soap-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-verif-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 9px 14px;
+}
+
+.soap-verif-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-verif-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.soap-verif-pill.verified {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.soap-verif-pill.pending {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.soap-verif-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.soap-verif-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.soap-verif-btn.verify-dokter {
+    background: #182848;
+    color: #ffffff;
+}
+
+.soap-verif-btn.verify-perawat {
+    background: #e88b4f;
+    color: #ffffff;
+}
+
+.soap-verif-btn.unverify {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+
+/* ================================================================
+   RESUME MEDIS TAB — v1.0.0
+   ================================================================ */
+
+/* --- Tab Badge --- */
+.tab-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.tab-badge-ok {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.tab-badge-empty {
+    background: #fef9c3;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+/* --- Action Bar --- */
+.resume-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.resume-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #182848;
+    margin: 0;
+}
+
+.resume-subtitle {
+    font-size: 0.75rem;
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+}
+
+.resume-action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .15s;
+}
+
+.resume-btn-primary {
+    background: #e88b4f;
+    color: #fff;
+}
+
+.resume-btn-primary:hover {
+    background: #d45200;
+}
+
+.resume-btn-outline {
+    background: #fff;
+    color: #182848;
+    border: 1.5px solid #182848;
+}
+
+.resume-btn-outline:hover {
+    background: #182848;
+    color: #fff;
+}
+
+/* --- Resume Card (view mode) --- */
+.resume-card {
+    margin: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.resume-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 16px;
+    background: #182848;
+    color: #fff;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.resume-card-poli {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: block;
+}
+
+.resume-card-dokter {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    display: block;
+    margin-top: 2px;
+}
+
+.resume-card-meta {
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.resume-chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.cara-bayar {
+    background: #e88b4f;
+    color: #fff;
+}
+
+/* Verifikasi Bar dalam Resume Card */
+.resume-verif-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.resume-verif-bar {
+    background: #dcfce7;
+    border-bottom: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.resume-verif-bar.verif-empty {
+    background: #fff7ed;
+    border-bottom: 1px solid #fed7aa;
+    color: #9a3412;
+}
+
+.verif-btn-ok {
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.verif-btn-ok:hover {
+    background: #15803d;
+}
+
+.verif-btn-batal {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verif-btn-batal:hover {
+    background: #cbd5e1;
+}
+
+/* Grid layout dalam Resume Card */
+.resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.resume-field {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    border-right: 1px solid #f1f5f9;
+}
+
+.resume-field:nth-child(even) {
+    border-right: none;
+}
+
+.resume-field-3col {
+    grid-column: 1 / -1;
+}
+
+.resume-field label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.resume-text-content {
+    font-size: 0.84rem;
+    color: #1e293b;
+    white-space: pre-line;
+    line-height: 1.5;
+}
+
+.penunjang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.sublabel {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* --- Empty State --- */
+.resume-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+}
+
+.resume-empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.resume-empty-state p {
+    font-size: 0.88rem;
+    margin: 4px 0;
+}
+
+/* --- Riwayat Section --- */
+.resume-riwayat-section {
+    margin: 14px;
+}
+
+.resume-riwayat-header {
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-radius: 8px 8px 0 0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #182848;
+    border: 1px solid #e2e8f0;
+}
+
+.resume-riwayat-list {
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.riwayat-item {
+    border-bottom: 1px solid #f1f5f9;
+    overflow: hidden;
+}
+
+.riwayat-item:last-child {
+    border-bottom: none;
+}
+
+.riwayat-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    cursor: pointer;
+    background: #fff;
+    transition: background .15s;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.riwayat-toggle:hover {
+    background: #f8fafc;
+}
+
+.riwayat-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.riwayat-toggle-poli {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #182848;
+}
+
+.riwayat-toggle-date {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.riwayat-toggle-arrow {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.riwayat-body {
+    padding: 12px 16px;
+    background: #f8fafc;
+    font-size: 0.82rem;
+    color: #374151;
+    display: none;
+    border-top: 1px solid #e2e8f0;
+}
+
+.riwayat-body.open {
+    display: block;
+}
+
+.riwayat-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+}
+
+.riwayat-field label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.riwayat-field div {
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+/* --- Modal Resume Form --- */
+.modal-resume-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(2px);
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.modal-resume-box {
+    background: #fff;
+    border-radius: 12px;
+    width: 95%;
+    max-width: 980px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .32);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+.modal-resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #182848;
+    color: #fff;
+    border-bottom: 3px solid #e88b4f;
+}
+
+.modal-resume-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.modal-resume-close {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px 10px;
+}
+
+.modal-resume-close:hover {
+    background: #e88b4f;
+    border-color: #e88b4f;
+    color: #fff;
+}
+
+.modal-resume-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-resume-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.mrf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mrf-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.mrf-input,
+.mrf-textarea,
+.mrf-field select {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+    color: #1e293b;
+    background: #fff;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color .15s;
+}
+
+.mrf-input:focus,
+.mrf-textarea:focus,
+.mrf-field select:focus {
+    outline: none;
+    border-color: #182848;
+}
+
+.mrf-textarea {
+    resize: vertical;
+}
+
+.mrf-input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.mrf-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mrf-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .penunjang-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mrf-row-2,
+    .mrf-row-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-field-3col {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Print styles for Resume */
+@media print {
+
+    .resume-action-bar,
+    .resume-action-buttons,
+    .btn-verif-resume,
+    .verif-btn-batal,
+    .verif-btn-ok,
+    .modal-resume-overlay,
+    .resume-riwayat-section {
+        display: none !important;
+    }
+
+    .resume-card {
+        border: none;
+        margin: 0;
+    }
+
+    .resume-card-header {
+        background: #182848 !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .resume-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* --- Verifikasi TTD Digital DPJP --- */
+.verif-info-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.verif-ttd-thumb {
+    max-height: 36px;
+    max-width: 110px;
+    background: #fff;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 2px 6px;
+    object-fit: contain;
+}
+
+.ttd-modal-box {
+    max-width: 540px !important;
+}
+
+.ttd-dpjp-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ttd-dpjp-label {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.ttd-dpjp-info strong {
+    font-size: 0.95rem;
+    color: #182848;
+}
+
+.ttd-master-preview {
+    text-align: center;
+    padding: 14px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.ttd-preview-label {
+    font-size: 0.78rem;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.ttd-preview-img-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    display: inline-block;
+}
+
+.ttd-preview-img-box img {
+    max-height: 110px;
+    max-width: 260px;
+    object-fit: contain;
+}
+
+.ttd-canvas-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ttd-canvas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #475569;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ttd-canvas-tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#ttdResumeCanvas {
+    width: 100%;
+    height: 190px;
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* ================= INFORM CONSENT ================= */
+.btn-inform-consent {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-inform-consent img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.btn-inform-consent:hover {
+    background: #e0f2fe;
+    transform: scale(1.08);
+}
+
+.btn-inform-consent:active {
+    transform: scale(0.95);
+}
+
+
+/* =====================================================
+   INFORMED CONSENT MODAL (RM. 029/FORM/RM/VI/2022)
+   ===================================================== */
+.btn-inform-consent.filled {
+    background: #e8f5e9;
+    border: 1px solid #4caf50;
+    color: #2e7d32;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-weight: 700;
+}
+
+.ic-modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ic-modal-overlay.hidden {
+    display: none !important;
+}
+
+body.ic-no-scroll {
+    overflow: hidden !important;
+}
+
+.ic-modal-box {
+    position: relative;
+    margin: auto;
+    max-width: 1060px;
+    width: 95%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.ic-modal-header {
+    background: linear-gradient(135deg, #182848 0%, #243b6b 100%);
+    color: #ffffff;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e88b4f;
+}
+
+.ic-modal-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f8fafc;
+}
+
+.ic-patient-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px 16px;
+    background: #edf2f7;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #182848;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1e293b;
+    margin-bottom: 14px;
+}
+
+.ic-section-title {
+    background: #182848;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    margin: 14px 0 10px 0;
+    letter-spacing: 0.4px;
+}
+
+.ic-form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.ic-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.ic-form-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.ic-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ic-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.ic-field input,
+.ic-field select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.ic-note {
+    font-size: 11px;
+    color: #64748b;
+    font-style: italic;
+    margin: 6px 0 10px 0;
+}
+
+.ic-table-wrap {
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 14px;
+}
+
+.ic-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ic-info-table th {
+    background: #e2e8f0;
+    color: #1e293b;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.ic-info-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.ic-info-table td.tc {
+    text-align: center;
+}
+
+.ic-input-cell {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.ic-check {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #e88b4f;
+}
+
+.ic-sign-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ic-4sign-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.ic-sign-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ic-sign-statement {
+    font-size: 11.5px;
+    color: #475569;
+    line-height: 1.4;
+    min-height: 34px;
+}
+
+.ic-pad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #182848;
+}
+
+.ic-btn-clear {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #475569;
+}
+
+.ic-btn-clear:hover {
+    background: #e2e8f0;
+}
+
+.ic-canvas {
+    width: 100%;
+    height: 95px;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.ic-input-sm {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.ic-consent-legal {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #e88b4f;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.ic-btn-helper {
+    background: #e88b4f;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ic-modal-footer {
+    padding: 12px 20px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ic-btn-print {
+    background: #182848;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ic-btn-print:hover {
+    background: #243b6b;
+}
+
+@media (max-width: 900px) {
+
+    .ic-form-grid-4,
+    .ic-4sign-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ic-form-grid-3,
+    .ic-sign-pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   UPGRADE TAMBAH CATATAN SOAP MODAL (S, O, A, P)
+   ===================================================== */
+.soap-context-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px 14px;
+    background: linear-gradient(135deg, #f0f4fa 0%, #e6edf7 100%);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #182848;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+}
+
+.soap-ctx-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.soap-ctx-lbl {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.soap-ctx-item strong {
+    font-size: 12.5px;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soap-top-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.soap-tgl-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-tgl-wrap label {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.soap-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.soap-nav-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #182848;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.soap-nav-pill:hover {
+    background: #182848;
+    color: #ffffff;
+    border-color: #182848;
+}
+
+.soap-nav-divider {
+    width: 1px;
+    height: 18px;
+    background: #cbd5e1;
+    margin: 0 2px;
+}
+
+.soap-nav-action {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.soap-nav-action:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Badge status di tiap header accordion S, O, A, P */
+#popupSOAP .form-section-title.toggle-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 36px;
+}
+
+.soap-sec-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+}
+
+.soap-sec-badge.badge-filled {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.soap-sec-badge.badge-empty {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.soap-sec-badge.badge-optional {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+/* Section S toolbar & riwayat 2 kolom */
+.soap-s-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.soap-s-hint {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.soap-copy-prev-btn {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.soap-copy-prev-btn:hover {
+    background: #ffedd5;
+}
+
+.soap-riwayat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.soap-riwayat-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.soap-riwayat-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.soap-riwayat-field textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.soap-alergi-detail {
+    margin-top: 6px;
+    border: 1.5px solid #e88b4f !important;
+    background: #fffaf5;
+}
+
+/* Sticky footer + PPA aktif + visual verifikasi */
+#popupSOAP .popup-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+}
+
+#popupSOAP #popupSOAPBody {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#popupSOAP .soap-popup-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 25;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+    padding: 10px 20px;
+}
+
+.soap-ppa-info {
+    font-size: 12px;
+    font-weight: 600;
+    color: #182848;
+    background: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-right: 6px;
+}
+
+.soap-verif-check.is-checked {
+    background: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #15803d !important;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .soap-riwayat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   TABEL 5-KOLOM CPPT / SOAP (RM. 021/FORM/RM/VI/2022)
+   ===================================================== */
+.cppt-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.cppt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 820px;
+}
+
+.cppt-table thead th {
+    background: #182848;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #e88b4f;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.cppt-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #f1f5f9;
+    vertical-align: top;
+    color: #1e293b;
+}
+
+.cppt-table tbody td:last-child {
+    border-right: none;
+}
+
+.cppt-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.cppt-date {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+}
+
+.cppt-unit {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #182848;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.cppt-ppa-name {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 12.5px;
+}
+
+.cppt-ppa-role {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.cppt-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cppt-mini-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.cppt-mini-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.cppt-mini-btn.copied,
+.cppt-copy-inline.copied {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #15803d;
+}
+
+.cppt-quiet-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.cppt-quiet-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.cppt-quiet-btn.cppt-quiet-primary {
+    border-color: #182848;
+    color: #182848;
+}
+
+.cppt-quiet-btn.cppt-quiet-primary:hover {
+    background: #182848;
+    color: #ffffff;
+}
+
+.cppt-quiet-btn.cppt-quiet-del:hover {
+    border-color: #ef4444;
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.cppt-quiet-link {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    font-size: 11px;
+    color: #2563eb;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* SOAP Column inside CPPT */
+.cppt-soap-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cppt-soap-preview {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.cppt-row:not(.is-collapsed) .cppt-soap-preview {
+    display: none;
+}
+
+.cppt-row.is-collapsed .cppt-soap-detail {
+    display: none;
+}
+
+.cppt-soap-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.cppt-soap-sec {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+.cppt-sec-lbl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #182848;
+    margin-bottom: 4px;
+}
+
+.cppt-copy-inline {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10.5px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.cppt-copy-inline:hover {
+    background: #e2e8f0;
+}
+
+.cppt-instruksi-text {
+    font-size: 12.5px;
+    color: #1e293b;
+    line-height: 1.45;
+    margin-bottom: 6px;
+}
+
+.cppt-empty-text {
+    color: #94a3b8;
+}
+
+/* Verifikasi Column — tenang, satu status satu aksi */
+.cppt-verif-line {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.cppt-verif-sub {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.cppt-verif-status {
+    font-size: 11.5px;
+    line-height: 1.35;
+}
+
+.cppt-verif-status.verified {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.cppt-verif-status.pending {
+    color: #9a3412;
+    font-weight: 600;
+}
+
+.cppt-verif-status.muted {
+    color: #64748b;
+}
+
+.cppt-verif-time {
+    font-size: 10.5px;
+    color: #64748b;
+}
+
+.soap-ppa-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.soap-ppa-wrap label {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input-ppa-select {
+    padding: 5px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #0f172a;
+    min-width: 220px;
+}
+
+
+/* =====================================================
+   TAB & MODAL ASESMEN AWAL RAWAT JALAN (RM. 003B-RJ)
+   ===================================================== */
+.aa-summary-section {
+    background: #f1f5f9;
+    color: #182848;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-left: 4px solid #e88b4f;
+    margin: 12px 0 8px 0;
+    border-radius: 4px;
+}
+
+.aa-top-bar {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.aa-textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.aa-ttv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.tab-badge-ok {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+
+/* =====================================================
+   PENILAIAN TINGKAT NYERI (NRS / WONG-BAKER / FLACC)
+   ===================================================== */
+.nyeri-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 10px;
+}
+
+.nyeri-box-header {
+    background: #65a30d;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12.5px;
+    text-align: center;
+    padding: 5px 10px;
+    letter-spacing: 0.6px;
+}
+
+.nyeri-question-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 13px;
+}
+
+.nyeri-q-label {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.nyeri-q-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nyeri-radio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1e293b;
+}
+
+.nyeri-grid-2 {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+}
+
+.nyeri-grid-2.is-disabled {
+    opacity: 0.48;
+    pointer-events: none;
+}
+
+.nyeri-panel {
+    padding: 10px 12px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.nyeri-panel:last-child {
+    border-right: none;
+}
+
+.nyeri-method-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #182848;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.nyeri-scale-nums {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 3px;
+    margin-bottom: 8px;
+}
+
+.nyeri-num-btn {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 0;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #ffffff;
+    opacity: 0.65;
+    transition: transform 0.12s, opacity 0.12s, box-shadow 0.12s;
+}
+
+.nyeri-num-btn.c0 {
+    background: #2e7d32;
+}
+
+.nyeri-num-btn.c1 {
+    background: #689f38;
+}
+
+.nyeri-num-btn.c2 {
+    background: #1e3a8a;
+}
+
+.nyeri-num-btn.c3 {
+    background: #6b1d4a;
+}
+
+.nyeri-num-btn.c4 {
+    background: #ea580c;
+}
+
+.nyeri-num-btn.c5 {
+    background: #dc2626;
+}
+
+.nyeri-num-btn.active {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    outline: 2px solid #0f172a;
+}
+
+.nyeri-faces-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.nyeri-face-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 5px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.nyeri-face-card.active {
+    border-color: #e88b4f;
+    background: #fff7ed;
+    box-shadow: 0 0 0 2px rgba(232, 139, 79, 0.2);
+}
+
+.nyeri-face-title {
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    color: #1e293b;
+}
+
+.nyeri-face-emoji {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.nyeri-face-range {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.nyeri-cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.nyeri-cat-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .nyeri-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .nyeri-panel {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+}
+
+
+/* Body Map Lokasi Nyeri */
+.nyeri-bodymap-panel,
+.nyeri-detail-list {
+    border-top: 1px solid #cbd5e1;
+}
+
+.nyeri-bodymap-wrap {
+    position: relative;
+    width: 260px;
+    height: 190px;
+    margin: 4px auto;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.nyeri-bodymap-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.nyeri-bodymap-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.nyeri-bodymap-caption {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 4px;
+}
+
+.nyeri-detail-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+}
+
+.nyeri-d-row {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nyeri-d-q {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+
+/* =====================================================
+   FORMULIR PENGANTAR RAWAT INAP (RM. 014-REV. 2)
+   ===================================================== */
+.pri-section {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+}
+
+.pri-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #182848;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-bottom: 2px solid #e88b4f;
+    margin-bottom: 12px;
+}
+
+.pri-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
+}
+
+@media (max-width: 768px) {
+    .pri-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pri-grid>div[style*="grid-column: span 2"] {
+        grid-column: span 1 !important;
+    }
+}
+
+
+/* =====================================================
+   BATAL PERIKSA PASIEN
+   ===================================================== */
+.btn-batal-periksa {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-batal-periksa:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.badge-batal-periksa {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: help;
+}
+
+.bp-blocked-alert {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.btn-batal-periksa-submit {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-batal-periksa-submit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   SEP MINI BADGE & SURAT KONTROL BUTTON
+   ===================================================== */
+.sep-mini-badge {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s;
+}
+
+.sep-mini-badge:hover {
+    opacity: 0.85;
+}
+
+.sep-mini-badge.sep-ok {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}
+
+.sep-mini-badge.sep-warn {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fcd34d;
+}
+
+.sk-mini-btn {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 3px;
+}
+
+.sk-mini-btn.filled {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}
+
+
+/* ============================================================
+   QUICK TABS RUANGAN & PEMBEDA VISUAL POLI (NAVY + SOFT ORANGE)
+============================================================ */
+.ruangan-tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px 0;
+}
+
+.ruangan-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #102A43;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ruangan-tab.is-zero:not(.active) {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+    color: #64748B;
+}
+
+.ruangan-tab:hover {
+    border-color: #F97316;
+    background: #FFF7ED;
+    color: #102A43;
+}
+
+.ruangan-tab.active {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.18);
+}
+
+.ruangan-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FFF7ED;
+    color: #EA580C;
+}
+
+.ruangan-tab.is-zero:not(.active) .ruangan-tab-count {
+    background: #F1F5F9;
+    color: #94A3B8;
+    font-weight: 600;
+}
+
+.ruangan-tab.active .ruangan-tab-count {
+    background: #F97316;
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   EMPTY STATE TABEL PASIEN
+============================================================ */
+.empty-state-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    text-align: center;
+    gap: 8px;
+}
+
+.empty-state-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #EEF2F6;
+    color: #1E3A5F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.empty-state-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #102A43;
+}
+
+.empty-state-desc {
+    font-size: 12.5px;
+    color: #64748B;
+    max-width: 380px;
+}
+
+.empty-state-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-empty-reset {
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #102A43;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-empty-reset:hover {
+    background: #F1F5F9;
+}
+
+.btn-empty-all {
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: none;
+    background: #F97316;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-empty-all:hover {
+    background: #EA580C;
+}
+
+.antrian-poli-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #182848;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.poli-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.poli-color-0 {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.poli-color-1 {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.poli-color-2 {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.poli-color-3 {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.poli-color-4 {
+    background: #fef9c3;
+    color: #a16207;
+}
+
+.poli-color-5 {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+
+/* ============================================================
+   ODONTOGRAM KLINIK GIGI (FDI INTERAKTIF)
+============================================================ */
+.odonto-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.odonto-mode-group,
+.odonto-quick-group,
+.odonto-action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.odonto-mode-btn,
+.odonto-qbtn,
+.odonto-act-btn {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #102A43;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.odonto-mode-btn.active {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+}
+
+.odonto-qbtn:hover {
+    border-color: #F97316;
+    background: #FFF7ED;
+}
+
+.odonto-qbtn-clear {
+    color: #64748B;
+}
+
+.odonto-act-sync {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #1D4ED8;
+}
+
+.odonto-act-lock {
+    background: #FFF7ED;
+    border-color: #FDBA74;
+    color: #C2410C;
+}
+
+.odonto-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 1100px) {
+    .odonto-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.odonto-chart-card,
+.odonto-side-card,
+.odonto-trx-card,
+.odonto-log-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.odonto-selected-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 6px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.odonto-lock-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #B45309;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.odonto-arch-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #94A3B8;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+
+.odonto-chart-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 6px 2px;
+}
+
+.odonto-arch-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-width: 680px;
+}
+
+.odonto-quadrant-divider {
+    width: 2px;
+    align-self: stretch;
+    background: #E2E8F0;
+    margin: 0 4px;
+}
+
+.odonto-tooth-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    min-width: 38px;
+    transition: all 0.12s ease;
+}
+
+.odonto-tooth-cell.selected {
+    background: #FFF7ED;
+    border-color: #F97316;
+}
+
+.odonto-tooth-crown {
+    width: 26px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1.5px solid #CBD5E1;
+    background: #FEFCE8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    position: relative;
+}
+
+.odonto-tooth-crown.st-awal {
+    border-color: #1D4ED8;
+    background: #DBEAFE;
+    color: #1E3A8A;
+}
+
+.odonto-tooth-crown.st-rencana {
+    border-color: #DC2626;
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.odonto-tooth-crown.st-selesai {
+    border-color: #16A34A;
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.odonto-tooth-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #102A43;
+    cursor: pointer;
+}
+
+.odonto-surface-svg {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.odonto-surf-seg {
+    fill: #FFFFFF;
+    stroke: #94A3B8;
+    stroke-width: 1;
+    transition: fill 0.12s;
+}
+
+.odonto-surf-seg:hover {
+    fill: #FFEDD5;
+}
+
+.odonto-surf-seg.surf-selected {
+    fill: #F97316 !important;
+    stroke: #C2410C;
+}
+
+.odonto-surf-seg.surf-awal {
+    fill: #2563EB;
+}
+
+.odonto-surf-seg.surf-rencana {
+    fill: #EF4444;
+}
+
+.odonto-surf-seg.surf-selesai {
+    fill: #16A34A;
+}
+
+.odonto-tooth-codes {
+    font-size: 9.5px;
+    font-weight: 700;
+    min-height: 13px;
+    color: #1D4ED8;
+    text-align: center;
+    max-width: 40px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.odonto-legend-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.odonto-legends {
+    display: flex;
+    gap: 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.odonto-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.dot-awal {
+    background: #1D4ED8;
+}
+
+.dot-rencana {
+    background: #DC2626;
+}
+
+.dot-selesai {
+    background: #16A34A;
+}
+
+.odonto-hint {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.odonto-side-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #102A43;
+    margin-bottom: 6px;
+}
+
+.odonto-status-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.odonto-st-btn {
+    padding: 6px 4px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.odonto-st-btn.active[data-status="KONDISI AWAL"] {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #FFFFFF;
+}
+
+.odonto-st-btn.active[data-status="RENCANA"] {
+    background: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+.odonto-st-btn.active[data-status="SELESAI"] {
+    background: #16A34A;
+    border-color: #16A34A;
+    color: #FFFFFF;
+}
+
+.odonto-search-input,
+.odonto-note-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+}
+
+.odonto-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.odonto-cat-btn {
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.odonto-cat-btn.active {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+}
+
+.odonto-code-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.odonto-code-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.12s ease;
+}
+
+.odonto-code-item:hover {
+    border-color: #F97316;
+    background: #FFF7ED;
+}
+
+.odonto-code-item strong {
+    font-size: 11.5px;
+    color: #102A43;
+}
+
+.odonto-code-item span {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.2;
+}
+
+.odonto-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 14px;
+}
+
+@media (max-width: 1100px) {
+    .odonto-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.odonto-trx-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.odonto-trx-header h4,
+.odonto-log-card h4 {
+    margin: 0;
+    font-size: 13.5px;
+    color: #102A43;
+}
+
+.odonto-trx-filters {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.odonto-tf-btn {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.odonto-tf-btn.active {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+}
+
+.odonto-trx-table-wrap {
+    overflow-x: auto;
+}
+
+.odonto-trx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.odonto-trx-table th {
+    background: #EEF2F6;
+    color: #102A43;
+    padding: 7px 8px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #CBD5E1;
+}
+
+.odonto-trx-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.odonto-log-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.odonto-log-item {
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #F8FAFC;
+    border-left: 3px solid #F97316;
+    font-size: 11.5px;
+}
+
+.odonto-log-item strong {
+    color: #102A43;
+    display: block;
+}
+
+.odonto-log-item span {
+    color: #64748B;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   PERIODONTAL CHART (6 TITIK PER GIGI)
+============================================================ */
+.perio-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.perio-meta-group,
+.perio-action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.perio-field-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.perio-field-inline select {
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    font-size: 12px;
+    color: #102A43;
+}
+
+.perio-btn-save {
+    background: #16A34A;
+    border-color: #16A34A;
+    color: #FFFFFF;
+}
+
+.perio-btn-save:hover {
+    background: #15803D;
+}
+
+.perio-kpi-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.perio-kpi {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 6px 11px;
+    min-width: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.perio-kpi small {
+    font-size: 10.5px;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.perio-kpi strong {
+    font-size: 13.5px;
+    color: #102A43;
+}
+
+.perio-kpi-warn {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+}
+
+.perio-kpi-warn strong {
+    color: #B45309;
+}
+
+.perio-kpi-danger {
+    background: #FEF2F2;
+    border-color: #FECACA;
+}
+
+.perio-kpi-danger strong {
+    color: #B91C1C;
+}
+
+.perio-kpi-diag {
+    flex: 1;
+    min-width: 220px;
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+.perio-kpi-diag strong {
+    color: #166534;
+    font-size: 12.5px;
+}
+
+.perio-legend-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.perio-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.dot-bop {
+    background: #EF4444;
+}
+
+.dot-plak {
+    background: #3B82F6;
+}
+
+.dot-sup {
+    background: #F59E0B;
+}
+
+.perio-legend-note {
+    color: #64748B;
+    font-size: 11px;
+}
+
+.perio-chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.perio-arch-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    overflow-x: auto;
+}
+
+.perio-arch-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #102A43;
+    margin-bottom: 6px;
+}
+
+.perio-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    min-width: 980px;
+}
+
+.perio-grid-table th,
+.perio-grid-table td {
+    border: 1px solid #E2E8F0;
+    padding: 3px 2px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.perio-grid-table th.perio-row-label,
+.perio-grid-table td.perio-row-label {
+    text-align: left;
+    padding: 4px 8px;
+    font-weight: 700;
+    color: #334155;
+    background: #F8FAFC;
+    min-width: 112px;
+    white-space: nowrap;
+}
+
+.perio-grid-table th.perio-tooth-hdr {
+    background: #EEF2F6;
+    color: #102A43;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 4px;
+}
+
+.perio-col-missing {
+    background: #F1F5F9 !important;
+    color: #94A3B8 !important;
+}
+
+.perio-status-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.perio-status-btn.ok {
+    color: #16A34A;
+}
+
+.perio-status-btn.mis {
+    color: #94A3B8;
+    background: #E2E8F0;
+}
+
+.perio-sel-mini {
+    width: 44px;
+    font-size: 10.5px;
+    padding: 1px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.perio-dots-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+
+.perio-dots-3 {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+}
+
+.perio-pt-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    cursor: pointer;
+    padding: 0;
+}
+
+.perio-pt-dot.bop-on {
+    background: #EF4444;
+    border-color: #DC2626;
+}
+
+.perio-pt-dot.plak-on {
+    background: #3B82F6;
+    border-color: #2563EB;
+}
+
+.perio-pt-dot.sup-on {
+    background: #F59E0B;
+    border-color: #D97706;
+}
+
+.perio-nums-3 {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+}
+
+.perio-num-in {
+    width: 22px;
+    height: 22px;
+    padding: 0 1px;
+    text-align: center;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #102A43;
+    background: #FFFFFF;
+    -moz-appearance: textfield;
+}
+
+.perio-num-in::-webkit-outer-spin-button,
+.perio-num-in::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.perio-num-in.pd-warn {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #B45309;
+}
+
+.perio-num-in.pd-danger {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    color: #B91C1C;
+}
+
+.perio-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 12px;
+}
+
+@media (max-width: 1050px) {
+    .perio-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================================
+   MODAL RIWAYAT KUNJUNGAN PASIEN (RINGKASAN KRONOLOGIS)
+============================================================ */
+.riwayat-filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.riwayat-filter-select,
+.riwayat-filter-input {
+    height: 33px;
+    padding: 0 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background: #FFFFFF;
+    color: #102A43;
+}
+
+.riwayat-filter-input {
+    flex: 1;
+    min-width: 210px;
+}
+
+.riwayat-section-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748B;
+    margin: 10px 0 6px 0;
+}
+
+.riwayat-visit-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background: #FFFFFF;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.riwayat-visit-card:hover {
+    border-color: #CBD5E1;
+}
+
+.riwayat-visit-card.is-current {
+    border-color: #F97316;
+    background: #FFFBF7;
+}
+
+.riwayat-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #EEF2F6;
+}
+
+.riwayat-visit-card.is-current .riwayat-card-head {
+    background: #FFF7ED;
+}
+
+.riwayat-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #334155;
+}
+
+.riwayat-badge-no {
+    font-weight: 700;
+    color: #102A43;
+}
+
+.riwayat-badge-poli {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.riwayat-badge-current {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #F97316;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.riwayat-badge-prev {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #EEF2F6;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.riwayat-card-body {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #1E293B;
+}
+
+.riwayat-diag-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.riwayat-diag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.riwayat-soap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    background: #F8FAFC;
+    border: 1px solid #EEF2F6;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.riwayat-soap-cell small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.riwayat-soap-cell span {
+    font-size: 12px;
+    color: #1E293B;
+    word-break: break-word;
+}
+
+.riwayat-pills-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.riwayat-info-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: #334155;
+}
+
+.riwayat-info-pill.pill-green {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.riwayat-info-pill.pill-amber {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.riwayat-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 14px;
+    border-top: 1px solid #EEF2F6;
+    background: #FAFCFF;
+}
+
+.btn-riwayat-detail,
+.btn-riwayat-copy {
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-riwayat-detail {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #102A43;
+}
+
+.btn-riwayat-detail:hover {
+    background: #F1F5F9;
+}
+
+.btn-riwayat-copy {
+    border: none;
+    background: #102A43;
+    color: #FFFFFF;
+}
+
+.btn-riwayat-copy:hover {
+    background: #1E3A5F;
+}
+
+.riwayat-empty-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 16px;
+    gap: 6px;
+    color: #475569;
+}
+
+.riwayat-empty-card .empty-icon {
+    font-size: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #EEF2F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+
+/* ============================================================
+   INPUT BHP & BMHP RUANGAN (METODE FEFO)
+============================================================ */
+.bmhp-section {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 14px;
+}
+
+.bmhp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #EEF2F6;
+}
+
+.bmhp-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bmhp-fefo-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+    color: #C2410C;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.bmhp-room-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.bmhp-preview-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bmhp-input-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) 90px 80px minmax(170px, 1.1fr) auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 1100px) {
+    .bmhp-input-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+.bmhp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bmhp-field label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.bmhp-field input,
+.bmhp-field select {
+    height: 35px;
+    padding: 0 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #102A43;
+    background: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.bmhp-field input[readonly] {
+    background: #F8FAFC;
+    color: #475569;
+}
+
+.bmhp-search-wrap {
+    position: relative;
+}
+
+.bmhp-search-wrap input {
+    width: 100%;
+}
+
+.bmhp-dropdown {
+    position: absolute;
+    top: 38px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(16, 42, 67, 0.14);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 50;
+}
+
+.bmhp-dd-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #F1F5F9;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.bmhp-dd-item:hover {
+    background: #FFF7ED;
+}
+
+.bmhp-dd-fefo {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #FEF3C7;
+    color: #B45309;
+    white-space: nowrap;
+}
+
+.bmhp-btn-add {
+    height: 35px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: #F97316;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bmhp-btn-add:hover {
+    background: #EA580C;
+}
+
+.bmhp-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+.bmhp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.bmhp-table th {
+    background: #EEF2F6;
+    color: #102A43;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #CBD5E1;
+    white-space: nowrap;
+}
+
+.bmhp-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.bmhp-empty-row {
+    text-align: center;
+    color: #64748B;
+    padding: 20px !important;
+}
+
+.bmhp-ed-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.bmhp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.bmhp-total-box {
+    font-size: 13px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bmhp-total-box strong {
+    font-size: 15px;
+    color: #102A43;
+}
+
+.bmhp-btn-save {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: #16A34A;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bmhp-btn-save:hover {
+    background: #15803D;
+}
+
+
+/* Quick-Pick Paket & Keyboard Highlight BMHP */
+.bmhp-quick-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+.bmhp-quick-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bmhp-quick-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-right: 2px;
+}
+
+.bmhp-pkg-chip,
+.bmhp-item-chip {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.bmhp-pkg-chip {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
+}
+
+.bmhp-pkg-chip:hover {
+    background: #DBEAFE;
+}
+
+.bmhp-item-chip {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #102A43;
+}
+
+.bmhp-item-chip:hover {
+    border-color: #F97316;
+    background: #FFF7ED;
+}
+
+.bmhp-dd-header {
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.bmhp-dd-item.active {
+    background: #FFF7ED;
+    outline: 1px solid #FDBA74;
+}
+
+.bmhp-batch-select {
+    font-size: 11.5px;
+    padding: 2px 6px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #102A43;
+}
+
+
+/* Modal Tabel Bahan Medis (Filter Kolom + Pagination) */
+.bmhp-search-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.bmhp-btn-lookup {
+    height: 35px;
+    padding: 0 11px;
+    border: 1px solid #102A43;
+    border-radius: 8px;
+    background: #EEF2F6;
+    color: #102A43;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bmhp-btn-lookup:hover {
+    background: #102A43;
+    color: #FFFFFF;
+}
+
+.bmhp-modal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: #334155;
+}
+
+.bmhp-page-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.bmhp-page-size-sel {
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 12.5px;
+}
+
+.bmhp-pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bmhp-pg-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #102A43;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bmhp-pg-btn.active {
+    background: #102A43;
+    border-color: #102A43;
+    color: #FFFFFF;
+}
+
+.bmhp-pg-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.bmhp-modal-table-wrap {
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    overflow-x: auto;
+    max-height: 430px;
+    overflow-y: auto;
+}
+
+.bmhp-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.bmhp-modal-table thead th {
+    background: #EEF2F6;
+    color: #102A43;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #CBD5E1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.bmhp-modal-table thead tr.bmhp-filter-row th {
+    background: #F8FAFC;
+    padding: 6px 8px;
+    top: 34px;
+    z-index: 2;
+}
+
+.bmhp-col-input,
+.bmhp-col-select {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.bmhp-modal-table tbody td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.bmhp-modal-table tbody tr:hover {
+    background: #FFF7ED;
+}
+
+.bmhp-pick-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: none;
+    background: #DCFCE7;
+    color: #16A34A;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bmhp-pick-check:hover {
+    background: #16A34A;
+    color: #FFFFFF;
+}
+
+
+
+@keyframes bmhpDuplicateFlash {
+
+    0%,
+    100% {
+        background-color: transparent;
+    }
+
+    15% {
+        background-color: #FCA5A5;
+    }
+
+    30% {
+        background-color: #FEE2E2;
+    }
+
+    45% {
+        background-color: #FCA5A5;
+    }
+
+    60% {
+        background-color: #FEE2E2;
+    }
+
+    80% {
+        background-color: #FFF1F2;
+    }
+}
+
+#tbodyBmhp tr.bmhp-duplicate-highlight td {
+    animation: bmhpDuplicateFlash 2.5s ease-in-out;
+}
+
+
+
+/* ==========================================
+   RIWAYAT BHP / BMHP
+========================================== */
+
+.bmhp-riwayat-section {
+    margin: 12px 0 18px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #dce5ee;
+    border-radius: 9px;
+}
+
+.bmhp-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.bmhp-riwayat-header strong {
+    display: block;
+    color: #123b59;
+    font-size: 13px;
+}
+
+.bmhp-riwayat-header small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bmhp-riwayat-info {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bmhp-riwayat-section .bmhp-table-wrap {
+    overflow-x: auto;
+}
+
+.bmhp-riwayat-section .bmhp-table {
+    min-width: 850px;
+    width: 100%;
+}
+
+.bmhp-riwayat-section .bmhp-empty-row {
+    text-align: center;
+    padding: 15px;
+    color: #64748b;
+}
+
+/* ==========================================
+   CENTER KOLOM RIWAYAT BHP / BMHP
+========================================== */
+
+.bmhp-riwayat-section .bmhp-table th:nth-child(n+3),
+.bmhp-riwayat-section .bmhp-table td:nth-child(n+3) {
+    text-align: center !important;
+    vertical-align: middle;
+}

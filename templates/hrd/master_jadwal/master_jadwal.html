@@ -1,0 +1,460 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hrd/master_jadwal/master_jadwal.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+
+<div class="jadwal-page-header">
+    <div>
+        <h2 class="page-title">Jadwal & Presensi Pegawai</h2>
+        <p class="page-subtitle">
+            Pengaturan jadwal kerja dan pemantauan kehadiran pegawai klinik.
+        </p>
+    </div>
+</div>
+
+<!-- ================= FILTER PERIODE ================= -->
+
+<div class="filter-card">
+    <div class="filter-heading">
+        <div class="filter-heading-icon">
+            <span>▦</span>
+        </div>
+        <div>
+            <h3>Periode Jadwal</h3>
+            <p>Pilih periode dan ruangan untuk menampilkan jadwal pegawai.</p>
+        </div>
+    </div>
+
+    <div class="filter-form">
+
+        <div class="filter-field">
+            <label for="filterTanggalAwal">Tanggal Awal</label>
+            <input type="date" id="filterTanggalAwal">
+        </div>
+
+        <div class="filter-sampai">s/d</div>
+
+        <div class="filter-field">
+            <label for="filterTanggalAkhir">Tanggal Akhir</label>
+            <input type="date" id="filterTanggalAkhir">
+        </div>
+
+        <div class="filter-field filter-field-ruangan">
+            <label for="filterRuangan">Ruangan Klinik</label>
+            <select id="filterRuangan">
+                <option value="">-- Pilih Ruangan --</option>
+            </select>
+        </div>
+
+        <button
+            type="button"
+            class="btn-primary btn-tampilkan"
+            id="btnCari"
+            onclick="muatDataJadwal()"
+        >
+            <span>⌕</span> Tampilkan
+        </button>
+
+    </div>
+</div>
+
+<!-- ================= RINGKASAN ================= -->
+
+<div class="presensi-summary">
+
+    <div class="summary-card summary-blue">
+        <div class="summary-top">
+            <span class="summary-label">Pegawai Terjadwal</span>
+            <span class="summary-icon">♙</span>
+        </div>
+        <div class="summary-value" id="totalTerjadwal">0</div>
+        <div class="summary-description">Total jadwal pada periode</div>
+    </div>
+
+    <div class="summary-card summary-green">
+        <div class="summary-top">
+            <span class="summary-label">Sudah Masuk</span>
+            <span class="summary-icon">✓</span>
+        </div>
+        <div class="summary-value" id="totalMasuk">0</div>
+        <div class="summary-description">Presensi masuk tercatat</div>
+    </div>
+
+    <div class="summary-card summary-purple">
+        <div class="summary-top">
+            <span class="summary-label">Sudah Pulang</span>
+            <span class="summary-icon">↗</span>
+        </div>
+        <div class="summary-value" id="totalPulang">0</div>
+        <div class="summary-description">Presensi pulang tercatat</div>
+    </div>
+
+    <div class="summary-card summary-orange">
+        <div class="summary-top">
+            <span class="summary-label">Belum Presensi</span>
+            <span class="summary-icon">◷</span>
+        </div>
+        <div class="summary-value" id="totalBelumPresensi">0</div>
+        <div class="summary-description">Belum ada catatan presensi</div>
+    </div>
+
+</div>
+
+<!-- ================= KALENDER JADWAL ================= -->
+
+<div class="calendar-section">
+
+    <div class="calendar-header">
+        <div>
+            <h3>Kalender Jadwal Pegawai</h3>
+            <p id="labelPeriode">
+                Pilih periode dan ruangan untuk melihat jadwal.
+            </p>
+        </div>
+
+        <div class="calendar-legend">
+            <span><i class="legend-dot legend-pagi"></i> Pagi</span>
+            <span><i class="legend-dot legend-siang"></i> Siang</span>
+            <span><i class="legend-dot legend-malam"></i> Malam</span>
+        </div>
+    </div>
+
+    <!-- Hari dalam seminggu -->
+
+    <div class="calendar-weekdays">
+        <div>Senin</div>
+        <div>Selasa</div>
+        <div>Rabu</div>
+        <div>Kamis</div>
+        <div>Jumat</div>
+        <div>Sabtu</div>
+        <div>Minggu</div>
+    </div>
+
+    <!--
+        Kotak tanggal dibuat oleh JavaScript.
+        Setiap tanggal akan berisi nama pegawai,
+        shift, jam masuk/pulang, dan tombol tambah pegawai.
+    -->
+
+    <div id="calendarGrid" class="calendar-grid">
+        <div class="calendar-empty">
+            <div class="calendar-empty-icon">▦</div>
+            <h4>Jadwal belum ditampilkan</h4>
+            <p>Pilih tanggal awal, tanggal akhir, dan ruangan, lalu klik Tampilkan.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= TEMPLATE KOTAK TANGGAL ================= -->
+
+<template id="templateTanggal">
+    <div class="calendar-day">
+
+        <div class="calendar-day-header">
+            <div class="calendar-date-number">
+                <span class="day-number"></span>
+            </div>
+
+            <div class="calendar-date-info">
+                <div class="day-name"></div>
+                <div class="day-date"></div>
+            </div>
+
+            <span class="day-count">0 pegawai</span>
+        </div>
+
+        <div class="calendar-day-body">
+            <div class="day-employee-list"></div>
+        </div>
+
+        <div class="calendar-day-footer">
+            {% if permissions.can_add %}
+            <button type="button" class="btn-add-employee">
+                <span>+</span> Tambah Pegawai
+            </button>
+            {% endif %}
+        </div>
+
+    </div>
+</template>
+
+<!-- ================= TEMPLATE BARIS PEGAWAI ================= -->
+
+<template id="templatePegawaiJadwal">
+    <div class="employee-schedule">
+
+        <div class="employee-schedule-top">
+            <div class="employee-avatar"></div>
+
+            <div class="employee-info">
+                <div class="employee-name"></div>
+                <div class="employee-nip"></div>
+            </div>
+
+            
+            <div class="employee-actions">
+                {% if permissions.can_edit %}
+                <button
+                    type="button"
+                    class="btn-icon btn-edit-jadwal"
+                    title="Edit jadwal"
+                >✎</button>
+                {% endif %}
+            
+                {% if permissions.can_delete %}
+                <button
+                    type="button"
+                    class="btn-icon btn-delete-jadwal"
+                    title="Hapus jadwal"
+                >
+                    <img
+                        src="{{ url_for('static', filename='icons/hapus.png') }}"
+                        alt="Hapus"
+                    >
+                </button>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="employee-shift"></div>
+
+        <div class="employee-hours">
+            <div class="employee-hour">
+                <span>Masuk</span>
+                <strong class="employee-jam-masuk">-</strong>
+            </div>
+
+            <div class="employee-hour">
+                <span>Pulang</span>
+                <strong class="employee-jam-pulang">-</strong>
+            </div>
+        </div>
+
+        <div class="employee-presensi">
+            <span class="presensi-status">Belum Ada Presensi</span>
+
+            <button
+                type="button"
+                class="btn-presensi"
+                title="Input presensi"
+            >
+                Presensi
+            </button>
+        </div>
+
+    </div>
+</template>
+
+<!-- ================= MODAL TAMBAH / EDIT PEGAWAI ================= -->
+
+
+<!-- ================= MODAL TAMBAH / EDIT JADWAL MULTI PEGAWAI ================= -->
+
+<div id="popupJadwal" class="popup-overlay hidden">
+    <div class="popup-content popup-jadwal-content popup-jadwal-multi">
+
+        <div class="popup-header">
+            <div>
+                <h3 id="judulPopupJadwal">Tambah Pegawai ke Jadwal</h3>
+                <p id="subjudulPopupJadwal">
+                    Pilih pegawai, shift, dan isi presensi jika diperlukan.
+                </p>
+            </div>
+            <button type="button" class="close-btn"
+                    onclick="tutupPopupJadwal()">×</button>
+        </div>
+
+        <div class="popup-body">
+            <input type="hidden" id="jadwalTanggalAktif">
+            <input type="hidden" id="jadwalId">
+
+            <div class="modal-info-card">
+                <div>
+                    <span>Tanggal Jadwal</span>
+                    <strong id="infoTanggalJadwal">-</strong>
+                </div>
+                <div>
+                    <span>Ruangan</span>
+                    <strong id="infoRuanganJadwal">-</strong>
+                </div>
+            </div>
+
+            <div class="jadwal-multi-toolbar">
+                <div class="jadwal-search">
+                    <label for="cariPegawaiJadwal">Cari Pegawai</label>
+                    <input type="search" id="cariPegawaiJadwal"
+                           placeholder="Cari nama atau NIP...">
+                </div>
+
+                <label class="jadwal-select-all">
+                    <input type="checkbox" id="pilihSemuaPegawai">
+                    Pilih semua pegawai
+                </label>
+            </div>
+
+            <div class="jadwal-multi-heading">
+                <div>Pegawai dan Shift</div>
+                <div>Status Kehadiran dan Waktu Aktual</div>
+            </div>
+
+            <div id="daftarPegawaiJadwal" class="jadwal-multi-list">
+                <div class="jadwal-multi-loading">
+                    Memuat daftar pegawai...
+                </div>
+            </div>
+
+            <div class="form-row jadwal-keterangan-global">
+                <label for="jadwalKeterangan">Keterangan Jadwal (opsional)</label>
+                <textarea id="jadwalKeterangan" rows="2"
+                          placeholder="Keterangan umum jadwal..."></textarea>
+            </div>
+        </div>
+
+        <div class="popup-footer">
+            {% if permissions.can_add or permissions.can_edit %}
+            <button type="button" class="btn-primary"
+                    id="btnSimpanJadwal" onclick="simpanJadwal()">
+                Simpan Jadwal
+            </button>
+            {% endif %}
+
+            <button type="button" class="btn-cancel"
+                    onclick="tutupPopupJadwal()">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= MODAL PRESENSI ================= -->
+
+<div id="popupPresensi" class="popup-overlay hidden">
+
+    <div class="popup-content popup-presensi-content">
+
+        <div class="popup-header">
+            <div>
+                <h3 id="judulPopupPresensi">Input Presensi Pegawai</h3>
+                <p>Catat waktu aktual masuk dan pulang pegawai.</p>
+            </div>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="tutupPopupPresensi()"
+            >×</button>
+        </div>
+
+        <div class="popup-body">
+
+            <input type="hidden" id="presensiJadwalId">
+
+            <div class="modal-info-card">
+                <div>
+                    <span>Nama Pegawai</span>
+                    <strong id="presensiNama">-</strong>
+                </div>
+                <div>
+                    <span>Tanggal Jadwal</span>
+                    <strong id="presensiTanggal">-</strong>
+                </div>
+                <div>
+                    <span>Ruangan</span>
+                    <strong id="presensiRuangan">-</strong>
+                </div>
+                <div>
+                    <span>Shift</span>
+                    <strong id="presensiShift">-</strong>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-row">
+                    <label for="presensiStatus">Status Presensi</label>
+                    <select id="presensiStatus">
+                        <option value="">-- Pilih Status --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="presensiJamMasuk">Aktual Masuk</label>
+                    <input type="datetime-local" id="presensiJamMasuk">
+                </div>
+
+                <div class="form-row">
+                    <label for="presensiJamPulang">Aktual Pulang</label>
+                    <input type="datetime-local" id="presensiJamPulang">
+                </div>
+
+                <div class="form-row">
+                    <label for="presensiKeterangan">Keterangan</label>
+                    <textarea
+                        id="presensiKeterangan"
+                        rows="2"
+                        placeholder="Keterangan (opsional)"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="presensi-info-note">
+                Untuk shift malam, tanggal pulang dapat berada pada hari berikutnya.
+            </div>
+
+        </div>
+
+        <div class="popup-footer">
+
+            {% if permissions.can_add or permissions.can_edit %}
+            <button
+                type="button"
+                class="btn-primary"
+                id="btnSimpanPresensi"
+                onclick="simpanPresensi()"
+            >
+                Simpan Presensi
+            </button>
+            {% endif %}
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="tutupPopupPresensi()"
+            >
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= HAK AKSES ================= -->
+
+<script>
+const ICON_EDIT = "{{ url_for('static', filename='icons/pencil.png') }}";
+const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+const CAN_VIEW = {{ permissions.can_view | default(false) | tojson }};
+const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{{ url_for('static', filename='js/hrd/master_jadwal/master_jadwal.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

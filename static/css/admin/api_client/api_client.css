@@ -1,0 +1,1286 @@
+
+/* =========================================================
+   DSMARTHEALTH - MANAJEMEN API CLIENT
+   File: static/css/api_client.css
+========================================================= */
+
+.api-client-page {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 22px 24px 28px;
+    color: #263445;
+    font-family: inherit;
+}
+
+.api-client-page *,
+.api-client-page *::before,
+.api-client-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER HALAMAN
+========================================================= */
+
+.api-client-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 24px;
+}
+
+.api-client-page .page-header h2 {
+    margin: 0 0 8px;
+    color: #18334d;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.api-client-page .page-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Jika tombol berada di bawah judul, tetap rapi */
+.api-client-page .page-header button {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   TOMBOL UMUM
+========================================================= */
+
+.api-client-page button {
+    font-family: inherit;
+}
+
+.api-client-page .btn-add-api,
+.api-client-page #btnTambahApiClient,
+.api-client-page #btnTambahServer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 17px;
+    border: 1px solid #084772;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #084772, #0e83bd);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(8, 71, 114, .15);
+    transition: .2s ease;
+}
+
+.api-client-page .btn-add-api:hover,
+.api-client-page #btnTambahApiClient:hover,
+.api-client-page #btnTambahServer:hover {
+    background: #063858;
+    box-shadow: 0 5px 12px rgba(8, 71, 114, .2);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   STATISTIK
+========================================================= */
+
+.api-client-page .api-stat-grid,
+.api-client-page .stats-grid,
+.api-client-page .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 0 0 22px;
+}
+
+.api-client-page .api-stat-card,
+.api-client-page .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 21px 23px;
+    border: 1px solid #e3eaf0;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .035);
+    transition: .2s ease;
+}
+
+.api-client-page .api-stat-card:hover,
+.api-client-page .stat-card:hover {
+    border-color: #c9dce9;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, .06);
+}
+
+.api-client-page .api-stat-icon,
+.api-client-page .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.api-client-page .api-stat-icon.total,
+.api-client-page .stat-icon.total {
+    background: #e5f3fc;
+    color: #1682b9;
+}
+
+.api-client-page .api-stat-icon.active,
+.api-client-page .stat-icon.active {
+    background: #e4f7eb;
+    color: #199653;
+}
+
+.api-client-page .api-stat-icon.inactive,
+.api-client-page .stat-icon.inactive {
+    background: #fff0ed;
+    color: #dc5b4d;
+}
+
+.api-client-page .api-stat-info,
+.api-client-page .stat-info {
+    min-width: 0;
+}
+
+.api-client-page .api-stat-info span,
+.api-client-page .stat-info span {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.api-client-page .api-stat-info strong,
+.api-client-page .stat-info strong {
+    display: block;
+    color: #172f46;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   KARTU DAFTAR SERVER
+========================================================= */
+
+.api-client-page .api-content-card,
+.api-client-page .content-card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #e2eaf0;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .035);
+}
+
+/* Header daftar server */
+.api-client-page .api-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    min-height: 78px;
+    padding: 17px 20px;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.api-client-page .api-card-header h3 {
+    margin: 0;
+    color: #18334d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.api-client-page .api-card-header p {
+    margin: 5px 0 0;
+    color: #8492a0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TOMBOL REFRESH
+========================================================= */
+
+.api-client-page #btnRefreshApiClient,
+.api-client-page #btnRefresh,
+.api-client-page .btn-refresh,
+.api-client-page .api-card-header button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid #d5e0e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #31536d;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.api-client-page #btnRefreshApiClient:hover,
+.api-client-page #btnRefresh:hover,
+.api-client-page .btn-refresh:hover,
+.api-client-page .api-card-header button:hover {
+    border-color: #0e83bd;
+    background: #eff8fd;
+    color: #0876ad;
+}
+
+/* =========================================================
+   AREA PENCARIAN
+========================================================= */
+
+.api-client-page .api-search,
+.api-client-page .search-box {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+}
+
+.api-client-page .api-search input,
+.api-client-page .search-box input,
+.api-client-page #searchApiClient {
+    display: block;
+    width: 100%;
+    height: 39px;
+    padding: 0 13px;
+    border: 1px solid #d7e0e8;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.api-client-page .api-search input:focus,
+.api-client-page .search-box input:focus,
+.api-client-page #searchApiClient:focus {
+    border-color: #168ac3;
+    box-shadow: 0 0 0 3px rgba(22, 138, 195, .1);
+}
+
+.api-client-page .api-search input::placeholder,
+.api-client-page .search-box input::placeholder,
+.api-client-page #searchApiClient::placeholder {
+    color: #a0acb8;
+}
+
+.api-client-page .api-search i,
+.api-client-page .search-box i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #91a0ad;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.api-client-page .api-search input,
+.api-client-page .search-box input {
+    padding-left: 36px;
+}
+
+/* Baris pencarian dan jumlah data */
+.api-client-page .api-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 18px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.api-client-page .api-total-data {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABEL
+========================================================= */
+
+.api-client-page .api-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.api-client-page .api-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    white-space: nowrap;
+}
+
+.api-client-page .api-table thead {
+    background: #f7f9fb;
+}
+
+.api-client-page .api-table th {
+    height: 42px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #e4eaf0;
+    color: #63778a;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .45px;
+}
+
+.api-client-page .api-table td {
+    height: 51px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #edf1f5;
+    color: #435466;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.api-client-page .api-table tbody tr {
+    transition: background .15s ease;
+}
+
+.api-client-page .api-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.api-client-page .api-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.api-client-page .api-table .client-name {
+    color: #1c354c;
+    font-weight: 600;
+}
+
+.api-client-page .api-table .client-key {
+    display: inline-block;
+    max-width: 220px;
+    overflow: hidden;
+    padding: 5px 8px;
+    border: 1px solid #e1e8ee;
+    border-radius: 5px;
+    background: #f7f9fb;
+    color: #526779;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.api-client-page .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.api-client-page .status-badge::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.api-client-page .status-badge.active {
+    background: #e5f7ec;
+    color: #16864b;
+}
+
+.api-client-page .status-badge.inactive {
+    background: #fff0ee;
+    color: #d34f43;
+}
+
+/* =========================================================
+   AKSI TABEL
+========================================================= */
+
+.api-client-page .api-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.api-client-page .btn-api-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 33px;
+    height: 32px;
+    padding: 0 9px;
+    border: 1px solid #dce5ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #526779;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.api-client-page .btn-api-action:hover {
+    background: #f2f7fa;
+    border-color: #b8d2e2;
+}
+
+.api-client-page .btn-api-action.btn-toggle {
+    color: #087eb8;
+}
+
+.api-client-page .btn-api-action.btn-regenerate {
+    color: #c27a16;
+}
+
+.api-client-page .btn-api-action:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   FOOTER TABEL
+========================================================= */
+
+.api-client-page .api-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 45px;
+    padding: 11px 18px;
+    border-top: 1px solid #e9eef2;
+    color: #82909d;
+    font-size: 11px;
+}
+
+/* =========================================================
+   LOADING DAN DATA KOSONG
+========================================================= */
+
+.api-client-page .api-empty {
+    padding: 35px 20px;
+    color: #9aa8b5;
+    text-align: center;
+}
+
+.api-client-page .api-empty i {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.api-client-page .api-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #526779;
+    font-size: 13px;
+}
+
+.api-client-page .api-empty span {
+    font-size: 11px;
+}
+
+/* =========================================================
+   INFORMASI KEAMANAN API
+========================================================= */
+
+.api-client-page .api-security-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 19px 22px;
+    border: 1px solid #c8e6f4;
+    border-radius: 10px;
+    background: #f0f9fd;
+}
+
+.api-client-page .api-security-info > i {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #1686b8;
+    font-size: 21px;
+}
+
+.api-client-page .api-security-info h4 {
+    margin: 0 0 7px;
+    color: #075b82;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.api-client-page .api-security-info p {
+    margin: 0 0 12px;
+    color: #61798a;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.api-client-page .api-security-info ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #43596b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.api-client-page .api-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 30, 46, .58);
+    backdrop-filter: blur(3px);
+}
+
+.api-client-page .api-modal.show {
+    display: flex;
+}
+
+.api-client-page .api-modal-content {
+    width: 100%;
+    max-width: 470px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+    animation: apiModalIn .2s ease;
+}
+
+.api-client-page .api-modal-content.modal-wide {
+    max-width: 540px;
+}
+
+@keyframes apiModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.api-client-page .api-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 21px;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.api-client-page .api-modal-header h3 {
+    margin: 0;
+    color: #1c354c;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.api-client-page .api-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 7px;
+    background: #f1f4f7;
+    color: #647789;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.api-client-page .api-modal-close:hover {
+    background: #fff0ee;
+    color: #d34f43;
+}
+
+.api-client-page .api-modal-body {
+    padding: 21px;
+}
+
+.api-client-page .api-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 15px 21px;
+    border-top: 1px solid #e8edf2;
+}
+
+/* =========================================================
+   FORM MODAL
+========================================================= */
+
+.api-client-page .api-form-group {
+    margin-bottom: 16px;
+}
+
+.api-client-page .api-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.api-client-page .api-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #40566a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.api-client-page .api-form-group input {
+    display: block;
+    width: 100%;
+    height: 41px;
+    padding: 0 12px;
+    border: 1px solid #d5e0e8;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #263b4d;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.api-client-page .api-form-group input:focus {
+    border-color: #168ac3;
+    box-shadow: 0 0 0 3px rgba(22, 138, 195, .1);
+}
+
+.api-client-page .api-form-group input::placeholder {
+    color: #a1adb8;
+}
+
+.api-client-page .api-form-hint {
+    display: block;
+    margin-top: 6px;
+    color: #8b9aa7;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TOMBOL MODAL
+========================================================= */
+
+.api-client-page .btn-api-primary,
+.api-client-page .btn-api-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.api-client-page .btn-api-primary {
+    border: 1px solid #084772;
+    background: #084772;
+    color: #fff;
+}
+
+.api-client-page .btn-api-primary:hover {
+    background: #063858;
+}
+
+.api-client-page .btn-api-secondary {
+    border: 1px solid #d5e0e8;
+    background: #fff;
+    color: #526779;
+}
+
+.api-client-page .btn-api-secondary:hover {
+    background: #f5f8fa;
+}
+
+.api-client-page .btn-api-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   CREDENTIAL API
+========================================================= */
+
+.api-client-page .credential-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 13px;
+    border: 1px solid #f5dda0;
+    border-radius: 8px;
+    background: #fffaf0;
+    color: #946b19;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.api-client-page .credential-warning i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.api-client-page .credential-field {
+    margin-bottom: 16px;
+}
+
+.api-client-page .credential-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #40566a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.api-client-page .credential-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+}
+
+.api-client-page .credential-input-group input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid #d5e0e8;
+    border-radius: 7px;
+    outline: none;
+    background: #f7f9fb;
+    color: #40566a;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+}
+
+.api-client-page .credential-input-group button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 39px;
+    padding: 0 10px;
+    border: 1px solid #d5e0e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #526779;
+    cursor: pointer;
+}
+
+.api-client-page .credential-input-group button:hover {
+    background: #eff7fb;
+    border-color: #b8d8e8;
+}
+
+.api-client-page .credential-note {
+    margin-top: 14px;
+    color: #82909d;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+    .api-client-page {
+        padding: 18px 16px 24px;
+    }
+
+    .api-client-page .api-stat-grid,
+    .api-client-page .stats-grid,
+    .api-client-page .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .api-client-page {
+        padding: 15px 12px 20px;
+    }
+
+    .api-client-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 18px;
+    }
+
+    .api-client-page .page-header h2 {
+        font-size: 20px;
+    }
+
+    .api-client-page .api-stat-grid,
+    .api-client-page .stats-grid,
+    .api-client-page .stat-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        margin-bottom: 17px;
+    }
+
+    .api-client-page .api-stat-card,
+    .api-client-page .stat-card {
+        min-height: 85px;
+        padding: 15px;
+    }
+
+    .api-client-page .api-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .api-client-page .api-search,
+    .api-client-page .search-box {
+        max-width: 100%;
+    }
+
+    .api-client-page .api-table-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .api-client-page .api-security-info {
+        padding: 15px;
+    }
+
+    .api-client-page .api-modal {
+        padding: 12px;
+    }
+
+    .api-client-page .api-modal-content {
+        max-height: calc(100vh - 24px);
+    }
+
+    .api-client-page .api-modal-body {
+        padding: 17px;
+    }
+
+    .api-client-page .api-modal-header,
+    .api-client-page .api-modal-footer {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+}
+
+
+/* =========================================================
+   FIX TOMBOL TAMBAH SERVER
+========================================================= */
+
+.api-client-page .page-header button,
+.api-client-page button[onclick="openModalApiClient()"] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 145px;
+    height: 42px;
+    padding: 0 19px !important;
+
+    border: none !important;
+    border-radius: 8px !important;
+
+    background: linear-gradient(135deg, #084772, #0EA5E9) !important;
+    color: #ffffff !important;
+
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer;
+    box-shadow: 0 3px 9px rgba(8, 71, 114, .18);
+    transition: all .2s ease;
+}
+
+.api-client-page .page-header button:hover,
+.api-client-page button[onclick="openModalApiClient()"]:hover {
+    background: linear-gradient(135deg, #063858, #0284c7) !important;
+    box-shadow: 0 5px 13px rgba(8, 71, 114, .25);
+    transform: translateY(-1px);
+}
+
+.api-client-page .page-header button:active,
+.api-client-page button[onclick="openModalApiClient()"]:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   PERBAIKAN MODAL API CLIENT
+   Sesuai struktur HTML api-modal-overlay
+========================================================= */
+
+.api-modal-overlay {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+
+    width: 100vw;
+    height: 100vh;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(15, 30, 45, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.api-modal-overlay.show {
+    display: flex !important;
+}
+
+/* Kotak popup */
+.api-modal-overlay .api-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid #e5ebf0;
+    border-radius: 13px;
+    background: #ffffff;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: apiPopupShow .22s ease;
+}
+
+.api-modal-overlay .api-modal-small {
+    max-width: 430px;
+}
+
+.api-modal-overlay .api-modal-credential {
+    max-width: 540px;
+}
+
+/* Header */
+.api-modal-overlay .api-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 19px 22px;
+    border-bottom: 1px solid #e8edf2;
+}
+
+/* Body */
+.api-modal-overlay .api-modal-body {
+    padding: 22px;
+}
+
+/* Footer */
+.api-modal-overlay .api-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 16px 22px;
+    border-top: 1px solid #e8edf2;
+}
+
+/* Animasi */
+@keyframes apiPopupShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .api-modal-overlay {
+        padding: 12px;
+    }
+
+    .api-modal-overlay .api-modal {
+        max-height: calc(100vh - 24px);
+    }
+}
+
+
+
+/* =========================================================
+   FINAL STYLE MODAL TAMBAH SERVER API CLIENT
+========================================================= */
+
+/* Header modal */
+.api-modal-overlay .api-modal-header {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px 24px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.api-modal-overlay .api-modal-header h3 {
+    margin: 0 0 7px;
+    color: #18334d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.api-modal-overlay .api-modal-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Tombol close */
+.api-modal-overlay .api-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.api-modal-overlay .api-modal-close:hover {
+    border-color: #fecaca;
+    background: #fff1f2;
+    color: #dc2626;
+}
+
+/* Body */
+.api-modal-overlay .api-modal-body {
+    padding: 23px 24px;
+}
+
+/* Form */
+.api-modal-overlay .api-form-group {
+    margin: 0 0 18px;
+}
+
+.api-modal-overlay .api-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.api-modal-overlay .api-form-group label span {
+    color: #ef4444;
+}
+
+.api-modal-overlay .api-form-group input {
+    display: block;
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #d8e1e9;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #263b4d;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.api-modal-overlay .api-form-group input::placeholder {
+    color: #a0acb8;
+}
+
+.api-modal-overlay .api-form-group input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+}
+
+.api-modal-overlay .api-form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #8492a0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Informasi API Key dan Secret */
+.api-modal-overlay .api-warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    border: 1px solid #cbe8f7;
+    border-radius: 8px;
+    background: #f0f9fd;
+    color: #42677e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.api-modal-overlay .api-warning-box i {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #0e83bd;
+    font-size: 16px;
+}
+
+/* Footer */
+.api-modal-overlay .api-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 16px 24px;
+    border-top: 1px solid #edf1f5;
+    background: #fcfdfe;
+}
+
+/* Semua tombol modal */
+.api-modal-overlay .api-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* Tombol utama */
+.api-modal-overlay .api-btn-primary {
+    border-color: #084772;
+    background: linear-gradient(135deg, #084772, #0ea5e9);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(8, 71, 114, .15);
+}
+
+.api-modal-overlay .api-btn-primary:hover {
+    background: linear-gradient(135deg, #063858, #0284c7);
+    box-shadow: 0 5px 12px rgba(8, 71, 114, .2);
+    transform: translateY(-1px);
+}
+
+/* Tombol sekunder */
+.api-modal-overlay .api-btn-outline {
+    border-color: #d8e1e9;
+    background: #fff;
+    color: #526779;
+}
+
+.api-modal-overlay .api-btn-outline:hover {
+    border-color: #aebfce;
+    background: #f4f7fa;
+    color: #18334d;
+}
+
+/* Tombol bahaya */
+.api-modal-overlay .api-btn-danger {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #fff;
+}
+
+.api-modal-overlay .api-btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* Disabled */
+.api-modal-overlay .api-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .api-modal-overlay {
+        padding: 12px;
+    }
+
+    .api-modal-overlay .api-modal-header,
+    .api-modal-overlay .api-modal-body {
+        padding: 18px;
+    }
+
+    .api-modal-overlay .api-modal-footer {
+        padding: 14px 18px;
+    }
+
+    .api-modal-overlay .api-modal-footer .api-btn {
+        flex: 1;
+    }
+}

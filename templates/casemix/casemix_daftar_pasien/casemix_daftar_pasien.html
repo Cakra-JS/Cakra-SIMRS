@@ -1,0 +1,836 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/casemix/casemix_daftar_pasien/casemix_daftar_pasien.css') }}?v=1.0.1">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/casemix/casemix_daftar_pasien/casemix_inacbg.css') }}?v=1.0.1">
+{% endblock %}
+
+{% block content %}
+
+{% if permissions.can_view | default(false) %}
+
+<!-- HEADER -->
+<div class="page-header casemix-page-header">
+    <div>
+        <h2 class="page-title">Daftar Pasien Casemix</h2>
+        <p class="page-subtitle">
+            Monitoring kunjungan pasien, kelengkapan dokumen medis,
+            coding diagnosis, serta proses grouping iDRG dan INA-CBG.
+        </p>
+    </div>
+
+    <div class="casemix-header-actions">
+        <button type="button"
+                id="casemixDaftarPasien_btnRefresh"
+                class="btn-outline">
+            ↻ Refresh
+        </button>
+    </div>
+</div>
+
+<!-- SUMMARY CASEMIX -->
+<section class="casemix-summary">
+    <div class="casemix-summary-card">
+        <div class="summary-card-icon icon-total">👥</div>
+        <div class="summary-card-info">
+            <span>Total Kunjungan</span>
+            <strong id="casemixDaftarPasien_totalKunjungan">0</strong>
+            <small>Seluruh kunjungan pasien</small>
+        </div>
+    </div>
+
+    <div class="casemix-summary-card">
+        <div class="summary-card-icon icon-inap">🏥</div>
+        <div class="summary-card-info">
+            <span>Belum Pulang</span>
+            <strong id="casemixDaftarPasien_totalBelumPulang">0</strong>
+            <small>Pasien masih menjalani pelayanan</small>
+        </div>
+    </div>
+
+    <div class="casemix-summary-card">
+        <div class="summary-card-icon icon-pulang">✅</div>
+        <div class="summary-card-info">
+            <span>Sudah Pulang</span>
+            <strong id="casemixDaftarPasien_totalSudahPulang">0</strong>
+            <small>Kunjungan selesai pelayanan</small>
+        </div>
+    </div>
+
+    <div class="casemix-summary-card">
+        <div class="summary-card-icon icon-verifikasi">📋</div>
+        <div class="summary-card-info">
+            <span>Perlu Verifikasi</span>
+            <strong id="casemixDaftarPasien_totalPerluVerifikasi">0</strong>
+            <small>Menunggu pemeriksaan berkas</small>
+        </div>
+    </div>
+</section>
+
+<!-- FILTER -->
+<section class="panel casemix-filter-panel">
+    <div class="casemix-section-heading">
+        <div>
+            <h3>Filter Daftar Pasien</h3>
+            <p>
+                Tentukan periode kunjungan, jenis pelayanan,
+                penjamin, dan status pasien.
+            </p>
+        </div>
+    </div>
+
+    <div class="casemix-filter-grid">
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_tanggalAwal">
+                Tanggal Kunjungan Awal
+            </label>
+            <input type="text"
+                   id="casemixDaftarPasien_tanggalAwal"
+                   placeholder="DD/MM/YYYY"
+                   autocomplete="off">
+        </div>
+
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_tanggalAkhir">
+                Tanggal Kunjungan Akhir
+            </label>
+            <input type="text"
+                   id="casemixDaftarPasien_tanggalAkhir"
+                   placeholder="DD/MM/YYYY"
+                   autocomplete="off">
+        </div>
+
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_filterPelayanan">
+                Jenis Pelayanan
+            </label>
+            <select id="casemixDaftarPasien_filterPelayanan">
+                <option value="">Semua Pelayanan</option>
+                <option value="RJ">Rawat Jalan</option>
+                <option value="RI">Rawat Inap</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_filterStatusPulang">
+                Status Pulang
+            </label>
+            <select id="casemixDaftarPasien_filterStatusPulang">
+                <option value="">Semua Status</option>
+                <option value="BELUM_PULANG">Belum Pulang</option>
+                <option value="SUDAH_PULANG">Sudah Pulang</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_filterPenjamin">
+                Penjamin
+            </label>
+            <select id="casemixDaftarPasien_filterPenjamin">
+                <option value="">Semua Penjamin</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="casemixDaftarPasien_filterStatus">
+                Status Casemix
+            </label>
+            <select id="casemixDaftarPasien_filterStatus">
+                <option value="">Semua Status</option>
+                <option value="BELUM_VERIFIKASI">Belum Verifikasi</option>
+                <option value="VERIFIKASI">Verifikasi</option>
+                <option value="BERKAS_TIDAK_LENGKAP">Berkas Tidak Lengkap</option>
+                <option value="SIAP_CODING">Siap Coding</option>
+                <option value="SUDAH_CODING">Sudah Coding</option>
+                <option value="SUDAH_GROUPING">Sudah Grouping</option>
+                <option value="SIAP_KLAIM">Siap Klaim</option>
+                <option value="PENDING">Pending</option>
+            </select>
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="casemixDaftarPasien_filterPencarian">
+                Pencarian Pasien
+            </label>
+            <input type="text"
+                   id="casemixDaftarPasien_filterPencarian"
+                   placeholder="Cari No. RM / nama pasien / No. SEP...">
+        </div>
+
+        <div class="casemix-filter-actions">
+            <button type="button"
+                    id="casemixDaftarPasien_btnReset"
+                    class="btn-secondary">
+                Reset Filter
+            </button>
+
+            <button type="button"
+                    id="casemixDaftarPasien_btnCari"
+                    class="btn-primary">
+                🔍 Tampilkan
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- KETERANGAN STATUS DOKUMEN -->
+<section class="casemix-document-legend">
+    <div class="casemix-legend-title">
+        Keterangan Kelengkapan Dokumen
+    </div>
+
+    <div class="casemix-legend-items">
+        <span class="legend-item">
+            <span class="legend-dot status-lengkap"></span>
+            Lengkap / Tersedia
+        </span>
+
+        <span class="legend-item">
+            <span class="legend-dot status-perhatian"></span>
+            Perlu Verifikasi
+        </span>
+
+        <span class="legend-item">
+            <span class="legend-dot status-kosong"></span>
+            Belum Ada Data
+        </span>
+
+        <span class="legend-item">
+            <span class="legend-dot status-masalah"></span>
+            Perlu Perbaikan
+        </span>
+    </div>
+</section>
+
+<!-- DAFTAR KUNJUNGAN -->
+<section class="panel casemix-patient-list-panel">
+    <div class="casemix-list-heading">
+        <div>
+            <h3>Daftar Kunjungan Pasien</h3>
+            <p>
+                Akses informasi medis, dokumen pendukung,
+                coding, dan grouping melalui setiap kartu pasien.
+            </p>
+        </div>
+
+        <span id="casemixDaftarPasien_labelJumlahData"
+              class="casemix-total-badge">
+            0 data
+        </span>
+    </div>
+
+    <!--
+        KOSONG SAAT HALAMAN DIBUKA.
+        Seluruh kartu pasien dibuat oleh JavaScript
+        berdasarkan data API.
+    -->
+    <div id="casemixDaftarPasien_listContainer"
+         class="casemix-patient-list">
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="casemixDaftarPasien_kondisiKosong"
+         class="casemix-empty-state"
+         style="display:none;">
+        <div class="empty-icon">👥</div>
+        <strong>Data kunjungan tidak ditemukan</strong>
+        <span>
+            Tidak ada pasien yang sesuai dengan filter yang dipilih.
+        </span>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="casemix-pagination">
+        <span id="casemixDaftarPasien_infoPagination">
+            Menampilkan 0 data
+        </span>
+
+        <div class="casemix-pagination-actions">
+            <button type="button"
+                    id="casemixDaftarPasien_btnPrev"
+                    class="btn-secondary"
+                    disabled>
+                ‹ Sebelumnya
+            </button>
+
+            <span id="casemixDaftarPasien_labelHalaman">
+                Halaman 1
+            </span>
+
+            <button type="button"
+                    id="casemixDaftarPasien_btnNext"
+                    class="btn-secondary"
+                    disabled>
+                Berikutnya ›
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- POPUP HASIL LABORATORIUM CASEMIX -->
+<div id="casemixLabModal" class="casemix-modal" style="display:none;">
+
+    <div class="casemix-modal-backdrop"
+         onclick="closeLabCasemix()"></div>
+
+    <div class="casemix-modal-dialog casemix-lab-dialog">
+
+        <div class="casemix-modal-header">
+            <div>
+                <h3>Hasil Laboratorium</h3>
+                <p id="casemixLabIdentitas">
+                    Memuat identitas pasien...
+                </p>
+            </div>
+
+            <button type="button"
+                    onclick="closeLabCasemix()"
+                    class="casemix-modal-close">
+                &times;
+            </button>
+        </div>
+
+        <div class="casemix-modal-toolbar">
+            <button type="button"
+                    id="casemixLabBtnPrintAll"
+                    class="btn-primary"
+                    onclick="printLabCasemix()">
+                <i class="fas fa-print"></i>
+                Cetak Semua Hasil
+            </button>
+        </div>
+
+        <!-- AREA LAPORAN RESMI LABORATORIUM -->
+        <div id="casemixLabContent"
+             class="casemix-modal-content">
+
+            <div class="casemix-loading">
+                Memuat hasil laboratorium...
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP HASIL RADIOLOGI CASEMIX -->
+<div id="casemixRadiologiModal"
+     class="casemix-modal"
+     style="display:none;">
+
+    <div class="casemix-modal-backdrop"
+         onclick="closeRadiologiCasemix()">
+    </div>
+
+    <div class="casemix-modal-dialog casemix-radiologi-dialog">
+
+        <!-- HEADER -->
+        <div class="casemix-modal-header">
+            <div>
+                <h3>Hasil Radiologi</h3>
+
+                <p id="casemixRadiologiIdentitas">
+                    Memuat identitas pasien...
+                </p>
+            </div>
+
+            <button type="button"
+                    onclick="closeRadiologiCasemix()"
+                    class="casemix-modal-close">
+                &times;
+            </button>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="casemix-modal-toolbar">
+            <button type="button"
+                    id="casemixRadiologiBtnPrintAll"
+                    class="btn-primary"
+                    onclick="printRadiologiCasemix()">
+
+                <i class="fas fa-print"></i>
+                Cetak Semua Hasil
+            </button>
+        </div>
+
+        <!-- AREA LAPORAN RADIOLOGI -->
+        <div id="casemixRadiologiContent"
+             class="casemix-modal-content">
+
+            <div class="casemix-loading">
+                Memuat hasil radiologi...
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     POPUP IDRG CASEMIX
+===================================================== -->
+<div id="casemixIDRGModal"
+     class="casemix-idrg-modal"
+     style="display:none;">
+
+    <div class="casemix-idrg-backdrop"
+         onclick="closeIDRGCasemix()"></div>
+
+    <div class="casemix-idrg-dialog">
+
+        <!-- HEADER -->
+        <div class="casemix-idrg-header">
+
+            <div class="casemix-idrg-header-icon">
+                <i class="fas fa-layer-group"></i>
+            </div>
+
+            <div class="casemix-idrg-header-title">
+                <h3>iDRG — Casemix Management</h3>
+                <p>Persiapan data, kelengkapan klinis, biaya, dan grouping pasien</p>
+            </div>
+
+            <span class="casemix-idrg-draft" id="casemixIDRGDraftStatus">
+                DRAFT
+            </span>
+
+            <button type="button"
+                    class="casemix-idrg-close"
+                    onclick="closeIDRGCasemix()">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- BODY -->
+        <div class="casemix-idrg-body">
+
+            <!-- IDENTITAS PASIEN -->
+            <section class="casemix-idrg-patient">
+
+                <div class="casemix-idrg-patient-main">
+
+                    <div class="casemix-idrg-patient-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="casemixIDRGNamaPasien">-</h3>
+
+                        <p>
+                            RM:
+                            <strong id="casemixIDRGNoRM">-</strong>
+
+                            <span>|</span>
+
+                            Kunjungan:
+                            <strong id="casemixIDRGNoKunjungan">-</strong>
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="casemix-idrg-patient-info">
+                    <span>Tanggal Kunjungan</span>
+                    <strong id="casemixIDRGTanggal">-</strong>
+                </div>
+
+                <div class="casemix-idrg-patient-info">
+                    <span>Dokter</span>
+                    <strong id="casemixIDRGDokter">-</strong>
+                </div>
+
+                <div class="casemix-idrg-patient-info">
+                    <span>Penjamin</span>
+                    <strong id="casemixIDRGPenjamin">-</strong>
+                </div>
+
+                <div class="casemix-idrg-patient-service">
+                    <span id="casemixIDRGJenisPelayanan">-</span>
+                </div>
+
+            </section>
+
+            <!-- A DAN B -->
+            <div class="casemix-idrg-top-grid">
+
+                <!-- A. DATA KLINIS -->
+                <section class="casemix-idrg-panel">
+
+                    <div class="casemix-idrg-panel-header">
+                        <i class="fas fa-notes-medical"></i>
+                        <h4>A. Data Klinis</h4>
+                    </div>
+
+                    <div class="casemix-idrg-panel-body">
+
+                        <!-- ICD 10 -->
+                        <div class="casemix-idrg-clinical-group">
+
+                            <div class="casemix-idrg-group-title">
+                                <i class="fas fa-circle status-lengkap"></i>
+                                Diagnosis ICD-10
+                            </div>
+
+                            <div id="casemixIDRGDiagnosisList">
+                                <!-- Data diagnosis diisi melalui JavaScript -->
+                            </div>
+
+                        </div>
+
+                        <!-- ICD 9 -->
+                        <div class="casemix-idrg-clinical-group">
+
+                            <div class="casemix-idrg-group-title">
+                                <i class="fas fa-circle status-perhatian"></i>
+                                Prosedur ICD-9
+                            </div>
+
+                            <div id="casemixIDRGProsedurList">
+                                <!-- Data prosedur diisi melalui JavaScript -->
+                            </div>
+
+                        </div>
+
+                        <!-- SOAP -->
+                        <div class="casemix-idrg-summary-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconSOAP"></i>
+
+                            <strong>Pemeriksaan SOAP</strong>
+
+                            <span id="casemixIDRGStatusSOAP"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                        </div>
+
+                        <!-- TINDAKAN -->
+                        <div class="casemix-idrg-summary-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconTindakan"></i>
+
+                            <strong>Data Tindakan</strong>
+
+                            <span id="casemixIDRGStatusTindakan"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- B. DOKUMEN PENDUKUNG -->
+                <section class="casemix-idrg-panel">
+
+                    <div class="casemix-idrg-panel-header">
+                        <i class="fas fa-file-medical"></i>
+                        <h4>B. Dokumen Pendukung</h4>
+                    </div>
+
+                    <div class="casemix-idrg-panel-body">
+
+                        <!-- LABORATORIUM -->
+                        <div class="casemix-idrg-document-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconLab"></i>
+
+                            <strong>Hasil Laboratorium</strong>
+
+                            <span id="casemixIDRGLabStatus"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                            <button type="button"
+                                    onclick="openLabCasemix()">
+                                <i class="fas fa-eye"></i>
+                                Lihat
+                            </button>
+
+                        </div>
+
+                        <!-- RADIOLOGI -->
+                        <div class="casemix-idrg-document-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconRadiologi"></i>
+
+                            <strong>Hasil Radiologi</strong>
+
+                            <span id="casemixIDRGRadiologiStatus"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                            <button type="button"
+                                    onclick="openRadiologiCasemix()">
+                                <i class="fas fa-eye"></i>
+                                Lihat
+                            </button>
+
+                        </div>
+
+                        <!-- RESUME MEDIS -->
+                        <div class="casemix-idrg-document-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconResume"></i>
+
+                            <strong>Resume Medis</strong>
+
+                            <span id="casemixIDRGResumeStatus"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                            <button type="button"
+                                    class="btn-add">
+                                <i class="fas fa-plus"></i>
+                                Tambah
+                            </button>
+
+                        </div>
+
+                        <!-- BERKAS PENDUKUNG -->
+                        <div class="casemix-idrg-document-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconBerkas"></i>
+
+                            <strong>Berkas Pendukung</strong>
+
+                            <span id="casemixIDRGBerkasStatus"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                            <button type="button">
+                                <i class="fas fa-upload"></i>
+                                Lihat
+                            </button>
+
+                        </div>
+
+                        <!-- SEP -->
+                        <div class="casemix-idrg-document-row">
+
+                            <i class="fas fa-circle"
+                               id="casemixIDRGIconSEP"></i>
+
+                            <strong>SEP</strong>
+
+                            <span id="casemixIDRGSEPStatus"
+                                  class="casemix-idrg-status">
+                                -
+                            </span>
+
+                            <button type="button">
+                                <i class="fas fa-eye"></i>
+                                Lihat
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- C. RINCIAN BIAYA -->
+            <section class="casemix-idrg-panel casemix-idrg-cost-panel">
+
+                <div class="casemix-idrg-cost-heading">
+
+                    <i class="fas fa-layer-group"></i>
+
+                    <h4>C. Rincian Biaya</h4>
+
+                </div>
+
+                <div class="casemix-idrg-cost-grid">
+
+                    <!-- KOLOM KIRI -->
+                    <div id="casemixIDRGRincianBiayaKiri"
+                         class="casemix-idrg-cost-column">
+
+                        <!--
+                            Data kelompok biaya dari kelompok_bpjs_mst
+                            akan dirender secara dinamis di sini.
+                        -->
+
+                    </div>
+
+                    <!-- KOLOM KANAN -->
+                    <div id="casemixIDRGRincianBiayaKanan"
+                         class="casemix-idrg-cost-column">
+
+                        <!--
+                            Data kelompok biaya dari kelompok_bpjs_mst
+                            akan dirender secara dinamis di sini.
+                        -->
+
+                    </div>
+
+                </div>
+
+                <!-- TOTAL BIAYA -->
+                <div class="casemix-idrg-total-cost">
+
+                    <div>
+                        <i class="fas fa-calculator"></i>
+                        <strong>Total Biaya</strong>
+                    </div>
+
+                    <strong id="casemixIDRGTotalBiaya">-</strong>
+
+                </div>
+
+                <!-- PERINGATAN MAPPING -->
+                <div id="casemixIDRGWarningMapping"
+                     class="casemix-idrg-mapping-warning"
+                     style="display:none;">
+
+                    <i class="fas fa-exclamation-triangle"></i>
+
+                    Terdapat transaksi yang belum memiliki mapping
+                    kelompok BPJS. Silakan verifikasi kelompok
+                    Lain-lain sebelum grouping.
+
+                </div>
+
+            </section>
+
+            <!-- D. HASIL GROUPING -->
+            <section class="casemix-idrg-panel casemix-idrg-result-panel">
+
+                <div class="casemix-idrg-cost-heading">
+
+                    <i class="fas fa-chart-bar"></i>
+
+                    <h4>D. Hasil Grouping iDRG</h4>
+
+                </div>
+
+                <div class="casemix-idrg-result-grid">
+
+                    <div class="casemix-idrg-result-item">
+
+                        <span>Status Grouping</span>
+
+                        <strong id="casemixIDRGStatusGrouping"
+                                class="casemix-idrg-result-badge">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="casemix-idrg-result-item">
+
+                        <span>Kode DRG</span>
+
+                        <strong id="casemixIDRGKodeDRG">-</strong>
+
+                    </div>
+
+                    <div class="casemix-idrg-result-item">
+
+                        <span>Deskripsi DRG</span>
+
+                        <strong id="casemixIDRGDeskripsiDRG">-</strong>
+
+                    </div>
+
+                    <div class="casemix-idrg-result-item">
+
+                        <span>Tarif iDRG</span>
+
+                        <strong id="casemixIDRGTarif">-</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="casemix-idrg-footer">
+
+            <button type="button"
+                    class="casemix-idrg-btn-print"
+                    id="casemixIDRGBtnCetak">
+
+                <i class="fas fa-print"></i>
+                Cetak Ringkasan
+
+            </button>
+
+            <button type="button"
+                    class="casemix-idrg-btn-close"
+                    onclick="closeIDRGCasemix()">
+
+                Tutup
+
+            </button>
+
+            <button type="button"
+                    class="casemix-idrg-btn-grouping"
+                    id="casemixIDRGBtnGrouping">
+
+                <i class="fas fa-play"></i>
+                Validasi &amp; Grouping iDRG
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="panel" style="padding:30px;text-align:center;">
+    <h3>Akses Ditolak</h3>
+    <p>
+        Anda tidak memiliki hak akses untuk melihat halaman Casemix.
+        Silakan hubungi administrator.
+    </p>
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+window.CASEMIX_PERMISSIONS = {
+    can_view: {{ permissions.can_view | default(false) | tojson }},
+    can_add: {{ permissions.can_add | default(false) | tojson }},
+    can_edit: {{ permissions.can_edit | default(false) | tojson }},
+    can_delete: {{ permissions.can_delete | default(false) | tojson }}
+};
+</script>
+
+{% if permissions.can_view | default(false) %}
+<script src="{{ url_for('static', filename='js/casemix/casemix_daftar_pasien/casemix_daftar_pasien.js') }}?v=1.0.1"></script>
+<script src="{{ url_for('static', filename='js/casemix/casemix_daftar_pasien/casemix_inacbg.js') }}?v=1.0.4"></script>
+{% endif %}
+
+{% endblock %}

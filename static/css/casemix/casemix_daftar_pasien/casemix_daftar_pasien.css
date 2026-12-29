@@ -1,0 +1,3774 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   CASEMIX - DAFTAR PASIEN
+   ========================================================= */
+
+
+/* =========================================================
+   1. PAGE HEADER
+========================================================= */
+
+.casemix-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.casemix-page-header .page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.casemix-page-header .page-subtitle {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.casemix-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.casemix-header-actions button {
+    min-height: 36px;
+    padding: 8px 14px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.casemix-header-actions button:hover {
+    color: #084772;
+    background: #f0f9ff;
+    border-color: #084772;
+}
+
+
+/* =========================================================
+   2. SUMMARY CARD
+========================================================= */
+
+.casemix-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.casemix-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+    transition: all 0.2s ease;
+}
+
+.casemix-summary-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.casemix-summary-card .summary-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+.casemix-summary-card .icon-total {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.casemix-summary-card .icon-inap {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.casemix-summary-card .icon-pulang {
+    color: #059669;
+    background: #d1fae5;
+}
+
+.casemix-summary-card .icon-verifikasi {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+.casemix-summary-card .summary-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.casemix-summary-card .summary-card-info span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.casemix-summary-card .summary-card-info strong {
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.casemix-summary-card .summary-card-info small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   3. FILTER PANEL
+========================================================= */
+
+.casemix-filter-panel {
+    margin-bottom: 14px;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+}
+
+.casemix-section-heading {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.casemix-section-heading h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.casemix-section-heading p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   4. FILTER GRID
+========================================================= */
+
+.casemix-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    padding: 15px;
+}
+
+.casemix-filter-grid .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.casemix-filter-grid .filter-group label {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.casemix-filter-grid .filter-group input,
+.casemix-filter-grid .filter-group select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.casemix-filter-grid .filter-group input::placeholder {
+    color: #a0aec0;
+}
+
+.casemix-filter-grid .filter-group input:focus,
+.casemix-filter-grid .filter-group select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+}
+
+.casemix-filter-grid .filter-search {
+    grid-column: span 2;
+}
+
+
+/* =========================================================
+   5. FILTER BUTTON
+========================================================= */
+
+.casemix-filter-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    grid-column: span 2;
+}
+
+.casemix-filter-actions button {
+    flex: 1;
+    height: 36px;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.casemix-filter-actions .btn-secondary {
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+}
+
+.casemix-filter-actions .btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.casemix-filter-actions .btn-primary {
+    color: #fff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.casemix-filter-actions .btn-primary:hover {
+    background: #063653;
+    border-color: #063653;
+}
+
+
+/* =========================================================
+   6. DOCUMENT LEGEND
+========================================================= */
+
+.casemix-document-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.casemix-legend-title {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.casemix-legend-items {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+}
+
+.legend-dot.status-lengkap {
+    background: #16a34a;
+}
+
+.legend-dot.status-perhatian {
+    background: #f59e0b;
+}
+
+.legend-dot.status-kosong {
+    background: #94a3b8;
+}
+
+.legend-dot.status-masalah {
+    background: #dc2626;
+}
+
+
+/* =========================================================
+   7. PATIENT LIST PANEL
+========================================================= */
+
+.casemix-patient-list-panel {
+    padding: 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+}
+
+.casemix-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.casemix-list-heading h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.casemix-list-heading p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.casemix-total-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   8. PATIENT LIST CONTAINER
+========================================================= */
+
+.casemix-patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+}
+
+
+/* =========================================================
+   9. PATIENT CARD
+========================================================= */
+
+.casemix-patient-card {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.casemix-patient-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.045);
+}
+
+
+/* =========================================================
+   10. PATIENT HEADER
+========================================================= */
+
+.casemix-patient-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.casemix-patient-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.casemix-patient-identity h4 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.casemix-patient-number {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.casemix-patient-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.casemix-patient-number .separator,
+.casemix-patient-detail .separator {
+    color: #cbd5e1;
+}
+
+.casemix-patient-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.casemix-patient-penjamin {
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   11. PATIENT STATUS BADGE
+========================================================= */
+
+.casemix-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.casemix-badge.badge-pulang {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.casemix-badge.badge-belum-pulang {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.casemix-badge.badge-verifikasi {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.casemix-badge.badge-belum {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+.casemix-badge.badge-lengkap {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.casemix-badge.badge-pending {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   12. PATIENT DIVIDER
+========================================================= */
+
+.casemix-patient-divider {
+    width: 100%;
+    height: 1px;
+    margin: 13px 0;
+    background: #e2e8f0;
+}
+
+
+/* =========================================================
+   13. ACCESS SECTION
+========================================================= */
+
+.casemix-access-section {
+    width: 100%;
+}
+
+.casemix-access-title {
+    margin-bottom: 12px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   14. ACCESS GRID
+   6 KOLOM X 2 BARIS
+========================================================= */
+
+.casemix-access-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 13px;
+    width: 100%;
+}
+
+
+/* =========================================================
+   15. ACCESS ITEM
+========================================================= */
+
+.casemix-access-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 58px;
+    padding: 6px 3px;
+    color: #64748b;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.casemix-access-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.casemix-access-item:active {
+    transform: translateY(0);
+}
+
+.casemix-access-item > span:last-child {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   16. ACCESS ICON
+========================================================= */
+
+.casemix-access-item .access-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    font-size: 20px;
+    line-height: 1;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+
+/* STATUS LENGKAP */
+
+.casemix-access-item .access-icon.status-lengkap {
+    color: #059669;
+}
+
+
+/* STATUS PERLU VERIFIKASI */
+
+.casemix-access-item .access-icon.status-perhatian {
+    color: #d97706;
+}
+
+
+/* STATUS BELUM ADA DATA */
+
+.casemix-access-item .access-icon.status-kosong {
+    color: #94a3b8;
+}
+
+
+/* STATUS PERLU PERBAIKAN */
+
+.casemix-access-item .access-icon.status-masalah {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   17. ACCESS ITEM HOVER STATUS
+========================================================= */
+
+.casemix-access-item:hover .access-icon.status-lengkap {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.casemix-access-item:hover .access-icon.status-perhatian {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.casemix-access-item:hover .access-icon.status-kosong {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+.casemix-access-item:hover .access-icon.status-masalah {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   18. PATIENT FOOTER
+========================================================= */
+
+.casemix-patient-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.casemix-patient-footer small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   19. GROUPING STATUS
+========================================================= */
+
+.casemix-grouping-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.casemix-grouping-status.grouping-belum {
+    color: #9a3412;
+    background: #ffedd5;
+}
+
+.casemix-grouping-status.grouping-proses {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.casemix-grouping-status.grouping-selesai {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.casemix-grouping-status.grouping-masalah {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   20. EMPTY STATE
+========================================================= */
+
+.casemix-empty-state {
+    padding: 40px 15px;
+    text-align: center;
+    color: #64748b;
+}
+
+.casemix-empty-state .empty-icon {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.casemix-empty-state strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.casemix-empty-state span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   21. PAGINATION
+========================================================= */
+
+.casemix-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.casemix-pagination > span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.casemix-pagination-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.casemix-pagination-actions button {
+    min-height: 30px;
+    padding: 5px 10px;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.casemix-pagination-actions button:hover:not(:disabled) {
+    color: #084772;
+    background: #f0f9ff;
+    border-color: #93c5fd;
+}
+
+.casemix-pagination-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#casemixDaftarPasien_labelHalaman {
+    color: #475569;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   22. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .casemix-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casemix-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casemix-filter-grid .filter-search,
+    .casemix-filter-actions {
+        grid-column: span 2;
+    }
+
+    .casemix-access-grid {
+        column-gap: 5px;
+    }
+
+}
+
+
+/* =========================================================
+   23. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .casemix-page-header {
+        align-items: flex-start;
+    }
+
+    .casemix-page-header .page-title {
+        font-size: 19px;
+    }
+
+    .casemix-header-actions {
+        width: 100%;
+    }
+
+    .casemix-header-actions button {
+        width: 100%;
+    }
+
+    .casemix-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .casemix-summary-card {
+        gap: 8px;
+        padding: 11px;
+    }
+
+    .casemix-summary-card .summary-card-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 16px;
+    }
+
+    .casemix-summary-card .summary-card-info strong {
+        font-size: 18px;
+    }
+
+    .casemix-summary-card .summary-card-info span {
+        font-size: 10px;
+    }
+
+    .casemix-summary-card .summary-card-info small {
+        font-size: 9px;
+    }
+
+    .casemix-filter-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .casemix-filter-grid .filter-search,
+    .casemix-filter-actions {
+        grid-column: span 1;
+    }
+
+    .casemix-filter-actions {
+        flex-direction: row;
+    }
+
+    .casemix-document-legend {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .casemix-legend-items {
+        gap: 9px 12px;
+    }
+
+    .casemix-list-heading {
+        align-items: flex-start;
+    }
+
+    .casemix-patient-list {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .casemix-patient-card {
+        padding: 12px;
+    }
+
+    .casemix-patient-header {
+        gap: 8px;
+    }
+
+    .casemix-patient-identity h4 {
+        font-size: 13px;
+    }
+
+    .casemix-patient-number,
+    .casemix-patient-detail {
+        font-size: 10px;
+    }
+
+    .casemix-patient-status {
+        gap: 6px;
+    }
+
+    .casemix-badge {
+        font-size: 9px;
+        padding: 4px 7px;
+    }
+
+    .casemix-access-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 8px;
+    }
+
+    .casemix-access-item {
+        min-height: 55px;
+    }
+
+    .casemix-patient-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .casemix-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .casemix-pagination-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+}
+
+
+/* =========================================================
+   24. PRINT
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    .casemix-header-actions,
+    .casemix-filter-panel,
+    .casemix-document-legend,
+    .casemix-pagination {
+        display: none !important;
+    }
+
+    .casemix-summary {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .casemix-patient-list-panel,
+    .casemix-patient-card,
+    .casemix-summary-card {
+        box-shadow: none;
+    }
+
+    .casemix-patient-card {
+        break-inside: avoid;
+    }
+
+    .casemix-access-item {
+        cursor: default;
+    }
+
+}
+
+
+
+
+/* =========================================================
+   CASEMIX - POPUP HASIL LABORATORIUM
+========================================================= */
+
+.casemix-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+}
+
+.casemix-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .65);
+    backdrop-filter: blur(2px);
+}
+
+.casemix-modal-dialog {
+    position: relative;
+    width: min(1200px, 96%);
+    max-height: 94vh;
+    margin: 3vh auto;
+    background: #f1f5f9;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+}
+
+.casemix-lab-dialog {
+    width: min(1200px, 96%);
+}
+
+/* =========================================================
+   HEADER POPUP
+========================================================= */
+
+.casemix-modal-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.casemix-modal-header h3 {
+    margin: 0 0 5px;
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.casemix-modal-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.casemix-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-size: 25px;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.casemix-modal-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.casemix-modal-toolbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.casemix-modal-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 6px;
+    background: #084772;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.casemix-modal-toolbar button:hover {
+    background: #063653;
+}
+
+/* =========================================================
+   AREA KONTEN POPUP
+========================================================= */
+
+.casemix-modal-content {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+    background: #e2e8f0;
+}
+
+.casemix-loading {
+    padding: 45px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================================
+   KERTAS LAPORAN LABORATORIUM
+========================================================= */
+
+.casemix-lab-order,
+.lab-report {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 30px 35px;
+    background: #fff;
+    color: #111827;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.casemix-lab-order:last-child {
+    margin-bottom: 0;
+}
+/* =====================================================
+   HEADER LAPORAN LABORATORIUM
+   CENTER BERDASARKAN LEBAR KERTAS A4
+===================================================== */
+
+.lab-report-header {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 115px !important;
+    min-height: 115px !important;
+    box-sizing: border-box !important;
+    margin-bottom: 15px !important;
+    padding: 0 !important;
+    border-bottom: 3px double #000;
+}
+
+/* LOGO TETAP DI KIRI KERTAS */
+.lab-report-logo {
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+    width: 110px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    z-index: 2;
+}
+
+.lab-report-logo img {
+    display: block !important;
+    width: 110px !important;
+    max-width: 110px !important;
+    max-height: 55px !important;
+    object-fit: contain !important;
+}
+
+/* INFORMASI KLINIK CENTER DARI UJUNG KERTAS */
+.lab-report-clinic {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+
+/* NAMA KLINIK */
+.lab-report-clinic h1,
+.lab-report-clinic h2,
+.lab-report-clinic h3 {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 7px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 19px !important;
+    font-weight: bold !important;
+}
+
+/* ALAMAT, WILAYAH, TELEPON DAN EMAIL */
+.lab-report-clinic p,
+.lab-report-clinic div,
+.lab-report-clinic span {
+    display: block !important;
+    width: 100% !important;
+    margin: 3px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    box-sizing: border-box !important;
+}
+/* =========================================================
+   IDENTITAS PASIEN - 3 KOLOM
+========================================================= */
+
+.lab-report-identitas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin: 15px 0 20px;
+    padding: 12px;
+    border: 1px solid #aaa;
+}
+
+.lab-report-identitas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lab-report-identitas td {
+    padding: 3px 2px;
+    vertical-align: top;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.lab-report-identitas td:first-child {
+    width: 90px;
+    white-space: nowrap;
+}
+
+.lab-report-identitas td:nth-child(2) {
+    width: 10px;
+    text-align: center;
+}
+
+/* =========================================================
+   INFORMASI ORDER / PEMERIKSAAN
+========================================================= */
+
+.lab-report-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+.lab-report-info div {
+    flex: 1;
+}
+
+.lab-report-section {
+    margin-top: 18px;
+    page-break-inside: avoid;
+}
+
+.lab-report-section-title {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   JUDUL PEMERIKSAAN
+========================================================= */
+
+.casemix-lab-exam {
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    page-break-inside: avoid;
+}
+
+.casemix-lab-exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #777;
+}
+
+.casemix-lab-exam-header strong {
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Tombol cetak satu pemeriksaan */
+
+.casemix-lab-exam-header button,
+.lab-report-print-button {
+    padding: 5px 10px;
+    border: 1px solid #084772;
+    border-radius: 4px;
+    background: #fff;
+    color: #084772;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.casemix-lab-exam-header button:hover,
+.lab-report-print-button:hover {
+    background: #084772;
+    color: #fff;
+}
+
+/* =========================================================
+   TABEL HASIL LABORATORIUM
+========================================================= */
+
+.casemix-lab-table,
+.lab-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+    color: #111;
+}
+
+.casemix-lab-table th,
+.casemix-lab-table td,
+.lab-report-table th,
+.lab-report-table td {
+    border: 1px solid #555;
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.casemix-lab-table th,
+.lab-report-table th {
+    background: #f1f1f1;
+    text-align: center;
+    font-weight: 700;
+}
+
+.casemix-lab-table th:nth-child(1),
+.lab-report-table th:nth-child(1) {
+    width: 30%;
+}
+
+.casemix-lab-table th:nth-child(2),
+.lab-report-table th:nth-child(2) {
+    width: 15%;
+}
+
+.casemix-lab-table th:nth-child(3),
+.lab-report-table th:nth-child(3) {
+    width: 15%;
+}
+
+.casemix-lab-table th:nth-child(4),
+.lab-report-table th:nth-child(4) {
+    width: 20%;
+}
+
+.casemix-lab-table th:nth-child(5),
+.lab-report-table th:nth-child(5) {
+    width: 20%;
+}
+
+/* =========================================================
+   KELOMPOK DAN JENIS PEMERIKSAAN
+========================================================= */
+
+.casemix-lab-group,
+.lab-print-group {
+    padding: 7px 8px;
+    background: #e5e7eb;
+    color: #111;
+    font-weight: 700;
+    border: 1px solid #555;
+}
+
+.casemix-lab-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   FLAG HASIL PEMERIKSAAN
+========================================================= */
+
+.lab-flag-high,
+.lab-print-flag-high {
+    color: #dc2626 !important;
+    font-weight: 700;
+}
+
+.lab-flag-low,
+.lab-print-flag-low {
+    color: #2563eb !important;
+    font-weight: 700;
+}
+
+.lab-flag-normal {
+    color: #111827;
+}
+
+/* =========================================================
+   TANGGAL DAN TANDA TANGAN DOKTER
+========================================================= */
+
+.lab-report-signature,
+.lab-print-signature {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+    page-break-inside: avoid;
+}
+
+.lab-report-signature-content {
+    width: 220px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.lab-report-signature-space {
+    height: 65px;
+}
+
+.lab-report-signature-name {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.lab-report-signature-title {
+    margin-top: 3px;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.casemix-lab-empty {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    color: #64748b;
+}
+
+.casemix-lab-empty strong {
+    display: block;
+    margin: 12px 0 5px;
+    color: #334155;
+}
+
+/* =========================================================
+   PRINT AREA
+========================================================= */
+
+#casemixLabPrintArea {
+    display: none;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .casemix-modal-dialog,
+    .casemix-lab-dialog {
+        width: 98%;
+        max-height: 96vh;
+        margin: 2vh auto;
+    }
+
+    .casemix-modal-content {
+        padding: 10px;
+    }
+
+    .casemix-lab-order,
+    .lab-report {
+        padding: 18px 12px;
+    }
+
+    .lab-report-header {
+        gap: 8px;
+    }
+
+    .lab-report-logo {
+        width: 55px;
+        min-width: 55px;
+        height: 55px;
+    }
+
+    .lab-report-logo img {
+        max-height: 55px;
+    }
+
+    .lab-report-clinic h2 {
+        font-size: 14px;
+    }
+
+    .lab-report-clinic p {
+        font-size: 9px;
+    }
+
+    .lab-report-identitas {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .lab-report-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .casemix-lab-table,
+    .lab-report-table {
+        font-size: 10px;
+    }
+
+    .casemix-lab-table th,
+    .casemix-lab-table td,
+    .lab-report-table th,
+    .lab-report-table td {
+        padding: 5px 4px;
+    }
+}
+
+/* =========================================================
+   PRINT HASIL LABORATORIUM CASEMIX
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #casemixLabPrintArea,
+    #casemixLabPrintArea * {
+        visibility: visible !important;
+    }
+
+    #casemixLabPrintArea {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+        color: #000 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+
+    .casemix-modal,
+    .casemix-modal-backdrop,
+    .casemix-modal-header,
+    .casemix-modal-toolbar,
+    .no-print {
+        display: none !important;
+    }
+
+    .casemix-lab-order,
+    .lab-report {
+        width: 100%;
+        max-width: none;
+        margin: 0 0 12mm;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: #fff !important;
+        color: #000 !important;
+        page-break-after: always;
+    }
+
+    .casemix-lab-order:last-child,
+    .lab-report:last-child {
+        page-break-after: auto;
+    }
+
+    .lab-report-header {
+        border-bottom: 3px double #000;
+    }
+
+    .lab-report-clinic h2,
+    .lab-report-clinic p {
+        color: #000 !important;
+    }
+
+    .lab-report-identitas {
+        border: 1px solid #000;
+    }
+
+    .lab-report-identitas td {
+        color: #000 !important;
+    }
+
+    .casemix-lab-table,
+    .lab-report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+    }
+
+    .casemix-lab-table th,
+    .casemix-lab-table td,
+    .lab-report-table th,
+    .lab-report-table td {
+        border: 1px solid #000 !important;
+        padding: 5px;
+        color: #000;
+    }
+
+    .casemix-lab-table th,
+    .lab-report-table th,
+    .casemix-lab-group,
+    .lab-print-group {
+        background: #eee !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .lab-flag-high,
+    .lab-print-flag-high {
+        color: #000 !important;
+        font-weight: bold;
+    }
+
+    .lab-flag-low,
+    .lab-print-flag-low {
+        color: #000 !important;
+        font-weight: bold;
+    }
+
+    .casemix-lab-exam,
+    .lab-report-section,
+    .lab-report-signature,
+    .lab-report-identitas,
+    .lab-report-header {
+        page-break-inside: avoid;
+    }
+
+    .casemix-lab-exam-header button,
+    .lab-report-print-button,
+    .no-print {
+        display: none !important;
+    }
+
+    .lab-report-signature {
+        margin-top: 30px;
+    }
+}
+
+
+/* =====================================================
+   CASEMIX LAB - FORMAT TABEL GABUNGAN
+===================================================== */
+
+.lab-table-combined {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+.lab-table-combined th,
+.lab-table-combined td {
+    border: 1px solid #333;
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.lab-table-combined thead th {
+    background: #f1f5f9;
+    color: #26384a;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Kategori: KIMIA KLINIK */
+
+.lab-table-combined .lab-table-category td {
+    background: #f1f1f1;
+    font-weight: 700;
+    color: #26384a;
+    padding: 11px 12px;
+    text-align: left;
+}
+
+/* Nama pemeriksaan */
+
+.lab-table-combined .lab-table-exam td {
+    background: #fafafa;
+    font-weight: 600;
+    color: #334155;
+    padding: 10px 24px;
+    text-align: left;
+}
+
+/* Detail hasil */
+
+.lab-table-combined .lab-table-detail td {
+    background: #fff;
+}
+
+.lab-table-combined .lab-detail-name {
+    padding-left: 40px;
+}
+
+.lab-table-combined .lab-detail-value,
+.lab-table-combined .lab-detail-flag {
+    text-align: center;
+    font-weight: 700;
+    
+}
+
+/* Warna nilai */
+
+.lab-table-combined .lab-flag-low {
+    color: #2563eb !important;
+}
+
+.lab-table-combined .lab-flag-normal {
+    color: #16a34a !important;
+}
+
+.lab-table-combined .lab-flag-high {
+    color: #dc2626 !important;
+}
+
+/* Lebar kolom */
+
+.lab-table-combined th:nth-child(1) {
+    width: 34%;
+}
+
+.lab-table-combined th:nth-child(2) {
+    width: 14%;
+}
+
+.lab-table-combined th:nth-child(3) {
+    width: 14%;
+}
+
+.lab-table-combined th:nth-child(4) {
+    width: 20%;
+}
+
+.lab-table-combined th:nth-child(5) {
+    width: 18%;
+}
+
+/* Print */
+
+@media print {
+    .lab-table-combined th,
+    .lab-table-combined td {
+        border: 1px solid #000 !important;
+        padding: 7px 9px;
+    }
+
+    .lab-table-combined .lab-table-category td {
+        background: #eee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .lab-table-combined .lab-table-exam td {
+        background: #fafafa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+/* =====================================================
+   TOMBOL CETAK PER HALAMAN HASIL LABORATORIUM
+===================================================== */
+
+.lab-report-page-action {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+    padding: 0;
+}
+
+.btn-print-lab-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 22px;
+
+    background: #084772;
+    color: #ffffff;
+
+    border: 1px solid #084772;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-print-lab-page:hover {
+    background: #063957;
+    border-color: #063957;
+    color: #ffffff;
+}
+
+.btn-print-lab-page:active {
+    transform: scale(0.98);
+}
+
+.btn-print-lab-page i {
+    font-size: 13px;
+}
+
+@media print {
+    .lab-report-page-action {
+        display: none !important;
+    }
+}
+
+/* =========================================
+   WARNA LAPORAN LABORATORIUM SAAT CETAK
+========================================= */
+
+/* Paksa warna tetap muncul saat print */
+* {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* Judul laporan */
+.lab-report-title {
+    color: #084772 !important;
+    border-bottom: 2px solid #084772;
+    padding-bottom: 8px;
+    text-align: center !important;
+}
+
+/* Header tabel */
+.lab-report-table thead th {
+    background: #084772 !important;
+    color: #ffffff !important;
+    border: 1px solid #084772 !important;
+    font-weight: bold;
+}
+
+/* Baris kategori */
+.lab-table-category td {
+    background: #DCECF6 !important;
+    color: #084772 !important;
+    font-weight: bold;
+}
+
+/* Nama pemeriksaan */
+.lab-table-exam td {
+    background: #F0F6FA !important;
+    color: #084772 !important;
+    font-weight: bold;
+}
+
+/* Nilai normal */
+.lab-flag-normal {
+    color: #15803D !important;
+    font-weight: bold;
+}
+
+/* Nilai tinggi */
+.lab-flag-high {
+    color: #DC2626 !important;
+    font-weight: bold;
+}
+
+/* Nilai rendah */
+.lab-flag-low {
+    color: #2563EB !important;
+    font-weight: bold;
+}
+
+/* Garis pemisah header klinik */
+.lab-report-header {
+    border-bottom: 3px double #084772 !important;
+}
+
+/* Identitas pasien */
+.lab-report-identitas {
+    border: 1px solid #084772 !important;
+}
+
+/* Informasi tanggal */
+.lab-report-info {
+    color: #084772 !important;
+}
+
+/* Center kolom Satuan dan Nilai Rujukan */
+.lab-table-combined tbody td:nth-child(3),
+.lab-table-combined tbody td:nth-child(4) {
+    text-align: center !important;
+}
+
+
+
+/* =========================================================
+   CASEMIX - POPUP HASIL RADIOLOGI
+   MENGIKUTI DESAIN POPUP LABORATORIUM
+========================================================= */
+
+/* =========================================================
+   POPUP RADIOLOGI
+========================================================= */
+
+#casemixRadiologiModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+}
+
+#casemixRadiologiModal .casemix-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .65);
+    backdrop-filter: blur(2px);
+}
+
+#casemixRadiologiModal .casemix-radiologi-dialog {
+    position: relative;
+    width: min(1200px, 96%);
+    max-height: 94vh;
+    margin: 3vh auto;
+    background: #f1f5f9;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+}
+
+/* =========================================================
+   HEADER POPUP
+   SAMA DENGAN LABORATORIUM
+========================================================= */
+
+#casemixRadiologiModal .casemix-modal-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#casemixRadiologiModal .casemix-modal-header h3 {
+    margin: 0 0 5px;
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#casemixRadiologiModal .casemix-modal-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+#casemixRadiologiModal .casemix-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 6px;
+    background: #f1f5f9;
+    font-size: 25px;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#casemixRadiologiModal .casemix-modal-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =========================================================
+   TOOLBAR
+   POSISI DAN WARNA SAMA DENGAN LABORATORIUM
+========================================================= */
+
+#casemixRadiologiModal .casemix-modal-toolbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#casemixRadiologiModal .casemix-modal-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 6px;
+    background: #084772;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+#casemixRadiologiModal .casemix-modal-toolbar button:hover {
+    background: #063653;
+}
+
+#casemixRadiologiModal .casemix-modal-toolbar button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   AREA KONTEN
+========================================================= */
+
+#casemixRadiologiModal .casemix-modal-content {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+    background: #e2e8f0;
+}
+
+#casemixRadiologiModal .casemix-loading {
+    padding: 45px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================================
+   KERTAS LAPORAN RADIOLOGI
+   MENGGUNAKAN DASAR STYLE LAB-REPORT
+========================================================= */
+
+#casemixRadiologiModal .casemix-radiologi-report {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 30px 35px;
+    background: #fff;
+    color: #111827;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+#casemixRadiologiModal .casemix-radiologi-report:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   HEADER KLINIK
+========================================================= */
+
+#casemixRadiologiModal .lab-report-header {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 115px !important;
+    min-height: 115px !important;
+    box-sizing: border-box !important;
+    margin-bottom: 15px !important;
+    padding: 0 !important;
+    border-bottom: 3px double #084772 !important;
+}
+
+#casemixRadiologiModal .lab-report-logo {
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+    width: 110px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    z-index: 2;
+}
+
+#casemixRadiologiModal .lab-report-logo img {
+    display: block !important;
+    width: 110px !important;
+    max-width: 110px !important;
+    max-height: 55px !important;
+    object-fit: contain !important;
+}
+
+#casemixRadiologiModal .lab-report-clinic {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+
+#casemixRadiologiModal .lab-report-clinic h1,
+#casemixRadiologiModal .lab-report-clinic h2,
+#casemixRadiologiModal .lab-report-clinic h3 {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 7px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 19px !important;
+    font-weight: bold !important;
+}
+
+#casemixRadiologiModal .lab-report-clinic p,
+#casemixRadiologiModal .lab-report-clinic div,
+#casemixRadiologiModal .lab-report-clinic span {
+    display: block !important;
+    width: 100% !important;
+    margin: 3px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+}
+
+/* =========================================================
+   JUDUL LAPORAN
+========================================================= */
+
+#casemixRadiologiModal .lab-report-title {
+    color: #084772 !important;
+    border-bottom: 2px solid #084772;
+    padding-bottom: 8px;
+    margin: 15px 0;
+    text-align: center !important;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =========================================================
+   IDENTITAS PASIEN
+========================================================= */
+
+#casemixRadiologiModal .lab-report-identitas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+    margin: 15px 0 20px;
+    padding: 12px;
+    border: 1px solid #084772 !important;
+}
+
+#casemixRadiologiModal .lab-report-identitas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#casemixRadiologiModal .lab-report-identitas td {
+    padding: 3px 2px;
+    vertical-align: top;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#casemixRadiologiModal .lab-report-identitas td:first-child {
+    width: 90px;
+    white-space: nowrap;
+}
+
+#casemixRadiologiModal .lab-report-identitas td:nth-child(2) {
+    width: 10px;
+    text-align: center;
+}
+
+/* =========================================================
+   INFORMASI TANGGAL DAN ORDER
+========================================================= */
+
+#casemixRadiologiModal .lab-report-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    color: #084772;
+    font-size: 11px;
+}
+
+#casemixRadiologiModal .radiologi-dokter-pemeriksa {
+    margin: 12px 0;
+    color: #111827;
+    font-size: 11px;
+}
+
+/* =========================================================
+   BAGIAN HASIL PEMERIKSAAN
+========================================================= */
+
+#casemixRadiologiModal .lab-report-section {
+    margin-top: 18px;
+}
+
+#casemixRadiologiModal .lab-report-section-title {
+    margin: 0 0 8px;
+    color: #084772;
+    font-size: 12px;
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #084772;
+}
+
+/* =========================================================
+   DETAIL PEMERIKSAAN RADIOLOGI
+========================================================= */
+
+#casemixRadiologiModal .casemix-radiologi-exam {
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    page-break-inside: avoid;
+}
+
+#casemixRadiologiModal .casemix-radiologi-exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: #DCECF6;
+    border-left: 4px solid #084772;
+}
+
+#casemixRadiologiModal .casemix-radiologi-exam-header strong {
+    color: #084772;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#casemixRadiologiModal .casemix-radiologi-exam-header span {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   HASIL, KESIMPULAN DAN SARAN
+========================================================= */
+
+#casemixRadiologiModal .radiologi-hasil-label {
+    margin: 12px 0 5px;
+    color: #084772;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#casemixRadiologiModal .radiologi-hasil-text {
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    color: #111827;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#casemixRadiologiModal .radiologi-tanpa-foto {
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-style: italic;
+}
+
+/* =========================================================
+   TOMBOL LIHAT FOTO RADIOLOGI
+========================================================= */
+
+#casemixRadiologiModal .radiologi-foto-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    background: #084772;
+    border: 1px solid #084772;
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto:hover {
+    background: #063957;
+    border-color: #063957;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto i {
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOOTER LAPORAN
+========================================================= */
+
+#casemixRadiologiModal .radiologi-report-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 8px;
+    border-top: 1px solid #084772;
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#casemixRadiologiModal .casemix-lab-empty {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+    color: #64748b;
+}
+
+#casemixRadiologiModal .casemix-lab-empty strong {
+    display: block;
+    margin: 12px 0 5px;
+    color: #334155;
+}
+
+/* =========================================================
+   VIEWER FOTO RADIOLOGI
+========================================================= */
+
+.casemix-radiologi-foto-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.casemix-radiologi-foto-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .85);
+    backdrop-filter: blur(3px);
+}
+
+.casemix-radiologi-foto-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(1000px, 96%);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+}
+
+.casemix-radiologi-foto-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 18px;
+    background: #084772;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.casemix-radiologi-foto-header button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.casemix-radiologi-foto-header button:hover {
+    background: #dc2626;
+}
+
+.casemix-radiologi-foto-body {
+    min-height: 200px;
+    max-height: calc(92vh - 60px);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    background: #f1f5f9;
+}
+
+.casemix-radiologi-foto-body img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 100px);
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #casemixRadiologiModal .casemix-radiologi-dialog {
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    #casemixRadiologiModal .casemix-modal-header {
+        padding: 13px 15px;
+    }
+
+    #casemixRadiologiModal .casemix-modal-toolbar {
+        padding: 10px 15px;
+    }
+
+    #casemixRadiologiModal .casemix-modal-content {
+        padding: 12px;
+    }
+
+    #casemixRadiologiModal .casemix-radiologi-report {
+        padding: 20px 15px;
+    }
+
+    #casemixRadiologiModal .lab-report-identitas {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    #casemixRadiologiModal .lab-report-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .casemix-radiologi-foto-viewer {
+        padding: 10px;
+    }
+
+    .casemix-radiologi-foto-dialog {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    #casemixRadiologiModal,
+    .casemix-radiologi-foto-viewer {
+        display: none !important;
+    }
+
+    #casemixRadiologiModal .radiologi-foto-toolbar,
+    #casemixRadiologiModal .radiologi-btn-foto {
+        display: none !important;
+    }
+
+    #casemixRadiologiModal .casemix-radiologi-report {
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+
+}
+
+/* =========================================================
+   RADIOLOGI - HASIL PER TINDAKAN
+   DESAIN MENGIKUTI FORM VERIFIKASI RADIOLOGI
+========================================================= */
+
+#casemixRadiologiModal .radiologi-section-heading {
+    margin: 22px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dce5ec;
+    color: #084772;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* CARD PEMERIKSAAN */
+
+#casemixRadiologiModal .casemix-radiologi-exam {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid #d6e1e9 !important;
+    border-radius: 10px !important;
+    background: #fff;
+    page-break-inside: avoid;
+}
+
+/* HEADER CARD */
+
+#casemixRadiologiModal .casemix-radiologi-exam-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 76px;
+    margin: 0 !important;
+    padding: 12px 15px !important;
+    background: #edf7fd !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d9e8f1 !important;
+    border-left: 0 !important;
+}
+
+#casemixRadiologiModal .radiologi-exam-identitas {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+#casemixRadiologiModal .radiologi-exam-nomor {
+    color: #1685b5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+#casemixRadiologiModal .radiologi-exam-identitas strong {
+    color: #164b6b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* AREA TOMBOL FOTO DAN MODALITAS */
+
+#casemixRadiologiModal .radiologi-exam-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+#casemixRadiologiModal .radiologi-card-foto {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 30px;
+    padding: 5px 12px;
+    border: 1px solid #c9e3f0 !important;
+    border-radius: 7px;
+    background: #fff !important;
+    color: #126084 !important;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto:hover {
+    background: #e0f2fe !important;
+}
+
+#casemixRadiologiModal .radiologi-foto-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #0787c2;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#casemixRadiologiModal .radiologi-foto-lainnya {
+    display: flex;
+    gap: 3px;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto-lain {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #c9e3f0;
+    border-radius: 5px;
+    background: #fff;
+    color: #126084;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+#casemixRadiologiModal .radiologi-modalitas-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    padding: 4px 10px;
+    border: 1px solid #d4e3eb;
+    border-radius: 6px;
+    background: #fff;
+    color: #475569;
+    font-size: 9px;
+}
+
+/* BODY CARD */
+
+#casemixRadiologiModal .casemix-radiologi-exam-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 15px;
+}
+
+#casemixRadiologiModal .radiologi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#casemixRadiologiModal .radiologi-field label {
+    color: #334155;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* KOTAK HASIL SEPERTI TEXTAREA VERIFIKASI */
+
+#casemixRadiologiModal .radiologi-field-content {
+    width: 100%;
+    min-height: 85px;
+    max-height: 140px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    border: 1px solid #d4e0e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #475569;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+#casemixRadiologiModal .radiologi-field-kesimpulan {
+    min-height: 85px;
+}
+
+#casemixRadiologiModal .radiologi-field-saran {
+    min-height: 70px;
+}
+
+/* SCROLLBAR */
+
+#casemixRadiologiModal .radiologi-field-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+#casemixRadiologiModal .radiologi-field-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+#casemixRadiologiModal .radiologi-field-content::-webkit-scrollbar-thumb {
+    background: #aab7c2;
+    border-radius: 10px;
+}
+
+#casemixRadiologiModal .radiologi-field-content::-webkit-scrollbar-thumb:hover {
+    background: #7b8b99;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #casemixRadiologiModal .casemix-radiologi-exam-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #casemixRadiologiModal .radiologi-exam-actions {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #casemixRadiologiModal .casemix-radiologi-exam-body {
+        padding: 12px;
+    }
+
+}
+
+/* PRINT */
+
+@media print {
+
+    #casemixRadiologiModal .casemix-radiologi-exam {
+        border: 1px solid #d6e1e9 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    #casemixRadiologiModal .casemix-radiologi-exam-header {
+        background: #edf7fd !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    #casemixRadiologiModal .radiologi-field-content {
+        max-height: none;
+        overflow: visible;
+    }
+
+    #casemixRadiologiModal .radiologi-card-foto {
+        display: none !important;
+    }
+
+}
+
+
+/* Perbaikan posisi tombol foto Radiologi */
+
+#casemixRadiologiModal .radiologi-exam-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center;
+    gap: 6px;
+}
+
+#casemixRadiologiModal .radiologi-card-foto {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+
+#casemixRadiologiModal .radiologi-btn-foto {
+    min-width: 90px;
+    white-space: nowrap;
+}
+
+#casemixRadiologiModal .radiologi-modalitas-badge {
+    align-self: flex-end;
+}
+
+.radiologi-report-signature {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+    page-break-inside: avoid;
+}
+
+.radiologi-report-signature-content {
+    width: 220px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.radiologi-report-signature-space {
+    height: 65px;
+}
+
+.radiologi-report-signature-name {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   CASEMIX - POPUP IDRG
+========================================================= */
+
+.casemix-idrg-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10010;
+    display: none;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.casemix-idrg-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .68);
+    backdrop-filter: blur(3px);
+}
+
+.casemix-idrg-dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(1450px, 98%);
+    max-height: 96vh;
+    margin: 2vh auto;
+    overflow: hidden;
+    background: #f4f8fc;
+    border: 1px solid #dbe7f2;
+    border-radius: 15px;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .3);
+    font-family: inherit;
+    color: #1e293b;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.casemix-idrg-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    padding: 14px 22px;
+    color: #fff;
+    background: linear-gradient(110deg, #063b63, #0876ad);
+}
+
+.casemix-idrg-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    font-size: 32px;
+}
+
+.casemix-idrg-header-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.casemix-idrg-header-title h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.casemix-idrg-header-title p {
+    margin: 4px 0 0;
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+.casemix-idrg-draft {
+    padding: 8px 18px;
+    color: #075985;
+    background: #bae6fd;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.casemix-idrg-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #fff;
+    font-size: 29px;
+    cursor: pointer;
+}
+
+.casemix-idrg-close:hover {
+    background: rgba(255,255,255,.15);
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.casemix-idrg-body {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.casemix-idrg-body * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   IDENTITAS PASIEN
+========================================================= */
+
+.casemix-idrg-patient {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.8fr) repeat(3, minmax(130px, 1fr)) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 70px;
+    margin-bottom: 13px;
+    padding: 11px 15px;
+    background: #fff;
+    border: 1px solid #d4e1ed;
+    border-radius: 10px;
+}
+
+.casemix-idrg-patient-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.casemix-idrg-patient-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: #0284c7;
+    background: #e0f2fe;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.casemix-idrg-patient-main h3 {
+    margin: 0 0 4px;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.casemix-idrg-patient-main p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.casemix-idrg-patient-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding-left: 12px;
+    border-left: 1px solid #dbe4ed;
+}
+
+.casemix-idrg-patient-info span {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.casemix-idrg-patient-info strong {
+    color: #0f172a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.casemix-idrg-patient-service {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    color: #047857;
+    background: #d1fae5;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   A DAN B - DUA KOLOM
+========================================================= */
+
+.casemix-idrg-top-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 13px;
+}
+
+.casemix-idrg-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #cbd9e7;
+    border-radius: 10px;
+}
+
+.casemix-idrg-panel-header,
+.casemix-idrg-cost-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 37px;
+    padding: 8px 15px;
+    color: #fff;
+    background: #084772;
+}
+
+.casemix-idrg-panel-header i,
+.casemix-idrg-cost-heading i {
+    font-size: 17px;
+}
+
+.casemix-idrg-panel-header h4,
+.casemix-idrg-cost-heading h4 {
+    margin: 0;
+    color: inherit;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.casemix-idrg-panel-body {
+    padding: 9px 13px;
+}
+
+/* =========================================================
+   A. DATA KLINIS
+========================================================= */
+
+.casemix-idrg-clinical-group {
+    padding-bottom: 7px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #dce5ed;
+}
+
+.casemix-idrg-group-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 5px;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.casemix-idrg-group-title i {
+    font-size: 15px;
+}
+
+.casemix-idrg-code-row {
+    display: grid;
+    grid-template-columns: 95px 78px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 22px;
+    padding: 2px 7px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 11px;
+}
+
+.casemix-idrg-code-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-idrg-code-row strong {
+    color: #172033;
+    font-size: 11px;
+}
+
+.casemix-idrg-code-row > span:last-child {
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.casemix-idrg-code-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 85px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.casemix-idrg-code-type.utama {
+    color: #075985;
+    background: #dbeafe;
+}
+
+.casemix-idrg-code-type.sekunder {
+    color: #334155;
+    background: #e2e8f0;
+}
+
+.casemix-idrg-summary-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 29px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 11px;
+}
+
+.casemix-idrg-summary-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-idrg-summary-row > strong {
+    color: #172033;
+}
+
+.status-lengkap {
+    color: #16a34a;
+}
+
+.status-perhatian {
+    color: #f59e0b;
+}
+
+.status-kosong {
+    color: #94a3b8;
+}
+
+.status-masalah {
+    color: #dc2626;
+}
+
+/* =========================================================
+   B. DOKUMEN PENDUKUNG
+========================================================= */
+
+.casemix-idrg-document-row {
+    display: grid;
+    grid-template-columns: 22px minmax(115px, 1fr) minmax(120px, auto) 82px;
+    align-items: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 4px 2px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+}
+
+.casemix-idrg-document-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-idrg-document-row > i:first-child {
+    font-size: 16px;
+}
+
+.casemix-idrg-document-row > strong {
+    color: #172033;
+    font-size: 11px;
+}
+
+.casemix-idrg-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.casemix-idrg-status.success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.casemix-idrg-status.warning {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.casemix-idrg-status.danger {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.casemix-idrg-document-row button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 27px;
+    padding: 4px 8px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.casemix-idrg-document-row button:hover {
+    color: #084772;
+    background: #eff6ff;
+    border-color: #084772;
+}
+
+.casemix-idrg-document-row button.btn-add {
+    color: #075985;
+    border-color: #7dd3fc;
+}
+
+/* =========================================================
+   C. RINCIAN BIAYA
+========================================================= */
+
+.casemix-idrg-cost-panel {
+    margin-bottom: 13px;
+    padding: 0 12px 10px;
+    background: #f8fbff;
+}
+
+.casemix-idrg-cost-heading {
+    margin: 0 -12px 9px;
+    color: #084772;
+    background: #e7f2fc;
+    border-bottom: 1px solid #cbdff0;
+}
+
+.casemix-idrg-cost-heading h4 {
+    color: #084772;
+}
+
+.casemix-idrg-cost-heading h4 span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.casemix-idrg-cost-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.casemix-idrg-cost-column {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #d8e2ed;
+    border-radius: 7px;
+}
+
+.casemix-idrg-cost-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 125px;
+    align-items: center;
+    gap: 8px;
+    min-height: 27px;
+    padding: 4px 10px;
+    border-bottom: 1px solid #dce5ed;
+    font-size: 11px;
+}
+
+.casemix-idrg-cost-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-idrg-cost-row:nth-child(even) {
+    background: #f1f6fc;
+}
+
+.casemix-idrg-cost-row .cost-number {
+    color: #334155;
+    text-align: center;
+}
+
+.casemix-idrg-cost-row strong {
+    color: #172033;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.casemix-idrg-cost-row b {
+    color: #172033;
+    font-size: 11px;
+    font-weight: 750;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.casemix-idrg-cost-row.cost-unmapped {
+    background: #fff7ed;
+}
+
+.casemix-idrg-cost-row.cost-unmapped strong,
+.casemix-idrg-cost-row.cost-unmapped b {
+    color: #b45309;
+}
+
+.casemix-idrg-cost-row.cost-unmapped small {
+    display: inline-block;
+    margin-left: 5px;
+    color: #b45309;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.casemix-idrg-total-cost {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 48px;
+    margin-top: 9px;
+    padding: 8px 14px;
+    color: #073b78;
+    background: linear-gradient(90deg, #e0f2fe, #bfdbfe);
+    border-radius: 7px;
+}
+
+.casemix-idrg-total-cost > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.casemix-idrg-total-cost i {
+    font-size: 22px;
+}
+
+.casemix-idrg-total-cost > div strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.casemix-idrg-total-cost > strong {
+    font-size: 24px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.casemix-idrg-mapping-warning {
+    margin-top: 9px;
+    padding: 9px 12px;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   D. HASIL GROUPING
+========================================================= */
+
+.casemix-idrg-result-panel {
+    margin-bottom: 2px;
+}
+
+.casemix-idrg-result-panel .casemix-idrg-cost-heading {
+    margin-bottom: 0;
+}
+
+.casemix-idrg-result-grid {
+    display: grid;
+    grid-template-columns: 1fr .8fr 1.2fr .9fr;
+    align-items: center;
+    padding: 12px;
+    background: #fff;
+}
+
+.casemix-idrg-result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 15px;
+    border-right: 1px solid #cbd5e1;
+}
+
+.casemix-idrg-result-item:first-child {
+    padding-left: 5px;
+}
+
+.casemix-idrg-result-item:last-child {
+    border-right: 0;
+}
+
+.casemix-idrg-result-item > span {
+    color: #334155;
+    font-size: 11px;
+}
+
+.casemix-idrg-result-item > strong {
+    color: #0f172a;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.casemix-idrg-result-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 13px;
+    color: #475569 !important;
+    background: #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px !important;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.casemix-idrg-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid #dbe4ed;
+}
+
+.casemix-idrg-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.casemix-idrg-btn-print,
+.casemix-idrg-btn-close {
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.casemix-idrg-btn-print:hover,
+.casemix-idrg-btn-close:hover {
+    color: #084772;
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.casemix-idrg-btn-grouping {
+    color: #fff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.casemix-idrg-btn-grouping:hover {
+    background: #063653;
+    border-color: #063653;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .casemix-idrg-patient {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casemix-idrg-patient-main {
+        grid-column: span 2;
+    }
+
+    .casemix-idrg-patient-service {
+        justify-self: start;
+    }
+
+    .casemix-idrg-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .casemix-idrg-modal {
+        padding: 5px;
+    }
+
+    .casemix-idrg-dialog {
+        width: 100%;
+        max-height: 98vh;
+        margin: 1vh auto;
+        border-radius: 9px;
+    }
+
+    .casemix-idrg-header {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .casemix-idrg-header-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 23px;
+    }
+
+    .casemix-idrg-header-title h3 {
+        font-size: 14px;
+    }
+
+    .casemix-idrg-header-title p {
+        font-size: 9px;
+    }
+
+    .casemix-idrg-draft {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .casemix-idrg-body {
+        padding: 8px;
+    }
+
+    .casemix-idrg-patient {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .casemix-idrg-patient-main {
+        grid-column: span 2;
+    }
+
+    .casemix-idrg-patient-main h3 {
+        font-size: 14px;
+    }
+
+    .casemix-idrg-patient-info {
+        padding-left: 7px;
+    }
+
+    .casemix-idrg-top-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .casemix-idrg-code-row {
+        grid-template-columns: 75px 55px minmax(0, 1fr);
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .casemix-idrg-document-row {
+        grid-template-columns: 18px minmax(90px, 1fr) auto;
+    }
+
+    .casemix-idrg-document-row button {
+        grid-column: 2 / -1;
+        justify-self: end;
+        min-width: 75px;
+    }
+
+    .casemix-idrg-cost-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .casemix-idrg-cost-row {
+        grid-template-columns: 30px minmax(0, 1fr) 95px;
+        font-size: 10px;
+    }
+
+    .casemix-idrg-total-cost > strong {
+        font-size: 19px;
+    }
+
+    .casemix-idrg-result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .casemix-idrg-result-item {
+        padding: 0 8px;
+    }
+
+    .casemix-idrg-result-item:nth-child(2) {
+        border-right: 0;
+    }
+
+    .casemix-idrg-footer {
+        flex-wrap: wrap;
+        padding: 9px;
+    }
+
+    .casemix-idrg-footer button {
+        flex: 1;
+        min-width: 100px;
+        padding: 8px;
+        font-size: 10px;
+    }
+}

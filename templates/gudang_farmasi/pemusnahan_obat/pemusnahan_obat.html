@@ -1,0 +1,200 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/gudang_farmasi/pemusnahan_obat/pemusnahan_obat.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Pemusnahan Obat / Akes</h2>
+
+<div class="top-controls">
+
+    <input type="date" id="filterStart">
+    <input type="date" id="filterEnd">
+
+    <select id="filterRuangan">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <input
+        type="text"
+        id="filterSearch"
+        placeholder="Cari Kode / Nama Obat"
+    >
+
+    <button class="btn-primary" id="btnLoad">
+        🔍 Tampilkan
+    </button>
+
+</div>
+
+<div style="margin-bottom:10px">
+    <button class="btn-primary" id="btnTambahObat">
+        + Tambah Pemusnahan
+    </button>
+</div>
+
+<div class="table-container">
+
+    <div class="table-wrapper">
+
+        <table class="list-table">
+
+            <thead>
+                <tr>
+                    <th style="width:60px">No</th>
+                    <th style="width:200px">Tanggal</th>
+                    <th style="width:200px">Nomor</th>
+                    <th style="width:200px">Ruangan</th>
+                    <th style="width:150px">User</th>
+                    <th style="width:80px">Detail</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablePemakaian">
+                <tr>
+                    <td colspan="6" style="text-align:center">
+                        Silakan pilih filter untuk melihat data pemusnahan obat.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div id="modalPemakaian" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Pemusnahan Obat / Akes</h3>
+
+            <button
+                type="button"
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="section-box">
+
+                <div class="header-pemusnahan">
+
+                    <h3>Data Pemusnahan</h3>
+
+                    <div class="header-form">
+
+                        <div class="form-row">
+                            <label>Nomor</label>
+                            <input type="text" id="nomorPemusnahan" readonly>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Tanggal</label>
+                            <input type="datetime-local" id="tanggalPemusnahan">
+                        </div>
+
+                        <div class="form-row">
+                            <label>Ruangan</label>
+                            <select id="ruanganId"></select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+                    <label>Keterangan</label>
+
+                    <textarea
+                        id="alasanPemusnahan"
+                        placeholder="Keterangan pemusnahan"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="section-box">
+
+                <h3>Detail Pemusnahan</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="table-detail">
+
+                        <thead>
+                            <tr>
+                                <th style="width:110px">Kode Obat</th>
+                                <th style="width:350px">Nama Obat</th>
+                                <th style="width:120px">No Batch</th>
+                                <th style="width:140px">Exp Date</th>
+                                <th style="width:50px">Stok</th>
+                                <th style="width:90px">Qty Musnah</th>
+                                <th style="width:50px">Sisa Stok</th>
+                                <th>Alasan/Keterangan</th>
+                                <th style="width:60px">#</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tableObatModal"></tbody>
+
+                    </table>
+
+                </div>
+
+                <button
+                    class="btn-primary"
+                    style="margin-top:12px"
+                    onclick="tambahBarisObat()"
+                >
+                    + Tambah Obat
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button class="btn-primary" id="btnSimpan">
+                💾 Simpan
+            </button>
+
+            <button
+                class="btn-secondary"
+                onclick="closeModal()"
+            >
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+
+<script>
+const DEFAULT_RUANGAN_ID = "{{ default_ruangan_id }}";
+const USER_ID = {{ session["users_id"] }};
+</script>
+
+<script src="{{ url_for('static',
+filename='js/gudang_farmasi/pemusnahan_obat/pemusnahan_obat.js') }}?v=1.0.0"></script>
+
+{% endblock %}

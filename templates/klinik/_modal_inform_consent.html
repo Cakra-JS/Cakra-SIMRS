@@ -1,0 +1,275 @@
+<div id="modalInformConsent" class="ic-modal-overlay hidden">
+    <div class="modal-box ic-modal-box">
+        <div class="modal-header ic-modal-header">
+            <div>
+                <h3 style="margin:0;">Informed Consent Tindakan Kedokteran</h3>
+                <small style="opacity:0.85;">RM. 029/FORM/RM/VI/2022 — Persetujuan Tindakan Kedokteran</small>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseICModal">✖</button>
+        </div>
+
+        <div class="modal-body ic-modal-body">
+            <input type="hidden" id="ic_kunjungan_id">
+            <input type="hidden" id="ic_pasien_id">
+
+            <!-- Identitas Pasien (Auto-filled) -->
+            <div class="ic-patient-banner">
+                <div><strong>No RM:</strong> <span id="ic_no_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="ic_nama">-</span></div>
+                <div><strong>Tgl Lahir / JK:</strong> <span id="ic_tgl_lahir">-</span> (<span id="ic_jk">-</span>)</div>
+                <div><strong>Alamat:</strong> <span id="ic_alamat">-</span></div>
+            </div>
+
+            <!-- Pemberian Informasi -->
+            <div class="ic-section-title">Pemberian Informasi</div>
+            <div class="ic-form-grid-3">
+                <div class="ic-field">
+                    <label>DPJP</label>
+                    <input type="text" id="ic_dpjp" placeholder="Nama DPJP">
+                </div>
+                <div class="ic-field">
+                    <label>Pemberi Informasi</label>
+                    <input type="text" id="ic_pemberi_informasi" placeholder="Nama Pemberi Informasi">
+                </div>
+                <div class="ic-field">
+                    <label>Penerima Informasi*</label>
+                    <input type="text" id="ic_penerima_informasi" placeholder="Pasien / Wali / Keluarga terdekat">
+                </div>
+            </div>
+            <div class="ic-note">* Bila pasien tidak kompeten atau tidak mau menerima informasi, maka penerima informasi
+                adalah wali/keluarga terdekat.</div>
+
+            <!-- Tabel 11 Jenis Informasi -->
+            <div class="ic-table-wrap">
+                <table class="ic-info-table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px;">No.</th>
+                            <th style="width:200px;">Jenis Informasi</th>
+                            <th>Isi Informasi</th>
+                            <th style="width:85px; text-align:center;">Tanda (✓)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="icInfoTableBody">
+                        <tr>
+                            <td class="tc">1</td>
+                            <td>Diagnosa</td>
+                            <td><input type="text" id="ic_info_diagnosa" class="ic-input-cell" placeholder="Isi diagnosa..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_diagnosa" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">2</td>
+                            <td>Dasar Diagnosa</td>
+                            <td><input type="text" id="ic_info_dasar_diagnosa" class="ic-input-cell" placeholder="Isi dasar diagnosa..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_dasar_diagnosa" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">3</td>
+                            <td>Tindakan Kedokteran</td>
+                            <td><input type="text" id="ic_info_tindakan" class="ic-input-cell" placeholder="Isi tindakan kedokteran..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_tindakan" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">4</td>
+                            <td>Indikasi Tindakan</td>
+                            <td><input type="text" id="ic_info_indikasi" class="ic-input-cell" placeholder="Isi indikasi tindakan..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_indikasi" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">5</td>
+                            <td>Tata Cara</td>
+                            <td><input type="text" id="ic_info_tata_cara" class="ic-input-cell" placeholder="Isi tata cara..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_tata_cara" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">6</td>
+                            <td>Tujuan</td>
+                            <td><input type="text" id="ic_info_tujuan" class="ic-input-cell" placeholder="Isi tujuan..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_tujuan" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">7</td>
+                            <td>Risiko</td>
+                            <td><input type="text" id="ic_info_risiko" class="ic-input-cell" placeholder="Isi risiko..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_risiko" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">8</td>
+                            <td>Komplikasi</td>
+                            <td><input type="text" id="ic_info_komplikasi" class="ic-input-cell" placeholder="Isi komplikasi..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_komplikasi" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">9</td>
+                            <td>Prognosis</td>
+                            <td><input type="text" id="ic_info_prognosis" class="ic-input-cell" placeholder="Isi prognosis..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_prognosis" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">10</td>
+                            <td>Alternatif dan Risiko</td>
+                            <td><input type="text" id="ic_info_alternatif" class="ic-input-cell" placeholder="Isi alternatif dan risiko..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_alternatif" class="ic-check"></td>
+                        </tr>
+                        <tr>
+                            <td class="tc">-</td>
+                            <td>Lain - lain</td>
+                            <td><input type="text" id="ic_info_lain_lain" class="ic-input-cell" placeholder="Informasi lain-lain..."></td>
+                            <td class="tc"><input type="checkbox" id="ic_cek_lain_lain" class="ic-check"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pernyataan Pemberian Informasi + 2 TTD -->
+            <div class="ic-sign-pair">
+                <div class="ic-sign-card">
+                    <div class="ic-sign-statement">
+                        Dengan ini menyatakan bahwa saya telah menerangkan hal-hal di atas secara benar dan jelas,
+                        memberikan kesempatan untuk bertanya dan/atau berdiskusi.
+                    </div>
+                    <div class="ic-pad-header">
+                        <span>Tanda Tangan Dokter</span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadInfoDokter">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadInfoDokter" class="ic-canvas" width="400" height="110"></canvas>
+                </div>
+                <div class="ic-sign-card">
+                    <div class="ic-sign-statement">
+                        Dengan ini menyatakan bahwa saya telah menerima informasi sebagaimana di atas dan telah
+                        memahaminya.
+                    </div>
+                    <div class="ic-pad-header">
+                        <span>Tanda Tangan Pasien / Penerima Informasi</span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadInfoPasien">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadInfoPasien" class="ic-canvas" width="400" height="110"></canvas>
+                </div>
+            </div>
+
+            <!-- Persetujuan Tindakan Medis -->
+            <div class="ic-section-title" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>PERSETUJUAN TINDAKAN MEDIS</span>
+                <button type="button" id="btnICSameAsPatient" class="ic-btn-helper">Salin dari Data Pasien</button>
+            </div>
+
+            <div class="ic-form-grid-4">
+                <div class="ic-field">
+                    <label>Yang bertandatangan, Nama</label>
+                    <input type="text" id="ic_penyetuju_nama" placeholder="Nama lengkap penyetuju">
+                </div>
+                <div class="ic-field">
+                    <label>Umur (tahun)</label>
+                    <input type="text" id="ic_penyetuju_umur" placeholder="Contoh: 32">
+                </div>
+                <div class="ic-field">
+                    <label>Jenis Kelamin</label>
+                    <select id="ic_penyetuju_jk">
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Alamat</label>
+                    <input type="text" id="ic_penyetuju_alamat" placeholder="Alamat penyetuju">
+                </div>
+            </div>
+
+            <div class="ic-form-grid-2" style="margin-top:8px;">
+                <div class="ic-field">
+                    <label>Persetujuan untuk dilakukan tindakan</label>
+                    <input type="text" id="ic_persetujuan_tindakan" placeholder="Nama tindakan medis yang disetujui">
+                </div>
+                <div class="ic-field">
+                    <label>Terhadap (Saya Sendiri / Hubungan)</label>
+                    <input type="text" id="ic_terhadap_hubungan" placeholder="Contoh: Saya Sendiri / Anak / Istri / Suami">
+                </div>
+            </div>
+
+            <div class="ic-form-grid-4" style="margin-top:8px;">
+                <div class="ic-field">
+                    <label>Pasien Bernama</label>
+                    <input type="text" id="ic_pasien_tindakan_nama" placeholder="Nama pasien">
+                </div>
+                <div class="ic-field">
+                    <label>Umur (tahun)</label>
+                    <input type="text" id="ic_pasien_tindakan_umur" placeholder="Umur pasien">
+                </div>
+                <div class="ic-field">
+                    <label>Jenis Kelamin</label>
+                    <select id="ic_pasien_tindakan_jk">
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Alamat Pasien</label>
+                    <input type="text" id="ic_pasien_tindakan_alamat" placeholder="Alamat pasien">
+                </div>
+            </div>
+
+            <div class="ic-consent-legal">
+                Saya memahami perlunya dan manfaat tindakan tersebut sebagaimana telah dijelaskan di atas kepada saya,
+                termasuk risiko dan komplikasi yang timbul.<br>
+                Saya menyadari bahwa tindakan kedokteran ini semata-mata sebuah upaya penyembuhan, maka keberhasilan
+                tindakan kedokteran melibatkan banyak faktor dan izin Tuhan Yang Maha Kuasa.
+            </div>
+
+            <div class="ic-form-grid-2" style="max-width:450px; margin-bottom:12px;">
+                <div class="ic-field">
+                    <label>Cilacap, Tanggal</label>
+                    <input type="date" id="ic_tanggal_persetujuan">
+                </div>
+                <div class="ic-field">
+                    <label>Pukul (WIB)</label>
+                    <input type="time" id="ic_pukul_persetujuan">
+                </div>
+            </div>
+
+            <!-- 4 Tanda Tangan Persetujuan -->
+            <div class="ic-4sign-grid">
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Dokter</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadDokter">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadDokter" class="ic-canvas" width="220" height="95"></canvas>
+                    <input type="text" id="ic_nama_dokter_ttd" class="ic-input-sm" placeholder="Nama Dokter">
+                </div>
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Pasien / Wali</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadPasienWali">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadPasienWali" class="ic-canvas" width="220" height="95"></canvas>
+                    <input type="text" id="ic_nama_pasien_wali_ttd" class="ic-input-sm" placeholder="Nama Pasien / Wali">
+                    <input type="text" id="ic_hub_kel_pasien_wali" class="ic-input-sm" placeholder="Hub Kel (mis: Ybs / Ibu)">
+                </div>
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Saksi I</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadSaksi1">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadSaksi1" class="ic-canvas" width="220" height="95"></canvas>
+                    <input type="text" id="ic_nama_saksi_1" class="ic-input-sm" placeholder="Nama Saksi I">
+                    <input type="text" id="ic_hub_kel_saksi_1" class="ic-input-sm" placeholder="Hub Kel">
+                </div>
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Saksi II</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="icPadSaksi2">Bersihkan</button>
+                    </div>
+                    <canvas id="icPadSaksi2" class="ic-canvas" width="220" height="95"></canvas>
+                    <input type="text" id="ic_nama_saksi_2" class="ic-input-sm" placeholder="Nama Saksi II">
+                    <input type="text" id="ic_perawat_saksi_2" class="ic-input-sm" placeholder="Perawat">
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer ic-modal-footer">
+            <button type="button" id="btnBatalIC" class="btn-batal-rencana">Batal</button>
+            <button type="button" id="btnPrintIC" class="ic-btn-print">🖨️ Cetak Form (RM. 029)</button>
+            <button type="button" id="btnSimpanIC" class="btn-simpan-rencana">💾 Simpan Inform Consent</button>
+        </div>
+    </div>
+</div>

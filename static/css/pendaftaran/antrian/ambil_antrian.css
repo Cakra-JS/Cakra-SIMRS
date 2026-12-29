@@ -1,0 +1,436 @@
+/* ==========================================================
+   KIOS AMBIL ANTRIAN — Smart Health Digital
+   Tema Navy (#182848) + Orange (#e88b4f) — v2.0.0
+   ========================================================== */
+
+:root {
+    --navy:        #182848;
+    --navy-deep:   #101b33;
+    --navy-light:  #243b69;
+    --navy-card:   rgba(255,255,255,0.06);
+    --orange:      #e88b4f;
+    --orange-h:    #e05400;
+    --white:       #ffffff;
+    --white-dim:   rgba(255,255,255,0.70);
+    --white-faint: rgba(255,255,255,0.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-light) 100%);
+    color: var(--white);
+}
+
+/* ==========================================================
+   WRAPPER
+   ========================================================== */
+.kios-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.kios-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 36px;
+    background: rgba(10,17,34,0.55);
+    border-bottom: 2px solid var(--orange);
+    min-height: 72px;
+    flex-shrink: 0;
+}
+
+.kios-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Logo box — sama dengan halaman login */
+.kios-logo-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(232, 139, 79,0.65);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+
+.kios-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.4);
+    display: block;
+}
+
+.kios-brand-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.kios-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.5px;
+}
+
+.kios-jam {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================
+   MAIN — 2 kolom
+   ========================================================== */
+.kios-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 24px 48px;
+    overflow: hidden;
+}
+
+/* ---- Kolom kiri: info ---- */
+.kios-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 420px;
+}
+
+.kios-info-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.kios-antrian-num {
+    font-size: clamp(72px, 12vw, 130px);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -2px;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(232, 139, 79,0.30);
+}
+
+.kios-info-sub {
+    font-size: 15px;
+    color: var(--white-dim);
+    line-height: 1.6;
+    max-width: 340px;
+}
+
+/* Stats row */
+.kios-stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.kios-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white-faint);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 12px;
+    padding: 12px 16px;
+    flex: 1;
+}
+
+.kios-stat-icon {
+    font-size: 22px;
+}
+
+.kios-stat-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+}
+
+.kios-stat-label {
+    font-size: 11px;
+    color: var(--white-dim);
+    margin-top: 2px;
+}
+
+/* ---- Kolom kanan: CTA card ---- */
+.kios-cta {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 420px;
+}
+
+.kios-cta-card {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px;
+    padding: 40px 36px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.30);
+}
+
+.kios-cta-icon {
+    font-size: 56px;
+    line-height: 1;
+}
+
+.kios-cta-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.kios-cta-desc {
+    font-size: 14px;
+    color: var(--white-dim);
+    line-height: 1.6;
+    max-width: 280px;
+}
+
+/* Big CTA button */
+.kios-btn-ambil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 32px;
+    border: none;
+    border-radius: 16px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 24px rgba(232, 139, 79,0.45);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.kios-btn-ambil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+}
+
+.kios-btn-ambil:hover {
+    background: var(--orange-h);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(232, 139, 79,0.55);
+}
+
+.kios-btn-ambil:active {
+    transform: scale(0.97);
+}
+
+.kios-btn-ambil:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.kios-btn-arrow {
+    font-size: 24px;
+    transition: transform 0.2s;
+}
+
+.kios-btn-ambil:hover .kios-btn-arrow {
+    transform: translateX(6px);
+}
+
+.kios-cta-hint {
+    font-size: 12px;
+    color: var(--white-dim);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.kios-footer {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    background: rgba(232, 139, 79,0.90);
+    flex-shrink: 0;
+}
+
+.kios-footer-label {
+    padding: 0 16px;
+    background: var(--navy-deep);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.kios-running-wrap {
+    flex: 1;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.kios-running-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: runKios 28s linear infinite;
+}
+
+.kios-running-text {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    padding-left: 60px;
+    letter-spacing: 0.5px;
+}
+
+@keyframes runKios {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ==========================================================
+   MODAL SUKSES
+   ========================================================== */
+.kios-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,17,34,0.80);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.kios-modal-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.kios-modal {
+    background: linear-gradient(145deg, var(--navy-deep), var(--navy));
+    border: 2px solid var(--orange);
+    border-radius: 24px;
+    padding: 48px 56px;
+    text-align: center;
+    min-width: 380px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform: scale(0.90);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.kios-modal-overlay.show .kios-modal {
+    transform: scale(1);
+}
+
+.kios-modal-icon {
+    font-size: 56px;
+}
+
+.kios-modal-title {
+    font-size: 15px;
+    color: var(--white-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.kios-modal-num {
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--orange);
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.kios-modal-info {
+    font-size: 14px;
+    color: var(--white-dim);
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+.kios-modal-close {
+    margin-top: 8px;
+    padding: 14px 40px;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.kios-modal-close:hover {
+    background: var(--orange-h);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   ANIMASI NOMOR
+   ========================================================== */
+@keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.8); }
+    60%  { transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.kios-antrian-num.pop {
+    animation: popIn 0.5s ease forwards;
+}

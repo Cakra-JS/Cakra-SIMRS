@@ -1,0 +1,192 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/gudang_farmasi/pemakaian_obat_ruangan/pemakaian_obat_ruangan.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Pemakaian Obat Ruangan</h2>
+
+<!-- ================= FILTER ================= -->
+<div class="top-controls">
+
+    <input type="date" id="filterStart">
+
+    <input type="date" id="filterEnd">
+
+    <select id="filterRuangan">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari Kode / Nama Obat">
+
+    <button class="btn-primary" id="btnLoad">
+        🔍 Tampilkan
+    </button>
+
+</div>
+
+
+<!-- ================= ACTION ================= -->
+
+<div style="margin-bottom:10px">
+
+    <button class="btn-primary" id="btnTambahObat">
+        + Tambah Pemakaian
+    </button>
+
+</div>
+
+
+<!-- ================= TABLE ================= -->
+
+<div class="table-container">
+
+    <div class="table-wrapper">
+
+        <table class="list-table">
+
+            <thead>
+                <tr>
+                    <th style="width:60px">No</th>
+                    <th style="width:200px">Tanggal</th>
+                    <th style="width:200px">Ruangan</th>
+                    <th style="width:200px">Keterangan</th>
+                    <th style="width:150px">User</th>
+                    <th style="width:80px">Detail</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablePemakaian">
+
+                <tr id="emptyRow">
+                    <td colspan="5" style="text-align:center">
+                        Silakan pilih filter untuk melihat data pemakaian obat.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ================= MODAL INPUT ================= -->
+
+<div id="modalPemakaian" class="modal-overlay">
+    <div class="modal-box">
+
+        <!-- HEADER -->
+        <div class="modal-header">
+            <h3>Pemakaian Obat Ruangan</h3>
+            <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+            <!-- ================= DATA PEMAKAIAN ================= -->
+            <div class="section-box">
+
+                <h3>Data Pemakaian</h3>
+
+                <div class="penerimaan-grid">
+
+                    <div class="form-row">
+                        <label>Tanggal</label>
+                        <input type="datetime-local" id="tanggalPemakaian">
+                    </div>
+
+                    <div class="form-row">
+                        <label>Ruangan</label>
+                        <select id="ruanganId"></select>
+                    </div>
+
+                     <div class="form-row">
+                        <label>Keterangan</label>
+                        <textarea id="keterangan"></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= DETAIL PEMAKAIAN ================= -->
+            <div class="section-box">
+
+                <h3>Detail Pemakaian</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="table-detail">
+
+                        <thead>
+                            <tr>
+                                <th style="width:120px">Kode Obat</th>
+                                <th>Nama Obat</th>
+                                <th style="width:120px">Sisa Stok</th>
+                                <th style="width:120px">Qty</th>
+                                <th style="width:60px">#</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tableObatModal">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <button class="btn-primary"
+                        style="margin-top:12px"
+                        onclick="tambahBarisObat()">
+                    + Tambah Obat
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+            <button class="btn-primary" id="btnSimpan">
+                💾 Simpan
+            </button>
+
+            <button class="btn-secondary"
+                    onclick="closeModal()">
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+
+
+<script>
+const DEFAULT_RUANGAN_ID = "{{ default_ruangan_id }}";
+const USER_ID = {{ session["users_id"] }};
+</script>
+
+
+<script src="{{ url_for('static',
+           filename='js/gudang_farmasi/pemakaian_obat_ruangan/pemakaian_obat_ruangan.js') }}?v=1.0.0"></script>
+
+{% endblock %}

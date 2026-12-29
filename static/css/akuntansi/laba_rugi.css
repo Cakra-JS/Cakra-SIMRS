@@ -1,0 +1,940 @@
+
+/* =====================================================
+   LAPORAN LABA RUGI
+   DSMART HEALTH
+===================================================== */
+
+
+/* =====================================================
+   1. PAGE
+===================================================== */
+
+.laba-rugi-page {
+    width: 100%;
+    padding: 0;
+    color: #173b57;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.laba-rugi-page * {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+.laba-rugi-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.laba-rugi-page .page-header h3 {
+    margin: 0;
+    color: #084772;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.laba-rugi-page .page-header p {
+    margin: 6px 0 0;
+    color: #6b8296;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   3. FILTER LAPORAN
+===================================================== */
+
+.laba-rugi-filter {
+    display: grid;
+
+    grid-template-columns:
+        180px
+        180px
+        minmax(220px, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 16px;
+
+    width: 100%;
+    padding: 20px;
+
+    margin-bottom: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.05);
+}
+
+.laba-rugi-filter .filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.laba-rugi-filter label {
+    margin-bottom: 8px;
+
+    color: #244d6c;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.laba-rugi-filter .form-control {
+    width: 100%;
+    height: 48px;
+
+    padding: 10px 13px;
+
+    color: #173b57;
+    background: #ffffff;
+
+    border: 1px solid #cbdbea;
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.laba-rugi-filter .form-control:focus {
+    border-color: #0e82bd;
+
+    box-shadow: 0 0 0 3px rgba(14, 130, 189, 0.10);
+}
+
+.laba-rugi-filter .form-control::placeholder {
+    color: #91a4b7;
+}
+
+
+/* =====================================================
+   4. FILTER ACTIONS
+===================================================== */
+
+.laba-rugi-filter .filter-actions {
+    display: flex;
+    align-items: end;
+    gap: 9px;
+}
+
+.laba-rugi-filter .filter-actions .btn {
+    height: 48px;
+
+    padding: 0 20px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.laba-rugi-filter .btn-primary {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.laba-rugi-filter .btn-primary:hover {
+    background: #063858;
+    border-color: #063858;
+}
+
+.laba-rugi-filter .btn-secondary {
+    color: #244d6c;
+    background: #e9eff5;
+    border: 1px solid #e9eff5;
+}
+
+.laba-rugi-filter .btn-secondary:hover {
+    background: #dce7f0;
+}
+
+
+/* =====================================================
+   5. INFORMASI PERIODE
+===================================================== */
+
+.laba-rugi-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+
+    width: 100%;
+
+    padding: 17px 20px;
+
+    margin-bottom: 22px;
+
+    background: #f0f7fb;
+
+    border: 1px solid #d7eaf7;
+    border-radius: 11px;
+}
+
+.laba-rugi-info .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.laba-rugi-info .info-label {
+    color: #6b8296;
+    font-size: 12px;
+}
+
+.laba-rugi-info strong {
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   6. LOADING
+===================================================== */
+
+.laba-rugi-loading {
+    width: 100%;
+
+    padding: 35px 20px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #52718a;
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 12px;
+
+    font-size: 14px;
+}
+
+.laba-rugi-loading .spinner-border {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* =====================================================
+   7. DATA KOSONG
+===================================================== */
+
+.laba-rugi-empty {
+    width: 100%;
+
+    min-height: 160px;
+
+    padding: 35px 20px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #8498aa;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.laba-rugi-empty i {
+    color: #9bb4c8;
+    font-size: 35px;
+}
+
+.laba-rugi-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   8. CONTAINER TABEL
+===================================================== */
+
+.laba-rugi-container {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.laba-rugi-list {
+    width: 100%;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 13px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.04);
+}
+
+
+/* =====================================================
+   9. TABLE RESPONSIVE
+===================================================== */
+
+.laba-rugi-list .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =====================================================
+   10. TABEL LABA RUGI
+===================================================== */
+
+.laba-rugi-table {
+    width: 100%;
+
+    min-width: 850px;
+
+    margin: 0;
+
+    border-collapse: collapse;
+
+    color: #244d6c;
+
+    font-size: 13px;
+}
+
+.laba-rugi-table thead th {
+    padding: 14px 12px;
+
+    color: #ffffff;
+    background: #084772;
+
+    border: 1px solid #084772;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: center;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+.laba-rugi-table tbody td {
+    padding: 13px 12px;
+
+    color: #244d6c;
+
+    border: 1px solid #dce6ef;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+}
+
+.laba-rugi-table tbody tr:nth-child(even) {
+    background: #f6f9fc;
+}
+
+.laba-rugi-table tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+.laba-rugi-table tbody tr:hover {
+    background: #edf6fc;
+}
+
+
+/* =====================================================
+   11. KOLOM TABEL
+===================================================== */
+
+.laba-rugi-table tbody td:first-child {
+    width: 55px;
+    text-align: center;
+}
+
+.laba-rugi-table tbody td:nth-child(2) {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.laba-rugi-table tbody td:nth-child(3) {
+    text-align: left;
+    min-width: 220px;
+}
+
+
+/* =====================================================
+   12. ANGKA RATA KANAN
+===================================================== */
+
+.laba-rugi-table tbody td:nth-child(n+4),
+.laba-rugi-table tfoot td:nth-child(n+4) {
+    text-align: right !important;
+
+    padding-right: 15px !important;
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+
+/* =====================================================
+   13. BARIS KATEGORI
+===================================================== */
+
+.laba-rugi-table tbody tr.row-kategori td {
+    color: #084772;
+
+    background: #eaf3f9;
+
+    font-weight: 700;
+
+    border-top: 1px solid #c9ddeb;
+}
+
+.laba-rugi-table tbody tr.row-kategori td:first-child {
+    text-align: left;
+}
+
+.laba-rugi-table tbody tr.row-subtotal td {
+    color: #084772;
+
+    background: #f0f6fa;
+
+    font-weight: 700;
+
+    border-top: 1px solid #c9ddeb;
+}
+
+.laba-rugi-table tbody tr.row-total td {
+    color: #ffffff;
+
+    background: #084772;
+
+    font-weight: 700;
+
+    border-color: #084772;
+}
+
+
+/* =====================================================
+   14. RINGKASAN LABA RUGI
+===================================================== */
+
+.laba-rugi-summary {
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 13px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.04);
+}
+
+.laba-rugi-summary .summary-header {
+    padding: 18px 22px;
+
+    color: #ffffff;
+    background: #084772;
+}
+
+.laba-rugi-summary .summary-header h5 {
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.laba-rugi-summary .summary-body {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 13px;
+
+    padding: 20px;
+}
+
+
+/* =====================================================
+   15. SUMMARY CARD
+===================================================== */
+
+.laba-rugi-summary .summary-card {
+    min-width: 0;
+
+    padding: 17px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background: #f4f8fb;
+
+    border: 1px solid #dce8f1;
+    border-radius: 10px;
+}
+
+.laba-rugi-summary .summary-label {
+    color: #71879b;
+    font-size: 13px;
+}
+
+.laba-rugi-summary .summary-value {
+    color: #084772;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================
+   16. SUMMARY HASIL LABA RUGI
+===================================================== */
+
+.laba-rugi-summary .summary-result {
+    background: #edf6fc;
+    border-color: #c8e1f2;
+}
+
+.laba-rugi-summary .summary-result .summary-value {
+    font-size: 24px;
+}
+
+.laba-rugi-summary .summary-status {
+    width: fit-content;
+
+    padding: 5px 10px;
+
+    color: #52718a;
+    background: #e1ebf2;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   17. STATUS LABA
+===================================================== */
+
+.laba-rugi-summary .summary-status.status-laba {
+    color: #147344;
+    background: #e0f4e9;
+}
+
+
+/* =====================================================
+   18. STATUS RUGI
+===================================================== */
+
+.laba-rugi-summary .summary-status.status-rugi {
+    color: #b42318;
+    background: #fde8e7;
+}
+
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+
+.laba-rugi-footer {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 15px 18px;
+
+    margin-bottom: 25px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f2;
+    border-radius: 11px;
+}
+
+.laba-rugi-footer .footer-info {
+    color: #71879b;
+    font-size: 13px;
+}
+
+.laba-rugi-footer .footer-info strong {
+    margin-left: 5px;
+    color: #084772;
+}
+
+.laba-rugi-footer .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.laba-rugi-footer .footer-actions .btn {
+    height: 42px;
+
+    padding: 0 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   20. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .laba-rugi-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .laba-rugi-filter .filter-search {
+        grid-column: span 2;
+    }
+
+    .laba-rugi-filter .filter-actions {
+        grid-column: span 2;
+    }
+
+}
+
+
+/* =====================================================
+   21. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .laba-rugi-page .page-header h3 {
+        font-size: 21px;
+    }
+
+    .laba-rugi-filter {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 15px;
+    }
+
+    .laba-rugi-filter .filter-search,
+    .laba-rugi-filter .filter-actions {
+        grid-column: auto;
+    }
+
+    .laba-rugi-filter .filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .laba-rugi-info {
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .laba-rugi-list {
+        padding: 12px;
+    }
+
+    .laba-rugi-summary .summary-body {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .laba-rugi-summary .summary-value {
+        font-size: 19px;
+    }
+
+    .laba-rugi-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .laba-rugi-footer .footer-actions {
+        width: 100%;
+    }
+
+    .laba-rugi-footer .footer-actions .btn {
+        flex: 1;
+    }
+
+}
+
+
+/* =====================================================
+   22. PRINT
+===================================================== */
+
+@media print {
+
+    body {
+        background: #ffffff !important;
+    }
+
+    .laba-rugi-page {
+        width: 100%;
+        padding: 0;
+    }
+
+    .laba-rugi-page .page-header {
+        margin-bottom: 15px;
+    }
+
+    .laba-rugi-filter,
+    .laba-rugi-footer,
+    .laba-rugi-loading,
+    .laba-rugi-empty {
+        display: none !important;
+    }
+
+    .laba-rugi-info {
+        margin-bottom: 15px;
+        background: #ffffff !important;
+    }
+
+    .laba-rugi-list,
+    .laba-rugi-summary {
+        box-shadow: none !important;
+        border: 1px solid #cccccc;
+    }
+
+    .laba-rugi-table {
+        font-size: 10px;
+    }
+
+    .laba-rugi-table thead th {
+        color: #000000 !important;
+        background: #eeeeee !important;
+    }
+
+    .laba-rugi-summary .summary-header {
+        color: #000000 !important;
+        background: #eeeeee !important;
+    }
+
+    .laba-rugi-summary .summary-card {
+        background: #ffffff !important;
+    }
+
+    .laba-rugi-table tbody tr {
+        break-inside: avoid;
+    }
+
+}
+
+
+/* =====================================================
+   HIERARKI COA - LAPORAN LABA RUGI
+===================================================== */
+
+/* Baris rekening */
+.laba-rugi-table tbody tr.row-coa {
+    transition: background-color 0.15s ease;
+}
+
+.laba-rugi-table tbody tr.row-coa:hover {
+    background-color: #eef6fc;
+}
+
+/* Rekening induk */
+.laba-rugi-table tbody tr.row-coa-parent {
+    background-color: #f5f9fc;
+}
+
+.laba-rugi-table tbody tr.row-coa-parent td {
+    font-weight: 600;
+    color: #084772;
+}
+
+/* Baris detail */
+.laba-rugi-table tbody tr.row-coa-detail td {
+    font-weight: 400;
+}
+
+/* Kolom kode rekening */
+.laba-rugi-table .kode-coa-cell {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.laba-rugi-table .nama-coa-cell {
+    vertical-align: middle;
+}
+
+/* Kontainer pohon COA */
+.laba-rugi-table .coa-tree-content {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    gap: 7px;
+}
+
+/* Tombol expand / collapse */
+.laba-rugi-table .btn-toggle-coa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 1px solid #cbd9e6;
+    border-radius: 5px;
+
+    background: #ffffff;
+    color: #084772;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.laba-rugi-table .btn-toggle-coa:hover {
+    background: #084772;
+    border-color: #084772;
+    color: #ffffff;
+}
+
+.laba-rugi-table .btn-toggle-coa i {
+    font-size: 10px;
+    line-height: 1;
+}
+
+/* Ruang untuk rekening tanpa anak */
+.laba-rugi-table .coa-tree-space {
+    display: inline-block;
+    width: 22px;
+    min-width: 22px;
+}
+
+/* Kode COA */
+.laba-rugi-table .coa-kode {
+    display: inline-block;
+    font-weight: inherit;
+}
+
+/* Nama rekening induk */
+.laba-rugi-table tr.row-coa-parent .nama-coa-cell {
+    font-weight: 600;
+}
+
+/* Nama rekening detail */
+.laba-rugi-table tr.row-coa-detail .nama-coa-cell {
+    color: #24445f;
+}
+
+/* Kolom angka rata kanan */
+.laba-rugi-table tbody tr.row-coa td:nth-child(4),
+.laba-rugi-table tbody tr.row-coa td:nth-child(5),
+.laba-rugi-table tbody tr.row-coa td:nth-child(6) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Nomor rekening rata tengah */
+.laba-rugi-table tbody tr.row-coa td:first-child {
+    text-align: center;
+}
+
+/* Baris kategori */
+.laba-rugi-table .row-kategori td {
+    background: #eaf3f9;
+    color: #084772;
+    font-weight: 700;
+    padding: 13px 15px;
+}
+
+/* Subtotal */
+.laba-rugi-table .row-subtotal td {
+    background: #f0f6fa;
+    color: #084772;
+    font-weight: 700;
+    padding: 13px 15px;
+}
+
+/* Angka subtotal rata kanan */
+.laba-rugi-table .row-subtotal td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+
+    .laba-rugi-table {
+        min-width: 900px;
+    }
+
+    .laba-rugi-table .coa-tree-content {
+        min-height: 32px;
+    }
+
+    .laba-rugi-table .btn-toggle-coa {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+    }
+
+}

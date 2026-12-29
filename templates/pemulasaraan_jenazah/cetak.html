@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>{{ doc.nomor if kind=='surat' else 'Bukti Serah Terima Jenazah' }}</title>
+<style>body{font:15px/1.7 Georgia,serif;color:#172c39;margin:35px auto;max-width:760px;padding:0 20px}h1{text-align:center;font-size:21px}h2{text-align:center;font-size:18px}table{border-collapse:collapse;width:100%;margin:18px 0}td,th{padding:7px;text-align:left;border-bottom:1px solid #ccc}.muted{text-align:center;color:#555}.sign{display:flex;justify-content:space-between;margin-top:60px}.sign p{margin-top:65px}.void{color:#a21c28;font-weight:bold;text-align:center;border:2px solid;padding:10px}button{padding:10px 24px}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:20mm}}</style></head><body>
+<button onclick="window.print()">Cetak</button>
+{% if not doc.aktif %}<p class="void">DOKUMEN DIBATALKAN — HANYA UNTUK ARSIP</p>{% endif %}
+{% if kind=='surat' %}
+{% set s=doc.snapshot %}<h1>{{ s.rumah_sakit.nama_rs or 'Rumah Sakit' }}</h1><p class="muted">{{ s.rumah_sakit.alamat or '' }}</p><hr>
+<h2>SURAT KETERANGAN KEMATIAN</h2><p class="muted">Nomor: {{ doc.nomor }}</p>
+<p>Yang bertanda tangan di bawah ini, {{ s.dokter.nama_dokter }}, menerangkan bahwa:</p>
+<table><tr><th>Nama</th><td>{{ s.pasien.nama_lengkap }}</td></tr><tr><th>No. rekam medis</th><td>{{ s.pasien.no_rm }}</td></tr><tr><th>Jenis kelamin</th><td>{{ s.pasien.jenis_kelamin }}</td></tr><tr><th>Tanggal lahir</th><td>{{ s.pasien.tanggal_lahir or '-' }}</td></tr><tr><th>Alamat</th><td>{{ s.pasien.alamat or '-' }}</td></tr><tr><th>Waktu meninggal (WIB)</th><td>{{ s.kematian.waktu_meninggal|replace('T',' ') }}</td></tr><tr><th>Penyebab kematian</th><td>{{ doc.penyebab }}</td></tr></table>
+<div class="sign"><div></div><div>{{ doc.tanggal }} WIB<p>{{ s.dokter.nama_dokter }}</p></div></div>
+{% else %}
+<h1>BUKTI SERAH TERIMA JENAZAH</h1><p class="muted">Episode #{{ episode.episode_id }} · {{ episode.nomor_kunjungan }}</p>
+<table><tr><th>Nama jenazah</th><td>{{ episode.nama_lengkap }}</td></tr><tr><th>No. rekam medis</th><td>{{ episode.no_rm }}</td></tr><tr><th>Ruangan</th><td>{{ episode.ruangan_nama }}</td></tr><tr><th>Waktu meninggal</th><td>{{ episode.waktu_meninggal }} WIB</td></tr><tr><th>Waktu pengambilan</th><td>{{ doc.waktu_ambil }} WIB</td></tr><tr><th>Pengambil / hubungan</th><td>{{ doc.nama }} / {{ doc.hubungan }}</td></tr><tr><th>Identitas</th><td>{{ doc.identitas or '-' }}</td></tr><tr><th>Alamat / telepon</th><td>{{ doc.alamat }} / {{ doc.telepon or '-' }}</td></tr></table>
+<h2>Barang yang diserahkan</h2><table><thead><tr><th>Barang</th><th>Jumlah</th><th>Keterangan</th></tr></thead><tbody>{% for b in barang %}<tr><td>{{ b.nama }}</td><td>{{ b.qty }}</td><td>{{ b.keterangan }}</td></tr>{% else %}<tr><td colspan="3">Tidak ada barang yang diserahkan.</td></tr>{% endfor %}</tbody></table><p>{{ doc.keterangan }}</p>
+<div class="sign"><div>Petugas penyerah<p>____________________</p></div><div>Penerima<p>{{ doc.nama }}</p></div></div>
+{% endif %}
+</body></html>

@@ -1,0 +1,244 @@
+/* ============================================================
+   PAGE TITLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP FILTER BAR
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 200px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.20);
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 250px;
+    outline: none;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* ============================================================
+   BUTTON TAMBAH
+============================================================ */
+.btn-add-jadwal {
+    background: #0EA5E9;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-jadwal:hover {
+    background: #0284c7;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.jadwal-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    min-width: 800px;
+}
+
+.jadwal-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+}
+
+.jadwal-table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+.jadwal-table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.jadwal-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.jadwal-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ============================================================
+   AKSI BUTTON
+============================================================ */
+.btn-action {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 6px;
+    transition: 0.15s;
+}
+
+.btn-action:hover {
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   MODAL (POPUP)
+============================================================ */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 80px;
+}
+
+.popup.hidden {
+    display: none;
+}
+
+.popup-content {
+    background: #fff;
+    width: 650px;
+    max-width: 95%;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    animation: fadeScale .2s ease;
+}
+
+/* ============================================================
+   FORM INPUT
+============================================================ */
+.form-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.form-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #084772;
+}
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+}
+
+/* ============================================================
+   MODAL BUTTON
+============================================================ */
+.modal-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-save {
+    flex: 1;
+    background: #0EA5E9;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-save:hover {
+    background: #0284c7;
+}
+
+.btn-cancel {
+    flex: 1;
+    background: #e5e7eb;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+@keyframes fadeScale {
+    from { opacity: 0; transform: scale(.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.form-row input[type="time"] {
+    max-width: 220px;
+}
+.swal-zindex {
+    z-index: 999999 !important;
+}
+
+.swal2-container {
+    z-index: 2147483647 !important; /* MAX INT */
+}

@@ -1,0 +1,228 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/akuntansi/neraca_saldo.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="neraca-saldo-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Laporan Neraca Saldo</h2>
+        </div>
+    </div>
+
+
+    <!-- FILTER LAPORAN -->
+    <div class="neraca-saldo-filter">
+
+        <div class="filter-group">
+            <label for="filterStart">Tanggal Awal</label>
+            <input type="date" id="filterStart">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterEnd">Tanggal Akhir</label>
+            <input type="date" id="filterEnd">
+        </div>
+
+        <div class="filter-group filter-search-group">
+            <label for="filterSearch">Pencarian</label>
+            <input
+                type="text"
+                id="filterSearch"
+                placeholder="Cari kode rekening atau nama rekening...">
+        </div>
+
+        <div class="filter-actions">
+
+            <button
+                type="button"
+                id="btnFilterNeracaSaldo"
+                class="btn-filter">
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetNeracaSaldo"
+                class="btn-reset">
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI PERIODE -->
+    <div class="neraca-saldo-info">
+
+        <div class="info-item">
+            <span class="info-label">Periode Laporan</span>
+            <strong id="infoPeriode">-</strong>
+        </div>
+
+        <div class="info-item">
+            <span class="info-label">Jumlah Rekening</span>
+            <strong id="infoJumlahRekening">0</strong>
+        </div>
+
+    </div>
+
+
+    <!-- CONTAINER LAPORAN -->
+    <div id="containerNeracaSaldo"
+         class="neraca-saldo-container">
+
+        <!-- LOADING -->
+        <div class="neraca-saldo-loading"
+             id="loadingNeracaSaldo"
+             style="display:none;">
+
+            <div class="loading-spinner"></div>
+
+            <span>Memuat laporan neraca saldo...</span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="neraca-saldo-empty"
+             id="emptyNeracaSaldo"
+             style="display:none;">
+
+            <div class="empty-icon">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+
+            <h3>Data Neraca Saldo Tidak Ditemukan</h3>
+
+            <p>
+                Tidak terdapat saldo rekening pada periode yang dipilih.
+            </p>
+
+        </div>
+
+
+        <!-- TABEL NERACA SALDO -->
+        <div id="listNeracaSaldo"
+             class="neraca-saldo-list">
+
+            <!--
+                TABEL NERACA SALDO DIBENTUK MELALUI JAVASCRIPT.
+
+                KOLOM:
+                1. Kode Rekening
+                2. Nama Rekening
+                3. Saldo Awal Debit
+                4. Saldo Awal Kredit
+                5. Mutasi Debit
+                6. Mutasi Kredit
+                7. Saldo Akhir Debit
+                8. Saldo Akhir Kredit
+            -->
+
+        </div>
+
+    </div>
+
+
+    <!-- RINGKASAN NERACA SALDO -->
+    <div class="neraca-saldo-grand-total"
+         id="grandTotalNeracaSaldo">
+
+        <div class="grand-total-header">
+            <h3>Ringkasan Neraca Saldo</h3>
+        </div>
+
+        <div class="grand-total-content">
+
+            <div class="grand-total-item">
+                <span>Total Saldo Awal Debit</span>
+                <strong id="totalSaldoAwalDebit">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Saldo Awal Kredit</span>
+                <strong id="totalSaldoAwalKredit">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Mutasi Debit</span>
+                <strong id="totalMutasiDebit">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Mutasi Kredit</span>
+                <strong id="totalMutasiKredit">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Saldo Akhir Debit</span>
+                <strong id="totalSaldoAkhirDebit">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Saldo Akhir Kredit</span>
+                <strong id="totalSaldoAkhirKredit">0,00</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="neraca-saldo-footer">
+
+        <span id="footerJumlahRekening">
+            0 rekening ditampilkan
+        </span>
+
+        <div class="footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakNeracaSaldo"
+                class="btn-cetak">
+                <i class="fas fa-file-pdf"></i>
+                Cetak PDF
+            </button>
+
+            <button
+                type="button"
+                id="btnExportNeracaSaldo"
+                class="btn-export">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KONFIGURASI PERMISSION -->
+<script>
+    const CAN_VIEW_NERACA_SALDO =
+        {{ permissions.can_view | default(false) | tojson }};
+</script>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/neraca_saldo/neraca_saldo.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

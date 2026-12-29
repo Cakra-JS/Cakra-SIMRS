@@ -1,0 +1,248 @@
+/* ==========================================================
+   PAGE TITLE
+========================================================== */
+
+.page-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #222;
+}
+
+/* ==========================================================
+   SECTION
+========================================================== */
+
+.section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-box h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    color: #0b4d78;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   WRAPPER
+========================================================== */
+
+.config-wrapper {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.config-card {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.config-card h4 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #0b4d78;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   FORM
+========================================================== */
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-row label {
+    width: 190px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ==========================================================
+   INPUT
+========================================================== */
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 220px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: .2s;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #1E90FF;
+    box-shadow: 0 0 0 3px rgba(30,144,255,.15);
+}
+
+/* ==========================================================
+   REQUIRED
+========================================================== */
+
+.req {
+    color: red;
+    font-size: 11px;
+}
+
+.invalid-field {
+    border-color: red !important;
+    background: #fff5f5;
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.action-row {
+    margin-top: 25px;
+    display: flex;
+    gap: 12px;
+}
+
+.action-row button {
+    min-width: 180px;
+    height: 42px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: #1976d2;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1565c0;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #5b636a;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    color: #fff;
+    font-size: 15px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255,255,255,.3);
+    border-top: 6px solid #ffffff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================
+   SWEET ALERT
+========================================================== */
+
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.swal2-popup {
+    z-index: 1000000 !important;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1200px) {
+
+    .config-wrapper {
+        flex-direction: column;
+    }
+
+    .config-card {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-row label {
+        width: 100%;
+        margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+        width: 100%;
+    }
+
+    .action-row {
+        flex-direction: column;
+    }
+
+    .action-row button {
+        width: 100%;
+    }
+
+}

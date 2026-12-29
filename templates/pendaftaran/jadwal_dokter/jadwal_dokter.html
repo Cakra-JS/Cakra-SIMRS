@@ -1,0 +1,124 @@
+{% extends "layouts/base_modul.html" %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/jadwal_dokter/jadwal_dokter.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <h2 class="page-title">Jadwal Dokter</h2>
+
+    <!-- FILTER -->
+    <div class="top-controls">
+
+        <select id="filterHari" class="filter-select">
+            <option value="">Semua Hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+        </select>
+
+        <select id="filterRuangan" class="filter-select">
+            <option value="">Semua Ruangan</option>
+        </select>
+
+        <select id="filterDokter" class="filter-select">
+            <option value="">Semua Dokter</option>
+        </select>
+
+        <input type="text" id="filterSearch" placeholder="Cari Nama Dokter...">
+
+        <button id="btnTambah" class="btn-add-jadwal">
+            + Tambah Jadwal
+        </button>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table class="jadwal-table">
+            <thead>
+                <tr>
+                    <th style="width:50px;">No</th>
+                    <th>Nama Dokter</th>
+                    <th>Ruangan</th>
+                    <th>Hari</th>
+                    <th>Jam Mulai</th>
+                    <th>Jam Selesai</th>
+                    <th style="width:120px; text-align:center;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="jadwalTableBody">
+                <tr>
+                    <td colspan="7" style="text-align:center; padding:20px; color:#888;">
+                        Belum ada data jadwal dokter
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modalJadwal" class="popup hidden">
+    <div class="popup-content">
+
+        <h3 id="modalTitle">Tambah Jadwal Dokter</h3>
+
+        <div class="form-row">
+            <label>Dokter</label>
+            <select id="inputDokter"></select>
+        </div>
+
+        <div class="form-row">
+            <label>Ruangan</label>
+            <select id="inputRuangan"></select>
+        </div>
+
+        <div class="form-row">
+            <label>Hari</label>
+            <select id="inputHari">
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>Jam Mulai</label>
+            <input type="time" id="inputJamMulai">
+        </div>
+
+        <div class="form-row">
+            <label>Jam Selesai</label>
+            <input type="time" id="inputJamSelesai">
+        </div>
+
+        <div class="modal-actions">
+            <button id="btnSave" class="btn-save">Simpan</button>
+            <button id="btnCancel" class="btn-cancel">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script src="{{ url_for('static', filename='js/pendaftaran/jadwal_dokter/jadwal_dokter.js') }}?v=1.0.0"></script>
+
+<script>
+    const CAN_ADD = {{ permissions.can_add | tojson }};
+    const CAN_EDIT = {{ permissions.can_edit | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | tojson }};
+</script>
+
+{% endblock %}

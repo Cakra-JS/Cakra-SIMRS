@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Awal Rawat Jalan (RM. 003B-RJ) — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #111; background: #f1f5f9; padding: 14px; }
+        .no-print { max-width: 210mm; margin: 0 auto 10px auto; display: flex; justify-content: flex-end; gap: 8px; }
+        .btn-action { padding: 7px 14px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+        .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 10mm 12mm; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+        .form-code { text-align: right; font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+        .doc-table { width: 100%; border-collapse: collapse; border: 1.5px solid #000; }
+        .doc-table td, .doc-table th { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header-left img { width: 46px; height: 46px; object-fit: contain; }
+        .rs-name { font-size: 14px; font-weight: 700; text-align: center; color: #182848; }
+        .rs-addr { font-size: 8.5px; text-align: center; line-height: 1.35; }
+        .mini-tbl { width: 100%; border-collapse: collapse; }
+        .mini-tbl td { border: none; border-bottom: 1px solid #000; padding: 2.5px 5px; font-size: 10px; }
+        .mini-tbl tr:last-child td { border-bottom: none; }
+        .band-title { background: #182848; color: #fff; text-align: center; font-weight: 700; font-size: 12px; padding: 5px !important; }
+        .sec-band { background: #e2e8f0; font-weight: 700; font-size: 11px; padding: 4px 6px !important; }
+        .lbl { font-weight: 700; color: #1e293b; width: 22%; background: #f8fafc; }
+        .ttv-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: 10.5px; }
+        .ttv-box { border: 1px solid #cbd5e1; padding: 3px 5px; border-radius: 3px; }
+        .sig-row { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .sig-row td { width: 50%; text-align: center; border: none !important; padding: 6px; font-size: 10.5px; }
+        .sig-img { max-height: 55px; max-width: 140px; display: block; margin: 4px auto; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 8mm 10mm; width: auto; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+    {% set email_instansi = (profil.email or profil.email_rs) if profil else '' %}
+    {% set web_instansi = (profil.website or profil.website_rs) if profil else '' %}
+
+    <div class="page">
+        <div class="form-code">RM. 003B-RJ</div>
+        <table class="doc-table">
+            <tr>
+                <td style="width:62%;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp: {{ telp_instansi }}{% endif %}
+                                {% if telp_instansi and email_instansi %} | {% endif %}
+                                {% if email_instansi %}Email: {{ email_instansi }}{% endif %}
+                                {% if (telp_instansi or email_instansi) and web_instansi %} | {% endif %}
+                                {% if web_instansi %}Website: {{ web_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width:38%; padding:0;">
+                    <table class="mini-tbl">
+                        <tr><td style="width:68px;">No RM</td><td>: {{ pasien.no_rm }}</td></tr>
+                        <tr><td>Nama</td><td>: {{ pasien.nama_lengkap }}</td></tr>
+                        <tr><td>Tgl Lahir</td><td>: {{ pasien.tanggal_lahir }} ({{ pasien.jenis_kelamin }})</td></tr>
+                        <tr><td>Poli / Tgl</td><td>: {{ pasien.ruangan_nama }} / {{ asesmen.tanggal_asesmen or pasien.tanggal_kunjungan }}</td></tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="band-title">ASESMEN AWAL KEPERAWATAN DAN MEDIS RAWAT JALAN</td>
+            </tr>
+        </table>
+
+        <table class="doc-table" style="border-top:none;">
+            <tr><td colspan="2" class="sec-band">I. PENGKAJIAN KEPERAWATAN</td></tr>
+            <tr><td class="lbl">Keluhan Utama</td><td>{{ asesmen.keluhan_utama or '-' }}</td></tr>
+            <tr><td class="lbl">Riwayat Penyakit Sekarang</td><td>{{ asesmen.riwayat_penyakit_sekarang or '-' }}</td></tr>
+            <tr><td class="lbl">Riwayat Penyakit Dahulu</td><td>{{ asesmen.riwayat_penyakit_dahulu or '-' }}</td></tr>
+            <tr><td class="lbl">Riwayat Penyakit Keluarga</td><td>{{ asesmen.riwayat_penyakit_keluarga or '-' }}</td></tr>
+            <tr>
+                <td class="lbl">Riwayat Alergi</td>
+                <td>{{ asesmen.riwayat_alergi or 'Tidak' }}{% if asesmen.detail_alergi %} — {{ asesmen.detail_alergi }}{% endif %}</td>
+            </tr>
+            <tr><td class="lbl">Riwayat Pengobatan</td><td>{{ asesmen.riwayat_pengobatan or '-' }}</td></tr>
+
+            <tr><td colspan="2" class="sec-band">II. TANDA VITAL &amp; ANTROPOMETRI</td></tr>
+            <tr>
+                <td colspan="2">
+                    <div class="ttv-grid">
+                        <div class="ttv-box"><b>Kesadaran:</b><br>{{ asesmen.kesadaran or '-' }}</div>
+                        <div class="ttv-box"><b>GCS:</b><br>{{ asesmen.gcs or '-' }}</div>
+                        <div class="ttv-box"><b>TD:</b><br>{{ asesmen.td_sistolik or '-' }}/{{ asesmen.td_diastolik or '-' }} mmHg</div>
+                        <div class="ttv-box"><b>Nadi:</b><br>{{ asesmen.nadi or '-' }} x/mnt</div>
+                        <div class="ttv-box"><b>RR:</b><br>{{ asesmen.rr or '-' }} x/mnt</div>
+                        <div class="ttv-box"><b>Suhu:</b><br>{{ asesmen.suhu or '-' }} °C</div>
+                        <div class="ttv-box"><b>SpO2:</b><br>{{ asesmen.spo2 or '-' }} %</div>
+                        <div class="ttv-box"><b>BB:</b><br>{{ asesmen.bb or '-' }} kg</div>
+                        <div class="ttv-box"><b>TB:</b><br>{{ asesmen.tb or '-' }} cm</div>
+                        <div class="ttv-box"><b>IMT:</b><br>{{ asesmen.imt or '-' }} kg/m²</div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr><td colspan="2" class="sec-band">III. PENILAIAN TINGKAT NYERI, RISIKO JATUH, FUNGSIONAL &amp; GIZI</td></tr>
+            <tr>
+                <td class="lbl">Penilaian Tingkat Nyeri</td>
+                <td>
+                    Keluhan Nyeri: <b>{{ asesmen.ada_keluhan_nyeri or 'Tidak' }}</b>
+                    {% if asesmen.ada_keluhan_nyeri == 'Ya' %}
+                        | Metode: <b>{{ asesmen.metode_nyeri or 'NRS / VAS / Wong-Baker FACES' }}</b>
+                        | Skala: <b>{{ asesmen.skala_nyeri if asesmen.skala_nyeri is not none else 0 }}/10</b>
+                        {% if asesmen.kategori_nyeri %} ({{ asesmen.kategori_nyeri }}){% endif %}
+                        {% if asesmen.flacc_kategori %} | FLACC: {{ asesmen.flacc_kategori }}{% endif %}
+                        {% if asesmen.lokasi_nyeri %}<br>Lokasi: {{ asesmen.lokasi_nyeri }}{% endif %}
+                        {% if asesmen.karakteristik_nyeri %} | Karakteristik: {{ asesmen.karakteristik_nyeri }}{% endif %}
+                        {% if asesmen.keterangan_nyeri %} | Keterangan: {{ asesmen.keterangan_nyeri }}{% endif %}
+                        {% if asesmen.nyeri_berpindah %}<br>Berpindah: {{ asesmen.nyeri_berpindah }}{% endif %}
+                        {% if asesmen.durasi_nyeri %} | Lama: {{ asesmen.durasi_nyeri }}{% endif %}
+                        {% if asesmen.rasa_nyeri %} | Rasa: {{ asesmen.rasa_nyeri }}{% endif %}
+                        {% if asesmen.frekuensi_nyeri %} | Frekuensi: {{ asesmen.frekuensi_nyeri }}{% endif %}
+                        {% if asesmen.sering_nyeri or asesmen.lama_nyeri %} | Setiap: {{ asesmen.sering_nyeri or '-' }}, Selama: {{ asesmen.lama_nyeri or '-' }}{% endif %}
+                        {% if asesmen.faktor_nyeri %}<br>Faktor Mengurangi/Memperberat: {{ asesmen.faktor_nyeri }}{% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% if asesmen.lokasi_nyeri_img %}
+            <tr>
+                <td class="lbl">Peta Lokasi Nyeri</td>
+                <td>
+                    <div style="position:relative; width:200px; height:146px; border:1px solid #cbd5e1;">
+                        <svg viewBox="0 0 260 190" style="position:absolute; inset:0; width:100%; height:100%;">
+                            <g stroke="#334155" stroke-width="1.6" fill="#fff">
+                                <circle cx="65" cy="22" r="13"/>
+                                <path d="M58,35 L58,42 L40,48 L26,92 L34,95 L46,60 L48,100 L44,172 L55,172 L62,115 L68,115 L75,172 L86,172 L82,100 L84,60 L96,95 L104,92 L90,48 L72,42 L72,35 Z"/>
+                                <circle cx="195" cy="22" r="13"/>
+                                <path d="M188,35 L188,42 L170,48 L156,92 L164,95 L176,60 L178,100 L174,172 L185,172 L192,115 L198,115 L205,172 L216,172 L212,100 L214,60 L226,95 L234,92 L220,48 L202,42 L202,35 Z"/>
+                            </g>
+                        </svg>
+                        <img src="{{ asesmen.lokasi_nyeri_img }}" style="position:relative; width:100%; height:100%; z-index:2;" alt="Lokasi Nyeri">
+                    </div>
+                </td>
+            </tr>
+            {% endif %}
+            <tr><td class="lbl">Risiko Jatuh</td><td>{{ asesmen.risiko_jatuh or '-' }}</td></tr>
+            <tr><td class="lbl">Status Fungsional</td><td>{{ asesmen.status_fungsional or '-' }}</td></tr>
+            <tr><td class="lbl">Skrining Gizi</td><td>{{ asesmen.skrining_gizi or '-' }}</td></tr>
+            <tr><td class="lbl">Psikososial</td><td>{{ asesmen.status_psikososial or '-' }}</td></tr>
+            <tr><td class="lbl">Kebutuhan Edukasi</td><td>{{ asesmen.edukasi_kebutuhan or '-' }}</td></tr>
+
+            <tr><td colspan="2" class="sec-band">IV. PENGKAJIAN MEDIS (DOKTER)</td></tr>
+            <tr><td class="lbl">Pemeriksaan Fisik</td><td>{{ asesmen.pemeriksaan_fisik_medis or '-' }}</td></tr>
+            <tr><td class="lbl">Diagnosis Kerja</td><td>{{ asesmen.diagnosis_kerja or '-' }}</td></tr>
+            <tr><td class="lbl">Diagnosis Banding</td><td>{{ asesmen.diagnosis_banding or '-' }}</td></tr>
+            <tr><td class="lbl">Rencana Terapi</td><td>{{ asesmen.rencana_terapi or '-' }}</td></tr>
+            <tr><td class="lbl">Rencana Penunjang</td><td>{{ asesmen.rencana_penunjang or '-' }}</td></tr>
+            <tr><td class="lbl">Edukasi Dokter</td><td>{{ asesmen.edukasi_dokter or '-' }}</td></tr>
+
+            <tr>
+                <td colspan="2">
+                    <table class="sig-row">
+                        <tr>
+                            <td>
+                                Perawat Pengkaji
+                                <div style="height:62px; display:flex; align-items:center; justify-content:center;">
+                                    {% if asesmen.ttd_perawat %}<img src="{{ asesmen.ttd_perawat }}" class="sig-img" alt="TTD Perawat">{% endif %}
+                                </div>
+                                ( {{ asesmen.perawat_nama or '____________________' }} )
+                            </td>
+                            <td>
+                                Dokter DPJP
+                                <div style="height:62px; display:flex; align-items:center; justify-content:center;">
+                                    {% if asesmen.ttd_dokter %}<img src="{{ asesmen.ttd_dokter }}" class="sig-img" alt="TTD Dokter">{% endif %}
+                                </div>
+                                ( {{ asesmen.dokter_nama or pasien.nama_dokter or '____________________' }} )
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

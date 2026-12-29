@@ -1,0 +1,214 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/flatpickr.min.css') }}?v=1.0.0">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_laporan_aset/inv_laporan_aset.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header laporan-aset-page-header">
+    <div>
+        <h2 class="page-title">Laporan Aset</h2>
+        <p class="page-subtitle">
+            Informasi daftar aset, lokasi, nilai perolehan, umur ekonomis, nilai residu, dan penyusutan aset.
+        </p>
+    </div>
+
+    <div class="laporan-aset-header-actions">
+        <button type="button" id="invLaporanAset_btnRefresh" class="btn-outline">
+            ↻ Refresh
+        </button>
+        <button type="button" id="invLaporanAset_btnCetak" class="btn-primary">
+            <span class="btn-icon">🖨</span> Cetak Laporan
+        </button>
+    </div>
+</div>
+
+<!-- RINGKASAN ASET -->
+<section class="laporan-aset-summary">
+
+    <div class="laporan-aset-summary-card">
+        <div class="summary-card-icon icon-barang">🖥️</div>
+        <div class="summary-card-info">
+            <span>Total Aset</span>
+            <strong id="invLaporanAset_totalAset">0</strong>
+            <small>Jumlah unit aset terdaftar</small>
+        </div>
+    </div>
+
+    <div class="laporan-aset-summary-card">
+        <div class="summary-card-icon icon-batch">📉</div>
+        <div class="summary-card-info">
+            <span>Aset Dapat Disusutkan</span>
+            <strong id="invLaporanAset_totalDisusutkan">0</strong>
+            <small>Aset dengan konfigurasi penyusutan</small>
+        </div>
+    </div>
+
+    <div class="laporan-aset-summary-card summary-card-value">
+        <div class="summary-card-icon icon-nilai">💰</div>
+        <div class="summary-card-info">
+            <span>Total Nilai Perolehan</span>
+            <strong id="invLaporanAset_totalNilaiPerolehan">Rp 0</strong>
+            <small>Akumulasi harga perolehan aset</small>
+        </div>
+    </div>
+
+</section>
+
+<!-- FILTER LAPORAN -->
+<section class="panel laporan-aset-filter-panel">
+
+    <div class="laporan-aset-section-heading">
+        <div>
+            <h3>Filter Laporan Aset</h3>
+            <p>Tentukan periode perolehan, lokasi, dan kriteria aset yang ingin ditampilkan.</p>
+        </div>
+    </div>
+
+    <div class="laporan-aset-filter-grid">
+
+        <div class="filter-group">
+            <label for="invLaporanAset_tanggalAwal">
+                Tanggal Perolehan Awal
+            </label>
+            <input type="text"
+                   id="invLaporanAset_tanggalAwal"
+                   placeholder="DD/MM/YYYY"
+                   autocomplete="off">
+        </div>
+        
+        <div class="filter-group">
+            <label for="invLaporanAset_tanggalAkhir">
+                Tanggal Perolehan Akhir
+            </label>
+            <input type="text"
+                   id="invLaporanAset_tanggalAkhir"
+                   placeholder="DD/MM/YYYY"
+                   autocomplete="off">
+        </div>
+        
+        <div class="filter-group">
+            <label for="invLaporanAset_tanggalCutoff">
+                Penyusutan Dihitung Sampai Tanggal
+            </label>
+            <input type="text"
+                   id="invLaporanAset_tanggalCutoff"
+                   placeholder="DD/MM/YYYY"
+                   autocomplete="off">
+        </div>
+
+
+        <div class="filter-group">
+            <label for="invLaporanAset_filterRuangan">Lokasi / Ruangan</label>
+            <select id="invLaporanAset_filterRuangan">
+                <option value="">Semua Ruangan</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="invLaporanAset_filterPenyusutan">Status Penyusutan</label>
+            <select id="invLaporanAset_filterPenyusutan">
+                <option value="">Semua Aset</option>
+                <option value="true">Dapat Disusutkan</option>
+                <option value="false">Tidak Disusutkan</option>
+            </select>
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="invLaporanAset_filterPencarian">Pencarian Aset</label>
+            <input type="text"
+                   id="invLaporanAset_filterPencarian"
+                   placeholder="Cari nomor aset / kode / nama barang...">
+        </div>
+
+        <div class="laporan-aset-filter-actions">
+            <button type="button" id="invLaporanAset_btnReset" class="btn-secondary">
+                Reset Filter
+            </button>
+            <button type="button" id="invLaporanAset_btnCari" class="btn-primary">
+                🔍 Tampilkan
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- TABEL LAPORAN ASET -->
+<section class="panel laporan-aset-table-panel">
+
+    <div class="laporan-aset-table-heading">
+        <div>
+            <h3>Daftar Aset</h3>
+            <p>Daftar unit aset berdasarkan data perolehan dan lokasi terkini.</p>
+        </div>
+        <div class="laporan-aset-table-info">
+            <span id="invLaporanAset_labelJumlahData">0 data</span>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="list-table laporan-aset-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nomor Aset</th>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Lokasi / Ruangan</th>
+                    <th>Tanggal Perolehan</th>
+                    <th class="text-right">Nilai Perolehan</th>
+                    <th>Umur Ekonomis</th>
+                    <th class="text-right">Nilai Residu</th>
+                    <th class="text-right">Akumulasi Penyusutan</th>
+                    <th class="text-right">Nilai Buku</th>
+                </tr>
+            </thead>
+
+            <tbody id="invLaporanAset_tabelBody">
+                <tr class="loading-row">
+                    <td colspan="11" class="text-center">Memuat data aset...</td>
+                </tr>
+            </tbody>
+
+            <tfoot id="invLaporanAset_tabelFooter">
+                <tr>
+                    <th colspan="6" class="text-right">TOTAL</th>
+                    <th id="invLaporanAset_totalFooterPerolehan" class="text-right">Rp 0</th>
+                    <th></th>
+                    <th id="invLaporanAset_totalFooterResidu" class="text-right">Rp 0</th>
+                    <th id="invLaporanAset_totalFooterPenyusutan" class="text-right">Rp 0</th>
+                    <th id="invLaporanAset_totalFooterNilaiBuku" class="text-right">Rp 0</th>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div id="invLaporanAset_kondisiKosong" class="empty-state" style="display:none;">
+            <div class="empty-icon">🖥️</div>
+            <strong>Data aset tidak ditemukan</strong>
+            <span>Belum ada aset yang sesuai dengan filter yang dipilih.</span>
+        </div>
+    </div>
+
+    <div class="laporan-aset-pagination">
+        <span id="invLaporanAset_infoPagination">Menampilkan 0 data</span>
+        <div class="laporan-aset-pagination-actions">
+            <button type="button" id="invLaporanAset_btnPrev" class="btn-secondary" disabled>‹ Sebelumnya</button>
+            <span id="invLaporanAset_labelHalaman">Halaman 1</span>
+            <button type="button" id="invLaporanAset_btnNext" class="btn-secondary" disabled>Berikutnya ›</button>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/flatpickr.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/flatpickr.id.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventaris/inv_laporan_aset/inv_laporan_aset.js') }}?v=1.0.0"></script>
+{% endblock %}

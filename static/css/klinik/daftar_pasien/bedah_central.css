@@ -1,0 +1,2329 @@
+
+/* =====================================================
+   BEDAH CENTRAL - GRID KELOMPOK OPERASI
+===================================================== */
+
+#bedahCentralList {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin-top: 14px;
+    align-items: start;
+}
+
+.bc-kelompok-card {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #DCE5EF;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.bc-kelompok-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    background: #EAF3FA;
+    border-bottom: 1px solid #DCE5EF;
+    color: #123B5D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bc-kelompok-header span {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.bc-tindakan-list {
+    padding: 6px 10px;
+}
+
+.bc-tindakan-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 2px;
+    border-bottom: 1px solid #EDF1F5;
+    cursor: pointer;
+}
+
+.bc-tindakan-item:last-child {
+    border-bottom: none;
+}
+
+.bc-tindakan-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.bc-tindakan-check {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #0877B9;
+}
+
+.bc-tindakan-nama {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+.bc-tindakan-tarif {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0877B9;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE GRID */
+
+@media (max-width: 1200px) {
+    #bedahCentralList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    #bedahCentralList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    #bedahCentralList {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   BEDAH CENTRAL - TOOLBAR SEARCH + JADWAL
+===================================================== */
+
+.bc-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    width: 100%;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+/* =====================================================
+   BEDAH CENTRAL - SEARCH INPUT
+===================================================== */
+
+#bedahCentralSearch {
+    display: block;
+    width: 280px;
+    max-width: 420px;
+    height: 40px;
+    padding: 0 42px 0 40px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    margin-bottom: 0;
+
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #1E293B;
+
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+
+    outline: none;
+    transition: all 0.2s ease;
+
+    /* Icon search */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230B6595' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 17px;
+}
+
+#bedahCentralSearch::placeholder {
+    color: #94A3B8;
+    font-weight: 400;
+}
+
+#bedahCentralSearch:hover {
+    border-color: #94B8D0;
+}
+
+#bedahCentralSearch:focus {
+    border-color: #0877B9;
+    box-shadow: 0 0 0 3px rgba(8, 119, 185, 0.12);
+    background-color: #FFFFFF;
+}
+
+
+/* =====================================================
+   BEDAH CENTRAL - TANGGAL & JAM RENCANA OPERASI
+===================================================== */
+
+.ok-jadwal-wrapper {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.ok-jadwal-wrapper label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.ok-jadwal-wrapper input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #1E293B;
+
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ok-jadwal-wrapper input:hover {
+    border-color: #94B8D0;
+}
+
+.ok-jadwal-wrapper input:focus {
+    border-color: #0877B9;
+    box-shadow: 0 0 0 3px rgba(8, 119, 185, 0.12);
+}
+
+
+/* =====================================================
+   RESPONSIVE SEARCH + JADWAL
+===================================================== */
+
+@media (max-width: 600px) {
+    .bc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #bedahCentralSearch,
+    .ok-jadwal-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+.bc-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+#btnSimpanBedahCentral {
+    min-width: 190px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+/* SweetAlert2 selalu di atas seluruh elemen aplikasi */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.swal2-popup {
+    z-index: 1000000 !important;
+}
+
+
+/* =====================================================
+   BEDAH CENTRAL - RIWAYAT ORDER RENCANA OPERASI
+   COMPACT LAYOUT
+===================================================== */
+
+.bc-riwayat-wrapper {
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #f8fbfe;
+    border: 1px solid #e1eaf2;
+    border-radius: 8px;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.bc-riwayat-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin: 0 0 10px;
+    padding: 0;
+    border: none;
+}
+
+.bc-riwayat-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bc-riwayat-header strong {
+    color: #123b5d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bc-riwayat-header small {
+    color: #8795a5;
+    font-size: 10px;
+}
+
+/* REFRESH BUTTON */
+.bc-riwayat-header .btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto !important;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px solid #cbddea;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #17618b;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bc-riwayat-header .btn:hover {
+    background: #eaf4fb;
+    border-color: #8bb9d4;
+}
+
+/* CONTENT */
+#bedahCentralRiwayat {
+    width: 100%;
+    min-height: 35px;
+}
+
+/* TABLE CONTAINER */
+#bedahCentralRiwayat .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1eaf2;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+/* TABLE */
+#bedahCentralRiwayat table {
+    width: 100%;
+    min-width: 950px;
+    margin: 0;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 11px;
+    color: #334155;
+}
+
+/* TABLE HEADER */
+#bedahCentralRiwayat table thead th {
+    padding: 10px 9px;
+    background: #eaf3fa;
+    color: #16466a;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #d9e5ef;
+}
+
+/* TABLE BODY */
+#bedahCentralRiwayat table tbody td {
+    padding: 9px;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+#bedahCentralRiwayat table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#bedahCentralRiwayat table tbody tr:hover {
+    background: #f5f9fc;
+}
+
+/* NOMOR RENCANA */
+#bedahCentralRiwayat table tbody td:nth-child(2) {
+    color: #075985;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* TANGGAL */
+#bedahCentralRiwayat table tbody td:nth-child(3),
+#bedahCentralRiwayat table tbody td:nth-child(4) {
+    white-space: nowrap;
+}
+
+/* DETAIL */
+#bedahCentralRiwayat table tbody td:nth-child(5) {
+    min-width: 230px;
+}
+
+#bedahCentralRiwayat table tbody td ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+#bedahCentralRiwayat table tbody td ul li {
+    padding: 2px 0;
+}
+
+/* TOTAL */
+#bedahCentralRiwayat table tbody td:nth-child(6) {
+    color: #0877b9;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* STATUS */
+#bedahCentralRiwayat .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#bedahCentralRiwayat .badge.bg-warning {
+    background: #fff3cd !important;
+    color: #946200 !important;
+    border: 1px solid #f5d98b;
+}
+
+/* ACTION */
+#bedahCentralRiwayat table tbody td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+#bedahCentralRiwayat .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto !important;
+    padding: 5px 9px;
+    background: #fff1f2;
+    color: #dc2626;
+    border: 1px solid #fecdd3;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#bedahCentralRiwayat .btn-danger:hover:not(:disabled) {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* EMPTY STATE */
+#bedahCentralRiwayat .text-center {
+    padding: 10px 0 !important;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: left !important;
+}
+
+#bedahCentralRiwayat .text-danger {
+    padding: 10px;
+    color: #dc2626;
+    background: #fff1f2;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bc-riwayat-wrapper {
+        padding: 10px;
+    }
+
+    #bedahCentralRiwayat table {
+        min-width: 900px;
+    }
+}
+
+/* TOMBOL AKSI HAPUS - ICON ONLY */
+.btn-aksi-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.icon-aksi-hapus {
+    display: block;
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.btn-aksi-hapus:hover:not(:disabled) {
+    background: transparent;
+    border: none;
+    transform: scale(1.1);
+}
+
+.btn-aksi-hapus:focus,
+.btn-aksi-hapus:active {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.btn-aksi-hapus:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+
+.btn-aksi-serah-terima {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin-right: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.icon-aksi-serah-terima {
+    display: block;
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.btn-aksi-serah-terima:hover {
+    transform: scale(1.1);
+}
+
+.btn-aksi-serah-terima:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* ============================================================
+   BEDAH CENTRAL - POPUP SERAH TERIMA PASIEN
+   SWEETALERT2
+============================================================ */
+
+/* POPUP UTAMA */
+.bc-st-popup {
+    width: 1350px !important;
+    max-width: 97vw !important;
+    max-height: 96vh !important;
+    padding: 0 !important;
+    border-radius: 13px !important;
+    overflow: hidden !important;
+    background: #F5F8FC !important;
+    box-shadow: 0 15px 50px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* HEADER POPUP */
+.bc-st-popup-title {
+    margin: 0 !important;
+    padding: 20px 24px !important;
+    background: linear-gradient(
+        to right,
+        #084772 0%,
+        #0EA5E9 100%
+    ) !important;
+    color: #FFFFFF !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+}
+
+/* KONTEN POPUP */
+.bc-st-popup-content {
+    max-height: calc(96vh - 135px) !important;
+    overflow-y: auto !important;
+    padding: 24px 28px !important;
+    margin: 0 !important;
+    text-align: left !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+}
+
+/* SCROLLBAR */
+.bc-st-popup-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.bc-st-popup-content::-webkit-scrollbar-track {
+    background: #EDF2F7;
+}
+
+.bc-st-popup-content::-webkit-scrollbar-thumb {
+    background: #B8C9D9;
+    border-radius: 10px;
+}
+
+.bc-st-popup-content::-webkit-scrollbar-thumb:hover {
+    background: #829CB4;
+}
+
+/* ============================================================
+   INFORMASI RENCANA OPERASI
+============================================================ */
+
+.bc-st-info {
+    padding: 16px;
+    margin-bottom: 17px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.035);
+}
+
+.bc-st-info-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 12px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid #E8EEF4;
+    color: #0B5F91;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bc-st-info-header i {
+    font-size: 16px;
+}
+
+.bc-st-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px 20px;
+}
+
+.bc-st-info-grid > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bc-st-info-grid label {
+    display: inline-block;
+    margin: 0;
+    color: #8291A3;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bc-st-info-grid strong {
+    display: inline-block;
+    color: #263B50;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bc-st-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .bc-st-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   SECTION / CARD
+============================================================ */
+
+.bc-st-section {
+    padding: 17px;
+    margin-bottom: 15px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.035);
+}
+
+.bc-st-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #E8EEF4;
+    color: #16466A;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bc-st-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: #E6F3FC;
+    color: #0877B9;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ============================================================
+   GRID FORM
+============================================================ */
+
+.bc-st-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.bc-st-field {
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.bc-st-field:last-child {
+    margin-bottom: 0;
+}
+
+.bc-st-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bc-st-field input,
+.bc-st-field select,
+.bc-st-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    outline: none;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.bc-st-field input,
+.bc-st-field select {
+    height: 38px;
+}
+
+.bc-st-field textarea {
+    min-height: 65px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.bc-st-field input::placeholder,
+.bc-st-field textarea::placeholder {
+    color: #A0ACB9;
+    font-weight: 400;
+}
+
+.bc-st-field input:hover,
+.bc-st-field select:hover,
+.bc-st-field textarea:hover {
+    border-color: #94B8D0;
+}
+
+.bc-st-field input:focus,
+.bc-st-field select:focus,
+.bc-st-field textarea:focus {
+    border-color: #0877B9;
+    box-shadow: 0 0 0 3px rgba(8, 119, 185, 0.10);
+}
+
+.bc-st-field input[readonly] {
+    background: #F1F5F9;
+    color: #64748B;
+    cursor: default;
+}
+
+
+/* ============================================================
+   ALAT DAN KONDISI TAMBAHAN
+============================================================ */
+
+.bc-st-alat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.bc-st-alat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 11px;
+    border: 1px solid #E2EAF1;
+    border-radius: 7px;
+    background: #FAFCFE;
+}
+
+.bc-st-alat-item > label {
+    margin: 0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bc-st-alat-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.bc-st-alat-checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #0877B9;
+    cursor: pointer;
+}
+
+.bc-st-alat-status-text {
+    color: #15803D;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.bc-st-alat-status-text.active {
+    color: #15803D;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bc-st-alat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* ============================================================
+   CHECKLIST PERSIAPAN PASIEN
+============================================================ */
+
+.bc-st-check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 15px;
+}
+
+.bc-st-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #E2EAF1;
+    border-radius: 7px;
+    background: #FAFCFE;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bc-st-check-item:hover {
+    background: #F0F8FD;
+    border-color: #A8CDE4;
+}
+
+.bc-st-check-item input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 1px 0 0;
+    accent-color: #0877B9;
+    cursor: pointer;
+}
+
+.bc-st-check-item span {
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bc-st-check-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .bc-st-check-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   PENANDAAN LOKASI OPERASI
+============================================================ */
+
+.bc-st-marking {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bc-st-marking-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    background: #EFF7FD;
+    border: 1px solid #D5E9F7;
+    border-radius: 8px;
+}
+
+.bc-st-marking-info > i {
+    margin-top: 2px;
+    color: #0877B9;
+    font-size: 17px;
+}
+
+.bc-st-marking-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #16466A;
+    font-size: 12px;
+}
+
+.bc-st-marking-info p {
+    margin: 0;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PLACEHOLDER ANATOMI */
+.bc-st-anatomy-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 230px;
+    padding: 20px;
+    border: 2px dashed #B8CCDD;
+    border-radius: 9px;
+    background: #F8FAFC;
+    text-align: center;
+}
+
+.bc-st-anatomy-placeholder i {
+    color: #8AA6BD;
+    font-size: 38px;
+}
+
+.bc-st-anatomy-placeholder strong {
+    color: #47647D;
+    font-size: 12px;
+}
+
+.bc-st-anatomy-placeholder span {
+    max-width: 300px;
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   PEMERIKSAAN LABORATORIUM DAN RADIOLOGI
+============================================================ */
+
+.bc-st-exam-card {
+    margin-bottom: 13px;
+    overflow: hidden;
+    border: 1px solid #DCE7F0;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.bc-st-exam-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #EFF6FB;
+    border-bottom: 1px solid #DCE7F0;
+}
+
+.bc-st-exam-header strong {
+    color: #16466A;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bc-st-exam-header strong i {
+    margin-right: 6px;
+    color: #0877B9;
+}
+
+.bc-st-exam-source {
+    color: #7B8B9D;
+    font-size: 10px;
+}
+
+.bc-st-exam-list {
+    padding: 12px 14px;
+}
+
+.bc-st-empty {
+    padding: 12px;
+    border: 1px dashed #D6E0E9;
+    border-radius: 6px;
+    background: #FAFCFE;
+    color: #94A3B8;
+    font-size: 11px;
+    text-align: center;
+}
+
+.bc-st-exam-note {
+    padding: 10px 12px;
+    border-left: 3px solid #0EA5E9;
+    border-radius: 4px;
+    background: #F0F9FF;
+    color: #52738C;
+    font-size: 10px;
+    line-height: 1.6;
+}
+/* ============================================================
+   ORDER LABORATORIUM & RADIOLOGI - SERAH TERIMA
+============================================================ */
+
+.bc-st-order-item {
+    margin-bottom: 10px;
+    border: 1px solid #DCE7F0;
+    border-radius: 7px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.bc-st-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    background: #F8FAFC;
+}
+
+.bc-st-order-number {
+    border: 0;
+    background: transparent;
+    color: #0877B9;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+
+.bc-st-order-number:hover {
+    color: #075985;
+    text-decoration: underline;
+}
+
+.bc-st-order-meta {
+    margin-top: 4px;
+    color: #7B8B9D;
+    font-size: 10px;
+}
+
+.bc-st-order-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #475569;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.bc-st-order-result {
+    display: none;
+    padding: 12px;
+    border-top: 1px solid #DCE7F0;
+    background: #FFFFFF;
+}
+
+.bc-st-order-result.show {
+    display: block;
+}
+
+.bc-st-order-result table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.bc-st-order-result th,
+.bc-st-order-result td {
+    padding: 8px;
+    border: 1px solid #E2E8F0;
+    text-align: left;
+}
+
+.bc-st-order-result th {
+    background: #EFF6FB;
+    color: #16466A;
+    font-weight: 700;
+}
+
+.bc-st-order-status {
+    padding: 3px 7px;
+    border-radius: 10px;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.bc-st-order-result img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+/* ============================================================
+   FOOTER CATATAN
+============================================================ */
+
+.bc-st-footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #D8EAF7;
+    border-radius: 7px;
+    background: #F0F8FD;
+    color: #52738C;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.bc-st-footer-note i {
+    margin-top: 2px;
+    color: #0877B9;
+    font-size: 14px;
+}
+
+/* ============================================================
+   TOMBOL POPUP
+============================================================ */
+
+.bc-st-popup .swal2-actions {
+    margin: 0 !important;
+    padding: 12px 22px 17px !important;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+}
+
+.bc-st-popup-close {
+    min-width: 110px;
+    padding: 9px 20px !important;
+    border-radius: 7px !important;
+    background: #64748B !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================================
+   RESPONSIVE TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .bc-st-popup {
+        width: 96vw !important;
+    }
+
+    .bc-st-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bc-st-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .bc-st-popup {
+        max-width: 98vw !important;
+        max-height: 96vh !important;
+    }
+
+    .bc-st-popup-title {
+        padding: 15px !important;
+        font-size: 15px !important;
+    }
+
+    .bc-st-popup-content {
+        max-height: calc(96vh - 130px) !important;
+        padding: 12px !important;
+    }
+
+    .bc-st-section,
+    .bc-st-info {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .bc-st-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .bc-st-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .bc-st-check-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bc-st-anatomy-placeholder {
+        min-height: 180px;
+    }
+
+    .bc-st-exam-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .bc-st-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bc-st-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.bc-st-anatomi-item {
+    text-align: center;
+    padding: 12px;
+}
+
+.bc-st-anatomi-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.bc-st-anatomi-image {
+    max-width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+/* AREA GAMBAR ANATOMI UNTUK PENANDAAN */
+.bc-st-anatomi-stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 auto;
+    vertical-align: middle;
+}
+
+/* GAMBAR ANATOMI */
+.bc-st-anatomi-image {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    cursor: crosshair;
+    user-select: none;
+}
+
+/* MARKER TITIK PENANDAAN */
+.bc-st-anatomi-marker {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: #EF4444;
+    box-shadow: 0 0 0 2px #DC2626;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* NOMOR MARKER */
+.bc-st-anatomi-marker span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.bc-st-anatomi-description {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.bc-st-anatomy-placeholder {
+    min-height: 230px;
+    padding: 15px;
+}
+
+/* FORM PENANDAAN ANATOMI */
+.bc-st-mark-form {
+    margin-top: 15px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.bc-st-mark-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #0f4772;
+}
+
+.bc-st-mark-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.bc-st-mark-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.bc-st-mark-grid-wrapper {
+    margin-top: 18px;
+    text-align: left;
+}
+
+.bc-st-mark-grid-title {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bc-st-mark-grid-wrapper table {
+    font-size: 12px;
+}
+
+.bc-st-anatomi-marker-saved {
+    cursor: default;
+}
+
+@media (max-width: 700px) {
+    .bc-st-mark-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   POPUP FORM PENANDAAN ANATOMI
+========================================== */
+
+.bc-st-anatomi-stage {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    overflow: visible;
+    vertical-align: middle;
+}
+
+.bc-st-mark-form {
+    position: absolute;
+    z-index: 100;
+    width: 340px;
+    max-width: min(340px, 85vw);
+    padding: 15px;
+    margin: 0;
+
+    background: #FFFFFF;
+    border: 1px solid #0EA5E9;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.22);
+
+    text-align: left;
+    color: #334155;
+}
+
+/* Panah popup */
+.bc-st-mark-form::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 18px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #FFFFFF;
+    border-left: 1px solid #0EA5E9;
+    border-bottom: 1px solid #0EA5E9;
+
+    transform: rotate(45deg);
+}
+
+/* Header */
+.bc-st-mark-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #E2E8F0;
+    color: #0C4A6E;
+    font-size: 13px;
+}
+
+.bc-st-mark-nomor {
+    color: #DC2626;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Grid input */
+.bc-st-mark-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+.bc-st-mark-form .bc-st-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.bc-st-mark-form .bc-st-field label {
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.bc-st-mark-form input,
+.bc-st-mark-form select,
+.bc-st-mark-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 8px 9px;
+
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+
+    background: #FFFFFF;
+    color: #334155;
+
+    font-size: 11px;
+}
+
+.bc-st-mark-form input:focus,
+.bc-st-mark-form select:focus,
+.bc-st-mark-form textarea:focus {
+    outline: none;
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.12);
+}
+
+/* Tombol */
+.bc-st-mark-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+/* Grid penandaan tetap di bawah gambar */
+.bc-st-mark-grid-wrapper {
+    margin-top: 18px;
+    width: 100%;
+    text-align: left;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .bc-st-mark-form {
+        width: 280px;
+    }
+
+    .bc-st-mark-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   BUTTON FORM PENANDAAN ANATOMI
+========================================== */
+
+.bc-st-mark-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+}
+
+/* STYLE DASAR BUTTON */
+.bc-st-mark-form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 34px;
+    padding: 8px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* BUTTON BATAL */
+.bc-st-mark-form-actions .bc-st-mark-batal {
+    background: #F1F5F9;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
+.bc-st-mark-form-actions .bc-st-mark-batal:hover {
+    background: #E2E8F0;
+    color: #1E293B;
+    border-color: #94A3B8;
+}
+
+/* BUTTON TAMBAH PENANDAAN */
+.bc-st-mark-form-actions .bc-st-mark-tambah {
+    background: linear-gradient(135deg, #0284C7, #0EA5E9);
+    color: #FFFFFF;
+    border-color: #0284C7;
+    box-shadow: 0 2px 5px rgba(2, 132, 199, 0.2);
+}
+
+.bc-st-mark-form-actions .bc-st-mark-tambah:hover {
+    background: linear-gradient(135deg, #0369A1, #0284C7);
+    border-color: #0369A1;
+    box-shadow: 0 4px 9px rgba(2, 132, 199, 0.25);
+    transform: translateY(-1px);
+}
+
+.bc-st-mark-form-actions button:active {
+    transform: translateY(0);
+}
+
+.bc-st-mark-form-actions button i {
+    font-size: 11px;
+}
+
+/* FOCUS */
+.bc-st-mark-form-actions button:focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   GRID DAFTAR PENANDAAN ANATOMI
+========================================== */
+
+.bc-st-mark-grid-wrapper {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #DCE5ED;
+    border-radius: 8px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* JUDUL GRID */
+.bc-st-mark-grid-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+
+    color: #164E70;
+    font-size: 12px;
+    font-weight: 700;
+
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* AREA TABEL */
+.bc-st-mark-grid-wrapper .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* TABEL */
+.bc-st-mark-grid-wrapper table {
+    width: 100%;
+    min-width: 750px;
+    margin: 0;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    font-size: 11px;
+    color: #334155;
+}
+
+/* HEADER */
+.bc-st-mark-grid-wrapper table thead th {
+    padding: 10px 9px;
+
+    background: #F1F7FB;
+    color: #164E70;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    border: 1px solid #DCE5ED;
+    text-align: left;
+}
+
+/* ISI TABEL */
+.bc-st-mark-grid-wrapper table tbody td {
+    padding: 9px;
+
+    border: 1px solid #E2E8F0;
+    vertical-align: middle;
+
+    line-height: 1.5;
+}
+
+/* BARIS TABEL */
+.bc-st-mark-grid-wrapper table tbody tr {
+    background: #FFFFFF;
+    transition: background 0.2s ease;
+}
+
+.bc-st-mark-grid-wrapper table tbody tr:hover {
+    background: #F0F9FF;
+}
+
+/* NOMOR */
+.bc-st-mark-grid-wrapper table tbody td:first-child {
+    text-align: center;
+    font-weight: 700;
+    color: #0C4A6E;
+}
+
+/* KOORDINAT */
+.bc-st-mark-grid-wrapper table tbody td:nth-child(5) {
+    min-width: 100px;
+    color: #64748B;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+/* CATATAN */
+.bc-st-mark-grid-wrapper table tbody td:nth-child(6) {
+    min-width: 120px;
+}
+
+/* TOMBOL AKSI */
+.bc-st-mark-grid-wrapper .bc-st-mark-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    color: #DC2626;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 5px;
+
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+.bc-st-mark-grid-wrapper .bc-st-mark-hapus:hover {
+    color: #FFFFFF;
+    background: #DC2626;
+    border-color: #DC2626;
+}
+
+/* DATA KOSONG */
+.bc-st-mark-grid-wrapper .text-muted {
+    padding: 18px !important;
+    color: #94A3B8 !important;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bc-st-mark-grid-wrapper {
+        padding: 10px;
+    }
+
+    .bc-st-mark-grid-wrapper table {
+        min-width: 700px;
+    }
+}
+
+/* ==========================================
+   TOOLTIP INFORMASI PENANDAAN ANATOMI
+========================================== */
+
+.bc-st-mark-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 200;
+
+    width: 280px;
+    max-width: 80vw;
+
+    background: #FFFFFF;
+    border: 1px solid #0EA5E9;
+    border-radius: 9px;
+
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.22);
+
+    color: #334155;
+    text-align: left;
+
+    pointer-events: none;
+    animation: bcMarkTooltipShow 0.15s ease-out;
+}
+
+@keyframes bcMarkTooltipShow {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bc-st-mark-tooltip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 10px 12px;
+
+    background: linear-gradient(
+        135deg,
+        #084772,
+        #0EA5E9
+    );
+
+    color: #FFFFFF;
+    border-radius: 8px 8px 0 0;
+
+    font-size: 11px;
+}
+
+.bc-st-mark-tooltip-header strong {
+    padding: 3px 7px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.bc-st-mark-tooltip-body {
+    padding: 10px 12px;
+}
+
+.bc-st-mark-tooltip-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    padding: 6px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.bc-st-mark-tooltip-row:last-child {
+    border-bottom: none;
+}
+
+.bc-st-mark-tooltip-row label {
+    margin: 0;
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.bc-st-mark-tooltip-row span {
+    color: #1E293B;
+    font-size: 11px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Kursor saat diarahkan ke titik */
+.bc-st-anatomi-marker-saved {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* BUTTON HAPUS PENANDAAN */
+.bc-st-mark-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.bc-st-mark-hapus .icon-aksi-hapus {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.bc-st-mark-hapus:hover {
+    transform: scale(1.1);
+}
+
+.bc-st-mark-hapus:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bc-st-mark-hapus .icon-aksi-hapus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.bc-st-vital-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 22px;
+    padding: 12px 0 4px;
+}
+
+.bc-st-vital-item {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bc-st-vital-item label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.bc-st-vital-item input,
+.bc-st-vital-item select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.bc-st-td-input {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+}
+
+.bc-st-td-input span {
+    text-align: center;
+    font-weight: 600;
+    color: #64748b;
+}
+
+@media (max-width: 1000px) {
+    .bc-st-vital-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .bc-st-vital-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   SERAH TERIMA BEDAH CENTRAL
+   HASIL RADIOLOGI
+===================================================== */
+
+/* Container hasil */
+.bc-st-order-result .rad-soap-card {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Nama pemeriksaan */
+.bc-st-order-result .rad-card-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #173b59;
+}
+
+/* Bagian hasil */
+.bc-st-order-result .rad-item-result {
+    width: 100%;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 12px;
+    color: #334155;
+}
+
+/* Hasil, kesimpulan, keterangan */
+.bc-st-order-result .rad-line {
+    display: block;
+    width: 100%;
+    margin-bottom: 7px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.7;
+}
+
+/* Label hasil */
+.bc-st-order-result .rad-line strong {
+    display: inline;
+    color: #173b59;
+    font-weight: 700;
+}
+
+/* =====================================================
+   FOTO RADIOLOGI
+===================================================== */
+
+/* Grid foto */
+.bc-st-rad-foto-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* Item foto */
+.bc-st-rad-foto {
+    width: 150px;
+    max-width: 150px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Thumbnail */
+.bc-st-rad-foto img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: #f1f5f9;
+    border-radius: 4px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+/* Hover */
+.bc-st-rad-foto img:hover {
+    transform: scale(1.03);
+}
+
+/* Keterangan foto */
+.bc-st-rad-foto small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .bc-st-rad-foto {
+        width: 120px;
+        max-width: 120px;
+    }
+
+    .bc-st-rad-foto img {
+        height: 90px;
+    }
+}
+/* =====================================================
+   BUTTON BUKA HASIL / TUTUP HASIL
+===================================================== */
+
+.bc-st-order-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 115px;
+    padding: 7px 12px;
+
+    border: 1px solid #0ea5e9;
+    border-radius: 6px;
+
+    background: #eff8ff;
+    color: #0369a1;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.bc-st-order-toggle:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #fff;
+}
+
+/* Icon */
+.bc-st-order-toggle i {
+    font-size: 11px;
+}
+
+/* Saat hasil terbuka */
+.bc-st-order-toggle.active {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
+}
+
+/* Saat loading */
+.bc-st-order-toggle:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Posisi tombol di header order */
+.bc-st-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bc-st-petugas-autocomplete {
+    position: relative;
+    width: 100%;
+}
+
+.bc-st-petugas-autocomplete input {
+    width: 100%;
+}
+
+.bc-st-petugas-suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dce5ed;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.bc-st-petugas-option {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.bc-st-petugas-option:hover {
+    background: #eff8ff;
+}
+
+.bc-st-petugas-option strong {
+    font-size: 12px;
+    color: #263b50;
+}
+
+.bc-st-petugas-option small {
+    font-size: 10px;
+    color: #8291a3;
+}
+
+.bc-st-petugas-empty {
+    padding: 12px;
+    font-size: 11px;
+    color: #8291a3;
+}
+
+/* =========================================
+   Z-INDEX POPUP SERAH TERIMA BEDAH CENTRAL
+========================================= */
+
+/* Popup utama SweetAlert2 */
+.swal2-container {
+    z-index: 10000 !important;
+}
+
+/* Popup validasi overlay */
+#bcSTAlertOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 20000 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Kotak popup validasi */
+#bcSTAlertOverlay > div {
+    position: relative !important;
+    z-index: 20001 !important;
+}
+
+/* Pastikan popup utama tidak menutupi overlay */
+.swal2-container:has(.bc-st-popup) {
+    z-index: 10000 !important;
+}
+
+/* =========================================
+   BUTTON SIMPAN SERAH TERIMA BEDAH CENTRAL
+========================================= */
+
+.bc-st-popup .swal2-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 12px 15px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #dbe5ed !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Tombol Simpan */
+.bc-st-popup #btnSimpanSerahTerima {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    min-width: 160px !important;
+    height: 40px !important;
+    padding: 0 18px !important;
+
+    border: none !important;
+    border-radius: 6px !important;
+
+    background: linear-gradient(135deg, #084772, #087eaa) !important;
+    color: #ffffff !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 5px rgba(8, 71, 114, 0.2) !important;
+}
+
+.bc-st-popup #btnSimpanSerahTerima:hover {
+    background: linear-gradient(135deg, #063858, #06668d) !important;
+    box-shadow: 0 4px 10px rgba(8, 71, 114, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+.bc-st-popup #btnSimpanSerahTerima:active {
+    transform: translateY(0);
+}
+
+.bc-st-popup #btnSimpanSerahTerima:disabled {
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* Tombol Tutup Popup */
+.bc-st-popup .bc-st-popup-close {
+    min-width: 100px !important;
+    height: 40px !important;
+    padding: 0 18px !important;
+
+    border: none !important;
+    border-radius: 6px !important;
+
+    background: #64748b !important;
+    color: #ffffff !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    transition: all 0.2s ease !important;
+}
+
+.bc-st-popup .bc-st-popup-close:hover {
+    background: #475569 !important;
+}

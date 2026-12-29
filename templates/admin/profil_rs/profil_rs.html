@@ -1,0 +1,138 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/profil_rs/profil_rs.css') }}?v=1.0.0">
+<script src="{{ url_for('static', filename='js/admin/profil_rs/profil_rs.js') }}?v=1.0.0"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="profil-rs-wrapper">
+
+    <h2 class="page-title">Profil Rumah Sakit</h2>
+
+    <div class="table-container">
+
+        <form id="formProfilRS" class="form-grid">
+
+            <div class="form-row">
+                <label>Nama Rumah Sakit</label>
+                <textarea id="nama_rs" rows="2" style="resize: vertical;"></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>Kode RS</label>
+                <input type="text" id="kode_rs">
+            </div>
+
+            <div class="form-row">
+                <label>Alamat</label>
+                <textarea id="alamat" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>No Telepon</label>
+                <input type="text" id="no_telp">
+            </div>
+
+            <div class="form-row">
+                <label>Email</label>
+                <input type="text" id="email">
+            </div>
+
+            <div class="form-row">
+                <label>Kelurahan</label>
+
+                <div style="flex:1; position:relative;">
+                    <input type="hidden" id="kelurahan_id">
+                
+                    <input type="text"
+                           id="kelurahan_input"
+                           autocomplete="off"
+                           style="width:100%;">
+                
+                    <div id="kelurahan_suggestions" class="suggest-box"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label>Kode Pos</label>
+                <input type="text" id="kode_pos" readonly>
+            </div>
+            
+            <div class="form-row">
+                <label>Kode Wilayah</label>
+                <div class="input-double">
+                    <input type="text" id="kode_provinsi" placeholder="Provinsi" readonly>
+                    <input type="text" id="kode_kota" placeholder="Kota" readonly>
+                </div>
+                <div class="input-double">
+                    <input type="text" id="kode_kecamatan" placeholder="Kecamatan" readonly>
+                    <input type="text" id="kode_kelurahan" placeholder="Kelurahan" readonly>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label>Satusehat Org ID</label>
+                <input type="text" id="satusehat_organization_id" readonly>
+            </div>
+
+            <div class="form-row">
+                <label>Satusehat Version</label>
+                <input type="text" id="satusehat_version_id" readonly>
+            </div>
+
+            <div class="form-row">
+                <label>Koordinat</label>
+                <div class="input-double">
+                    <input type="text" id="latitude" placeholder="Latitude" readonly >
+                    <input type="text" id="longitude" placeholder="Longitude" readonly>
+                </div>
+            </div>
+
+            <!-- =========================
+                 LOGO SECTION
+            ========================== -->
+            <div class="form-row">
+                <label>Logo Rumah Sakit</label>
+
+                <div class="logo-section">
+
+                    <div class="logo-item">
+                        <span>Logo Icon</span>
+                        <div class="logo-preview">
+                            <img id="logo_icon_preview" alt="Logo Icon">
+                        </div>
+                        <input type="file" id="logo_icon" accept="image/*">
+                    </div>
+
+                    <div class="logo-item">
+                        <span>Logo Lengkap</span>
+                        <div class="logo-preview">
+                            <img id="logo_full_preview" alt="Logo Lengkap">
+                        </div>
+                        <input type="file" id="logo_full" accept="image/*">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-actions-full">
+                <button type="submit" class="btn-save">Simpan Perubahan</button>
+
+                <button type="button" id="btnGenerateOrg" class="btn-primary">
+                ⚡Generate Organization SATUSEHAT
+                </button>
+
+            </div>
+
+            
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,197 @@
+<!-- MODAL INPUT SURAT KRONOLOGI KEJADIAN -->
+<div id="modalSuratKronologi" class="sk-modal-overlay hidden">
+    <div class="sk-modal">
+        <div class="sk-modal-header">
+            <div>
+                <h3>Surat Pernyataan Kronologi Kejadian</h3>
+                <p>Dokumen pendukung klaim BPJS Kesehatan untuk kasus trauma / kecelakaan / kejadian eksternal</p>
+            </div>
+            <button type="button" id="btnCloseSkModal" class="sk-modal-close">&times;</button>
+        </div>
+
+        <div class="sk-modal-body">
+            <input type="hidden" id="sk_kunjungan_id">
+
+            <!-- Identitas Pasien & Klaim BPJS -->
+            <div class="sk-patient-banner">
+                <div class="sk-pb-grid">
+                    <div><span class="sk-lbl">No. RM</span><strong id="sk_p_norm">-</strong></div>
+                    <div><span class="sk-lbl">Nama Pasien</span><strong id="sk_p_nama">-</strong></div>
+                    <div><span class="sk-lbl">No. Kunjungan</span><strong id="sk_p_nokunj">-</strong></div>
+                    <div><span class="sk-lbl">Cara Bayar / Penjamin</span><strong id="sk_p_bayar">-</strong></div>
+                </div>
+                <div class="sk-bpjs-grid">
+                    <div class="sk-field">
+                        <label>Nomor Kartu BPJS</label>
+                        <input type="text" id="sk_no_kartu_bpjs" placeholder="Nomor Kartu BPJS pasien...">
+                    </div>
+                    <div class="sk-field">
+                        <label>Nomor SEP</label>
+                        <input type="text" id="sk_no_sep" placeholder="Nomor SEP kunjungan (jika sudah terbit)...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. Identitas Pembuat Pernyataan -->
+            <div class="sk-section">
+                <div class="sk-section-head">
+                    <span>1. Identitas Lengkap Pembuat Pernyataan</span>
+                    <button type="button" id="btnSkCopyPasien" class="sk-btn-mini">📋 Sama dengan Data Pasien</button>
+                </div>
+                <div class="sk-grid-3">
+                    <div class="sk-field">
+                        <label>Nama Lengkap Pembuat Pernyataan *</label>
+                        <input type="text" id="sk_pembuat_nama" placeholder="Nama sesuai KTP">
+                    </div>
+                    <div class="sk-field">
+                        <label>Nomor KTP / NIK *</label>
+                        <input type="text" id="sk_pembuat_nik" placeholder="16 digit NIK KTP">
+                    </div>
+                    <div class="sk-field">
+                        <label>No. Kartu BPJS (jika ada)</label>
+                        <input type="text" id="sk_pembuat_no_bpjs" placeholder="Opsional">
+                    </div>
+                    <div class="sk-field">
+                        <label>Tanggal Lahir</label>
+                        <input type="date" id="sk_pembuat_tgl_lahir">
+                    </div>
+                    <div class="sk-field">
+                        <label>Umur</label>
+                        <input type="text" id="sk_pembuat_umur" placeholder="Contoh: 26 Tahun">
+                    </div>
+                    <div class="sk-field">
+                        <label>No. Telepon / HP</label>
+                        <input type="text" id="sk_pembuat_no_telp" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="sk-field">
+                        <label>Hubungan dengan Pasien</label>
+                        <select id="sk_pembuat_hubungan">
+                            <option value="Pasien Sendiri">Pasien Sendiri</option>
+                            <option value="Suami / Istri">Suami / Istri</option>
+                            <option value="Orang Tua">Orang Tua</option>
+                            <option value="Anak">Anak</option>
+                            <option value="Keluarga">Keluarga</option>
+                            <option value="Penanggung Jawab">Penanggung Jawab</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="sk-field sk-col-span-2">
+                        <label>Alamat Lengkap</label>
+                        <input type="text" id="sk_pembuat_alamat" placeholder="Alamat domisili sesuai KTP">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Rincian Kejadian Terstruktur (Anti-Pending BPJS) -->
+            <div class="sk-section">
+                <div class="sk-section-head">
+                    <span>2. Rincian Kejadian Terstruktur (5W + 1H)</span>
+                </div>
+
+                <label class="sk-sub-label">Jenis Kejadian *</label>
+                <div class="sk-radio-grid">
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="KLL_TUNGGAL">
+                        <span>🚗 Kecelakaan Lalu Lintas (KLL Tunggal)</span>
+                    </label>
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="KLL_GANDA">
+                        <span>🚙 Kecelakaan Lalu Lintas (KLL Ganda)</span>
+                    </label>
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="KECELAKAAN_KERJA">
+                        <span>🦺 Kecelakaan Kerja</span>
+                    </label>
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="RUMAH_TANGGA">
+                        <span>🏠 Kecelakaan Rumah Tangga / Jatuh / Terpeleset</span>
+                    </label>
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="GIGITAN_KERACUNAN_PENGANIAYAAN">
+                        <span>⚠️ Gigitan Hewan / Keracunan / Penganiayaan</span>
+                    </label>
+                    <label class="sk-radio-card">
+                        <input type="radio" name="sk_jenis_kejadian" value="LAINNYA">
+                        <span>📝 Lainnya</span>
+                    </label>
+                </div>
+
+                <!-- Sub-detail KLL -->
+                <div id="skBoxKllPolisi" class="sk-sub-box hidden">
+                    <div class="sk-grid-3">
+                        <div class="sk-field">
+                            <label>Status Laporan Polisi (LP)</label>
+                            <select id="sk_ada_laporan_polisi">
+                                <option value="BELUM">Belum Ada Laporan Polisi</option>
+                                <option value="SUDAH">Sudah Ada Laporan Polisi</option>
+                            </select>
+                        </div>
+                        <div class="sk-field sk-col-span-2">
+                            <label>Nomor / Keterangan Laporan Polisi</label>
+                            <input type="text" id="sk_nomor_laporan_polisi" placeholder="Isi No. LP / Polsek/Polres atau alasan belum ada LP">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-detail Kecelakaan Kerja / Lainnya -->
+                <div id="skBoxDetailJenis" class="sk-sub-box hidden">
+                    <div class="sk-field">
+                        <label id="skDetailJenisLabel">Keterangan Detail Jenis Kejadian</label>
+                        <select id="sk_jenis_kejadian_detail_select" class="hidden" style="margin-bottom:6px;">
+                            <option value="Di dalam jam dan rute kerja">Di dalam jam dan rute kerja</option>
+                            <option value="Di luar jam dan rute kerja">Di luar jam dan rute kerja</option>
+                        </select>
+                        <input type="text" id="sk_jenis_kejadian_detail" placeholder="Contoh: Gigitan Hewan / Keracunan / Penganiayaan / detail lainnya...">
+                    </div>
+                </div>
+
+                <div class="sk-grid-3" style="margin-top:10px;">
+                    <div class="sk-field">
+                        <label>Tanggal Kejadian *</label>
+                        <input type="date" id="sk_tanggal_kejadian">
+                    </div>
+                    <div class="sk-field">
+                        <label>Jam Kejadian (WIB) *</label>
+                        <input type="time" id="sk_jam_kejadian">
+                    </div>
+                    <div class="sk-field">
+                        <label>Lokasi / Tempat Kejadian *</label>
+                        <input type="text" id="sk_lokasi_kejadian" placeholder="Contoh: Jl. Raya Maos-Sampang, Rumah, Pabrik...">
+                    </div>
+                </div>
+
+                <div class="sk-field" style="margin-top:10px;">
+                    <label>Uraian Kronologi Kejadian *</label>
+                    <textarea id="sk_uraian_kronologi" rows="4" placeholder="Jelaskan urutan kejadian secara jelas (bagaimana peristiwa terjadi, mekanisme cedera, dan kondisi saat dibawa ke IGD)..."></textarea>
+                </div>
+            </div>
+
+            <!-- 3. Penandatangan -->
+            <div class="sk-section">
+                <div class="sk-section-head">
+                    <span>3. Pengesahan &amp; Penandatangan</span>
+                </div>
+                <div class="sk-grid-3">
+                    <div class="sk-field">
+                        <label>Kota Surat</label>
+                        <input type="text" id="sk_kota_surat" value="CILACAP">
+                    </div>
+                    <div class="sk-field">
+                        <label>Tanggal Surat</label>
+                        <input type="date" id="sk_tanggal_surat">
+                    </div>
+                    <div class="sk-field">
+                        <label>Petugas Rumah Sakit</label>
+                        <input type="text" id="sk_nama_petugas" placeholder="Nama petugas RS">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sk-modal-footer">
+            <button type="button" id="btnBatalSk" class="sk-btn-secondary">Batal</button>
+            <button type="button" id="btnSimpanSk" class="sk-btn-primary">💾 Simpan</button>
+            <button type="button" id="btnSimpanCetakSk" class="sk-btn-print">🖨️ Simpan &amp; Cetak A4</button>
+        </div>
+    </div>
+</div>

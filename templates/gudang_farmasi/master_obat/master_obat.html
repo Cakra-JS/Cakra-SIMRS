@@ -1,0 +1,209 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gudang_farmasi/master_obat/master_obat.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Master Obat</h2>
+
+<!-- ================= FILTER & ACTION ================= -->
+<div class="top-controls">
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari Kode / Nama Obat...">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="true">Aktif</option>
+        <option value="false">Non Aktif</option>
+    </select>
+
+    {% if permissions.can_add %}
+    <button class="btn-primary" onclick="openFormObat()">+ Tambah Obat</button>
+    {% endif %}
+</div>
+
+<!-- ================= TABLE LIST ================= -->
+<div class="table-container">
+    <div class="table-scroll">
+        <table class="eresep-table">
+            <thead>
+                <tr>
+                    <th style="width:50px;">No</th>
+                    <th>Kode Obat</th>
+                    <th>Nama Obat</th>
+                    <th>Jenis</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyObat">
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        Memuat data...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= POPUP FORM (SATU-SATUNYA) ================= -->
+<div id="popupObat" class="popup-overlay hidden">
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <h3 id="popupTitle">Tambah Obat</h3>
+            <button class="close-btn" onclick="closeFormObat()">×</button>
+        </div>
+
+        <div class="popup-body">
+            <input type="hidden" id="obat_id">
+            <div class="form-grid single-form">
+
+                <div class="form-row">
+                    <label>Kode Obat *</label>
+                    <input type="text" id="kode_obat" disabled placeholder="Otomatis oleh sistem">
+                </div>
+
+                <div class="form-row">
+                    <label>Nama Obat *</label>
+                    <input type="text" id="nama_obat">
+                </div>
+
+                <div class="form-row">
+                    <label>Jenis Obat *</label>
+                    <select id="obat_jenis_id">
+                        <option value="">-- Pilih Jenis --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Kategori Obat *</label>
+                    <select id="obat_kategori_id">
+                        <option value="">-- Pilih Kategori --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Golongan Obat *</label>
+                    <select id="obat_golongan_id">
+                        <option value="">-- Pilih Golongan --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Kekuatan</label>
+                    <input type="text" id="kekuatan">
+                </div>
+
+                <div class="form-row">
+                    <label>Satuan Kekuatan</label>
+                    <input type="text" id="satuan_kekuatan">
+                </div>
+
+                <div class="form-row">
+                    <label>Satuan Besar</label>
+
+                    <div class="input-with-button">
+                        <select id="satuan_besar_id">
+                            <option value="">-- Pilih Satuan --</option>
+                        </select>
+                    
+                        <button
+                            type="button"
+                            class="btn-add-mini"
+                            onclick="openTambahSatuan()"
+                            title="Tambah Satuan">
+                            +
+                        </button>
+                    </div>
+                
+                </div>
+
+                <div class="form-row">
+                    <label>Satuan Kecil</label>
+                    <select id="satuan_kecil_id">
+                        <option value="">-- Pilih Satuan --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Konversi Satuan</label>
+                    <input type="number" id="konversi_satuan" value="1" min="1">
+                </div>
+
+                <div class="form-row">
+                    <label>KFA Code</label>
+                    <input type="text" id="kfa_code" disabled>
+                </div>
+
+                <div class="form-row">
+                    <label>SATUSEHAT ID</label>
+                    <input type="text" id="satusehat_id" disabled>
+                </div>
+
+                <div class="form-row">
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="true">Aktif</option>
+                        <option value="false">Non Aktif</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Margin</label>
+                    <input type="number" id="margin" step="0.01" min="0">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="popup-footer">
+            <button class="btn-primary" onclick="simpanObat()">Simpan</button>
+            <button class="btn-secondary" onclick="closeFormObat()">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+<div id="popupSatuan" class="popup-overlay hidden">
+    <div class="popup-content" style="max-width:400px">
+
+        <div class="popup-header">
+            <h3>Tambah Satuan</h3>
+            <button class="close-btn" onclick="closePopupSatuan()">×</button>
+        </div>
+
+        <div class="popup-body">
+            <div class="form-row">
+                <label>Nama Satuan</label>
+                <input type="text" id="nama_satuan">
+            </div>
+        </div>
+
+        <div class="popup-footer">
+            <button class="btn-primary" onclick="simpanSatuan()">Simpan</button>
+            <button class="btn-secondary" onclick="closePopupSatuan()">Batal</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= GLOBAL JS VAR ================= -->
+<script>
+    const ICON_EDIT   = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add   | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit  | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete| default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/gudang_farmasi/master_obat/master_obat.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

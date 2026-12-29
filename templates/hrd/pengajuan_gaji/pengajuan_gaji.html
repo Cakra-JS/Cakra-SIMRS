@@ -1,0 +1,624 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hrd/pengajuan_gaji/pengajuan_gaji.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+
+<div class="jadwal-page-header">
+    <div>
+        <h2 class="page-title">Pengajuan Gaji</h2>
+        <p class="page-subtitle">
+            Kelola pengajuan gaji pegawai berdasarkan periode presensi.
+        </p>
+    </div>
+</div>
+
+
+<!-- ================= FILTER PERIODE ================= -->
+
+<div class="filter-card">
+    <div class="filter-heading">
+        <div class="filter-heading-icon">
+            <span>▦</span>
+        </div>
+
+        <div>
+            <h3>Periode Penggajian</h3>
+            <p>
+                Pilih periode yang sudah tersedia di master periode gaji.
+            </p>
+        </div>
+    </div>
+
+    <div class="filter-form">
+
+        <div class="filter-field">
+            <label for="filterPeriodeGaji">Periode Gaji</label>
+            <select id="filterPeriodeGaji">
+                <option value="">-- Pilih Periode Gaji --</option>
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="filterTanggalMulai">Tanggal Mulai Presensi</label>
+            <input type="date" id="filterTanggalMulai" readonly>
+        </div>
+
+        <div class="filter-field">
+            <label for="filterTanggalSelesai">Tanggal Akhir Presensi</label>
+            <input type="date" id="filterTanggalSelesai" readonly>
+        </div>
+
+        <button
+            type="button"
+            class="btn-primary btn-tampilkan"
+            id="btnTampilkanPegawai"
+            onclick="muatPegawaiPengajuanGaji()"
+        >
+            <span>⌕</span> Tampilkan
+        </button>
+
+        {% if permissions.can_add %}
+        <button
+            type="button"
+            class="btn-primary"
+            id="btnBuatPengajuan"
+            onclick="bukaPopupPengajuan()"
+        >
+            <span>+</span> Buat Pengajuan
+        </button>
+        {% endif %}
+
+        
+
+    </div>
+</div>
+
+
+<!-- ================= RINGKASAN ================= -->
+
+<div class="presensi-summary">
+
+    <div class="summary-card summary-blue">
+        <div class="summary-top">
+            <span class="summary-label">Total Pegawai</span>
+            <span class="summary-icon">♙</span>
+        </div>
+        <div class="summary-value" id="totalPegawaiGaji">0</div>
+        <div class="summary-description">
+            Pegawai dalam periode terpilih
+        </div>
+    </div>
+
+    <div class="summary-card summary-green">
+        <div class="summary-top">
+            <span class="summary-label">Sudah Diajukan</span>
+            <span class="summary-icon">✓</span>
+        </div>
+        <div class="summary-value" id="totalSudahDiajukan">0</div>
+        <div class="summary-description">
+            Pengajuan gaji tercatat
+        </div>
+    </div>
+
+    <div class="summary-card summary-purple">
+        <div class="summary-top">
+            <span class="summary-label">Belum Diajukan</span>
+            <span class="summary-icon">◷</span>
+        </div>
+        <div class="summary-value" id="totalBelumDiajukan">0</div>
+        <div class="summary-description">
+            Pegawai belum diajukan
+        </div>
+    </div>
+
+    <div class="summary-card summary-orange">
+        <div class="summary-top">
+            <span class="summary-label">Total Estimasi Gaji</span>
+            <span class="summary-icon">Rp</span>
+        </div>
+        <div class="summary-value" id="totalEstimasiGaji">Rp0</div>
+        <div class="summary-description">
+            Estimasi bersih seluruh pegawai
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= DAFTAR PEGAWAI ================= -->
+
+<div class="calendar-section">
+
+    <div class="calendar-header">
+        <div>
+            <h3>Daftar Pegawai</h3>
+            <p id="labelPeriodeGaji">
+                Pilih periode gaji, lalu klik Tampilkan.
+            </p>
+        </div>
+    </div>
+
+    <!-- Toolbar daftar pegawai -->
+
+    <div class="jadwal-multi-toolbar">
+
+        <div class="jadwal-search">
+            <label for="cariPegawaiGaji">Cari Pegawai</label>
+            <input
+                type="search"
+                id="cariPegawaiGaji"
+                placeholder="Cari nama atau NIP..."
+                oninput="filterPegawaiGaji()"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- Tabel pengajuan gaji -->
+
+    <div class="table-responsive">
+    <table class="table-pengajuan-gaji">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Periode Pengajuan</th>
+                <th>Pegawai</th>
+                <th>NIP</th>
+                <th>Penerimaan Sebelum Potongan</th>
+                <th>Potongan Keterlambatan</th>
+                <th>Penerimaan Setelah Potongan Keterlambatan</th>
+                <th>Potongan Lain-lain</th>
+                <th>PPh 21</th>
+                <th>Gaji Bersih</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyPengajuanGaji">
+    <tr class="empty-state-row">
+        <td colspan="12" class="table-empty">
+            <div class="calendar-empty">
+                <div class="calendar-empty-icon">▦</div>
+                <h4>Data pegawai belum ditampilkan</h4>
+                <p>
+                    Pilih periode gaji, lalu klik Tampilkan
+                    untuk memuat daftar pegawai.
+                </p>
+            </div>
+        </td>
+    </tr>
+</tbody>
+    </table>
+</div>
+
+</div>
+
+
+<!-- ================= TEMPLATE BARIS PEGAWAI ================= -->
+
+<template id="templateBarisPengajuanGaji">
+    <tr class="row-pengajuan-gaji">
+
+        <td class="kolom-nomor"></td>
+
+        <td>
+            <div class="employee-info">
+                <div class="employee-name"></div>
+                <div class="employee-nip"></div>
+            </div>
+        </td>
+
+        <td class="kolom-nip"></td>
+
+        <td class="kolom-hadir">0</td>
+        <td class="kolom-alpa">0</td>
+        <td class="kolom-izin">0</td>
+        <td class="kolom-sakit">0</td>
+
+        <td class="kolom-penerimaan">Rp0</td>
+        <td class="kolom-potongan">Rp0</td>
+        <td class="kolom-bersih">Rp0</td>
+
+        <td>
+            <span class="status-pengajuan">Belum Diajukan</span>
+        </td>
+
+        <td>
+            <div class="employee-actions">
+
+                <button
+                    type="button"
+                    class="btn-icon btn-detail-gaji"
+                    title="Lihat rincian gaji"
+                >
+                    <span>▤</span>
+                </button>
+
+                {% if permissions.can_edit %}
+                <button
+                    type="button"
+                    class="btn-icon btn-edit-pengajuan"
+                    title="Edit pengajuan gaji"
+                >
+                    <img
+                        src="{{ url_for('static', filename='icons/pencil.png') }}"
+                        alt="Edit"
+                    >
+                </button>
+                {% endif %}
+
+                {% if permissions.can_delete %}
+                <button
+                    type="button"
+                    class="btn-icon btn-delete-pengajuan"
+                    title="Hapus pengajuan gaji"
+                >
+                    <img
+                        src="{{ url_for('static', filename='icons/hapus.png') }}"
+                        alt="Hapus"
+                    >
+                </button>
+                {% endif %}
+
+            </div>
+        </td>
+
+    </tr>
+</template>
+
+
+<!-- ================= MODAL BUAT / EDIT PENGAJUAN ================= -->
+
+<div id="popupPengajuanGaji" class="popup-overlay hidden">
+
+    <div class="popup-content popup-pengajuan-gaji-content">
+
+        <div class="popup-header">
+            <div>
+                <h3 id="judulPopupPengajuanGaji">
+                    Pengajuan Gaji Pegawai
+                </h3>
+                <p id="subjudulPopupPengajuanGaji">
+                    Pilih pegawai dan tinjau komponen gajinya.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="tutupPopupPengajuan()"
+            >×</button>
+        </div>
+
+
+        <div class="popup-body">
+
+            <input type="hidden" id="pengajuanGajiId">
+            <input type="hidden" id="pengajuanPegawaiId">
+
+            <!-- Informasi periode -->
+
+            <div class="modal-info-card">
+                <div>
+                    <span>Periode Gaji</span>
+                    <strong id="infoPeriodeGaji">-</strong>
+                </div>
+
+                <div>
+                    <span>Rentang Presensi</span>
+                    <strong id="infoRentangPresensi">-</strong>
+                </div>
+            </div>
+
+
+            <!-- Pilih pegawai -->
+            <div class="form-row form-row-pegawai">
+                <label for="pilihPegawaiPengajuan">Pegawai</label>
+            
+                <select id="pilihPegawaiPengajuan">
+                    <option value="">-- Pilih Pegawai --</option>
+                </select>
+            </div>
+
+            <!-- Identitas pegawai dan detail presensi -->
+            <div class="pengajuan-info-grid">
+            
+                <!-- KIRI: Identitas Pegawai -->
+                <section class="pengajuan-panel">
+                    <h3>Identitas Pegawai</h3>
+                
+                    <div class="identitas-pegawai-grid">
+                        <div class="identitas-item">
+                            <span>NIP</span>
+                            <strong id="identitasNip">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Nama</span>
+                            <strong id="identitasNama">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Jenis Kelamin</span>
+                            <strong id="identitasJenisKelamin">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Tanggal Lahir</span>
+                            <strong id="identitasTanggalLahir">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Profesi</span>
+                            <strong id="identitasProfesi">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Jabatan</span>
+                            <strong id="identitasJabatan">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>No. Telepon</span>
+                            <strong id="identitasTelepon">-</strong>
+                        </div>
+                    
+                        <div class="identitas-item">
+                            <span>Email</span>
+                            <strong id="identitasEmail">-</strong>
+                        </div>
+                    </div>
+                </section>
+            
+                <!-- KANAN: Detail Presensi, sementara placeholder -->
+                <section class="pengajuan-panel">
+                    <h3>Detail Presensi</h3>
+                
+                    <div class="detail-presensi-grid">
+                        <div class="detail-presensi-item">
+                            <span>Total Hari Kerja</span>
+                            <strong id="presensiTotalHariKerja">-</strong>
+                        </div>
+                    
+                        <div class="detail-presensi-item">
+                            <span>Alpa</span>
+                            <strong id="presensiAlpa">-</strong>
+                        </div>
+                    
+                        <div class="detail-presensi-item">
+                            <span>Cuti</span>
+                            <strong id="presensiCuti">-</strong>
+                        </div>
+                    
+                        <div class="detail-presensi-item">
+                            <span>Izin</span>
+                            <strong id="presensiIzin">-</strong>
+                        </div>
+                    
+                        <div class="detail-presensi-item">
+                            <span>Sakit</span>
+                            <strong id="presensiSakit">-</strong>
+                        </div>
+                    
+                        <div class="detail-presensi-item">
+                            <span>Total Kehadiran</span>
+                            <strong id="presensiTotalKehadiran">-</strong>
+                        </div>
+                    </div>
+                
+                    <fieldset class="presensi-keterlambatan">
+    <legend>Keterlambatan</legend>
+
+    <div class="presensi-terlambat-row">
+        <span class="presensi-terlambat-label">Terlambat Kurang Dari 1 Menit</span>
+        <strong id="presensiTerlambatKurang1">-</strong>
+        <span class="presensi-satuan">hari</span>
+        <span class="presensi-rp">Rp.</span>
+        <strong id="potonganTerlambatKurang1">-</strong>
+    </div>
+
+    <div class="presensi-terlambat-row">
+        <span class="presensi-terlambat-label">Terlambat Lebih Dari 1 Menit</span>
+        <strong id="presensiTerlambatLebih1">-</strong>
+        <span class="presensi-satuan">hari</span>
+        <span class="presensi-rp">Rp.</span>
+        <strong id="potonganTerlambatLebih1">-</strong>
+    </div>
+
+    <div class="presensi-terlambat-row">
+        <span class="presensi-terlambat-label">Terlambat Lebih Dari 15 Menit</span>
+        <strong id="presensiTerlambatLebih15">-</strong>
+        <span class="presensi-satuan">hari</span>
+        <span class="presensi-rp">Rp.</span>
+        <strong id="potonganTerlambatLebih15">-</strong>
+    </div>
+
+    <div class="presensi-terlambat-row">
+        <span class="presensi-terlambat-label">Total Keterlambatan</span>
+        <strong id="presensiTotalTerlambat">-</strong>
+        <span class="presensi-satuan">hari</span>
+        <span class="presensi-rp">Rp.</span>
+        <strong id="potonganTotalTerlambat">-</strong>
+    </div>
+</fieldset>
+                </section>
+            
+            </div>
+
+
+            <!-- Rincian komponen gaji -->
+            <div class="pengajuan-komponen-section">
+
+                <div class="calendar-header">
+                    <div>
+                        <h3>Rincian Komponen Gaji</h3>
+                        <p>Komponen dan nominal berdasarkan mapping pegawai.</p>
+                    </div>
+                </div>
+            
+                <div class="table-responsive">
+                    <table class="table-pengajuan-gaji tabel-komponen-modal">
+                        <thead>
+                            <tr>
+                                <th class="kolom-deskripsi-komponen">Deskripsi / Komponen</th>
+                                <th class="kolom-qty-komponen">Qty</th>
+                                <th class="kolom-satuan-komponen">Satuan</th>
+                                <th class="kolom-gaji-komponen">Gaji</th>
+                                <th class="kolom-potongan-komponen">Potongan</th>
+                            </tr>
+                        </thead>
+                    
+                        <tbody id="tbodyRincianKomponenGaji">
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    Pilih pegawai untuk melihat komponen gaji.
+                                </td>
+                            </tr>
+                        </tbody>
+                    
+                        <tfoot>
+                            <tr class="row-total-komponen">
+                                <td colspan="3" class="label-total-komponen">Total</td>
+                                <td id="detailTotalPenerimaanTabel" class="nilai-total-gaji">Rp0</td>
+                                <td id="detailTotalPotonganTabel" class="nilai-total-potongan">Rp0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            
+            </div>
+
+
+            <!-- Ringkasan total gaji: bagian bawah modal saja -->
+            <div class="pengajuan-total-card pengajuan-total-grid">
+            
+                <div class="pengajuan-total-row">
+                    <span>Total Gaji Sebelum Potongan</span>
+                    <strong id="detailTotalBruto">Rp0</strong>
+                </div>
+            
+                <div class="pengajuan-total-row">
+                    <span>Potongan Keterlambatan</span>
+                    <strong id="detailPotonganTerlambat">Rp0</strong>
+                </div>
+            
+                <div class="pengajuan-total-row">
+                    <span>Potongan Lainnya</span>
+                    <strong id="detailPotonganLainnya">Rp0</strong>
+                </div>
+            
+                <div class="pengajuan-total-row pengajuan-total-bersih">
+                    <span>Gaji Bersih</span>
+                    <strong id="detailGajiBersih">Rp0</strong>
+                </div>
+            
+            </div>
+
+        </div>
+
+
+        <div class="popup-footer">
+
+            {% if permissions.can_add %}
+            <button
+                type="button"
+                class="btn-primary"
+                id="btnSimpanPengajuanGaji"
+                onclick="simpanPengajuanGaji()"
+            >
+                Ajukan Gaji
+            </button>
+            {% endif %}
+
+            {% if permissions.can_edit %}
+            <button
+                type="button"
+                class="btn-primary hidden"
+                id="btnUpdatePengajuanGaji"
+                onclick="updatePengajuanGaji()"
+            >
+                Simpan Perubahan
+            </button>
+            {% endif %}
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="tutupPopupPengajuan()"
+            >
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MODAL DETAIL / SLIP PENGAJUAN GAJI ================= -->
+
+<div id="popupDetailPengajuanGaji" class="popup-overlay hidden">
+    <div class="popup-content popup-detail-gaji-content">
+
+        <div class="popup-header">
+            <div>
+                <h3>Slip Pengajuan Gaji</h3>
+                <p>Rincian pengajuan gaji pegawai berdasarkan data tersimpan.</p>
+            </div>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="tutupPopupDetailPengajuanGaji()"
+            >×</button>
+        </div>
+
+        <div class="popup-body" id="isiSlipPengajuanGaji">
+            <p>Memuat rincian pengajuan gaji...</p>
+        </div>
+
+        <div class="popup-footer">
+            <button
+                type="button"
+                class="btn-primary"
+                onclick="window.print()"
+            >
+                Cetak Slip
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="tutupPopupDetailPengajuanGaji()"
+            >
+                Tutup
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= HAK AKSES ================= -->
+
+<script>
+const CAN_VIEW = {{ permissions.can_view | default(false) | tojson }};
+const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{{ url_for('static', filename='js/hrd/pengajuan_gaji/pengajuan_gaji.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

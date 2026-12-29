@@ -1,0 +1,1172 @@
+
+/* ============================================================
+   DSMARTHEALTH
+   BEDAH CENTRAL - SIGN OUT
+   File: ok_sign_out.css
+============================================================ */
+
+/* ============================================================
+   OVERLAY
+============================================================ */
+
+.ok-signout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(5px);
+
+    animation: okSignOutFadeIn 0.2s ease;
+}
+
+@keyframes okSignOutFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.ok-signout-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 1100px;
+    max-height: 94vh;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border-radius: 15px;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+
+    animation: okSignOutModalIn 0.25s ease;
+}
+
+@keyframes okSignOutModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.ok-signout-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px 23px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #075985 0%,
+        #0284c7 55%,
+        #0ea5e9 100%
+    );
+
+    flex-shrink: 0;
+}
+
+.ok-signout-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.18);
+
+    font-size: 21px;
+}
+
+.ok-signout-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ok-signout-header-info h3 {
+    margin: 0;
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ok-signout-header-info p {
+    margin: 4px 0 0;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.ok-signout-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-signout-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   BODY
+============================================================ */
+
+.ok-signout-body {
+    flex: 1;
+    min-height: 0;
+
+    padding: 18px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #f8fafc;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.ok-signout-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ok-signout-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ok-signout-body::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #cbd5e1;
+}
+
+.ok-signout-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ============================================================
+   SECTION
+============================================================ */
+
+.ok-signout-section {
+    position: relative;
+
+    margin-bottom: 16px;
+
+    overflow: visible;
+
+    border: 1px solid #dce5ef;
+    border-radius: 11px;
+
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.025);
+}
+
+.ok-signout-section:last-child {
+    margin-bottom: 0;
+}
+
+.ok-signout-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 16px;
+
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 10px 10px 0 0;
+
+    color: #1e293b;
+    background: #f8fafc;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ok-signout-section-header i {
+    color: #0284c7;
+    font-size: 16px;
+}
+
+/* ============================================================
+   INFORMASI PASIEN
+============================================================ */
+
+.ok-signout-patient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px 22px;
+    padding: 15px 17px;
+}
+
+.ok-signout-patient-item {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+
+    gap: 9px;
+    min-width: 0;
+}
+
+.ok-signout-patient-label {
+    flex-shrink: 0;
+
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ok-signout-patient-value {
+    min-width: 0;
+
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   GROUP WAKTU DAN DIAGNOSA POST-OP
+============================================================ */
+
+.ok-signout-time-diagnosa-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+    padding: 17px;
+}
+
+.ok-signout-time-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.ok-signout-time-group label {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ok-signout-time-group label i {
+    margin-right: 6px;
+    color: #0284c7;
+}
+
+.ok-signout-time-group label span {
+    color: #dc2626;
+}
+
+.ok-signout-time-group input {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+
+    padding: 9px 12px;
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #334155;
+    background: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.ok-signout-time-group input::placeholder {
+    color: #94a3b8;
+}
+
+.ok-signout-time-group input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+/* ============================================================
+   CHECKLIST HEADER
+============================================================ */
+
+.ok-signout-checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 17px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ok-signout-checklist-header h4 {
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ok-signout-checklist-header h4 i {
+    margin-right: 7px;
+    color: #0284c7;
+}
+
+.ok-signout-checklist-header p {
+    margin: 5px 0 0;
+
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ok-signout-badge {
+    padding: 6px 11px;
+
+    flex-shrink: 0;
+
+    border-radius: 20px;
+
+    color: #0369a1;
+    background: #e0f2fe;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   TABLE HEADING
+============================================================ */
+
+.ok-signout-table-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+
+    align-items: center;
+
+    padding: 12px 17px;
+
+    border-bottom: 1px solid #e2e8f0;
+    background: #f1f5f9;
+}
+
+.ok-signout-heading-question {
+    color: #475569;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ok-signout-heading-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    text-align: center;
+
+    color: #475569;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   CHECKLIST ITEM
+============================================================ */
+
+.ok-signout-checklist {
+    padding: 7px 17px;
+}
+
+.ok-signout-checklist-row {
+    display: grid;
+    grid-template-columns: 29px minmax(0, 1fr);
+
+    gap: 12px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ok-signout-checklist-row:last-child {
+    border-bottom: none;
+}
+
+.ok-signout-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border-radius: 8px;
+
+    color: #0369a1;
+    background: #e0f2fe;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ok-signout-question {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+.ok-signout-question-title {
+    padding: 4px 0 13px;
+
+    color: #334155;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+/* ============================================================
+   POSISI RADIO PERTANYAAN UTAMA
+============================================================ */
+
+.ok-signout-question:has(> .ok-signout-status) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ok-signout-question:has(> .ok-signout-status)
+.ok-signout-question-title {
+    width: 100%;
+    padding-right: 210px;
+    padding-bottom: 13px;
+
+    box-sizing: border-box;
+}
+
+.ok-signout-question:has(> .ok-signout-status)
+> .ok-signout-status {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 200px;
+}
+
+/* ============================================================
+   STATUS RADIO
+============================================================ */
+
+.ok-signout-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    width: 200px;
+    min-height: 30px;
+
+    flex-shrink: 0;
+}
+
+.ok-signout-status-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+
+    cursor: pointer;
+}
+
+.ok-signout-status-option input {
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    accent-color: #0284c7;
+
+    cursor: pointer;
+}
+
+/* ============================================================
+   SUB CHECKLIST
+============================================================ */
+
+.ok-signout-sub-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+.ok-signout-sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.ok-signout-sub-label {
+    flex: 1;
+    min-width: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* ============================================================
+   INPUT CHECKLIST
+============================================================ */
+
+.ok-signout-input-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ok-signout-input-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ok-signout-input-group label {
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ok-signout-textarea {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 65px;
+
+    padding: 11px 12px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #334155;
+    background: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.55;
+
+    transition: 0.2s;
+}
+
+.ok-signout-textarea::placeholder {
+    color: #94a3b8;
+}
+
+.ok-signout-textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+/* ============================================================
+   IDENTITAS PETUGAS
+============================================================ */
+
+.ok-signout-officer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 20px 17px;
+}
+
+.ok-signout-officer-item {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.ok-signout-officer-item > label {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ok-signout-officer-item > label span {
+    color: #dc2626;
+}
+
+/* ============================================================
+   INPUT PETUGAS
+============================================================ */
+
+.ok-signout-officer-input {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 43px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    overflow: hidden;
+    background: #ffffff;
+
+    transition: 0.2s;
+}
+
+.ok-signout-officer-input:focus-within {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.ok-signout-officer-input > i {
+    padding-left: 12px;
+
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.ok-signout-officer-input input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 11px 12px;
+
+    border: none;
+    outline: none;
+
+    color: #334155;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.ok-signout-officer-input input::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ok-signout-officer-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 41px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-left: 1px solid #e2e8f0;
+
+    color: #475569;
+    background: #f8fafc;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-signout-officer-search:hover {
+    color: #0284c7;
+    background: #e0f2fe;
+}
+
+/* ============================================================
+   AUTOCOMPLETE PETUGAS
+============================================================ */
+
+.ok-signout-officer-item {
+    position: relative;
+}
+
+/* Dropdown */
+
+.ok-signout-suggestion {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    z-index: 100001;
+
+    max-height: 280px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.16),
+        0 3px 8px rgba(15, 23, 42, 0.06);
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+
+    animation: okSignOutSuggestionIn 0.15s ease;
+}
+
+@keyframes okSignOutSuggestionIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ok-signout-suggestion::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ok-signout-suggestion::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #cbd5e1;
+}
+
+/* Item dropdown */
+
+.ok-signout-suggestion-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 12px 14px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    background: #ffffff;
+
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.ok-signout-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.ok-signout-suggestion-item:hover,
+.ok-signout-suggestion-item.active {
+    background: #eff6ff;
+}
+
+/* Nama petugas */
+
+.ok-signout-suggestion-name {
+    color: #1e293b;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* Detail petugas */
+
+.ok-signout-suggestion-detail {
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+/* Highlight pencarian jika JS menggunakan mark */
+
+.ok-signout-suggestion-item mark {
+    color: #0369a1;
+    background: #dbeafe;
+
+    font-weight: 700;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.ok-signout-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 15px 21px;
+
+    border-top: 1px solid #e2e8f0;
+
+    background: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.ok-signout-footer-info {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ok-signout-footer-info i {
+    color: #0284c7;
+    font-size: 14px;
+}
+
+.ok-signout-footer-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+/* ============================================================
+   BUTTON
+============================================================ */
+
+.ok-signout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-signout-btn-secondary {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.ok-signout-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.ok-signout-btn-primary {
+    color: #ffffff;
+    background: #0284c7;
+}
+
+.ok-signout-btn-primary:hover:not(:disabled) {
+    background: #0369a1;
+
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.2);
+}
+
+.ok-signout-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   RESPONSIVE TABLET
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .ok-signout-overlay {
+        padding: 12px;
+    }
+
+    .ok-signout-modal {
+        max-height: 96vh;
+    }
+
+    .ok-signout-body {
+        padding: 13px;
+    }
+
+    .ok-signout-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .ok-signout-officer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .ok-signout-table-heading {
+        grid-template-columns: minmax(0, 1fr) 150px;
+    }
+
+    .ok-signout-status {
+        width: 150px;
+    }
+
+    .ok-signout-question:has(> .ok-signout-status)
+    .ok-signout-question-title {
+        padding-right: 160px;
+    }
+
+    .ok-signout-question:has(> .ok-signout-status)
+    > .ok-signout-status {
+        width: 150px;
+    }
+
+    .ok-signout-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ok-signout-footer-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .ok-signout-overlay {
+        padding: 7px;
+    }
+
+    .ok-signout-modal {
+        max-height: 98vh;
+        border-radius: 11px;
+    }
+
+    .ok-signout-header {
+        padding: 13px;
+    }
+
+    .ok-signout-header-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .ok-signout-header-info h3 {
+        font-size: 15px;
+    }
+
+    .ok-signout-header-info p {
+        font-size: 11px;
+    }
+
+    .ok-signout-body {
+        padding: 10px;
+    }
+
+    .ok-signout-section-header {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    .ok-signout-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .ok-signout-patient-label {
+        font-size: 11px;
+    }
+
+    .ok-signout-patient-value {
+        font-size: 12px;
+    }
+
+    .ok-signout-time-diagnosa-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 13px;
+    }
+
+    .ok-signout-officer-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .ok-signout-table-heading {
+        grid-template-columns: minmax(0, 1fr) 120px;
+        padding: 10px;
+    }
+
+    .ok-signout-status {
+        width: 120px;
+    }
+
+    .ok-signout-question:has(> .ok-signout-status)
+    .ok-signout-question-title {
+        padding-right: 125px;
+    }
+
+    .ok-signout-question:has(> .ok-signout-status)
+    > .ok-signout-status {
+        width: 120px;
+    }
+
+    .ok-signout-checklist {
+        padding: 5px 10px;
+    }
+
+    .ok-signout-checklist-row {
+        gap: 9px;
+        padding: 14px 0;
+    }
+
+    .ok-signout-question-title {
+        font-size: 12px;
+    }
+
+    .ok-signout-sub-row {
+        align-items: flex-start;
+        gap: 7px;
+    }
+
+    .ok-signout-sub-label {
+        padding-top: 5px;
+        font-size: 11px;
+    }
+
+    .ok-signout-footer {
+        padding: 12px;
+    }
+
+    .ok-signout-footer-actions {
+        flex-wrap: wrap;
+    }
+
+    .ok-signout-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .ok-signout-suggestion {
+        max-height: 220px;
+    }
+
+    .ok-signout-suggestion-item {
+        padding: 11px 12px;
+    }
+
+    .ok-signout-suggestion-name {
+        font-size: 12px;
+    }
+
+    .ok-signout-suggestion-detail {
+        font-size: 11px;
+    }
+}

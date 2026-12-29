@@ -1,0 +1,150 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/kasir/pendapatan_pasien/pendapatan_pasien.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Laporan Pendapatan Pasien</h2>
+
+<!-- =============================
+   FILTER ATAS
+============================= -->
+<div class="top-controls">
+
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text"
+           id="filterSearch"
+           placeholder="Cari No RM / Nama Pasien / No Pembayaran">
+
+    <select id="filterInstalasi" class="filter-select">
+        <option value="">Semua Instalasi</option>
+    </select>
+
+</div>
+
+<!-- =============================
+   FILTER BAWAH
+============================= -->
+<div class="filter-box">
+
+    <select id="filterRuangan" class="filter-select">
+        <option value="">Semua Ruangan</option>
+    </select>
+
+    <select id="filterDokter" class="filter-select">
+        <option value="">Semua Dokter</option>
+    </select>
+
+    <select id="filterCaraBayar" class="filter-select">
+        <option value="">Semua Cara Bayar</option>
+        <option value="TUNAI">Tunai</option>
+        <option value="TRANSFER">Transfer</option>
+        <option value="QRIS">QRIS</option>
+    </select>
+
+    <button class="btn-export" onclick="exportPDF()">
+        Export PDF
+    </button>
+
+</div>
+
+
+<!-- =============================
+   TABLE DATA
+============================= -->
+<div class="table-container">
+
+    <div class="table-scroll-x">
+
+        <table class="kunjungan-table">
+
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>No Pembayaran</th>
+                <th>No RM</th>
+                <th>Nama Pasien</th>
+                <th>Instalasi</th>
+                <th>Ruangan</th>
+                <th>Dokter</th>
+
+                <th>Total Tindakan</th>
+                <th>Total Obat</th>
+                <th>Total Pelayanan</th>
+                <th>Diskon</th>
+                <th>Pembulatan</th>
+
+                <th>Tunai</th>
+                <th>Transfer</th>
+                <th>QRIS</th>
+
+                <th>Klaim BPJS</th>
+                <th>Klaim Asuransi</th>
+
+                <th>Total Pendapatan</th>
+                <th>Users</th>
+            </tr>
+            </thead>
+
+            <tbody id="pendapatanTableBody">
+
+            <!-- Data dari JS -->
+
+            </tbody>
+
+
+            <!-- =============================
+                 TOTAL SUMMARY
+            ============================== -->
+            <tfoot>
+
+            <tr class="total-row">
+
+                <td colspan="8" style="text-align:right;font-weight:bold">
+                    TOTAL
+                </td>
+
+                <td class="nominal" id="sumTindakan">Rp 0</td>
+                <td class="nominal" id="sumObat">Rp 0</td>
+                <td class="nominal" id="sumPelayanan">Rp 0</td>
+                <td class="nominal minus" id="sumDiskon">Rp 0</td>
+                <td class="nominal" id="sumPembulatan">Rp 0</td>
+
+                <td class="nominal plus" id="sumTunai">Rp 0</td>
+                <td class="nominal plus" id="sumTransfer">Rp 0</td>
+                <td class="nominal plus" id="sumQris">Rp 0</td>
+
+                <td class="nominal" id="sumBPJS">Rp 0</td>
+                <td class="nominal" id="sumAsuransi">Rp 0</td>
+
+                <td class="nominal plus" id="sumTotal">Rp 0</td>
+
+                <td>-</td>
+
+            </tr>
+
+            </tfoot>
+
+        </table>
+
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+        Tidak ada data pendapatan.
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/kasir/pendapatan_pasien/pendapatan_pasien.js') }}?v=1.0.0"></script>
+
+{% endblock %}

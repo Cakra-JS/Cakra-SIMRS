@@ -1,0 +1,498 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/transaksi_askep/transaksi_askep.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="tax-page">
+    <div class="tax-breadcrumb">
+        <span>Rawat Inap</span>
+        <span>/</span>
+        <span>Transaksi</span>
+        <span>/</span>
+        <strong>Transaksi Asuhan Keperawatan</strong>
+    </div>
+
+    <div class="tax-header-row">
+        <div>
+            <h2 class="tax-title">Transaksi Asuhan Keperawatan</h2>
+            <p class="tax-subtitle">
+                Terintegrasi langsung dengan Rekam Medis Pasien (Asesmen Awal, CPPT/SOAP, Penunjang) &amp; Master Asuhan Keperawatan tanpa duplikasi data.
+            </p>
+        </div>
+        <div class="tax-header-badge" id="taxSyncBadge">
+            <span class="tax-dot"></span> Integrasi EMR Aktif
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. IDENTITAS PASIEN
+         ========================================================= -->
+    <section class="tax-card">
+        <div class="tax-card-header">
+            <span>Identitas Pasien</span>
+            <button type="button" id="btnTaxOpenLookup" class="tax-btn-xs tax-btn-outline-light">
+                🔍 Cari Pasien Rawat Inap
+            </button>
+        </div>
+        <div class="tax-card-body">
+            <div class="tax-form-2col">
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label for="taxSearchNoPendaftaran">No. Pendaftaran</label>
+                        <div class="tax-input-lookup">
+                            <input type="text" id="taxSearchNoPendaftaran" placeholder="Ketik No. Pendaftaran..." autocomplete="off">
+                            <button type="button" class="tax-lookup-btn" data-open-lookup="no_pendaftaran" title="Cari dari daftar pasien rawat inap">🔍</button>
+                            <div id="taxDropdownLookup" class="tax-autocomplete-list hidden"></div>
+                        </div>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxTglPendaftaran">Tgl. Pendaftaran</label>
+                        <input type="text" id="taxTglPendaftaran" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxNoRM">No. Rekam Medik</label>
+                        <div class="tax-input-lookup">
+                            <input type="text" id="taxNoRM" placeholder="Ketik No. RM..." autocomplete="off">
+                            <button type="button" class="tax-lookup-btn" data-open-lookup="no_rm" title="Cari berdasarkan No. RM">📋</button>
+                        </div>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxNamaPasien">Nama Pasien</label>
+                        <div class="tax-input-lookup">
+                            <input type="text" id="taxNamaPasien" placeholder="Ketik Nama Pasien..." autocomplete="off">
+                            <button type="button" class="tax-lookup-btn" data-open-lookup="nama" title="Cari berdasarkan Nama Pasien">📋</button>
+                        </div>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxUmur">Umur</label>
+                        <input type="text" id="taxUmur" class="tax-ro" readonly value="-">
+                    </div>
+                </div>
+
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label for="taxJenisKelamin">Jenis Kelamin</label>
+                        <input type="text" id="taxJenisKelamin" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxRuangan">Ruangan</label>
+                        <input type="text" id="taxRuangan" class="tax-ro" readonly value="-">
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxAgama">Agama</label>
+                        <input type="text" id="taxAgama" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxAlamatPasien">Alamat Pasien</label>
+                        <textarea id="taxAlamatPasien" class="tax-ro" rows="2" readonly>-</textarea>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxStatusKawin">Status Perkawinan</label>
+                        <input type="text" id="taxStatusKawin" class="tax-ro" readonly value="-">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. PENANGGUNG JAWAB PASIEN (COLLAPSIBLE — LIVE EMR)
+         ========================================================= -->
+    <section class="tax-card tax-accordion">
+        <div class="tax-card-header tax-acc-toggle is-dark-bar" data-acc-target="accPenanggungJawab">
+            <span class="tax-acc-left">
+                <span class="tax-acc-chk">✔</span>
+                <span>Penanggung Jawab Pasien</span>
+            </span>
+            <span class="tax-acc-arrow">▾</span>
+        </div>
+        <div id="accPenanggungJawab" class="tax-card-body">
+            <div class="tax-form-2col">
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label>Nama</label>
+                        <input type="text" id="taxPjNama" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>No. Identitas</label>
+                        <input type="text" id="taxPjIdentitas" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>Jenis Kelamin</label>
+                        <input type="text" id="taxPjJk" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>Hubungan Keluarga</label>
+                        <input type="text" id="taxPjHubungan" class="tax-ro" readonly>
+                    </div>
+                </div>
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label>Tanggal Lahir</label>
+                        <input type="text" id="taxPjTglLahir" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>No. Telepon</label>
+                        <input type="text" id="taxPjTelp" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>No. Mobile</label>
+                        <input type="text" id="taxPjMobile" class="tax-ro" readonly>
+                    </div>
+                    <div class="tax-field-row">
+                        <label>Alamat</label>
+                        <textarea id="taxPjAlamat" class="tax-ro" rows="2" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. RIWAYAT ANAMNESA (COLLAPSIBLE — REFERENSI LANGSUNG EMR)
+         ========================================================= -->
+    <section class="tax-card tax-accordion">
+        <div class="tax-card-header tax-acc-toggle is-dark-bar" data-acc-target="accAnamnesa">
+            <span class="tax-acc-left">
+                <span class="tax-acc-chk">✔</span>
+                <span>Riwayat Anamnesa</span>
+                <span class="tax-count-pill" id="taxCountAnamnesa">0</span>
+            </span>
+            <span class="tax-acc-arrow">▾</span>
+        </div>
+        <div id="accAnamnesa" class="tax-card-body tax-table-wrap">
+            <table class="tax-table">
+                <thead>
+                    <tr>
+                        <th style="width:65px;text-align:center;">Pilih</th>
+                        <th>Tgl. Anamnesa</th>
+                        <th>Keluhan Utama</th>
+                        <th>Keluhan Tambahan</th>
+                        <th>Riwayat Penyakit Terdahulu</th>
+                        <th>Riwayat Penyakit Keluarga</th>
+                        <th>Riwayat Imunisasi</th>
+                        <th>Riwayat Alergi Obat</th>
+                        <th>Riwayat Makanan</th>
+                    </tr>
+                </thead>
+                <tbody id="taxAnamnesaBody">
+                    <tr>
+                        <td colspan="9" class="tax-empty-cell">Data tidak ditemukan. Pilih pasien terlebih dahulu.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. RIWAYAT PEMERIKSAAN FISIK (COLLAPSIBLE — REFERENSI LANGSUNG EMR)
+         ========================================================= -->
+    <section class="tax-card tax-accordion">
+        <div class="tax-card-header tax-acc-toggle is-dark-bar" data-acc-target="accFisik">
+            <span class="tax-acc-left">
+                <span class="tax-acc-chk">✔</span>
+                <span>Riwayat Pemeriksaan Fisik</span>
+                <span class="tax-count-pill" id="taxCountFisik">0</span>
+            </span>
+            <span class="tax-acc-arrow">▾</span>
+        </div>
+        <div id="accFisik" class="tax-card-body tax-table-wrap">
+            <table class="tax-table">
+                <thead>
+                    <tr>
+                        <th style="width:65px;text-align:center;">Pilih</th>
+                        <th>Tgl. Periksa Fisik</th>
+                        <th>Keadaan Umum</th>
+                        <th>Berat Badan (Kg)</th>
+                        <th>Tinggi Badan (cm)</th>
+                        <th>Tekanan Darah</th>
+                        <th>Detak Nadi</th>
+                        <th>Suhu Tubuh</th>
+                        <th>Pernapasan</th>
+                        <th>Kesadaran / GCS (Eye / Verbal / Motorik)</th>
+                        <th>Kelainan Pada Bag. Tubuh</th>
+                    </tr>
+                </thead>
+                <tbody id="taxFisikBody">
+                    <tr>
+                        <td colspan="11" class="tax-empty-cell">Data tidak ditemukan. Pilih pasien terlebih dahulu.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. DATA PENGKAJIAN & RENCANA ASUHAN KEPERAWATAN
+         ========================================================= -->
+    <section class="tax-card">
+        <div class="tax-card-header">
+            <span>Data Pengkajian &amp; Rencana Asuhan Keperawatan</span>
+            <span id="taxEditModeTag" class="tax-edit-tag hidden">Mode Edit</span>
+        </div>
+        <div class="tax-card-body">
+            <input type="hidden" id="taxAskepId" value="">
+            <input type="hidden" id="taxKunjunganId" value="">
+
+            <div class="tax-form-2col" style="margin-bottom:14px;">
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label for="taxNoPengkajian">No. Pengkajian</label>
+                        <input type="text" id="taxNoPengkajian" class="tax-ro" readonly value="- Otomatis -">
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxTglPengkajian">Tgl. Pengkajian <span class="tax-req">*</span></label>
+                        <input type="datetime-local" id="taxTglPengkajian" required>
+                    </div>
+                </div>
+                <div class="tax-col">
+                    <div class="tax-field-row">
+                        <label for="taxPegawaiId">Nama Pegawai <span class="tax-req">*</span></label>
+                        <select id="taxPegawaiId" required>
+                            <option value="">-- Pilih Perawat / PPA --</option>
+                        </select>
+                    </div>
+                    <div class="tax-field-row">
+                        <label for="taxStatusAskep">Status Asuhan</label>
+                        <select id="taxStatusAskep">
+                            <option value="AKTIF">Aktif / Dalam Perawatan</option>
+                            <option value="SEBAGIAN">Teratasi Sebagian</option>
+                            <option value="TERATASI">Teratasi / Selesai</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTEGRASI MASTER ASUHAN KEPERAWATAN -->
+            <div class="tax-master-box">
+                <div class="tax-master-head">
+                    <div>
+                        <strong>📋 Pilihan Diagnosa &amp; Rencana Asuhan Keperawatan (Dari Master Asuhan Keperawatan)</strong>
+                        <p>Memilih diagnosa keperawatan akan menampilkan komponen pengkajian, luaran (SLKI/NOC), intervensi (SIKI/NIC), dan implementasi terkait tanpa duplikasi teks.</p>
+                    </div>
+                    <a href="{{ url_for('rawat_inap.asuhan_keperawatan') }}" target="_blank" class="tax-btn-xs tax-btn-emerald-outline">
+                        ⚙️ Buka Master Askep
+                    </a>
+                </div>
+
+                <div class="tax-diag-picker-row">
+                    <label for="taxDiagnosaSelect">Diagnosa Keperawatan <span class="tax-req">*</span></label>
+                    <select id="taxDiagnosaSelect" required>
+                        <option value="">-- Pilih Diagnosa Keperawatan --</option>
+                    </select>
+                </div>
+
+                <div id="taxMasterCascadeContainer" class="tax-cascade-grid hidden">
+                    <div class="tax-check-card">
+                        <div class="tax-check-title">Batas Karakteristik</div>
+                        <div id="taxListBatasKarakteristik" class="tax-check-list"></div>
+                    </div>
+                    <div class="tax-check-card">
+                        <div class="tax-check-title">Tanda &amp; Gejala</div>
+                        <div id="taxListTandaGejala" class="tax-check-list"></div>
+                    </div>
+                    <div class="tax-check-card">
+                        <div class="tax-check-title">Faktor Risiko</div>
+                        <div id="taxListFaktorRisiko" class="tax-check-list"></div>
+                    </div>
+                    <div class="tax-check-card">
+                        <div class="tax-check-title">Faktor yang Berhubungan</div>
+                        <div id="taxListFaktorBerhubungan" class="tax-check-list"></div>
+                    </div>
+                    <div class="tax-check-card tax-span-2">
+                        <div class="tax-check-title">Tujuan / Luaran (SLKI/NOC) &amp; Kriteria Dan Hasil</div>
+                        <div class="tax-sub-select-row">
+                            <label for="taxTujuanSelect">Tujuan Utama</label>
+                            <select id="taxTujuanSelect">
+                                <option value="">-- Pilih Tujuan / Luaran --</option>
+                            </select>
+                        </div>
+                        <div id="taxListKriteriaHasil" class="tax-check-list" style="margin-top:8px;"></div>
+                    </div>
+                    <div class="tax-check-card tax-span-2">
+                        <div class="tax-check-title">Intervensi (SIKI/NIC) &amp; Implementasi Keperawatan</div>
+                        <div class="tax-sub-select-row">
+                            <label for="taxIntervensiSelect">Intervensi Utama</label>
+                            <select id="taxIntervensiSelect">
+                                <option value="">-- Pilih Intervensi --</option>
+                            </select>
+                        </div>
+                        <div id="taxListImplementasi" class="tax-check-list" style="margin-top:8px;"></div>
+                    </div>
+                </div>
+
+                <div class="tax-notes-grid">
+                    <div>
+                        <label for="taxCatatanPengkajian">Catatan Pengkajian Keperawatan</label>
+                        <textarea id="taxCatatanPengkajian" rows="3" placeholder="Catatan pengkajian spesifik perawat terhadap kondisi pasien saat ini..."></textarea>
+                    </div>
+                    <div>
+                        <label for="taxEvaluasiSoap">Evaluasi Keperawatan (S-O-A-P Ringkas)</label>
+                        <textarea id="taxEvaluasiSoap" rows="3" placeholder="S: ..., O: ..., A: ..., P: ..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. DATA PENUNJANG (LIVE LAB & RADIOLOGI)
+         ========================================================= -->
+    <section class="tax-card">
+        <div class="tax-card-header">
+            <span>Data Penunjang <span class="tax-count-pill" id="taxCountPenunjang">0</span></span>
+        </div>
+        <div class="tax-card-body tax-table-wrap">
+            <table class="tax-table">
+                <thead>
+                    <tr>
+                        <th style="width:18%;">Tanggal</th>
+                        <th style="width:14%;">Jenis</th>
+                        <th>Data Penunjang</th>
+                    </tr>
+                </thead>
+                <tbody id="taxPenunjangBody">
+                    <tr>
+                        <td colspan="3" class="tax-empty-cell">Belum ada data penunjang untuk kunjungan ini.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TOMBOL AKSI FORM -->
+    <div class="tax-action-bar">
+        {% if permissions.can_add or permissions.can_edit or session.get('role_id') == 1 %}
+        <button type="button" id="btnTaxSave" class="tax-btn tax-btn-emerald">✔ Simpan</button>
+        {% endif %}
+        <button type="button" id="btnTaxPrint" class="tax-btn tax-btn-dark">🖨️ Print</button>
+        <button type="button" id="btnTaxReset" class="tax-btn tax-btn-danger">🔄 Ulang</button>
+    </div>
+
+    <!-- =========================================================
+         7. RIWAYAT TRANSAKSI ASKEP KUNJUNGAN INI (ANTI DUPLIKASI)
+         ========================================================= -->
+    <section class="tax-card" style="margin-top:16px;">
+        <div class="tax-card-header">
+            <span>Riwayat Transaksi Asuhan Perawat Kunjungan Ini <span class="tax-count-pill" id="taxCountHistory">0</span></span>
+        </div>
+        <div class="tax-card-body tax-table-wrap">
+            <table class="tax-table">
+                <thead>
+                    <tr>
+                        <th>No. Pengkajian</th>
+                        <th>Tgl. Pengkajian</th>
+                        <th>Perawat</th>
+                        <th>Diagnosa Keperawatan</th>
+                        <th>Tujuan &amp; Intervensi</th>
+                        <th>Referensi EMR</th>
+                        <th>Status</th>
+                        <th style="text-align:center;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="taxHistoryBody">
+                    <tr>
+                        <td colspan="8" class="tax-empty-cell">Pilih pasien untuk melihat riwayat pengkajian asuhan perawat.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- MODAL VERIFIKASI ASUHAN KEPERAWATAN -->
+<div id="modalTaxVerifikasi" class="tax-modal hidden">
+    <div class="tax-modal-dialog tax-modal-sm">
+        <div class="tax-modal-header">
+            <h3>✓ Verifikasi Asuhan Keperawatan</h3>
+            <button type="button" class="tax-modal-close" id="btnCloseTaxVerif">✖</button>
+        </div>
+        <form id="taxVerifForm" class="tax-modal-body">
+            <input type="hidden" id="taxVerifAskepId" value="">
+            <div class="tax-verif-context" id="taxVerifContextInfo"></div>
+
+            <div class="tax-verif-grid">
+                <div class="tax-form-item">
+                    <label for="taxVerifNo">No. Verifikasi</label>
+                    <input type="text" id="taxVerifNo" class="tax-ro" readonly>
+                </div>
+                <div class="tax-form-item">
+                    <label for="taxVerifPetugas">Petugas Verifikasi</label>
+                    <input type="text" id="taxVerifPetugas" class="tax-ro" readonly>
+                </div>
+                <div class="tax-form-item">
+                    <label for="taxVerifTahap">Status Verifikasi <span class="tax-req">*</span></label>
+                    <select id="taxVerifTahap" required>
+                        <option value="TERVERIFIKASI">✔ Telah Di Verifikasi (Final &amp; Kunci Data)</option>
+                        <option value="MENUNGGU_MENGETAHUI">⏳ Menunggu Mengetahui</option>
+                    </select>
+                </div>
+                <div class="tax-form-item">
+                    <label for="taxVerifMengetahui">Mengetahui (Kepala Ruang / Katim / DPJP) <span class="tax-req">*</span></label>
+                    <select id="taxVerifMengetahui" required>
+                        <option value="">-- Pilih Kepala Ruang / Katim / DPJP --</option>
+                    </select>
+                </div>
+                <div class="tax-form-item">
+                    <label for="taxVerifKeterangan">Keterangan (Opsional)</label>
+                    <textarea id="taxVerifKeterangan" rows="3" placeholder="Contoh: APS, Isoman di rumah 6 hari / Pasien BLPL, evaluasi tercapai"></textarea>
+                </div>
+            </div>
+
+            <div class="tax-verif-footer">
+                <button type="button" class="tax-btn tax-btn-outline-light" id="btnCancelTaxVerif" style="border:1px solid #cbd5e1;color:#334155;">Batal</button>
+                <button type="submit" id="btnSubmitTaxVerif" class="tax-btn tax-btn-emerald">✔ Simpan Verifikasi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL LOOKUP PASIEN RAWAT INAP -->
+<div id="modalTaxLookupPasien" class="tax-modal hidden">
+    <div class="tax-modal-dialog">
+        <div class="tax-modal-header">
+            <h3>🔍 Pilih Pasien / Kunjungan Rawat Inap</h3>
+            <button type="button" class="tax-modal-close" id="btnCloseTaxLookup">✖</button>
+        </div>
+        <div class="tax-modal-body">
+            <div class="tax-lookup-searchbar">
+                <input type="text" id="taxModalSearchInput" placeholder="Cari No. Pendaftaran, No. RM, Nama Pasien, atau Ruangan...">
+                <button type="button" id="btnTaxModalSearch" class="tax-btn tax-btn-emerald">Cari</button>
+            </div>
+            <div class="tax-table-wrap" style="max-height:55vh;overflow-y:auto;">
+                <table class="tax-table">
+                    <thead>
+                        <tr>
+                            <th>No. Pendaftaran</th>
+                            <th>Tgl. Kunjungan</th>
+                            <th>No. RM</th>
+                            <th>Nama Pasien</th>
+                            <th>Ruangan</th>
+                            <th style="text-align:center;">Pilih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taxLookupModalBody">
+                        <tr>
+                            <td colspan="6" class="tax-empty-cell">Memuat daftar pasien rawat inap...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const TRANSAKSI_ASKEP_PERMISSIONS = {
+        can_add: {{ (permissions.can_add or session.get('role_id') == 1) | tojson }},
+        can_edit: {{ (permissions.can_edit or session.get('role_id') == 1) | tojson }},
+        can_delete: {{ (permissions.can_delete or session.get('role_id') == 1) | tojson }}
+    };
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/transaksi_askep/transaksi_askep.js') }}?v=1.0.1"></script>
+{% endblock %}

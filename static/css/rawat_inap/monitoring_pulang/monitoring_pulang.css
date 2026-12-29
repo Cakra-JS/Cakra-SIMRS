@@ -1,0 +1,524 @@
+/* =====================================================================
+   MONITORING PASIEN PULANG & RENCANA PULANG — EMERALD GREEN THEME
+   ===================================================================== */
+.mp-page {
+    padding: 14px 18px 28px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.mp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.mp-breadcrumb strong {
+    color: #0e5a51;
+}
+
+.mp-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mp-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b463f;
+}
+
+.mp-subtitle {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #5b6b68;
+}
+
+.mp-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mp-autorefresh-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #eef7f4;
+    border: 1px solid #bfe0d6;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0e5a51;
+    cursor: pointer;
+}
+
+.mp-autorefresh-wrap input {
+    accent-color: #0e5a51;
+}
+
+/* ---------------- 5 KPI CARDS ---------------- */
+.mp-kpi-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.mp-kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #d5e8e2;
+    border-radius: 12px;
+    padding: 12px 13px;
+    cursor: pointer;
+    transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease;
+    box-shadow: 0 2px 8px rgba(14, 90, 81, 0.04);
+}
+
+.mp-kpi-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(14, 90, 81, 0.09);
+}
+
+.mp-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.mp-kpi-total .mp-kpi-icon { background: #e3f4ee; }
+.mp-kpi-farmasi .mp-kpi-icon { background: #e0f2fe; }
+.mp-kpi-kasir .mp-kpi-icon { background: #fef3c7; }
+.mp-kpi-bed .mp-kpi-icon { background: #ffedd5; }
+.mp-kpi-tat .mp-kpi-icon { background: #dcfce7; }
+
+.mp-kpi-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mp-kpi-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.mp-kpi-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin: 2px 0;
+}
+
+.mp-kpi-hint {
+    font-size: 10.5px;
+    color: #64748b;
+}
+
+.mp-kpi-card.is-active {
+    border-color: #147a6e;
+    background: #f2fbf8;
+    box-shadow: 0 0 0 2px rgba(20, 122, 110, 0.16);
+}
+
+/* ---------------- FILTER & CARD ---------------- */
+.mp-card {
+    background: #ffffff;
+    border: 1px solid #d4e8e1;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(14, 90, 81, 0.04);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.mp-filter-card {
+    padding: 13px 16px;
+}
+
+.mp-filter-grid {
+    display: grid;
+    grid-template-columns: 145px 145px 190px 210px 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.mp-filter-group,
+.mp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mp-filter-group label,
+.mp-field label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0e5a51;
+}
+
+.mp-control {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c6ddd6;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #1e293b;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.mp-control:focus {
+    border-color: #147a6e;
+    box-shadow: 0 0 0 3px rgba(20, 122, 110, 0.14);
+}
+
+.mp-filter-btns {
+    display: flex;
+    gap: 7px;
+}
+
+.mp-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, #0e5a51 0%, #147a6e 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.mp-count-pill {
+    font-size: 11.5px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* ---------------- TABLE & PIPELINE BADGES ---------------- */
+.mp-table-wrap {
+    overflow-x: auto;
+}
+
+.mp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+}
+
+.mp-table thead th {
+    background: #eef7f4;
+    color: #0b463f;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 11px;
+    border-bottom: 1px solid #cce3dc;
+    white-space: nowrap;
+}
+
+.mp-table tbody td {
+    padding: 10px 11px;
+    border-bottom: 1px solid #edf4f1;
+    vertical-align: top;
+}
+
+.mp-table tbody tr:hover {
+    background: #f8fcfb;
+}
+
+.mp-empty-cell {
+    text-align: center;
+    padding: 28px 14px !important;
+    color: #64748b;
+}
+
+.mp-sub {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.mp-room-pill {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e3f4ee;
+    color: #0e5a51;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mp-pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mp-step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    border: 1px solid #e2ece8;
+    background: #f8fafc;
+}
+
+.mp-step-row.is-done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.mp-step-row.is-wait {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.mp-step-row.is-cleaning {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #c2410c;
+}
+
+.mp-step-title {
+    font-weight: 700;
+}
+
+.mp-tat-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eef7f4;
+    color: #0e5a51;
+}
+
+.mp-tat-badge.is-warn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.mp-tat-badge.is-done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mp-actions-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.mp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.2px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mp-btn-sm {
+    padding: 5px 9px;
+    font-size: 11.2px;
+    border-radius: 6px;
+}
+
+.mp-btn-primary {
+    background: #0e5a51;
+    color: #ffffff;
+}
+.mp-btn-primary:hover {
+    background: #0b463f;
+}
+
+.mp-btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.mp-btn-outline {
+    background: #ffffff;
+    color: #0e5a51;
+    border-color: #8fd1bf;
+}
+
+.mp-btn-amber {
+    background: #d97706;
+    color: #ffffff;
+}
+.mp-btn-amber:hover {
+    background: #b45309;
+}
+
+.mp-btn-success {
+    background: #147a6e;
+    color: #ffffff;
+}
+.mp-btn-success:hover {
+    background: #0e5a51;
+}
+
+/* ---------------- MODAL & TOAST ---------------- */
+.mp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.mp-modal {
+    width: 100%;
+    max-width: 580px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+.mp-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: #0e5a51;
+    color: #ffffff;
+}
+
+.mp-modal-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mp-modal-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.mp-modal-body {
+    padding: 16px 18px;
+}
+
+.mp-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.mp-check-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.mp-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10050;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0e5a51;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.mp-toast.is-error {
+    background: #dc2626;
+}
+
+@media (max-width: 1280px) {
+    .mp-kpi-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .mp-filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .mp-kpi-5,
+    .mp-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------------- DARK MODE ---------------- */
+body.dark-mode .mp-page { color: #e2e8f0; }
+body.dark-mode .mp-title { color: #6ee7b7; }
+body.dark-mode .mp-card,
+body.dark-mode .mp-kpi-card,
+body.dark-mode .mp-modal {
+    background: #132220;
+    border-color: #24423d;
+    color: #e2e8f0;
+}
+body.dark-mode .mp-kpi-val { color: #a7f3d0; }
+body.dark-mode .mp-control {
+    background: #0f1c1a;
+    border-color: #294c46;
+    color: #e2e8f0;
+}
+body.dark-mode .mp-table thead th {
+    background: #18302c;
+    color: #a7f3d0;
+    border-color: #264a44;
+}
+body.dark-mode .mp-table tbody td { border-color: #1f3935; }
+body.dark-mode .mp-table tbody tr:hover { background: #172b28; }
+body.dark-mode .mp-modal-footer {
+    background: #0f1c1a;
+    border-color: #24423d;
+}

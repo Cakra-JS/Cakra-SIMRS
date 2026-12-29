@@ -1,0 +1,1963 @@
+
+/* ============================================================
+   DSMARThealth - INA-CBG CASEMIX
+   FULL UI STYLING
+============================================================ */
+
+/* ============================================================
+   1. MODAL DAN BACKDROP
+============================================================ */
+
+.casemix-inacbg-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    font-family: inherit;
+    color: #243447;
+}
+
+.casemix-inacbg-modal,
+.casemix-inacbg-modal * {
+    box-sizing: border-box;
+}
+
+.casemix-inacbg-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 32, 49, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+.casemix-inacbg-dialog {
+    position: relative;
+    width: min(98vw, 1700px);
+    height: 96vh;
+    margin: 2vh auto;
+    display: flex;
+    flex-direction: column;
+    background: #f4f8fb;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.28);
+}
+
+/* ============================================================
+   2. HEADER
+============================================================ */
+
+.casemix-inacbg-header {
+    flex-shrink: 0;
+    min-height: 62px;
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #08628b, #0785aa);
+}
+
+.casemix-inacbg-header-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.casemix-inacbg-header-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.casemix-inacbg-header-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.casemix-inacbg-header-title p {
+    margin: 3px 0 0;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.casemix-inacbg-draft {
+    padding: 7px 17px;
+    border-radius: 7px;
+    background: #d8efff;
+    color: #07547c;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ============================================================
+   3. HEADER IDENTITAS DAN PROGRESS
+============================================================ */
+
+.casemix-inacbg-top-header {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(260px, 0.9fr);
+    gap: 12px;
+    padding: 11px 13px 7px;
+}
+
+.casemix-inacbg-patient,
+.casemix-inacbg-progress {
+    min-width: 0;
+    min-height: 88px;
+    background: #ffffff;
+    border: 1px solid #d7e1e9;
+    border-radius: 9px;
+}
+
+
+/* Identitas pasien */
+.casemix-inacbg-patient {
+    padding: 9px 13px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr 1.1fr 1.1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 7px;
+}
+
+.casemix-inacbg-patient-main {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.casemix-inacbg-avatar {
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #e4f3fb;
+    color: #0785b4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.casemix-inacbg-patient-main .patient-identity {
+    min-width: 0;
+}
+
+.casemix-inacbg-patient-main h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #172b43;
+}
+
+.casemix-inacbg-patient-main p {
+    margin: 3px 0 0;
+    color: #7c8997;
+    font-size: 10px;
+}
+
+/* Informasi baris pertama: label di samping nilai */
+.casemix-inacbg-patient-info {
+    min-width: 0;
+    padding-left: 10px;
+    border-left: 1px solid #e0e7ed;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.casemix-inacbg-patient-info span,
+.casemix-inacbg-patient-secondary span {
+    display: inline;
+    flex-shrink: 0;
+    margin: 0;
+    color: #778494;
+    font-size: 10px;
+}
+
+.casemix-inacbg-patient-info strong,
+.casemix-inacbg-patient-secondary strong {
+    display: inline;
+    min-width: 0;
+    color: #26384a;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.casemix-inacbg-patient-service {
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #d9f8e9;
+    color: #087b51;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Baris kedua identitas */
+.casemix-inacbg-patient-secondary {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 0;
+    padding: 8px 0 0 53px;
+    border-top: 1px solid #e0e7ed;
+}
+
+.casemix-inacbg-patient-secondary > div {
+    min-width: 0;
+    padding-left: 10px;
+    border-left: 1px solid #e0e7ed;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+/* Nomor Peserta dan Nomor SEP: label kiri, input kanan */
+.casemix-inacbg-patient-secondary > div:nth-child(3),
+.casemix-inacbg-patient-secondary > div:nth-child(4) {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.casemix-inacbg-patient-secondary > div:nth-child(3) span,
+.casemix-inacbg-patient-secondary > div:nth-child(4) span {
+    display: block;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.casemix-inacbg-patient-secondary > div:nth-child(3) input,
+.casemix-inacbg-patient-secondary > div:nth-child(4) input {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Progress */
+
+.casemix-inacbg-progress {
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.casemix-inacbg-progress-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.casemix-inacbg-progress-item .progress-number {
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5df;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #405267;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-progress-item:first-child .progress-number {
+    background: #087da1;
+    border-color: #087da1;
+    color: #ffffff;
+}
+
+.casemix-inacbg-progress-item span {
+    color: #526274;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.casemix-inacbg-progress .progress-line {
+    flex: 0 0 20px;
+    height: 2px;
+    margin-top: -19px;
+    background: #cbd5df;
+}
+
+/* ============================================================
+   4. TAB NAVIGATION
+============================================================ */
+
+.casemix-inacbg-tabs {
+    flex-shrink: 0;
+    display: flex;
+    gap: 4px;
+    padding: 5px 13px 0;
+    border-bottom: 1px solid #d5e0e8;
+    background: #f4f8fb;
+}
+
+.casemix-inacbg-tab {
+    min-width: 120px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #d7e1e9;
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    background: #edf3f8;
+    color: #34495e;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.casemix-inacbg-tab:hover {
+    background: #e2edf5;
+}
+
+.casemix-inacbg-tab.active {
+    background: linear-gradient(110deg, #08759b, #0786aa);
+    border-color: #08759b;
+    color: #ffffff;
+}
+
+/* ============================================================
+   5. BODY
+============================================================ */
+
+.casemix-inacbg-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 13px 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #b6c8d5 transparent;
+}
+
+.casemix-inacbg-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.casemix-inacbg-body::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #b6c8d5;
+}
+
+.casemix-inacbg-data-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.casemix-inacbg-body [hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   6. GRID SECTION
+============================================================ */
+
+.casemix-inacbg-section-grid {
+    display: grid;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.casemix-inacbg-section-grid.section-grid-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.casemix-inacbg-section-grid.section-grid-middle {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.casemix-inacbg-section-grid.section-grid-bottom {
+    grid-template-columns: 5fr 3.25fr 3.5fr;
+}
+
+.casemix-inacbg-section-grid.section-grid-result {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ============================================================
+   7. PANEL
+============================================================ */
+
+.casemix-inacbg-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d5e0e8;
+    border-radius: 9px;
+    box-shadow: 0 1px 3px rgba(20, 54, 78, 0.035);
+}
+
+.casemix-inacbg-panel-heading {
+    min-height: 36px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(100deg, #d8effb, #c5e7f7);
+    border-bottom: 1px solid #c4deec;
+}
+
+.casemix-inacbg-panel-heading .panel-icon {
+    flex-shrink: 0;
+    color: #08668c;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-panel-heading .panel-heading-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.casemix-inacbg-panel-heading h4 {
+    margin: 0;
+    color: #123c59;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-panel-heading small {
+    display: block;
+    margin-top: 2px;
+    color: #64798a;
+    font-size: 9px;
+}
+
+.casemix-inacbg-panel-body {
+    padding: 11px;
+    min-width: 0;
+}
+
+/* ============================================================
+   8. FORM GRID
+============================================================ */
+
+.casemix-inacbg-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 12px;
+}
+
+.casemix-inacbg-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.casemix-inacbg-field label {
+    display: block;
+    color: #39495a;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.casemix-inacbg-field .required-mark {
+    color: #dc3545;
+    font-weight: 800;
+}
+
+.casemix-inacbg-field input,
+.casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 6px 9px;
+    border: 1px solid #cbd6df;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #26394b;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.casemix-inacbg-field input:focus,
+.casemix-inacbg-field select:focus {
+    border-color: #0782ac;
+    box-shadow: 0 0 0 3px rgba(7, 130, 172, 0.10);
+}
+
+.casemix-inacbg-field input:disabled,
+.casemix-inacbg-field select:disabled {
+    background: #f0f3f6;
+    color: #8995a1;
+    cursor: not-allowed;
+}
+
+.casemix-inacbg-field input::placeholder {
+    color: #a0acb7;
+}
+
+.casemix-inacbg-field.field-disabled {
+    opacity: 0.55;
+}
+
+/* A. Informasi Administrasi Klaim */
+.section-grid-top .casemix-inacbg-panel:first-child {
+    grid-column: span 1;
+}
+
+.section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-field {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    align-items: center;
+    gap: 5px;
+}
+
+.section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-field input,
+.section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* B. Informasi Klinis Tambahan */
+.section-grid-top .casemix-inacbg-panel:nth-child(2) .casemix-inacbg-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+}
+
+.section-grid-top .casemix-inacbg-panel:nth-child(2) .casemix-inacbg-field {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+}
+
+.section-grid-top .casemix-inacbg-panel:nth-child(2) .casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-top .casemix-inacbg-panel:nth-child(2) .casemix-inacbg-field input,
+.section-grid-top .casemix-inacbg-panel:nth-child(2) .casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* C. Perawatan Intensif (ICU/ICCU) */
+.section-grid-top > .casemix-inacbg-panel:nth-child(3) .casemix-inacbg-field {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+}
+
+.section-grid-top > .casemix-inacbg-panel:nth-child(3) .casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-top > .casemix-inacbg-panel:nth-child(3) .casemix-inacbg-field input,
+.section-grid-top > .casemix-inacbg-panel:nth-child(3) .casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* D. INFORMASI NAIK KELAS */
+
+.section-grid-middle > .casemix-inacbg-panel:first-child
+.casemix-inacbg-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px 10px;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:first-child
+.casemix-inacbg-field {
+    display: grid !important;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:first-child
+.casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:first-child
+.casemix-inacbg-field input,
+.section-grid-middle > .casemix-inacbg-panel:first-child
+.casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================================
+   E. INFORMASI PERSALINAN & BAYI
+============================================================ */
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(2)
+.casemix-inacbg-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px 10px;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(2)
+.casemix-inacbg-field {
+    display: grid !important;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(2)
+.casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(2)
+.casemix-inacbg-field input,
+.section-grid-middle > .casemix-inacbg-panel:nth-child(2)
+.casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================================
+   F. PARAMETER KHUSUS LAINNYA
+============================================================ */
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(3)
+.casemix-inacbg-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px 10px;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(3)
+.casemix-inacbg-field {
+    display: grid !important;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(3)
+.casemix-inacbg-field label {
+    margin: 0;
+}
+
+.section-grid-middle > .casemix-inacbg-panel:nth-child(3)
+.casemix-inacbg-field input,
+.section-grid-middle > .casemix-inacbg-panel:nth-child(3)
+.casemix-inacbg-field select {
+    width: 100%;
+    min-width: 0;
+}
+/* ============================================================
+   9. SWITCH
+============================================================ */
+
+.casemix-inacbg-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 19px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    background: #cbd5df !important;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.casemix-inacbg-switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.casemix-inacbg-switch:checked {
+    background: #078ca9 !important;
+}
+
+.casemix-inacbg-switch:checked::before {
+    transform: translateX(15px);
+}
+
+.casemix-inacbg-switch-row {
+    min-height: 30px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.casemix-inacbg-switch-row label {
+    color: #34485a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Switch pada header panel */
+
+.casemix-inacbg-panel-heading > .casemix-inacbg-switch {
+    margin-left: auto;
+}
+
+/* ============================================================
+   10. SITB
+============================================================ */
+
+.casemix-inacbg-sitb {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 9px;
+}
+
+.casemix-inacbg-btn-secondary {
+    min-height: 30px;
+    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #cbd7e0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #34495b;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.casemix-inacbg-btn-secondary:hover:not(:disabled) {
+    background: #edf6fb;
+    border-color: #8ebbd0;
+}
+
+.casemix-inacbg-btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   11. CODING
+============================================================ */
+
+.casemix-inacbg-subtabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #dce5ec;
+}
+
+.casemix-inacbg-subtabs button {
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #46596b;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.casemix-inacbg-subtabs button.active {
+    border-bottom-color: #087ba3;
+    color: #075e85;
+    background: #f1f8fc;
+}
+
+.casemix-inacbg-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.casemix-inacbg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.casemix-inacbg-table th {
+    padding: 8px 7px;
+    border: 1px solid #d8e2ea;
+    background: #e7f1f8;
+    color: #263e54;
+    font-weight: 800;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.casemix-inacbg-table td {
+    padding: 8px 7px;
+    border: 1px solid #e0e7ed;
+    color: #35485a;
+    vertical-align: middle;
+}
+
+.casemix-inacbg-table .empty-row {
+    padding: 18px 8px;
+    color: #8996a2;
+    text-align: center;
+}
+
+.casemix-inacbg-coding-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+/* ============================================================
+   12. DOKUMEN PENDUKUNG
+============================================================ */
+
+.casemix-inacbg-document-row {
+    min-height: 32px;
+    display: grid;
+    grid-template-columns: 15px minmax(0, 1fr) auto 58px;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 2px;
+    border-bottom: 1px solid #e4eaf0;
+}
+
+.casemix-inacbg-document-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-inacbg-document-row .document-status {
+    color: #d9a52e;
+    font-size: 11px;
+}
+
+.casemix-inacbg-document-row strong {
+    min-width: 0;
+    color: #3b4c5d;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.casemix-inacbg-status {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #fff4cf;
+    color: #94721c;
+    font-size: 9px;
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.casemix-inacbg-document-row button {
+    height: 25px;
+    border: 1px solid #d0dae2;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #526577;
+    font-family: inherit;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.casemix-inacbg-document-row button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   13. RINCIAN BIAYA
+============================================================ */
+
+.casemix-inacbg-cost-panel .casemix-inacbg-panel-body {
+    padding: 9px;
+}
+
+.casemix-inacbg-cost-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.casemix-inacbg-cost-column {
+    min-width: 0;
+    border: 1px solid #dce5ec;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.casemix-inacbg-cost-row {
+    min-height: 29px;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) minmax(85px, 0.8fr);
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px;
+    border-bottom: 1px solid #e5ebf0;
+    background: #ffffff;
+}
+
+.casemix-inacbg-cost-row:nth-child(even) {
+    background: #f7fafc;
+}
+
+.casemix-inacbg-cost-row:last-child {
+    border-bottom: 0;
+}
+
+.casemix-inacbg-cost-row .cost-number {
+    color: #788899;
+    font-size: 9px;
+}
+
+.casemix-inacbg-cost-row label {
+    min-width: 0;
+    color: #35485a;
+    font-size: 9px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.casemix-inacbg-cost-row .cost-input-wrap {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.casemix-inacbg-cost-row .cost-input-wrap span {
+    color: #637486;
+    font-size: 9px;
+}
+
+.casemix-inacbg-cost-row input {
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    padding: 3px 5px;
+    border: 1px solid #d5dfe7;
+    border-radius: 4px;
+    outline: none;
+    background: #ffffff;
+    color: #26394b;
+    font-family: inherit;
+    font-size: 9px;
+    text-align: right;
+}
+
+.casemix-inacbg-cost-row input:focus {
+    border-color: #0782ac;
+    box-shadow: 0 0 0 2px rgba(7, 130, 172, 0.08);
+}
+
+.casemix-inacbg-total-cost {
+    min-height: 39px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #f0dfaa;
+    border-radius: 6px;
+    background: #fff8df;
+    color: #4d452b;
+    font-size: 11px;
+}
+
+.casemix-inacbg-total-cost strong:last-child {
+    color: #26394b;
+    font-size: 13px;
+}
+
+/* ============================================================
+   14. HASIL GROUPING
+============================================================ */
+
+.casemix-inacbg-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.casemix-inacbg-result-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.casemix-inacbg-result-card .result-card-heading {
+    padding: 8px 10px;
+    background: #eeeaff;
+    color: #51449b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-result-card.inacbg .result-card-heading {
+    background: #e0f7ed;
+    color: #087650;
+}
+
+.casemix-inacbg-result-card .result-card-content {
+    padding: 8px 10px;
+}
+
+.casemix-inacbg-result-card .result-card-content > div {
+    display: grid;
+    grid-template-columns: minmax(75px, 0.8fr) minmax(0, 1.2fr);
+    gap: 7px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 10px;
+}
+
+.casemix-inacbg-result-card .result-card-content > div:last-child {
+    border-bottom: 0;
+}
+
+.casemix-inacbg-result-card .result-card-content span {
+    color: #637486;
+}
+
+.casemix-inacbg-result-card .result-card-content strong {
+    color: #293d50;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.casemix-inacbg-special-cmg {
+    margin-top: 11px;
+    padding: 9px;
+    border: 1px solid #e0e7ed;
+    border-radius: 6px;
+}
+
+.casemix-inacbg-special-cmg h5 {
+    margin: 0 0 7px;
+    color: #354b60;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.casemix-inacbg-empty,
+.casemix-inacbg-special-cmg .empty-row {
+    color: #8b98a4;
+    font-size: 10px;
+}
+
+/* ============================================================
+   15. RIWAYAT
+============================================================ */
+
+.casemix-inacbg-history-panel .casemix-inacbg-panel-body {
+    padding: 10px;
+}
+
+.casemix-inacbg-history-panel .casemix-inacbg-table {
+    min-width: 520px;
+}
+
+/* ============================================================
+   16. TAB TAMBAHAN
+============================================================ */
+
+.casemix-inacbg-extra-tab {
+    min-height: 300px;
+}
+
+.casemix-inacbg-empty-panel {
+    min-height: 200px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7e2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.casemix-inacbg-empty-panel h4 {
+    margin: 0 0 8px;
+    color: #24465e;
+    font-size: 14px;
+}
+
+.casemix-inacbg-empty-panel p {
+    margin: 0;
+    color: #8996a2;
+    font-size: 11px;
+}
+
+/* ============================================================
+   17. FOOTER
+============================================================ */
+
+.casemix-inacbg-footer {
+    flex-shrink: 0;
+    min-height: 54px;
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #dbe4eb;
+    background: #ffffff;
+}
+
+.casemix-inacbg-footer .casemix-inacbg-btn-secondary {
+    min-height: 34px;
+    padding: 7px 13px;
+    font-size: 10px;
+}
+
+.casemix-inacbg-btn-grouping {
+    min-height: 35px;
+    padding: 8px 15px;
+    border: 1px solid #08678b;
+    border-radius: 6px;
+    background: linear-gradient(110deg, #08658a, #0786aa);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.casemix-inacbg-btn-grouping:hover:not(:disabled) {
+    background: #075675;
+}
+
+.casemix-inacbg-btn-grouping:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   18. RESPONSIVE - LAPTOP KECIL
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .casemix-inacbg-dialog {
+        width: 98vw;
+    }
+
+    .casemix-inacbg-top-header {
+        grid-template-columns: 1fr;
+    }
+
+    .casemix-inacbg-progress {
+        min-height: 75px;
+    }
+
+    .casemix-inacbg-section-grid.section-grid-top,
+    .casemix-inacbg-section-grid.section-grid-middle {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casemix-inacbg-section-grid.section-grid-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-grid-bottom .casemix-inacbg-cost-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   19. RESPONSIVE - TABLET
+============================================================ */
+
+@media (max-width: 850px) {
+
+    .casemix-inacbg-patient {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .casemix-inacbg-patient-main {
+        grid-column: 1 / -1;
+    }
+
+    .casemix-inacbg-patient-secondary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-left: 0;
+    }
+
+    .casemix-inacbg-section-grid.section-grid-top,
+    .casemix-inacbg-section-grid.section-grid-middle,
+    .casemix-inacbg-section-grid.section-grid-bottom,
+    .casemix-inacbg-section-grid.section-grid-result {
+        grid-template-columns: 1fr;
+    }
+
+    .section-grid-bottom .casemix-inacbg-cost-panel {
+        grid-column: auto;
+    }
+
+    .section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ============================================================
+   20. RESPONSIVE - MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .casemix-inacbg-dialog {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .casemix-inacbg-header {
+        padding: 10px 12px;
+    }
+
+    .casemix-inacbg-header-title h3 {
+        font-size: 14px;
+    }
+
+    .casemix-inacbg-header-title p {
+        font-size: 9px;
+    }
+
+    .casemix-inacbg-draft {
+        padding: 6px 9px;
+        font-size: 9px;
+    }
+
+    .casemix-inacbg-top-header {
+        padding: 8px;
+    }
+
+    .casemix-inacbg-patient {
+        padding: 10px;
+    }
+
+    .casemix-inacbg-patient-secondary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .casemix-inacbg-tabs {
+        padding: 5px 8px 0;
+        overflow-x: auto;
+    }
+
+    .casemix-inacbg-tab {
+        min-width: 105px;
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .casemix-inacbg-body {
+        padding: 8px;
+    }
+
+    .casemix-inacbg-form-grid,
+    .section-grid-top .casemix-inacbg-panel:first-child .casemix-inacbg-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .casemix-inacbg-cost-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .casemix-inacbg-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .casemix-inacbg-footer {
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .casemix-inacbg-footer button {
+        flex: 1 1 auto;
+    }
+
+}
+
+/* ============================================================
+   21. PRINT
+============================================================ */
+
+@media print {
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .casemix-inacbg-dialog,
+    .casemix-inacbg-dialog * {
+        visibility: visible !important;
+    }
+
+    .casemix-inacbg-modal {
+        position: absolute;
+        display: block !important;
+        inset: 0;
+        background: #ffffff;
+    }
+
+    .casemix-inacbg-backdrop,
+    .casemix-inacbg-header,
+    .casemix-inacbg-tabs,
+    .casemix-inacbg-footer,
+    .casemix-inacbg-close {
+        display: none !important;
+    }
+
+    .casemix-inacbg-dialog {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .casemix-inacbg-body {
+        overflow: visible;
+    }
+
+}
+
+.casemix-inacbg-field input {
+    width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    background: #fff;
+    color: #26394b;
+    outline: none;
+}
+
+.casemix-inacbg-field input:focus {
+    border-color: #2563eb;
+}
+/* =========================================================
+   INACBG - INDIKATOR TINDAKAN BELUM MAPPING
+========================================================= */
+
+.inacbg-unmapped-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    /* Ruang bagian dalam diperbesar */
+    padding: 15px 22px;
+
+    /* Jarak dari komponen di sekitarnya */
+    margin: 14px 10px;
+
+    background: #fff1f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+.inacbg-unmapped-indicator[hidden] {
+    display: none !important;
+}
+
+.inacbg-unmapped-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding-left: 2px;
+}
+
+.inacbg-unmapped-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: #fff;
+    background: #dc2626;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.inacbg-unmapped-info strong {
+    display: block;
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.inacbg-unmapped-info small {
+    display: block;
+    margin-top: 4px;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.inacbg-unmapped-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin-right: 2px;
+    color: #fff;
+    background: #dc2626;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.inacbg-unmapped-edit:hover {
+    background: #991b1b;
+}
+
+/* =========================================================
+   INACBG - POPUP MAPPING TINDAKAN
+========================================================= */
+
+.inacbg-mapping-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.inacbg-mapping-modal[hidden] {
+    display: none !important;
+}
+
+.inacbg-mapping-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(2px);
+}
+
+.inacbg-mapping-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.inacbg-mapping-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.inacbg-mapping-header h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.inacbg-mapping-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.inacbg-mapping-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.inacbg-mapping-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.inacbg-mapping-table th {
+    padding: 12px 14px;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inacbg-mapping-table td {
+    padding: 13px 14px;
+    color: #334155;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.inacbg-mapping-table tbody tr:hover {
+    background: #fffafa;
+}
+
+.inacbg-mapping-table .text-center {
+    text-align: center;
+}
+
+.inacbg-mapping-table .text-right {
+    text-align: right;
+}
+
+.inacbg-status-unmapped {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inacbg-mapping-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: #64748b;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 7px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.inacbg-mapping-close:hover {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+    .inacbg-mapping-modal {
+        padding: 10px;
+    }
+
+    .inacbg-mapping-dialog {
+        max-height: 92vh;
+    }
+
+    .inacbg-mapping-header,
+    .inacbg-mapping-body {
+        padding: 14px;
+    }
+
+    .inacbg-mapping-table {
+        min-width: 600px;
+    }
+
+    .inacbg-mapping-body {
+        overflow-x: auto;
+    }
+}
+
+.inacbg-mapping-select {
+    width: 190px;
+    min-width: 170px;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    outline: none;
+}
+
+.inacbg-mapping-select:focus {
+    border-color: #0d819f;
+    box-shadow: 0 0 0 2px rgba(13, 129, 159, 0.12);
+}
+
+.inacbg-mapping-save {
+    padding: 9px 13px;
+    color: #fff;
+    background: #0d819f;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.inacbg-mapping-save:hover {
+    background: #096781;
+}
+
+.inacbg-mapping-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.inacbg-mapping-loading,
+.inacbg-mapping-error {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* SWEETALERT2 - PRIORITAS PALING DEPAN */
+.swal2-container {
+    z-index: 2000000 !important;
+}
+
+.swal2-popup {
+    z-index: 2000001 !important;
+}
+
+/* =========================================================
+   MODAL DOKUMEN LABORATORIUM & RADIOLOGI
+   TAMPIL DI ATAS POPUP INA-CBG
+========================================================= */
+
+#casemixLabModal {
+    z-index: 200000 !important;
+}
+
+#casemixRadiologiModal {
+    z-index: 200000 !important;
+}
+
+/* PREVIEW GAMBAR RADIOLOGI - DI ATAS MODAL INA-CBG */
+#casemixRadiologiFotoViewer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2000010 !important;
+}
+
+/* =========================================================
+   TEKANAN DARAH - GROUP FIELD
+========================================================= */
+
+.casemix-inacbg-td-group {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px;
+    align-items: end;
+    gap: 10px;
+    width: 100%;
+}
+
+.casemix-inacbg-td-group .casemix-inacbg-field {
+    min-width: 0;
+}
+
+.casemix-inacbg-td-group input {
+    width: 100%;
+}
+
+/* TOMBOL PENSIL */
+#btnPilihSoapTekananDarah {
+    width: 38px;
+    height: 36px;
+    min-width: 38px;
+    padding: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#btnPilihSoapTekananDarah img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+#btnPilihSoapTekananDarah:hover {
+    background: #e8f6fb;
+    border-color: #0b7895;
+}
+
+#btnPilihSoapTekananDarah:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 600px) {
+    .casemix-inacbg-td-group {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+        gap: 6px;
+    }
+}
+
+
+.casemix-soap-picker-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000050;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.casemix-soap-picker {
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+}
+
+.casemix-soap-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    background: #087b9e;
+    color: white;
+}
+
+.casemix-soap-picker-header h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.casemix-soap-picker-header small {
+    opacity: .85;
+}
+
+.soap-picker-close {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.casemix-soap-picker-body {
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.casemix-soap-picker-info {
+    padding: 10px 12px;
+    background: #eaf6fb;
+    color: #17627c;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.casemix-soap-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.casemix-soap-picker-item {
+    border: 1px solid #dce5ec;
+    border-radius: 9px;
+    padding: 14px;
+}
+
+.soap-picker-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.soap-picker-item-top strong,
+.soap-picker-item-top span {
+    display: block;
+}
+
+.soap-picker-item-top strong {
+    color: #1e3a50;
+    font-size: 14px;
+}
+
+.soap-picker-item-top div span {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.soap-picker-date {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.soap-picker-vitals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.soap-picker-vitals div {
+    background: #f1f7fa;
+    border-radius: 7px;
+    padding: 12px;
+}
+
+.soap-picker-vitals small,
+.soap-picker-vitals strong {
+    display: block;
+}
+
+.soap-picker-vitals small {
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.soap-picker-vitals strong {
+    color: #087b9e;
+    font-size: 19px;
+}
+
+.soap-picker-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.soap-picker-footer span {
+    color: #64748b;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soap-picker-select {
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 14px;
+    background: #087b9e;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.soap-picker-select:hover {
+    background: #066581;
+}
+
+@media (max-width: 600px) {
+    .soap-picker-item-top {
+        flex-direction: column;
+    }
+
+    .soap-picker-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

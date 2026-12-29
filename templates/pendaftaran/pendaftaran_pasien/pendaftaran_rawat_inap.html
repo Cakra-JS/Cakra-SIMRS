@@ -1,0 +1,638 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/pendaftaran_pasien/pendaftaran_rawat_inap.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="header-pendaftaran">
+
+<h2 class="page-title">Pendaftaran Pasien Rawat Inap</h2>
+
+
+</div>
+
+<!-- ======================= NOTIFIKASI ADMISI RAWAT INAP ======================= -->
+<div id="admisiNotifBox" class="admisi-notif-box" style="display:none;">
+    <div class="admisi-notif-head">
+        <div>
+            <span class="admisi-notif-badge" id="admisiNotifCount">0</span>
+            <strong>Pasien Menunggu Pendaftaran Rawat Inap (Admisi)</strong>
+            <small style="opacity:0.85; margin-left:6px;">Klik "Daftarkan" untuk mengisi data pasien otomatis</small>
+        </div>
+        <button type="button" id="btnRefreshAdmisi" class="admisi-btn-refresh">↻ Refresh</button>
+    </div>
+    <div id="admisiNotifList" class="admisi-notif-list"></div>
+</div>
+
+<!-- ======================= DATA PASIEN ======================= -->
+<div class="section-box">
+    <h3>Data Pasien</h3>
+
+    <form id="formAddPasien" novalidate>
+        <div class="grid-container">
+
+            <!-- ======================= KOLOM KIRI ======================= -->
+            <div class="grid-col">
+
+                <div class="form-row">
+                    
+                    <label>No. RM</label>
+
+                    <input type="text" name="no_rm" class="input-short">
+
+                    <div id="suggest_rm" class="suggest-box"></div>
+
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Identitas <span class="req">*</span></label>
+                    <select name="identitas_id" class="input-short" data-required>
+                        <option value="">-- Pilih Identitas --</option>
+                    </select>
+                    <span class="error-msg"></span>
+                </div>
+                <div class="form-row">
+                    <label>No. Identitas <span class="req">*</span></label>
+                    <input type="text" name="nomor_identitas" id="input_nik" class="input-medium" data-required data-number>
+                    <input type="hidden" id="pasien_id" name="pasien_id">
+                    <div id="suggest_nik" class="suggest-box"></div>
+                    <span class="error-msg"></span>
+                </div>
+
+
+                <div class="form-row">
+                    <label>Nama Lengkap <span class="req">*</span></label>
+                    <textarea name="nama_lengkap" data-required></textarea>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Jenis Kelamin <span class="req">*</span></label>
+                    <select name="jenis_kelamin" class="input-short" data-required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Tempat Lahir <span class="req">*</span></label>
+                    <input type="text" name="tempat_lahir" class="input-medium" data-required>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Tanggal Lahir <span class="req">*</span></label>
+                    <div class="birth-group">
+                        <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="input-tgl" data-required>
+                        <span id="umur_label" class="umur-label"></span>
+                        <input type="hidden" id="umur_value" name="umur"> <!-- Tambahan WAJIB -->
+                    </div>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Alamat <span class="req">*</span></label>
+                    <textarea name="alamat" data-required></textarea>
+                    <span class="error-msg"></span>
+                </div>
+
+               <div class="form-row kelurahan-row">
+    <label>Kelurahan <span class="req">*</span></label>
+
+    <textarea id="kelurahan_input" autocomplete="off" data-required></textarea>
+    <input type="hidden" id="kelurahan_id" name="kelurahan_id">
+
+    <span class="error-msg"></span>
+    <div id="kelurahan_suggestions" class="suggest-box"></div>
+</div>
+
+
+
+            </div>
+
+            <!-- ======================= KOLOM KANAN ======================= -->
+            <div class="grid-col">
+
+                <div class="form-row">
+                    <label>Pendidikan <span class="req">*</span></label>
+                    <select name="pendidikan_id" class="input-short" data-required></select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Pekerjaan <span class="req">*</span></label>
+                    <select name="pekerjaan_id" class="input-medium" data-required></select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Status Kawin <span class="req">*</span></label>
+                    <select name="statusperkawinan_id" class="input-short" data-required></select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Agama <span class="req">*</span></label>
+                    <select name="agama_id" class="input-short" data-required></select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Gol. Darah</label>
+                    <select name="golongan_darah" class="input-short">
+                        <option value="">-- Pilih Golongan --</option>
+                        <option value="-">-</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="AB">AB</option>
+                        <option value="O">O</option>
+                    </select>
+                    <span class="error-msg"></span>
+                </div>
+                 <div class="form-row">
+                    <label>No. Telepon <span class="req">*</span></label>
+                    <input type="text" name="no_telepon" class="input-short" data-required data-number>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Email</label>
+                    <input type="email" name="email" class="input-short">
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Nama Ibu <span class="req">*</span></label>
+                    <input name="nama_ibu" class="input-medium" data-required>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>Nama Penanggung Jawab</label>
+                    <input type="text" name="nama_penanggung_jawab" class="input-medium">
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-row">
+                    <label>HP Penanggung Jawab</label>
+                    <input type="text" name="hp_penanggung_jawab" class="input-short" data-number>
+                    <span class="error-msg"></span>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+</div>
+<!-- SweetAlert2 -->
+
+<!-- ======================= DATA KUNJUNGAN ======================= -->
+<div class="section-box">
+    <h3>Data Kunjungan Inap</h3>
+
+    <form id="formAddKunjungan" novalidate>
+
+        <!-- ================= ADMISI RAWAT INAP ================= -->
+        <div class="admisi-layout">
+
+            <div class="card-box">
+
+              
+
+                <!-- ================= GRID 3 KOLOM ================= -->
+                <div class="admisi-grid">
+                
+                    <!-- ================= KOLOM KIRI ================= -->
+                    <div class="admisi-col">
+                    
+                        <!-- Tanggal Admisi -->
+                        <div class="form-row-custom">
+                            <label>Tanggal Inap <span class="req">*</span></label>
+                        
+                            <input type="datetime-local"
+                                   id="tanggal_admisi"
+                                   name="tanggal_admisi"
+                                   class="form-control"
+                                   data-required>
+                        </div>
+                    
+                        <!-- Ruangan -->
+                        <div class="form-row-custom">
+                            <label>Ruangan Inap <span class="req">*</span></label>
+                        
+                            <select name="ruangan_id"
+                                    class="form-control"
+                                    data-required>
+                                <option value="">-- Pilih --</option>
+                            </select>
+                        </div>
+                    
+                        <!-- Kelas -->
+                        <div class="form-row-custom">
+                            <label>Kelas Pelayanan <span class="req">*</span></label>
+                        
+                            <select name="kelas_pelayanan_id"
+                                    class="form-control"
+                                    data-required>
+                                <option value="">-- Pilih --</option>
+                            </select>
+                        </div>
+
+                        <!-- Kamar -->
+                        <div class="form-row-custom">
+                            <label>Kamar<span class="req">*</span></label>
+                        
+                            <div class="input-group-custom">
+                                <select name="kamar_id"
+                                        class="form-control">
+                                    <option value="">-- Pilih Kamar --</option>
+                                </select>
+                            
+                                <label class="inline-check">
+                                    <input type="checkbox">
+                                    Rawat Gabung
+                                </label>
+                            </div>
+                        </div>
+                    
+                    </div>
+                
+                    <!-- ================= KOLOM TENGAH ================= -->
+                    <div class="admisi-col">
+                    
+                        
+
+                        <!-- Bed -->
+                        <div class="form-row-custom">
+                            <label>Bed<span class="req">*</span></label>
+                        
+                            <select name="bed_id"
+                                    class="form-control">
+                                <option value="">-- Pilih Bed --</option>
+                            </select>
+                        </div>
+                    
+                        <!-- Jenis Kasus -->
+                        <div class="form-row-custom">
+                            <label>Kasus Penyakit <span class="req">*</span></label>
+                        
+                            <select name="kasuspenyakit_id"
+                                    class="form-control"
+                                    data-required>
+                                <option value="">-- Pilih --</option>
+                            </select>
+                        </div>
+
+                        <!-- Cara Bayar -->
+                        <div class="form-row-custom">
+                            <label>Cara Bayar <span class="req">*</span></label>
+                        
+                            <select name="cara_bayar_id"
+                                    class="form-control"
+                                    data-required>
+                                <option value="">-- Pilih --</option>
+                            </select>
+                        </div>
+                    
+                        <!-- Penjamin -->
+                        <div class="form-row-custom">
+                            <label>Penjamin <span class="req">*</span></label>
+                        
+                            <select name="penjamin_id"
+                                    class="form-control"
+                                    data-required>
+                                <option value="">-- Pilih --</option>
+                            </select>
+                        </div>
+                    
+                    
+                    </div>
+                
+                    <!-- ================= KOLOM KANAN ================= -->
+                    <div class="admisi-col">
+
+                        
+                    
+                        <!-- Dokter -->
+                        <div class="form-row-custom">
+                            <label>Dokter Pengirim <span class="req">*</span></label>
+                        
+                            <input type="text"
+                                   name="dokter_penerima"
+                                   class="form-control">
+                                                    
+                            <input type="hidden"
+                                   id="dokter_pengirim_id"
+                                   name="dokter_pengirim_id">
+                        </div>
+                    
+                        <!-- DPJP 1 -->
+                        <div class="form-row-custom">
+                            <label>DPJP 1 (Dokter Penerima) <span class="req">*</span></label>
+                        
+                            <div style="position:relative;  width:100%;">
+                            
+                                <input type="text"
+                                       name="dpjp1_nama"
+                                       id="dpjp1_input"
+                                       class="form-control"
+                                       autocomplete="off">
+                            
+                                <input type="hidden"
+                                       name="dpjp1_id"
+                                       id="dpjp1_id">
+                            
+                                <div id="suggest_dpjp1"
+                                     class="suggest-box"></div>
+                            
+                            </div>
+                        </div>
+
+                        <!-- DPJP 2 -->
+                        <div class="form-row-custom">
+                            <label>DPJP 2 (Dokter Penerima 2)</label>
+                        
+                            <div style="position:relative;  width:100%">
+                            
+                                <input type="text"
+                                       name="dpjp2_nama"
+                                       id="dpjp2_input"
+                                       class="form-control"
+                                       autocomplete="off">
+                            
+                                <input type="hidden"
+                                       name="dpjp2_id"
+                                       id="dpjp2_id">
+                            
+                                <div id="suggest_dpjp2"
+                                     class="suggest-box"></div>
+                            
+                            </div>
+                        </div>
+                    
+                    </div>
+                
+                </div>
+
+                <!-- ================= KETERANGAN ================= -->
+                <!-- ================= BOTTOM 2 KOLOM ================= -->
+        <div class="admisi-bottom-grid">
+        
+            <!-- ================= KETERANGAN ================= -->
+            <div class="form-row-custom admisi-keterangan">
+                <label>Keterangan Pendaftaran</label>
+            
+                <textarea name="keterangan"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Catatan Khusus Pendaftaran"></textarea>
+            </div>
+        
+            <!-- ================= AUTO CHARGE ================= -->
+            <div class="auto-charge-wrapper">
+            
+                <div id="auto_charge_box" class="auto-charge-card">
+                    <div class="ac-title">AUTO CHARGE</div>
+                
+                    <div id="ac_list"></div>
+                
+                    <div class="ac-total">
+                        Total: Rp. 0
+                    </div>
+                </div>
+            
+            </div>
+        
+        </div>
+
+        </div>
+
+        </div>
+<!------FORM BRIDGING BPJ----->
+<div id="bpjs_bridging_box" class="bpjs-box" style="display:none">
+
+    <h4 style="margin-top: 3px;"><i class="fa fa-link" ></i>🔗 Bridging BPJS</h4>
+
+    <div class="bpjs-grid">
+<!-- BARIS FULL: JENIS RUJUKAN -->
+
+
+       <!-- ====================== KOLOM KIRI ====================== -->
+    <div class="bpjs-col">
+        <div class="form-row">
+        <label>Jenis Rujukan</label>
+        <select name="jenis_rujukan" class="input-medium">
+        <option value="1" selected>PCare</option>
+        <option value="2">Rumah Sakit</option>
+    </select>
+    </div>
+
+    <div class="form-row">
+        <label>No. Kartu BPJS</label>
+        <input type="text" name="no_kartu_bpjs">
+    </div>
+
+    
+
+    <div class="form-row">
+        <label>No. Rujukan</label>
+        <input type="text" name="no_rujukan">
+    </div>
+
+</div>
+
+
+        <!-- ====================== KOLOM TENGAH ====================== -->
+        <div class="bpjs-col">
+            <div class="form-row">
+        <label>Faskes Perujuk</label>
+        <input type="text" name="faskes_perujuk">
+    </div>
+             <div class="form-row">
+                <label>Diagnosa</label>
+                <input type="text" name="diagnosa">
+            </div>
+
+            <div class="form-row">
+                <label>No. SEP</label>
+                <input type="text" name="no_sep">
+            </div>
+
+            
+        </div>
+
+        <!-- ====================== KOLOM KANAN ====================== -->
+        <div class="bpjs-col">
+            <div class="form-row">
+                <label>Tanggal SEP</label>
+                <input type="date" name="tanggal_sep">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+        <div class="action-row">
+    <button type="button"  id="btnSaveRawatInap" class="btn-primary">💾 Save Data</button>
+
+    <input type="hidden" id="kunjungan_id" name="kunjungan_id">
+    <button type="button" id="btnPrintKunjungan" class="btn btn-info" disabled>🩺 Kartu Kunjungan</button>
+    <button type="button" id="btnPrintPasien" class="btn btn-success" disabled>🆔 Kartu Pasien</button>
+
+    <button type="reset" class="btn-secondary">🏥 Reset</button>
+</div>
+
+
+    </form>
+</div>
+
+<!-- ===== LOADING OVERLAY ===== -->
+<div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Menyimpan data... Mohon tunggu</p>
+</div>
+
+<style>
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 18px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #ffffff33;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 10px;
+}
+
+.admisi-notif-box {
+    background: #fff7ed;
+    border: 1.5px solid #fdba74;
+    border-left: 5px solid #e88b4f;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(232, 139, 79, 0.08);
+}
+
+.admisi-notif-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    background: #182848;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.admisi-notif-badge {
+    display: inline-block;
+    background: #e88b4f;
+    color: #fff;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: 6px;
+}
+
+.admisi-btn-refresh {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.admisi-notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.admisi-notif-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+}
+
+.admisi-item-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    color: #1e293b;
+}
+
+.admisi-item-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.admisi-btn-pilih {
+    background: #e88b4f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admisi-btn-surat {
+    background: #182848;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pendaftaran/pendaftaran_pasien/pendaftaran_rawat_inap.js') }}?v=1.0.3"></script>
+
+{% endblock %}

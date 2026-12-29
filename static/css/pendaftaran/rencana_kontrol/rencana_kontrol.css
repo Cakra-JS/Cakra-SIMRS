@@ -1,0 +1,212 @@
+/* ============================================================
+   PAGE TITLE (reuse feel dari daftar pasien)
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* ============================================================
+   TOP FILTER
+============================================================ */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* ============================================================
+   TABLE WRAPPER
+============================================================ */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+
+    overflow-x: auto; /* 🔥 penting karena kolom banyak */
+}
+
+/* ============================================================
+   TABLE STYLE
+============================================================ */
+.kunjungan-table {
+    width: 100%;
+    min-width: 1400px; /* 🔥 biar scroll aktif */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+/* HEADER */
+.kunjungan-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* rounded header */
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 16px;
+}
+
+/* BODY */
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* hover */
+.kunjungan-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ============================================================
+   COLUMN WIDTH CONTROL (biar rapi)
+============================================================ */
+
+/* No */
+.kunjungan-table th:nth-child(1),
+.kunjungan-table td:nth-child(1) {
+    width: 50px;
+    text-align: center;
+}
+
+/* No Kontrol */
+.kunjungan-table th:nth-child(2),
+.kunjungan-table td:nth-child(2) {
+    min-width: 160px;
+}
+
+/* No RM */
+.kunjungan-table th:nth-child(3),
+.kunjungan-table td:nth-child(3) {
+    min-width: 110px;
+}
+
+/* Nama Pasien */
+.kunjungan-table th:nth-child(4),
+.kunjungan-table td:nth-child(4) {
+    min-width: 180px;
+    font-weight: 600;
+}
+
+/* Tanggal */
+.kunjungan-table th:nth-child(5),
+.kunjungan-table td:nth-child(5) {
+    min-width: 140px;
+}
+
+/* Cara Bayar */
+.kunjungan-table th:nth-child(6),
+.kunjungan-table td:nth-child(6) {
+    min-width: 140px;
+}
+
+/* Penjamin */
+.kunjungan-table th:nth-child(7),
+.kunjungan-table td:nth-child(7) {
+    min-width: 160px;
+}
+
+/* Kunjungan Dari */
+.kunjungan-table th:nth-child(8),
+.kunjungan-table td:nth-child(8) {
+    min-width: 150px;
+}
+
+/* No Rujukan */
+.kunjungan-table th:nth-child(9),
+.kunjungan-table td:nth-child(9) {
+    min-width: 180px;
+}
+
+/* Kunjungan Sekarang */
+.kunjungan-table th:nth-child(10),
+.kunjungan-table td:nth-child(10) {
+    min-width: 150px;
+}
+
+/* Dokter */
+.kunjungan-table th:nth-child(11),
+.kunjungan-table td:nth-child(11) {
+    min-width: 180px;
+}
+
+/* Ruangan */
+.kunjungan-table th:nth-child(12),
+.kunjungan-table td:nth-child(12) {
+    min-width: 160px;
+}
+
+/* Keterangan */
+.kunjungan-table th:nth-child(13),
+.kunjungan-table td:nth-child(13) {
+    min-width: 220px;
+    white-space: normal;
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+.kunjungan-table tbody td[colspan] {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-style: italic;
+}
+
+/* ============================================================
+   RESPONSIVE (biar tetap usable di layar kecil)
+============================================================ */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 18px;
+    }
+
+    #filterSearch {
+        width: 100%;
+    }
+}

@@ -1,0 +1,557 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block content %}
+<div class="tir-page-wrap">
+    <div class="tir-header-row">
+        <h2 class="page-title" style="color:#182848; margin:0;">Transfer Pasien Intra Rumah Sakit (RM. 016)</h2>
+        <button type="button" id="btnBuatTransfer" class="tir-btn-primary">+ Buat Formulir Transfer</button>
+    </div>
+
+    <div class="tir-filter-bar">
+        <div class="tir-filter-group">
+            <label>Periode Pindah:</label>
+            <input type="date" id="tirFilterStart">
+            <span>s/d</span>
+            <input type="date" id="tirFilterEnd">
+        </div>
+        <input type="text" id="tirFilterSearch" placeholder="Cari No RM / Nama Pasien / Ruang Tujuan / Diagnosa...">
+        <button type="button" id="btnTirCari" class="tir-btn-navy">Cari</button>
+    </div>
+
+    <div class="tir-table-wrap">
+        <table class="tir-table">
+            <thead>
+                <tr>
+                    <th style="width:45px; text-align:center;">No</th>
+                    <th>Tgl &amp; Jam Pindah</th>
+                    <th>No. RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Ruang Asal</th>
+                    <th>Pindah ke Ruang</th>
+                    <th>Diagnosa</th>
+                    <th>Kategori</th>
+                    <th>DPJP</th>
+                    <th style="width:160px; text-align:center;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tirTableBody">
+                <tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b;">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= MODAL TRANSFER INTRA RS ================= -->
+<div id="modalTransferIntraRS" class="tir-modal-overlay hidden">
+    <div class="tir-modal-box">
+        <div class="tir-modal-header">
+            <div>
+                <h3 style="margin:0;">Formulir Transfer Pasien Intra Rumah Sakit</h3>
+                <small style="opacity:0.85;">RM. 016/FORM/RM/VI/2022 — Auto-fill dari pemeriksaan CPPT / SOAP terakhir</small>
+            </div>
+            <button type="button" class="tir-close-btn" id="btnCloseTIRModal">✖</button>
+        </div>
+
+        <div class="tir-modal-body">
+            <input type="hidden" id="tir_id">
+            <input type="hidden" id="tir_kunjungan_id">
+            <input type="hidden" id="tir_pasien_id">
+
+            <!-- Search Pasien (Auto-pull CPPT Terakhir) -->
+            <div class="tir-search-panel">
+                <label style="font-weight:700; font-size:12.5px; color:#182848;">Cari Pasien / Kunjungan (Otomatis Tarik Data CPPT / SOAP Terakhir)</label>
+                <div style="position:relative; margin-top:4px;">
+                    <input type="text" id="tir_search_pasien" class="tir-input" placeholder="Ketik No. RM, Nama Pasien, atau No. Kunjungan...">
+                    <div id="tir_suggest_box" class="tir-suggest-box hidden"></div>
+                </div>
+            </div>
+
+            <!-- Identitas Pasien -->
+            <div class="tir-patient-banner">
+                <div><strong>No. RM:</strong> <span id="tir_disp_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="tir_disp_nama">-</span></div>
+                <div><strong>Tgl Lahir / Umur / JK:</strong> <span id="tir_disp_lahir">-</span> (<span id="tir_disp_jk">-</span>)</div>
+                <div><strong>Tgl Masuk:</strong> <span id="tir_disp_masuk">-</span></div>
+            </div>
+
+            <div class="tir-grid-3">
+                <div class="tir-field"><label>DPJP</label><input type="text" id="tir_dpjp" class="tir-input"></div>
+                <div class="tir-field"><label>Dokter Konsulen 1</label><input type="text" id="tir_konsulen1" class="tir-input"></div>
+                <div class="tir-field"><label>Dokter Konsulen 2</label><input type="text" id="tir_konsulen2" class="tir-input"></div>
+                <div class="tir-field"><label>Ruang / Kamar Asal</label><input type="text" id="tir_ruang_asal" class="tir-input"></div>
+                <div class="tir-field"><label>Tgl &amp; Jam Pindah</label><input type="datetime-local" id="tir_tgl_pindah" class="tir-input"></div>
+                <div class="tir-field">
+                    <label>Pindah ke Ruang</label>
+                    <select id="tir_pindah_ke_ruang" class="tir-input">
+                        <option value="">-- Pilih Ruangan Tujuan --</option>
+                    </select>
+                </div>
+                <div class="tir-field"><label>Diagnosa Masuk</label><input type="text" id="tir_diagnosa_masuk" class="tir-input"></div>
+                <div class="tir-field" style="grid-column: span 2;"><label>Diagnosa Sekarang</label><input type="text" id="tir_diagnosa_sekarang" class="tir-input"></div>
+            </div>
+
+            <div class="tir-sec-title">I. Anamnesa (CPPT Terakhir)</div>
+            <div class="tir-grid-3">
+                <div class="tir-field"><label>Keluhan</label><textarea id="tir_keluhan" rows="2" class="tir-input"></textarea></div>
+                <div class="tir-field"><label>Riwayat Penyakit Sekarang</label><textarea id="tir_rps" rows="2" class="tir-input"></textarea></div>
+                <div class="tir-field"><label>Riwayat Alergi</label><textarea id="tir_alergi" rows="2" class="tir-input"></textarea></div>
+            </div>
+
+            <div class="tir-sec-title">II. Pemeriksaan Fisik (CPPT Terakhir)</div>
+            <div class="tir-grid-4">
+                <div class="tir-field"><label>Keadaan Umum</label><input type="text" id="tir_ku" class="tir-input" placeholder="Baik / Sedang / Lemah"></div>
+                <div class="tir-field"><label>Kesadaran</label><input type="text" id="tir_kesadaran" class="tir-input"></div>
+                <div class="tir-field"><label>TD (mmHg)</label><input type="text" id="tir_td" class="tir-input"></div>
+                <div class="tir-field"><label>Pernapasan (x/mnt)</label><input type="text" id="tir_rr" class="tir-input"></div>
+                <div class="tir-field"><label>Nadi (x/mnt)</label><input type="text" id="tir_nadi" class="tir-input"></div>
+                <div class="tir-field"><label>Suhu (°C)</label><input type="text" id="tir_suhu" class="tir-input"></div>
+                <div class="tir-field"><label>SpO2 (%)</label><input type="text" id="tir_spo2" class="tir-input"></div>
+                <div class="tir-field"><label>Alasan Pindah Ruangan</label><input type="text" id="tir_alasan_pindah" class="tir-input"></div>
+            </div>
+
+            <div class="tir-sec-title">III &amp; IV. Pemeriksaan Diagnostik &amp; Tindakan Medis</div>
+            <div class="tir-grid-2">
+                <div class="tir-field"><label>III. Pemeriksaan Diagnostik yang Sudah Dilakukan</label><textarea id="tir_diagnostik" rows="2" class="tir-input"></textarea></div>
+                <div class="tir-field"><label>IV. Tindakan Medis yang Sudah Dilakukan</label><textarea id="tir_tindakan" rows="2" class="tir-input"></textarea></div>
+            </div>
+
+            <div class="tir-sec-title">V. Pemberian Terapi &amp; Kategori Transfer</div>
+            <div class="tir-grid-3">
+                <div class="tir-field"><label>Infus</label><input type="text" id="tir_infus" class="tir-input"></div>
+                <div class="tir-field"><label>Obat Injeksi</label><input type="text" id="tir_injeksi" class="tir-input"></div>
+                <div class="tir-field"><label>Obat Oral</label><input type="text" id="tir_oral" class="tir-input"></div>
+            </div>
+            <div style="margin-top:8px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:#fff; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
+                <strong>Kategori Pasien Transfer:</strong>
+                <label><input type="radio" name="tir_kategori" value="Level 0" checked> Level 0</label>
+                <label><input type="radio" name="tir_kategori" value="Level 1"> Level 1</label>
+                <label><input type="radio" name="tir_kategori" value="Level 2"> Level 2</label>
+                <label><input type="radio" name="tir_kategori" value="Level 3"> Level 3</label>
+            </div>
+
+            <div class="tir-sec-title">Ringkasan Kondisi Pasien (Sebelum &amp; Setelah Transfer)</div>
+            <div style="overflow-x:auto; background:#fff; border:1px solid #cbd5e1; border-radius:6px;">
+                <table class="tir-mini-ringkas">
+                    <thead>
+                        <tr><th>Status</th><th>KU</th><th>T/D</th><th>Nadi</th><th>RR</th><th>Suhu</th><th>SpO2</th><th>GDS</th><th>GCS</th><th>Catatan</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Sebelum</b></td>
+                            <td><input id="tir_seb_ku"></td><td><input id="tir_seb_td"></td><td><input id="tir_seb_nadi"></td><td><input id="tir_seb_rr"></td><td><input id="tir_seb_suhu"></td><td><input id="tir_seb_spo2"></td><td><input id="tir_seb_gds"></td><td><input id="tir_seb_gcs"></td><td><input id="tir_seb_catatan"></td>
+                        </tr>
+                        <tr>
+                            <td><b>Setelah</b></td>
+                            <td><input id="tir_ses_ku"></td><td><input id="tir_ses_td"></td><td><input id="tir_ses_nadi"></td><td><input id="tir_ses_rr"></td><td><input id="tir_ses_suhu"></td><td><input id="tir_ses_spo2"></td><td><input id="tir_ses_gds"></td><td><input id="tir_ses_gcs"></td><td><input id="tir_ses_catatan"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tir-grid-2" style="margin-top:12px;">
+                <div class="tir-sign-box">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong>Yang Menyerahkan</strong><button type="button" class="tir-btn-clear" data-clr="tirPadMenyerahkan">Bersihkan</button></div>
+                    <canvas id="tirPadMenyerahkan" class="tir-canvas" width="380" height="80"></canvas>
+                    <input type="text" id="tir_menyerahkan_nama" class="tir-input" style="margin-top:4px;" placeholder="Nama terang yang menyerahkan">
+                </div>
+                <div class="tir-sign-box">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong>Menerima</strong><button type="button" class="tir-btn-clear" data-clr="tirPadMenerima">Bersihkan</button></div>
+                    <canvas id="tirPadMenerima" class="tir-canvas" width="380" height="80"></canvas>
+                    <input type="text" id="tir_menerima_nama" class="tir-input" style="margin-top:4px;" placeholder="Nama terang yang menerima">
+                </div>
+            </div>
+        </div>
+
+        <div class="tir-modal-footer">
+            <button type="button" id="btnCancelTIRModal" class="tir-btn-cancel">Batal</button>
+            <button type="button" id="btnPrintTIRModal" class="tir-btn-navy">🖨️ Simpan &amp; Cetak</button>
+            <button type="button" id="btnSimpanTIR" class="tir-btn-primary">💾 Simpan Transfer</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.tir-page-wrap { padding: 12px 18px; }
+.tir-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.tir-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; background: #fff; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0; }
+.tir-filter-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #334155; }
+.tir-filter-bar input[type="date"], .tir-filter-bar input[type="text"] { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+#tirFilterSearch { min-width: 280px; flex: 1; }
+.tir-btn-primary { background: #e88b4f; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.tir-btn-navy { background: #182848; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tir-btn-cancel { background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tir-table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; }
+.tir-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 960px; }
+.tir-table thead th { background: #182848; color: #fff; padding: 10px 12px; text-align: left; border-bottom: 2px solid #e88b4f; font-weight: 700; }
+.tir-table tbody td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.tir-table tbody tr:hover { background: #f8fafc; }
+.tir-act-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 8px; font-size: 12px; cursor: pointer; margin-right: 4px; }
+.tir-act-btn.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+.tir-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index: 1050; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.tir-modal-overlay.hidden { display: none !important; }
+.tir-modal-box { background: #fff; width: 96%; max-width: 1080px; max-height: 92vh; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.tir-modal-header { background: linear-gradient(135deg, #182848 0%, #243b6b 100%); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #e88b4f; }
+.tir-close-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
+.tir-modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
+.tir-modal-footer { padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
+
+.tir-search-panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.tir-suggest-box { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; max-height: 220px; overflow-y: auto; z-index: 30; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.tir-suggest-box.hidden { display: none; }
+.tir-suggest-item { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 12.5px; }
+.tir-suggest-item:hover { background: #fff7ed; }
+
+.tir-patient-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 14px; background: #edf2f7; border: 1px solid #cbd5e1; border-left: 4px solid #182848; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; }
+.tir-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+.tir-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; }
+.tir-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+.tir-field { display: flex; flex-direction: column; gap: 4px; }
+.tir-field label { font-size: 12px; font-weight: 600; color: #334155; }
+.tir-input { width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; font-family: inherit; }
+.tir-sec-title { background: #182848; color: #fff; font-weight: 700; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; margin: 12px 0 8px 0; }
+.tir-mini-ringkas { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
+.tir-mini-ringkas th, .tir-mini-ringkas td { border: 1px solid #e2e8f0; padding: 5px 6px; text-align: center; }
+.tir-mini-ringkas th { background: #f1f5f9; color: #182848; }
+.tir-mini-ringkas input { width: 100%; padding: 4px 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px; }
+.tir-sign-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+.tir-canvas { width: 100%; height: 80px; border: 1.5px dashed #94a3b8; border-radius: 6px; cursor: crosshair; touch-action: none; }
+.tir-btn-clear { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; }
+@media (max-width: 900px) { .tir-grid-4, .tir-grid-3, .tir-grid-2 { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const startEl = document.getElementById("tirFilterStart");
+    const endEl = document.getElementById("tirFilterEnd");
+    const searchEl = document.getElementById("tirFilterSearch");
+    const tbody = document.getElementById("tirTableBody");
+    const modal = document.getElementById("modalTransferIntraRS");
+
+    const now = new Date();
+    const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, "0"), d = String(now.getDate()).padStart(2, "0");
+    startEl.value = `${y}-${m}-01`;
+    endEl.value = `${y}-${m}-${d}`;
+
+    const esc = (s) => { const div = document.createElement("div"); div.textContent = s ?? ""; return div.innerHTML; };
+
+    // Canvas pads
+    const pads = {};
+    ["tirPadMenyerahkan", "tirPadMenerima"].forEach(cid => {
+        const c = document.getElementById(cid);
+        const ctx = c.getContext("2d");
+        ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#182848";
+        pads[cid] = { c, ctx, drawing: false, hasSign: false };
+        const pos = (e) => {
+            const r = c.getBoundingClientRect();
+            const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: (cx - r.left) * (c.width / r.width), y: (cy - r.top) * (c.height / r.height) };
+        };
+        c.addEventListener("mousedown", (e) => { pads[cid].drawing = true; pads[cid].hasSign = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+        c.addEventListener("mousemove", (e) => { if (!pads[cid].drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        window.addEventListener("mouseup", () => { pads[cid].drawing = false; });
+        c.addEventListener("touchstart", (e) => { pads[cid].drawing = true; pads[cid].hasSign = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
+        c.addEventListener("touchmove", (e) => { if (!pads[cid].drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }, { passive: false });
+        c.addEventListener("touchend", () => { pads[cid].drawing = false; });
+    });
+
+    const clearPad = (cid) => { pads[cid].ctx.clearRect(0, 0, pads[cid].c.width, pads[cid].c.height); pads[cid].hasSign = false; };
+    const loadPad = (cid, url) => {
+        clearPad(cid);
+        if (!url) return;
+        const img = new Image();
+        img.onload = () => { pads[cid].ctx.drawImage(img, 0, 0, pads[cid].c.width, pads[cid].c.height); pads[cid].hasSign = true; };
+        img.src = url;
+    };
+    document.querySelectorAll("[data-clr]").forEach(b => b.addEventListener("click", () => clearPad(b.dataset.clr)));
+
+    let _ruangCache = null;
+    async function loadRuanganOptions(selected = "") {
+        const sel = document.getElementById("tir_pindah_ke_ruang");
+        if (!_ruangCache) {
+            const res = await fetch("/api/klinik/transfer-intra-rs/ruangan");
+            const json = await res.json();
+            _ruangCache = json.data || [];
+        }
+        sel.innerHTML = '<option value="">-- Pilih Ruangan Tujuan --</option>';
+        _ruangCache.forEach(r => {
+            const opt = document.createElement("option");
+            opt.value = r; opt.textContent = r;
+            sel.appendChild(opt);
+        });
+        if (selected) sel.value = selected;
+    }
+
+    async function loadList() {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:20px; color:#64748b;">Memuat data...</td></tr>';
+        try {
+            const params = new URLSearchParams({ start_date: startEl.value, end_date: endEl.value, search: searchEl.value.trim() });
+            const res = await fetch(`/api/klinik/transfer-intra-rs/list?${params}`);
+            const json = await res.json();
+            const rows = json.data || [];
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b;">Belum ada data Transfer Intra RS pada periode ini.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map((r, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td>${esc(r.tgl_pindah)}</td>
+                    <td>${esc(r.no_rm)}</td>
+                    <td><b>${esc(r.nama_lengkap)}</b></td>
+                    <td>${esc(r.ruang_asal)}</td>
+                    <td><b>${esc(r.pindah_ke_ruang)}</b></td>
+                    <td>${esc(r.diagnosa)}</td>
+                    <td>${esc(r.kategori_transfer)}</td>
+                    <td>${esc(r.dpjp)}</td>
+                    <td style="text-align:center;">
+                        <button type="button" class="tir-act-btn" onclick="window.open('/klinik/print/transfer-intra-rs/${r.transfer_id}', '_blank')" title="Cetak">🖨️</button>
+                        <button type="button" class="tir-act-btn js-tir-edit" data-id="${r.transfer_id}" title="Edit">✏️</button>
+                        <button type="button" class="tir-act-btn del js-tir-del" data-id="${r.transfer_id}" title="Hapus">🗑️</button>
+                    </td>
+                </tr>
+            `).join("");
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#dc2626;">Gagal memuat data.</td></tr>';
+        }
+    }
+
+    function resetModal() {
+        document.querySelectorAll("#modalTransferIntraRS input:not([type=radio]), #modalTransferIntraRS textarea").forEach(el => el.value = "");
+        ["tir_disp_rm", "tir_disp_nama", "tir_disp_lahir", "tir_disp_jk", "tir_disp_masuk"].forEach(id => document.getElementById(id).textContent = "-");
+        const nowL = new Date(); nowL.setMinutes(nowL.getMinutes() - nowL.getTimezoneOffset());
+        document.getElementById("tir_tgl_pindah").value = nowL.toISOString().slice(0, 16);
+        document.querySelector('input[name="tir_kategori"][value="Level 0"]').checked = true;
+        clearPad("tirPadMenyerahkan"); clearPad("tirPadMenerima");
+    }
+
+    document.getElementById("btnBuatTransfer").addEventListener("click", async () => {
+        resetModal();
+        await loadRuanganOptions();
+        modal.classList.remove("hidden");
+    });
+    const closeTIR = () => modal.classList.add("hidden");
+    document.getElementById("btnCloseTIRModal").addEventListener("click", closeTIR);
+    document.getElementById("btnCancelTIRModal").addEventListener("click", closeTIR);
+
+    // Autocomplete pasien -> Auto-fill dari CPPT / SOAP TERAKHIR
+    const searchInp = document.getElementById("tir_search_pasien");
+    const suggestBox = document.getElementById("tir_suggest_box");
+    let _timer = null;
+    searchInp.addEventListener("input", () => {
+        clearTimeout(_timer);
+        const q = searchInp.value.trim();
+        if (q.length < 1) { suggestBox.classList.add("hidden"); return; }
+        _timer = setTimeout(async () => {
+            const res = await fetch(`/api/klinik/transfer-intra-rs/search-kunjungan?q=${encodeURIComponent(q)}`);
+            const json = await res.json();
+            const list = json.data || [];
+            if (!list.length) {
+                suggestBox.innerHTML = '<div class="tir-suggest-item">Pasien tidak ditemukan</div>';
+            } else {
+                suggestBox.innerHTML = list.map((it, i) => `
+                    <div class="tir-suggest-item" data-idx="${i}">
+                        <b>${esc(it.no_rm)}</b> — ${esc(it.nama_lengkap)} <span style="color:#64748b;">(${esc(it.nomor_kunjungan)} • ${esc(it.ruang_asal)})</span>
+                    </div>
+                `).join("");
+                suggestBox.querySelectorAll(".tir-suggest-item").forEach((el, idx) => {
+                    el.addEventListener("click", () => {
+                        const it = list[idx];
+                        document.getElementById("tir_kunjungan_id").value = it.kunjungan_id;
+                        document.getElementById("tir_pasien_id").value = it.pasien_id;
+                        document.getElementById("tir_disp_rm").textContent = it.no_rm;
+                        document.getElementById("tir_disp_nama").textContent = it.nama_lengkap;
+                        document.getElementById("tir_disp_lahir").textContent = `${it.tanggal_lahir} / ${it.umur}`;
+                        document.getElementById("tir_disp_jk").textContent = it.jenis_kelamin;
+                        document.getElementById("tir_disp_masuk").textContent = it.tgl_masuk;
+
+                        document.getElementById("tir_dpjp").value = it.dpjp || "";
+                        document.getElementById("tir_ruang_asal").value = it.ruang_asal || "";
+                        document.getElementById("tir_diagnosa_masuk").value = it.diagnosa || "";
+                        document.getElementById("tir_diagnosa_sekarang").value = it.diagnosa || "";
+                        document.getElementById("tir_keluhan").value = it.keluhan || "";
+                        document.getElementById("tir_alergi").value = it.riwayat_alergi || "";
+                        document.getElementById("tir_kesadaran").value = it.kesadaran || "";
+                        document.getElementById("tir_td").value = it.td || "";
+                        document.getElementById("tir_rr").value = it.rr || "";
+                        document.getElementById("tir_nadi").value = it.nadi || "";
+                        document.getElementById("tir_suhu").value = it.suhu || "";
+                        document.getElementById("tir_spo2").value = it.spo2 || "";
+                        document.getElementById("tir_diagnostik").value = it.pemeriksaan_diagnostik || "";
+                        document.getElementById("tir_tindakan").value = it.tindakan_medis || "";
+                        document.getElementById("tir_oral").value = it.terapi_oral || "";
+
+                        // Ringkasan Sebelum Transfer otomatis dari CPPT terakhir
+                        document.getElementById("tir_seb_td").value = it.td || "";
+                        document.getElementById("tir_seb_nadi").value = it.nadi || "";
+                        document.getElementById("tir_seb_rr").value = it.rr || "";
+                        document.getElementById("tir_seb_suhu").value = it.suhu || "";
+                        document.getElementById("tir_seb_spo2").value = it.spo2 || "";
+                        document.getElementById("tir_seb_gcs").value = it.gcs || "";
+                        document.getElementById("tir_seb_catatan").value = it.catatan_fisik || "";
+
+                        if (it.dpjp) document.getElementById("tir_menyerahkan_nama").value = it.dpjp;
+                        if (it.ttd_dokter) loadPad("tirPadMenyerahkan", it.ttd_dokter);
+
+                        searchInp.value = `${it.no_rm} - ${it.nama_lengkap}`;
+                        suggestBox.classList.add("hidden");
+                    });
+                });
+            }
+            suggestBox.classList.remove("hidden");
+        }, 250);
+    });
+
+    async function saveTIR() {
+        const pasien_id = document.getElementById("tir_pasien_id").value;
+        if (!pasien_id) {
+            Swal.fire({ icon: "warning", title: "Pilih Pasien", text: "Cari dan pilih pasien terlebih dahulu.", didOpen: () => { const c = document.querySelector(".swal2-container"); if (c) c.style.zIndex = "99999"; } });
+            return null;
+        }
+        const v = (id) => document.getElementById(id)?.value?.trim() || "";
+        const payload = {
+            transfer_id: v("tir_id") || null,
+            kunjungan_id: v("tir_kunjungan_id") || null,
+            pasien_id: Number(pasien_id),
+            dpjp: v("tir_dpjp"),
+            dokter_konsulen_1: v("tir_konsulen1"),
+            dokter_konsulen_2: v("tir_konsulen2"),
+            diagnosa_masuk: v("tir_diagnosa_masuk"),
+            diagnosa_sekarang: v("tir_diagnosa_sekarang"),
+            ruang_asal: v("tir_ruang_asal"),
+            tgl_jam_pindah: v("tir_tgl_pindah"),
+            pindah_ke_ruang: v("tir_pindah_ke_ruang"),
+            keluhan: v("tir_keluhan"),
+            riwayat_penyakit_sekarang: v("tir_rps"),
+            riwayat_alergi: v("tir_alergi"),
+            keadaan_umum: v("tir_ku"),
+            kesadaran: v("tir_kesadaran"),
+            td: v("tir_td"),
+            pernapasan: v("tir_rr"),
+            nadi: v("tir_nadi"),
+            suhu: v("tir_suhu"),
+            spo2: v("tir_spo2"),
+            alasan_pindah: v("tir_alasan_pindah"),
+            pemeriksaan_diagnostik: v("tir_diagnostik"),
+            tindakan_medis: v("tir_tindakan"),
+            terapi_infus: v("tir_infus"),
+            terapi_injeksi: v("tir_injeksi"),
+            terapi_oral: v("tir_oral"),
+            kategori_transfer: document.querySelector('input[name="tir_kategori"]:checked')?.value || "Level 0",
+            sebelum_ku: v("tir_seb_ku"), sebelum_td: v("tir_seb_td"), sebelum_nadi: v("tir_seb_nadi"),
+            sebelum_rr: v("tir_seb_rr"), sebelum_suhu: v("tir_seb_suhu"), sebelum_spo2: v("tir_seb_spo2"),
+            sebelum_gds: v("tir_seb_gds"), sebelum_gcs: v("tir_seb_gcs"), sebelum_catatan: v("tir_seb_catatan"),
+            sesudah_ku: v("tir_ses_ku"), sesudah_td: v("tir_ses_td"), sesudah_nadi: v("tir_ses_nadi"),
+            sesudah_rr: v("tir_ses_rr"), sesudah_suhu: v("tir_ses_suhu"), sesudah_spo2: v("tir_ses_spo2"),
+            sesudah_gds: v("tir_ses_gds"), sesudah_gcs: v("tir_ses_gcs"), sesudah_catatan: v("tir_ses_catatan"),
+            yang_menyerahkan_nama: v("tir_menyerahkan_nama"),
+            ttd_menyerahkan: pads.tirPadMenyerahkan.hasSign ? pads.tirPadMenyerahkan.c.toDataURL("image/png") : "",
+            yang_menerima_nama: v("tir_menerima_nama"),
+            ttd_menerima: pads.tirPadMenerima.hasSign ? pads.tirPadMenerima.c.toDataURL("image/png") : "",
+        };
+        const res = await fetch("/api/klinik/transfer-intra-rs/upsert", {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.success) {
+            Swal.fire({ icon: "error", title: "Gagal", text: json.message, didOpen: () => { const c = document.querySelector(".swal2-container"); if (c) c.style.zIndex = "99999"; } });
+            return null;
+        }
+        await loadList();
+        return json.transfer_id;
+    }
+
+    document.getElementById("btnSimpanTIR").addEventListener("click", async () => {
+        const id = await saveTIR();
+        if (id) { closeTIR(); Swal.fire({ icon: "success", title: "Berhasil Disimpan", timer: 1600, showConfirmButton: false }); }
+    });
+    document.getElementById("btnPrintTIRModal").addEventListener("click", async () => {
+        const id = await saveTIR();
+        if (id) { closeTIR(); window.open(`/klinik/print/transfer-intra-rs/${id}`, "_blank"); }
+    });
+
+    tbody.addEventListener("click", async (e) => {
+        const editBtn = e.target.closest(".js-tir-edit");
+        if (editBtn) {
+            const res = await fetch(`/api/klinik/transfer-intra-rs/${editBtn.dataset.id}`);
+            const json = await res.json();
+            if (!json.success) return;
+            const t = json.data;
+            resetModal();
+            await loadRuanganOptions(t.pindah_ke_ruang || "");
+            document.getElementById("tir_id").value = t.transfer_id;
+            document.getElementById("tir_kunjungan_id").value = t.kunjungan_id || "";
+            document.getElementById("tir_pasien_id").value = t.pasien_id;
+            document.getElementById("tir_disp_rm").textContent = t.no_rm;
+            document.getElementById("tir_disp_nama").textContent = t.nama_lengkap;
+            document.getElementById("tir_disp_lahir").textContent = `${t.tanggal_lahir} / ${t.umur}`;
+            document.getElementById("tir_disp_jk").textContent = t.jenis_kelamin;
+            document.getElementById("tir_disp_masuk").textContent = t.tgl_masuk;
+            document.getElementById("tir_dpjp").value = t.dpjp || "";
+            document.getElementById("tir_konsulen1").value = t.dokter_konsulen_1 || "";
+            document.getElementById("tir_konsulen2").value = t.dokter_konsulen_2 || "";
+            document.getElementById("tir_ruang_asal").value = t.ruang_asal || "";
+            document.getElementById("tir_tgl_pindah").value = t.tgl_jam_pindah ? t.tgl_jam_pindah.replace(" ", "T").slice(0, 16) : "";
+            document.getElementById("tir_diagnosa_masuk").value = t.diagnosa_masuk || "";
+            document.getElementById("tir_diagnosa_sekarang").value = t.diagnosa_sekarang || "";
+            document.getElementById("tir_keluhan").value = t.keluhan || "";
+            document.getElementById("tir_rps").value = t.riwayat_penyakit_sekarang || "";
+            document.getElementById("tir_alergi").value = t.riwayat_alergi || "";
+            document.getElementById("tir_ku").value = t.keadaan_umum || "";
+            document.getElementById("tir_kesadaran").value = t.kesadaran || "";
+            document.getElementById("tir_td").value = t.td || "";
+            document.getElementById("tir_rr").value = t.pernapasan || "";
+            document.getElementById("tir_nadi").value = t.nadi || "";
+            document.getElementById("tir_suhu").value = t.suhu || "";
+            document.getElementById("tir_spo2").value = t.spo2 || "";
+            document.getElementById("tir_alasan_pindah").value = t.alasan_pindah || "";
+            document.getElementById("tir_diagnostik").value = t.pemeriksaan_diagnostik || "";
+            document.getElementById("tir_tindakan").value = t.tindakan_medis || "";
+            document.getElementById("tir_infus").value = t.terapi_infus || "";
+            document.getElementById("tir_injeksi").value = t.terapi_injeksi || "";
+            document.getElementById("tir_oral").value = t.terapi_oral || "";
+            const rKat = document.querySelector(`input[name="tir_kategori"][value="${t.kategori_transfer || 'Level 0'}"]`);
+            if (rKat) rKat.checked = true;
+            document.getElementById("tir_seb_ku").value = t.sebelum_ku || "";
+            document.getElementById("tir_seb_td").value = t.sebelum_td || "";
+            document.getElementById("tir_seb_nadi").value = t.sebelum_nadi || "";
+            document.getElementById("tir_seb_rr").value = t.sebelum_rr || "";
+            document.getElementById("tir_seb_suhu").value = t.sebelum_suhu || "";
+            document.getElementById("tir_seb_spo2").value = t.sebelum_spo2 || "";
+            document.getElementById("tir_seb_gds").value = t.sebelum_gds || "";
+            document.getElementById("tir_seb_gcs").value = t.sebelum_gcs || "";
+            document.getElementById("tir_seb_catatan").value = t.sebelum_catatan || "";
+            document.getElementById("tir_ses_ku").value = t.sesudah_ku || "";
+            document.getElementById("tir_ses_td").value = t.sesudah_td || "";
+            document.getElementById("tir_ses_nadi").value = t.sesudah_nadi || "";
+            document.getElementById("tir_ses_rr").value = t.sesudah_rr || "";
+            document.getElementById("tir_ses_suhu").value = t.sesudah_suhu || "";
+            document.getElementById("tir_ses_spo2").value = t.sesudah_spo2 || "";
+            document.getElementById("tir_ses_gds").value = t.sesudah_gds || "";
+            document.getElementById("tir_ses_gcs").value = t.sesudah_gcs || "";
+            document.getElementById("tir_ses_catatan").value = t.sesudah_catatan || "";
+            document.getElementById("tir_menyerahkan_nama").value = t.yang_menyerahkan_nama || "";
+            document.getElementById("tir_menerima_nama").value = t.yang_menerima_nama || "";
+            loadPad("tirPadMenyerahkan", t.ttd_menyerahkan || "");
+            loadPad("tirPadMenerima", t.ttd_menerima || "");
+            modal.classList.remove("hidden");
+            return;
+        }
+        const delBtn = e.target.closest(".js-tir-del");
+        if (delBtn) {
+            const c = await Swal.fire({ icon: "warning", title: "Hapus Data Transfer?", showCancelButton: true, confirmButtonText: "Hapus" });
+            if (!c.isConfirmed) return;
+            await fetch(`/api/klinik/transfer-intra-rs/${delBtn.dataset.id}`, { method: "DELETE" });
+            loadList();
+        }
+    });
+
+    document.getElementById("btnTirCari").addEventListener("click", loadList);
+    searchEl.addEventListener("keydown", (e) => { if (e.key === "Enter") loadList(); });
+    startEl.addEventListener("change", loadList);
+    endEl.addEventListener("change", loadList);
+    loadList();
+});
+</script>
+{% endblock %}

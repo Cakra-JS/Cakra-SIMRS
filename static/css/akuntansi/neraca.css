@@ -1,0 +1,935 @@
+
+/* =====================================================
+   LAPORAN NERACA
+   DSMARThealth
+===================================================== */
+
+/* =====================================================
+   1. HALAMAN UTAMA
+===================================================== */
+
+.neraca-page {
+    width: 100%;
+    padding: 0;
+    color: #084772;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.neraca-page * {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+.neraca-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.neraca-header h2 {
+    margin: 0 0 5px;
+    color: #084772;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.neraca-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   3. FILTER CARD
+===================================================== */
+
+.neraca-filter-card {
+    display: grid;
+    grid-template-columns: 190px minmax(220px, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+
+    width: 100%;
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.05);
+
+    margin-bottom: 20px;
+}
+
+.neraca-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.neraca-filter-group label {
+    color: #084772;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.neraca-filter-group input {
+    width: 100%;
+    height: 43px;
+
+    padding: 9px 13px;
+
+    color: #084772;
+    font-size: 14px;
+
+    background: #ffffff;
+    border: 1px solid #cbdced;
+    border-radius: 9px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.neraca-filter-group input:focus {
+    border-color: #0b75ad;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+}
+
+.neraca-filter-group input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =====================================================
+   4. FILTER ACTIONS
+===================================================== */
+
+.neraca-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-neraca-primary,
+.btn-neraca-secondary,
+.btn-neraca-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 43px;
+    padding: 0 20px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+.btn-neraca-primary {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.btn-neraca-primary:hover {
+    color: #ffffff;
+    background: #063956;
+    border-color: #063956;
+}
+
+.btn-neraca-secondary {
+    color: #24445f;
+    background: #e9eff5;
+    border: 1px solid #e9eff5;
+}
+
+.btn-neraca-secondary:hover {
+    background: #dce6ef;
+    border-color: #dce6ef;
+}
+
+.btn-neraca-outline {
+    height: 35px;
+    padding: 0 12px;
+
+    color: #084772;
+    background: #ffffff;
+    border: 1px solid #cbdced;
+
+    font-size: 12px;
+}
+
+.btn-neraca-outline:hover {
+    color: #ffffff;
+    background: #084772;
+    border-color: #084772;
+}
+
+
+/* =====================================================
+   5. INFORMASI PERIODE
+===================================================== */
+
+.neraca-info-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 45px;
+
+    width: 100%;
+    min-height: 78px;
+
+    padding: 15px 20px;
+
+    background: #eff7fc;
+    border: 1px solid #d5e8f5;
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+}
+
+.neraca-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.neraca-info-item span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.neraca-info-item strong {
+    color: #084772;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   6. LOADING
+===================================================== */
+
+.neraca-loading {
+    min-height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 14px;
+
+    margin-bottom: 22px;
+}
+
+.neraca-loading p {
+    margin: 14px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.neraca-spinner {
+    width: 38px;
+    height: 38px;
+
+    border: 4px solid #dceaf5;
+    border-top-color: #084772;
+    border-radius: 50%;
+
+    animation: neracaSpin 0.8s linear infinite;
+}
+
+@keyframes neracaSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   7. EMPTY STATE
+===================================================== */
+
+.neraca-empty {
+    min-height: 165px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 14px;
+
+    margin-bottom: 22px;
+}
+
+.neraca-empty i {
+    color: #8ba9bf;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.neraca-empty p {
+    color: #8498aa;
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* =====================================================
+   8. TABLE CARD
+===================================================== */
+
+.neraca-table-card {
+    width: 100%;
+
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.04);
+
+    margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   9. TABLE TOOLBAR
+===================================================== */
+
+.neraca-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 17px;
+}
+
+.neraca-table-toolbar h3 {
+    color: #084772;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.neraca-table-toolbar p {
+    color: #8498aa;
+    font-size: 12px;
+    margin: 0;
+}
+
+.neraca-tree-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* =====================================================
+   10. TABEL NERACA
+===================================================== */
+
+.neraca-table {
+    width: 100%;
+    min-width: 800px;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    color: #24445f;
+    font-size: 13px;
+}
+
+.neraca-table thead th {
+    height: 48px;
+
+    padding: 12px 10px;
+
+    color: #ffffff;
+    background: #084772;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: center;
+    vertical-align: middle;
+
+    border: 1px solid #084772;
+}
+
+.neraca-table tbody td {
+    height: 46px;
+
+    padding: 9px 12px;
+
+    color: #24445f;
+    background: #ffffff;
+
+    border: 1px solid #dce6ef;
+
+    vertical-align: middle;
+}
+
+.neraca-table tbody tr:nth-child(even):not(.row-kategori):not(.row-subtotal) td {
+    background: #f6f9fc;
+}
+
+.neraca-table tbody tr:hover:not(.row-kategori):not(.row-subtotal) td {
+    background: #eef6fc;
+}
+
+
+/* =====================================================
+   11. HIERARKI COA
+===================================================== */
+
+.neraca-table .kode-coa-cell,
+.neraca-table .nama-coa-cell {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.neraca-table .coa-tree-content {
+    display: flex;
+    align-items: center;
+
+    min-height: 30px;
+    gap: 7px;
+}
+
+.neraca-table .coa-kode {
+    display: inline-block;
+    color: #24445f;
+    font-weight: inherit;
+}
+
+.neraca-table .coa-tree-space {
+    display: inline-block;
+    width: 22px;
+    min-width: 22px;
+}
+
+
+/* =====================================================
+   12. TOMBOL EXPAND / COLLAPSE
+===================================================== */
+
+.neraca-table .btn-toggle-coa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+
+    padding: 0;
+
+    color: #084772;
+    background: #ffffff;
+
+    border: 1px solid #cbd9e6;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.neraca-table .btn-toggle-coa:hover {
+    color: #ffffff;
+    background: #084772;
+    border-color: #084772;
+}
+
+.neraca-table .btn-toggle-coa i {
+    font-size: 10px;
+    line-height: 1;
+}
+
+
+/* =====================================================
+   13. BARIS INDUK DAN DETAIL
+===================================================== */
+
+.neraca-table tbody tr.row-coa-parent td {
+    color: #084772;
+    font-weight: 600;
+    background: #f0f6fa;
+}
+
+.neraca-table tbody tr.row-coa-detail td {
+    font-weight: 400;
+}
+
+.neraca-table tbody tr.row-coa {
+    transition: background-color 0.15s ease;
+}
+
+
+/* =====================================================
+   14. KATEGORI UTAMA
+===================================================== */
+
+.neraca-table .row-kategori td {
+    padding: 13px 15px;
+
+    color: #084772;
+    background: #e8f2f9;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-color: #d5e5f0;
+}
+
+
+/* =====================================================
+   15. SUBTOTAL
+===================================================== */
+
+.neraca-table .row-subtotal td {
+    padding: 13px 12px;
+
+    color: #084772;
+    background: #eff6fb;
+
+    font-weight: 700;
+
+    border-color: #d5e5f0;
+}
+
+.neraca-table .row-subtotal td:last-child {
+    text-align: right;
+}
+
+
+/* =====================================================
+   16. ANGKA RATA KANAN
+===================================================== */
+
+.neraca-table .text-end {
+    text-align: right !important;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.neraca-table tbody tr td:first-child {
+    text-align: center;
+}
+
+
+/* =====================================================
+   17. GRAND TOTAL
+===================================================== */
+
+.neraca-table tfoot td {
+    height: 50px;
+
+    padding: 13px 15px;
+
+    color: #084772;
+    background: #e6f1f8;
+
+    font-weight: 700;
+
+    border: 1px solid #cbdced;
+}
+
+.neraca-table tfoot td:first-child {
+    text-align: right;
+}
+
+.neraca-table tfoot td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   18. RINGKASAN NERACA
+===================================================== */
+
+.neraca-summary-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.04);
+
+    margin-bottom: 22px;
+}
+
+.neraca-summary-header {
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 15px 22px;
+
+    color: #ffffff;
+    background: #084772;
+}
+
+.neraca-summary-header h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.neraca-summary-header i {
+    margin-right: 8px;
+}
+
+.neraca-summary-body {
+    padding: 20px;
+}
+
+
+/* =====================================================
+   19. SUMMARY GRID
+===================================================== */
+
+.neraca-summary-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 13px;
+}
+
+.neraca-summary-item {
+    min-height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 17px;
+
+    background: #f3f7fa;
+    border: 1px solid #dce8f1;
+    border-radius: 11px;
+
+    transition: all 0.2s ease;
+}
+
+.neraca-summary-item:hover {
+    border-color: #bdd8eb;
+}
+
+.neraca-summary-item span {
+    color: #71869b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.neraca-summary-item strong {
+    color: #084772;
+    font-size: 21px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.neraca-summary-item small {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+
+/* =====================================================
+   20. SUMMARY HIGHLIGHT
+===================================================== */
+
+.neraca-summary-highlight {
+    background: #edf6fc;
+    border-color: #c9e1f2;
+}
+
+.neraca-summary-highlight strong {
+    font-size: 23px;
+}
+
+.neraca-summary-highlight small {
+    font-weight: 600;
+}
+
+.neraca-summary-highlight.status-seimbang {
+    background: #edf8f1;
+    border-color: #ccebd7;
+}
+
+.neraca-summary-highlight.status-seimbang strong {
+    color: #16804a;
+}
+
+.neraca-summary-highlight.status-tidak-seimbang {
+    background: #fff5f2;
+    border-color: #f5d3c9;
+}
+
+.neraca-summary-highlight.status-tidak-seimbang strong {
+    color: #c0392b;
+}
+
+
+/* =====================================================
+   21. FOOTER
+===================================================== */
+
+.neraca-footer-card {
+    width: 100%;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 20px;
+
+    background: #ffffff;
+    border: 1px solid #d6e5f2;
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+}
+
+.neraca-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #71869b;
+    font-size: 13px;
+}
+
+.neraca-footer-info strong {
+    color: #084772;
+    font-size: 14px;
+}
+
+.neraca-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =====================================================
+   22. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .neraca-filter-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .neraca-search-group {
+        grid-column: 1 / -1;
+    }
+
+    .neraca-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .neraca-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   23. RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .neraca-header h2 {
+        font-size: 21px;
+    }
+
+    .neraca-filter-card {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .neraca-search-group,
+    .neraca-filter-actions {
+        grid-column: auto;
+    }
+
+    .neraca-filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .neraca-filter-actions button {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .neraca-info-card {
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .neraca-table-card {
+        padding: 13px;
+    }
+
+    .neraca-table-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .neraca-tree-actions {
+        width: 100%;
+    }
+
+    .neraca-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neraca-summary-item {
+        min-height: 100px;
+    }
+
+    .neraca-footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .neraca-footer-actions {
+        width: 100%;
+    }
+
+    .neraca-footer-actions button {
+        flex: 1;
+    }
+
+}
+
+
+/* =====================================================
+   24. PRINT
+===================================================== */
+
+@media print {
+
+    body {
+        background: #ffffff !important;
+    }
+
+    .neraca-header {
+        margin-bottom: 15px;
+    }
+
+    .neraca-filter-card,
+    .neraca-tree-actions,
+    .neraca-footer-card,
+    .neraca-loading,
+    .neraca-empty {
+        display: none !important;
+    }
+
+    .neraca-info-card,
+    .neraca-table-card,
+    .neraca-summary-card {
+        box-shadow: none !important;
+        border: 1px solid #cccccc !important;
+
+        break-inside: avoid;
+    }
+
+    .neraca-table-card {
+        padding: 10px;
+    }
+
+    .neraca-table {
+        min-width: 100%;
+        font-size: 10px;
+    }
+
+    .neraca-table thead th {
+        color: #000000 !important;
+        background: #e8e8e8 !important;
+        border: 1px solid #777777 !important;
+    }
+
+    .neraca-table tbody td,
+    .neraca-table tfoot td {
+        color: #000000 !important;
+        border: 1px solid #999999 !important;
+    }
+
+    .neraca-table .btn-toggle-coa {
+        display: none !important;
+    }
+
+    .neraca-summary-header {
+        color: #000000 !important;
+        background: #e8e8e8 !important;
+    }
+
+    .neraca-summary-header h3 {
+        color: #000000 !important;
+    }
+
+    .neraca-summary-item {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+    }
+
+    .neraca-summary-item strong {
+        color: #000000 !important;
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+}

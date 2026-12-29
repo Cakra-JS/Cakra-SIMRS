@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permintaan Pemeriksaan Patologi Anatomi — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 16px;
+        }
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 10mm 13mm;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        }
+        .form-code {
+            text-align: right;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+        }
+        .doc-table td, .doc-table th {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8.5px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 3px 6px;
+            font-size: 10.5px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 6px;
+            margin: 8px 0;
+        }
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            font-size: 10.5px;
+        }
+        .meta-table td {
+            border: 1px solid #000;
+            padding: 3.5px 6px;
+            vertical-align: middle;
+        }
+        .section-bar {
+            text-align: center;
+            font-weight: 700;
+            font-size: 10.5px;
+            padding: 3px 6px;
+            background: #fff;
+        }
+        .chk-grid td {
+            width: 25%;
+            padding: 3.5px 6px;
+            font-size: 10.5px;
+        }
+        .chk-box {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border: 1.2px solid #000;
+            text-align: center;
+            line-height: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .text-area-cell {
+            min-height: 36px;
+            padding: 6px 8px !important;
+            vertical-align: top !important;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+        .sig-footer {
+            width: 100%;
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sig-box {
+            width: 250px;
+            text-align: center;
+            font-size: 10.5px;
+            line-height: 1.45;
+        }
+        .sig-space {
+            height: 62px;
+        }
+        .footer-tagline {
+            text-align: right;
+            color: #0284c7;
+            font-style: italic;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                padding: 6mm 10mm;
+            }
+            .title-bar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak RM. 065</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'Priscilla Medical Center' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    {% set j_low = (pa.jenis_pemeriksaan or '') | lower %}
+    {% set c_low = (pa.cara_pengambilan or '') | lower %}
+    {% set f_low = (pa.cairan_fiksasi or '') | lower %}
+
+    <div class="page">
+        <div class="form-code">RM. 065/FORM/RM/VI/2022</div>
+
+        <!-- KOP & IDENTITAS PASIEN -->
+        <table class="doc-table">
+            <tr>
+                <td style="width: 62%; padding: 6px 8px;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp. {{ telp_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 38%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 82px;">No. RM</td>
+                            <td>: {{ pasien.no_rm }}</td>
+                        </tr>
+                        <tr>
+                            <td>Nama</td>
+                            <td>: {{ pasien.nama_lengkap }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tgl. Lahir/Umur</td>
+                            <td style="display:flex; justify-content:space-between;">
+                                <span>: {{ pasien.tanggal_lahir }}</span>
+                                <span>( {{ 'L' if pasien.jk_code == 'L' else ('P' if pasien.jk_code == 'P' else 'L / P') }} )</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>: {{ pasien.alamat }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-bar">PERMINTAAN PEMERIKSAAN PATOLOGI ANATOMI</div>
+
+        <!-- TABEL UTAMA RM. 065 -->
+        <table class="meta-table">
+            <tr>
+                <td style="width: 115px;">Tanggal Permintaan</td>
+                <td style="width: 38%;">: {{ pa.tanggal_order or '-' }}</td>
+                <td style="width: 105px;">Tanggal Terima</td>
+                <td>: </td>
+            </tr>
+            <tr>
+                <td>Dokter Pengirim</td>
+                <td>: {{ pa.dokter_nama or '-' }}</td>
+                <td>Potong Gross</td>
+                <td>: </td>
+            </tr>
+            <tr>
+                <td>Spesialisasi</td>
+                <td>: {{ pa.spesialisasi or '-' }}</td>
+                <td>Potong Blok</td>
+                <td>: </td>
+            </tr>
+            <tr>
+                <td>Unit/Ruang</td>
+                <td>: {{ pa.ruangan_nama or '-' }}</td>
+                <td>Pemulasan</td>
+                <td>: </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="height: 10px; padding: 0;"></td>
+            </tr>
+
+            <!-- PERMINTAAN PEMERIKSAAN -->
+            <tr>
+                <td colspan="4" class="section-bar">PERMINTAAN PEMERIKSAAN</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'histopatologi' in j_low else '' }}</span>Histopatologi</td>
+                <td><span class="chk-box">{{ '✓' if 'imunohistokimia' in j_low or 'ihk' in j_low else '' }}</span>Imunohistokimia</td>
+                <td><span class="chk-box">{{ '✓' if 'potong beku' in j_low or 'frozen' in j_low else '' }}</span>Potong Beku</td>
+                <td><span class="chk-box">{{ '✓' if 'anatomi' in j_low and 'patologi' not in j_low else '' }}</span>Anatomi</td>
+            </tr>
+            {% set is_pa_other = j_low and ('histopatologi' not in j_low) and ('imunohistokimia' not in j_low) and ('ihk' not in j_low) and ('potong beku' not in j_low) and ('frozen' not in j_low) and ('histokimia' not in j_low) and ('sitologi' not in j_low) and ('fnac' not in j_low) %}
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'histokimia' in j_low else '' }}</span>Histokimia</td>
+                <td><span class="chk-box">{{ '✓' if 'sitologi' in j_low or 'pap smear' in j_low else '' }}</span>Sitologi</td>
+                <td><span class="chk-box">{{ '✓' if 'fnac' in j_low or 'bajah' in j_low else '' }}</span>FNAC</td>
+                <td><span class="chk-box">{{ '✓' if is_pa_other else '' }}</span>Lainnya {{ pa.jenis_pemeriksaan if is_pa_other else '.....................' }}</td>
+            </tr>
+
+            <!-- PENGAMBILAN SAMPEL -->
+            <tr>
+                <td colspan="4" class="section-bar">PENGAMBILAN SAMPEL</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'operasi' in c_low or 'reseksi' in c_low else '' }}</span>Operasi</td>
+                <td><span class="chk-box">{{ '✓' if 'sputum' in c_low else '' }}</span>Sputum</td>
+                <td><span class="chk-box">{{ '✓' if 'fnac' in c_low or 'aspirasi' in c_low else '' }}</span>FNAC</td>
+                <td><span class="chk-box">{{ '✓' if 'alkohol 96' in f_low else '' }}</span>Alkohol 96%</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'biopsi' in c_low and 'insisi' not in c_low and 'eksisi' not in c_low else '' }}</span>Biopsi</td>
+                <td><span class="chk-box">{{ '✓' if 'asites' in c_low else '' }}</span>Asites</td>
+                <td><span class="chk-box">{{ '✓' if 'ttb' in c_low else '' }}</span>TTB</td>
+                <td><span class="chk-box">{{ '✓' if 'segar' in f_low or 'tanpa fiksasi' in f_low else '' }}</span>Lainnya {{ pa.cairan_fiksasi if ('segar' in f_low or 'tanpa fiksasi' in f_low) else '.....................' }}</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'insisi' in c_low else '' }}</span>Insisi</td>
+                <td><span class="chk-box">{{ '✓' if 'pleura' in c_low else '' }}</span>Pleura</td>
+                <td><span class="chk-box">{{ '✓' if 'formalin 10' in f_low else '' }}</span>Formalin 10%</td>
+                <td><span class="chk-box"></span>Lainnya .....................</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'eksisi' in c_low else '' }}</span>Eksisi</td>
+                <td><span class="chk-box">{{ '✓' if 'urine' in c_low else '' }}</span>Urine</td>
+                <td><span class="chk-box">{{ '✓' if 'formalin buffer 10' in f_low else '' }}</span>Formalin Buffer 10%</td>
+                <td><span class="chk-box"></span>Lainnya .....................</td>
+            </tr>
+            <tr class="chk-grid">
+                <td><span class="chk-box">{{ '✓' if 'kuretase' in c_low else '' }}</span>Kuretase</td>
+                <td><span class="chk-box">{{ '✓' if 'apus' in c_low or 'pap smear' in c_low else '' }}</span>Sediaan Apus</td>
+                <td><span class="chk-box">{{ '✓' if 'alkohol 50' in f_low else '' }}</span>Alkohol 50%</td>
+                <td><span class="chk-box">{{ '✓' if 'pungsi' in c_low or 'lainnya' in c_low else '' }}</span>Lainnya {{ pa.cara_pengambilan if ('pungsi' in c_low or 'lainnya' in c_low) else '.....................' }}</td>
+            </tr>
+
+            <!-- LOKASI JARINGAN -->
+            <tr>
+                <td colspan="4" class="section-bar">LOKASI JARINGAN</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-area-cell" style="height: 44px;">
+                    {{ pa.lokasi_jaringan or '' }}
+                </td>
+            </tr>
+
+            <!-- HASIL PEMERIKSAAN PENUNJANG -->
+            <tr>
+                <td colspan="4" class="section-bar">HASIL PEMERIKSAAN PENUNJANG</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-area-cell" style="height: 68px;">
+                    {{ pa.hasil_penunjang or '' }}
+                </td>
+            </tr>
+
+            <!-- DIAGNOSIS -->
+            <tr>
+                <td colspan="4" class="section-bar">DIAGNOSIS</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-area-cell" style="height: 44px;">
+                    {{ pa.diagnosis_klinis or '' }}
+                </td>
+            </tr>
+
+            <!-- KETERANGAN KLINIS -->
+            <tr>
+                <td colspan="4" class="section-bar">KETERANGAN KLINIS</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-area-cell" style="height: 76px;">
+                    {% if pa.waktu_pengambilan %}<div><strong>Waktu Pengambilan Sampel:</strong> {{ pa.waktu_pengambilan }}</div>{% endif %}
+                    <div>{{ pa.keterangan_klinis or '' }}</div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="sig-footer">
+            <div class="sig-box">
+                <div>Cilacap, {{ pa.tanggal_cetak or '.....................................' }}</div>
+                <div>Dokter Pengirim</div>
+                <div class="sig-space"></div>
+                <div>({{ pa.dokter_nama or '..............................................' }})</div>
+                <div>Tanda tangan, nama terang &amp; gelar</div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

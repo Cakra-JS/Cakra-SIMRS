@@ -1,0 +1,212 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/gudang_farmasi/konfigurasi_farmasi/konfigurasi_farmasi.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Konfigurasi Farmasi</h2>
+
+<div class="section-box">
+
+    <h3>Konfigurasi Harga & Jasa Farmasi</h3>
+
+    <form id="formKonfigurasiFarmasi" novalidate>
+
+        <div class="config-wrapper">
+
+            <!-- ================= RAWAT JALAN ================= -->
+            <div class="config-card">
+
+                <h4>Rawat Jalan</h4>
+
+                <div class="form-row">
+                    <label>Markup RJ (%) <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="markup_rj_persen"
+                        id="markup_rj_persen"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>PPN RJ (%) <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="ppn_rj_persen"
+                        id="ppn_rj_persen"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>Tuslah RJ Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="tuslah_rj_racikan"
+                        id="tuslah_rj_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Tuslah RJ Non Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="tuslah_rj_non_racikan"
+                        id="tuslah_rj_non_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Embalase RJ Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="embalase_rj_racikan"
+                        id="embalase_rj_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Embalase RJ Non Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="embalase_rj_non_racikan"
+                        id="embalase_rj_non_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+            </div>
+
+
+            <!-- ================= RAWAT INAP ================= -->
+            <div class="config-card">
+
+                <h4>Rawat Inap</h4>
+
+                <div class="form-row">
+                    <label>Markup RI (%) <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="markup_ri_persen"
+                        id="markup_ri_persen"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>PPN RI (%) <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="ppn_ri_persen"
+                        id="ppn_ri_persen"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>Tuslah RI Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="tuslah_ri_racikan"
+                        id="tuslah_ri_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Tuslah RI Non Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="tuslah_ri_non_racikan"
+                        id="tuslah_ri_non_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Embalase RI Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="embalase_ri_racikan"
+                        id="embalase_ri_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Embalase RI Non Racikan <span class="req">*</span></label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        name="embalase_ri_non_racikan"
+                        id="embalase_ri_non_racikan"
+                        class="input-medium"
+                        data-required>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= ACTION ================= -->
+        <div class="action-row">
+
+            <button type="submit" class="btn-primary">
+                💾 Simpan Konfigurasi
+            </button>
+
+            <button type="reset" class="btn-secondary">
+                Reset
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ================= LOADING ================= -->
+<div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Menyimpan konfigurasi... Mohon tunggu</p>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+<script src="{{ url_for('static',
+filename='js/gudang_farmasi/konfigurasi_farmasi/konfigurasi_farmasi.js') }}?v=1.0.0"></script>
+
+{% endblock %}

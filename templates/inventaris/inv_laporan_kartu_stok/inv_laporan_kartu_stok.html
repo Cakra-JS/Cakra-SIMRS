@@ -1,0 +1,299 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block title %}Laporan Kartu Stok{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_laporan_kartu_stok/inv_laporan_kartu_stok.css') }}?v=1.0.0">
+
+<div class="inv-kartu-stok-container">
+
+    <!-- HEADER -->
+    <div class="inv-kartu-stok-header">
+        <div>
+            <h3>Laporan Kartu Stok</h3>
+            <p>Riwayat pergerakan dan saldo persediaan barang inventaris</p>
+        </div>
+
+        <div class="inv-kartu-stok-header-action">
+            <button type="button"
+                    id="invKartuStok_btnRefresh"
+                    class="btn btn-outline-primary">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+            </button>
+
+            <button type="button"
+                    id="invKartuStok_btnCetak"
+                    class="btn btn-primary">
+                <i class="fas fa-print"></i>
+                Cetak
+            </button>
+        </div>
+    </div>
+
+
+    <!-- FILTER -->
+    <div class="inv-kartu-stok-filter">
+
+        <div class="inv-kartu-stok-filter-header">
+            <h5>
+                <i class="fas fa-filter"></i>
+                Filter Laporan
+            </h5>
+        </div>
+
+        <div class="inv-kartu-stok-filter-body">
+
+            <div class="inv-kartu-stok-filter-grid">
+
+                <div class="inv-kartu-stok-form-group">
+                    <label for="invKartuStok_filterTanggalMulai">
+                        Tanggal Mulai
+                    </label>
+                    <input type="date"
+                           id="invKartuStok_filterTanggalMulai"
+                           class="form-control">
+                </div>
+
+                <div class="inv-kartu-stok-form-group">
+                    <label for="invKartuStok_filterTanggalAkhir">
+                        Tanggal Akhir
+                    </label>
+                    <input type="date"
+                           id="invKartuStok_filterTanggalAkhir"
+                           class="form-control">
+                </div>
+
+                <div class="inv-kartu-stok-form-group">
+                    <label for="invKartuStok_filterRuangan">
+                        Ruangan
+                    </label>
+                    <select id="invKartuStok_filterRuangan"
+                            class="form-control">
+                        <option value="">Semua Ruangan</option>
+                    </select>
+                </div>
+
+                <div class="inv-kartu-stok-form-group">
+                    <label for="invKartuStok_filterJenisTransaksi">
+                        Jenis Transaksi
+                    </label>
+                    <select id="invKartuStok_filterJenisTransaksi"
+                            class="form-control">
+                        <option value="">Semua Transaksi</option>
+                        <option value="PENERIMAAN">Penerimaan</option>
+                        <option value="MUTASI">Mutasi</option>
+                        <option value="PEMAKAIAN">Pemakaian</option>
+                    </select>
+                </div>
+
+                <div class="inv-kartu-stok-form-group">
+                    <label for="invKartuStok_filterPencarian">
+                        Pencarian Barang
+                    </label>
+                    <input type="text"
+                           id="invKartuStok_filterPencarian"
+                           class="form-control"
+                           placeholder="Kode atau nama barang...">
+                </div>
+
+            </div>
+
+            <div class="inv-kartu-stok-filter-action">
+
+                <button type="button"
+                        id="invKartuStok_btnReset"
+                        class="btn btn-outline-secondary">
+                    <i class="fas fa-undo"></i>
+                    Reset
+                </button>
+
+                <button type="button"
+                        id="invKartuStok_btnCari"
+                        class="btn btn-primary">
+                    <i class="fas fa-search"></i>
+                    Tampilkan
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- RINGKASAN -->
+    <div class="inv-kartu-stok-summary">
+
+        <div class="inv-kartu-stok-summary-card">
+            <div class="inv-kartu-stok-summary-icon">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div>
+                <span>Total Barang</span>
+                <strong id="invKartuStok_totalBarang">0</strong>
+            </div>
+        </div>
+
+        <div class="inv-kartu-stok-summary-card">
+            <div class="inv-kartu-stok-summary-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <div>
+                <span>Total Transaksi</span>
+                <strong id="invKartuStok_totalTransaksi">0</strong>
+            </div>
+        </div>
+
+        <div class="inv-kartu-stok-summary-card">
+            <div class="inv-kartu-stok-summary-icon">
+                <i class="fas fa-cubes"></i>
+            </div>
+            <div>
+                <span>Total Batch</span>
+                <strong id="invKartuStok_totalBatch">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TABEL LAPORAN -->
+    <div class="inv-kartu-stok-table-container">
+
+        <div class="inv-kartu-stok-table-header">
+            <div>
+                <h5>Detail Kartu Stok</h5>
+                <span id="invKartuStok_labelJumlahData">
+                    0 data transaksi
+                </span>
+            </div>
+        </div>
+
+        <div class="inv-kartu-stok-table-wrapper">
+
+            <table class="inv-kartu-stok-table">
+
+                <thead>
+
+                    <!-- HEADER GROUP -->
+                    <tr>
+                        <th rowspan="2" class="text-center">
+                            Tanggal
+                        </th>
+
+                        <th rowspan="2">
+                            Jenis<br>Transaksi
+                        </th>
+
+                        <th rowspan="2">
+                            Nomor<br>Batch
+                        </th>
+
+                        <th rowspan="2">
+                            Nama<br>Barang
+                        </th>
+
+                        <th rowspan="2" class="kolom-keterangan">
+                            Keterangan
+                        </th>
+
+                        <th colspan="3" class="text-center group-satuan-besar">
+                            Satuan Besar
+                        </th>
+
+                        <th colspan="3" class="text-center group-satuan-kecil">
+                            Satuan Kecil
+                        </th>
+                    </tr>
+
+                    <!-- SUB HEADER -->
+                    <tr>
+                        <th class="text-center group-satuan-besar">
+                            Masuk
+                        </th>
+
+                        <th class="text-center group-satuan-besar">
+                            Keluar
+                        </th>
+
+                        <th class="text-center group-satuan-besar">
+                            Stok
+                        </th>
+
+                        <th class="text-center group-satuan-kecil">
+                            Masuk
+                        </th>
+
+                        <th class="text-center group-satuan-kecil">
+                            Keluar
+                        </th>
+
+                        <th class="text-center group-satuan-kecil">
+                            Stok
+                        </th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="invKartuStok_tabelBody">
+
+                    <!-- DATA DIISI MELALUI JAVASCRIPT -->
+
+                </tbody>
+
+                <tfoot id="invKartuStok_tabelFooter">
+                    <tr>
+                        <th colspan="5" class="text-right">
+                            TOTAL
+                        </th>
+                    
+                        <th id="invKartuStok_totalMasukBesar"
+                            class="text-right">0</th>
+                    
+                        <th id="invKartuStok_totalKeluarBesar"
+                            class="text-right">0</th>
+                    
+                        <th id="invKartuStok_totalStokBesar"
+                            class="text-right">0</th>
+                    
+                        <th id="invKartuStok_totalMasukKecil"
+                            class="text-right">0</th>
+                    
+                        <th id="invKartuStok_totalKeluarKecil"
+                            class="text-right">0</th>
+                    
+                        <th id="invKartuStok_totalStokKecil"
+                            class="text-right">0</th>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+            <!-- EMPTY STATE -->
+            <div id="invKartuStok_kondisiKosong"
+                 class="inv-kartu-stok-empty"
+                 style="display: none;">
+
+                <i class="fas fa-inbox"></i>
+
+                <h5>Belum Ada Data Kartu Stok</h5>
+
+                <p>
+                    Silakan pilih filter dan klik Tampilkan
+                    untuk melihat laporan kartu stok persediaan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/inventaris/inv_laporan_kartu_stok/inv_laporan_kartu_stok.js') }}?v=1.0.0"></script>
+
+{% endblock %}

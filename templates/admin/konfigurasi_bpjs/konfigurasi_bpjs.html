@@ -1,0 +1,480 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/konfigurasi_bpjs/konfigurasi_bpjs.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Konfigurasi BPJS</h2>
+
+<div class="section-box">
+
+    <h3>Konfigurasi Bridging BPJS</h3>
+
+    <form id="formKonfigurasiBPJS"
+          autocomplete="off"
+          novalidate>
+
+        <!-- Dummy field agar browser tidak autofill -->
+        <input type="text"
+               name="fake_username"
+               autocomplete="username"
+               style="display:none">
+
+        <input type="password"
+               name="fake_password"
+               autocomplete="new-password"
+               style="display:none">
+
+        <div class="config-wrapper">
+
+            <!-- ================= VCLAIM ================= -->
+            <div class="config-card">
+
+                <div class="card-header">
+                    <h4>VClaim</h4>
+
+                    <label class="switch">
+                        <input type="checkbox" id="vclaim_aktif" name="vclaim_aktif">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>Cons ID</label>
+                    <input type="text"
+                           id="vclaim_cons_id"
+                           name="vclaim_cons_id"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Secret Key</label>
+                    <input type="text"
+                           id="vclaim_secret_key"
+                           name="vclaim_secret_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>User Key</label>
+                    <input type="text"
+                           id="vclaim_user_key"
+                           name="vclaim_user_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Base URL</label>
+                    <input type="text"
+                           id="vclaim_base_url"
+                           name="vclaim_base_url"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+            </div>
+
+            <!-- ================= ANTREAN ================= -->
+            <div class="config-card">
+
+                <div class="card-header">
+                    <h4>Antrean Online</h4>
+
+                    <label class="switch">
+                        <input type="checkbox" id="antrean_aktif" name="antrean_aktif">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>Cons ID</label>
+                    <input type="text"
+                           id="antrean_cons_id"
+                           name="antrean_cons_id"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Secret Key</label>
+                    <input type="text"
+                           id="antrean_secret_key"
+                           name="antrean_secret_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>User Key</label>
+                    <input type="text"
+                           id="antrean_user_key"
+                           name="antrean_user_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Base URL</label>
+                    <input type="text"
+                           id="antrean_base_url"
+                           name="antrean_base_url"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="config-wrapper mt20">
+
+            <!-- ================= MOBILE JKN ================= -->
+            <div class="config-card">
+
+                <div class="card-header">
+                    <h4>Mobile JKN</h4>
+
+                    <label class="switch">
+                        <input type="checkbox" id="mjkn_aktif" name="mjkn_aktif">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>Cons ID</label>
+                    <input type="text"
+                           id="mjkn_cons_id"
+                           name="mjkn_cons_id"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Secret Key</label>
+                    <input type="text"
+                           id="mjkn_secret_key"
+                           name="mjkn_secret_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>User Key</label>
+                    <input type="text"
+                           id="mjkn_user_key"
+                           name="mjkn_user_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Base URL</label>
+                    <input type="text"
+                           id="mjkn_base_url"
+                           name="mjkn_base_url"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row upload-row">
+
+                    <label>QR Barcode</label>
+
+                    <div class="upload-container">
+                    
+                        <img id="previewBarcodeMjkn"
+                             src="{{ url_for('static', filename='images/no-image.png') }}"
+                             class="preview-image">
+                    
+                        <input type="file"
+                               id="barcode_mjkn"
+                               name="barcode_mjkn"
+                               accept="image/*">
+                    
+                    </div>
+                
+                </div>
+
+            </div>
+
+            <!-- ================= APLICARES ================= -->
+            <div class="config-card">
+
+                <div class="card-header">
+                    <h4>Aplicares</h4>
+
+                    <label class="switch">
+                        <input type="checkbox" id="aplicares_aktif" name="aplicares_aktif">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>Cons ID</label>
+                    <input type="text"
+                           id="aplicares_cons_id"
+                           name="aplicares_cons_id"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Secret Key</label>
+                    <input type="text"
+                           id="aplicares_secret_key"
+                           name="aplicares_secret_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>User Key</label>
+                    <input type="text"
+                           id="aplicares_user_key"
+                           name="aplicares_user_key"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+                <div class="form-row">
+                    <label>Base URL</label>
+                    <input type="text"
+                           id="aplicares_base_url"
+                           name="aplicares_base_url"
+                           value=""
+                           autocomplete="off"
+                           spellcheck="false">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="action-row">
+
+            <button type="submit" class="btn-primary">
+                💾 Simpan Konfigurasi
+            </button>
+
+            <button type="reset" class="btn-secondary">
+                Reset
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ==========================================================
+     KONFIGURASI ANJUNGAN MANDIRI
+========================================================== -->
+
+<div class="section-box">
+
+    <h3>Konfigurasi Anjungan Mandiri</h3>
+
+    <div class="action-row">
+
+        <button
+            type="button"
+            class="btn-primary"
+            id="btnTambahAnjungan">
+
+            <i class="fa fa-plus"></i>
+            Tambah Anjungan
+
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table-anjungan">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Kode</th>
+                    <th>Nama Anjungan</th>
+                    <th>IP Address</th>
+                    <th>Port</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tbodyAnjungan">
+
+                <!-- nanti diisi javascript -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ==========================================================
+     MODAL ANJUNGAN
+========================================================== -->
+
+<div id="modalAnjungan" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3 id="modalTitle">Tambah Anjungan</h3>
+
+            <button type="button" id="btnCloseModal">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="formAnjungan">
+
+            <input type="hidden"
+                   id="anjungan_id"
+                   name="anjungan_id">
+
+            <div class="form-row">
+
+                <label>Kode</label>
+
+                <input type="text"
+                       id="anjungan_kode"
+                       name="anjungan_kode"
+                       required>
+
+            </div>
+
+            <div class="form-row">
+
+                <label>Nama Anjungan</label>
+
+                <input type="text"
+                       id="anjungan_nama"
+                       name="anjungan_nama"
+                       required>
+
+            </div>
+
+            <div class="form-row">
+
+                <label>IP Address</label>
+
+                <input type="text"
+                       id="ip_address"
+                       name="ip_address"
+                       required>
+
+            </div>
+
+            <div class="form-row">
+
+                <label>Port</label>
+
+                <input type="number"
+                       id="port"
+                       name="port"
+                       value="8787">
+
+            </div>
+
+            <div class="form-row">
+
+                <label>Lokasi</label>
+
+                <input type="text"
+                       id="lokasi"
+                       name="lokasi">
+
+            </div>
+
+            <div class="form-row">
+
+                <label>Status</label>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="is_aktif"
+                           checked>
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="action-row">
+
+                <button
+                    type="submit"
+                    class="btn-primary">
+
+                    Simpan
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="btnBatal">
+
+                    Batal
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Menyimpan konfigurasi BPJS...</p>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+
+<script src="{{ url_for('static',
+filename='js/admin/konfigurasi_bpjs/konfigurasi_bpjs.js') }}?v=1.0.0"></script>
+
+{% endblock %}

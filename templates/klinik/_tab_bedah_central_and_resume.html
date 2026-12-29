@@ -1,0 +1,362 @@
+    <!-- TAB BEDAH CENTRAL -->
+    <div id="tabBedahCentral" class="tab-content">
+        <div class="form-section">
+            <div class="form-section-title">
+                Bedah Central
+            </div>
+
+            <div class="bc-riwayat-wrapper">
+                <div class="bc-riwayat-header">
+                    <div>
+                        <strong>Riwayat Order Rencana Operasi</strong>
+                        <small>Daftar tindakan operasi yang sudah dipesan</small>
+                    </div>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-primary"
+                            onclick="loadRiwayatBedahCentral()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="bedahCentralRiwayat">
+                    <div class="text-center p-3">
+                        Belum ada order rencana operasi.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bc-toolbar">
+                <input
+                    type="text"
+                    id="bedahCentralSearch"
+                    placeholder="Cari nama operasi..."
+                >
+                <div class="ok-jadwal-wrapper">
+                    <label for="ok_tanggal_rencana">
+                        Tanggal &amp; Jam Rencana Operasi
+                    </label>
+                    <input
+                        type="datetime-local"
+                        id="ok_tanggal_rencana"
+                        class="form-control"
+                    >
+                </div>
+            </div>
+
+            <div id="bedahCentralList"></div>
+
+            <div class="bc-footer">
+                <button
+                    type="button"
+                    id="btnSimpanBedahCentral"
+                    class="btn btn-primary"
+                    onclick="saveRencanaOperasiBedahCentral()"
+                >
+                    <i class="fas fa-save"></i>
+                    Simpan Rencana Operasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TAB RESUME MEDIS ================= -->
+    <div id="tabResume" class="tab-content">
+        <div class="resume-action-bar">
+            <div>
+                <h3 class="resume-title">Resume Medis</h3>
+                <span class="resume-subtitle">Dokumen ringkasan kunjungan untuk keperluan klinis &amp; klaim BPJS</span>
+            </div>
+            <div class="resume-action-buttons">
+                <button id="btnTarikSOAP" type="button" class="resume-btn resume-btn-outline"
+                    title="Tarik data otomatis dari catatan SOAP kunjungan ini">
+                    ⬇ Tarik Data SOAP
+                </button>
+                <button id="btnCetakResume" type="button" class="resume-btn resume-btn-outline hidden"
+                    title="Cetak Resume Medis">
+                    🖨 Cetak PDF
+                </button>
+                <button id="btnBuatResume" type="button" class="resume-btn resume-btn-primary"
+                    title="Buat atau edit resume medis">
+                    + Buat Resume
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Ringkasan Kunjungan Aktif -->
+        <div id="resumeKunjunganCard" class="resume-card hidden">
+            <div class="resume-card-header">
+                <div>
+                    <span class="resume-card-poli" id="rcPoli">-</span>
+                    <span class="resume-card-dokter" id="rcDokter">-</span>
+                </div>
+                <div class="resume-card-meta">
+                    <span id="rcTanggal">-</span>
+                    <span id="rcCaraBayar" class="resume-chip cara-bayar">-</span>
+                </div>
+            </div>
+
+            <!-- Status Verifikasi -->
+            <div id="resumeVerifBar" class="resume-verif-bar hidden">
+                <div class="verif-info-left">
+                    <span id="resumeVerifText" class="verif-status-ok">✔ Sudah diverifikasi oleh <strong
+                            id="resumeVerifNama">-</strong> (<span id="resumeVerifAt">-</span>)</span>
+                    <img id="resumeVerifTtdImg" class="verif-ttd-thumb hidden" alt="TTD DPJP">
+                </div>
+                <button id="btnBatalVerifResume" type="button" class="verif-btn-batal">Batalkan</button>
+            </div>
+            <div id="resumeVerifEmpty" class="resume-verif-bar verif-empty">
+                <span>⚠ Belum diverifikasi dokter</span>
+                <button id="btnVerifResume" type="button" class="verif-btn-ok">✔ Verifikasi Dokter</button>
+            </div>
+
+            <div class="resume-grid">
+                <div class="resume-field">
+                    <label>Keluhan / Anamnesis</label>
+                    <div id="rcAnamnesis" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Riwayat Alergi</label>
+                    <div id="rcAlergi" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Pemeriksaan Fisik</label>
+                    <div id="rcFisik" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Diagnosa Utama</label>
+                    <div id="rcDiagnosaUtama" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Diagnosa Sekunder</label>
+                    <div id="rcDiagnosaSekunder" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Nama Operasi / Tindakan</label>
+                    <div id="rcOperasi" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field resume-field-3col">
+                    <label>Hasil Pemeriksaan Penunjang</label>
+                    <div class="penunjang-grid">
+                        <div>
+                            <label class="sublabel">Laboratorium</label>
+                            <div id="rcLab" class="resume-text-content">-</div>
+                        </div>
+                        <div>
+                            <label class="sublabel">Radiologi</label>
+                            <div id="rcRadio" class="resume-text-content">-</div>
+                        </div>
+                        <div>
+                            <label class="sublabel">Lainnya</label>
+                            <div id="rcPenunjangLain" class="resume-text-content">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="resume-field">
+                    <label>Terapi / Obat yang Diberikan</label>
+                    <div id="rcTerapi" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Instruksi Tindak Lanjut</label>
+                    <div id="rcTindakLanjut" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Cara Keluar</label>
+                    <div id="rcCaraKeluar" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Keadaan Keluar</label>
+                    <div id="rcKeadaanKeluar" class="resume-text-content">-</div>
+                </div>
+                <div class="resume-field">
+                    <label>Dirujuk Ke</label>
+                    <div id="rcDirujuk" class="resume-text-content">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="resumeEmpty" class="resume-empty-state">
+            <div class="resume-empty-icon">📋</div>
+            <p>Belum ada resume medis untuk kunjungan ini.</p>
+            <p>Klik <strong>+ Buat Resume</strong> atau <strong>⬇ Tarik Data SOAP</strong> untuk memulai.</p>
+        </div>
+
+        <!-- Riwayat Resume Pasien -->
+        <div id="resumeRiwayatSection" class="resume-riwayat-section hidden">
+            <div class="resume-riwayat-header">
+                <span>📂 Riwayat Resume Kunjungan Sebelumnya</span>
+            </div>
+            <div id="resumeRiwayatList" class="resume-riwayat-list"></div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL FORM RESUME MEDIS ================= -->
+    <div id="modalResumeMedis" class="modal-resume-overlay hidden">
+        <div class="modal-resume-box">
+            <div class="modal-resume-header">
+                <h3 id="modalResumeTitle">Buat Resume Medis</h3>
+                <button type="button" class="modal-resume-close" id="btnTutupModalResume">✕</button>
+            </div>
+            <div class="modal-resume-body">
+                <div class="mrf-row-2">
+                    <div class="mrf-field">
+                        <label>Tanggal Resume</label>
+                        <input type="datetime-local" id="mrf_tanggal" class="mrf-input">
+                    </div>
+                    <div class="mrf-field">
+                        <label>Cara Bayar / Penjamin</label>
+                        <input type="text" id="mrf_cara_bayar" class="mrf-input" placeholder="BPJS, Umum, dll...">
+                    </div>
+                </div>
+                <div class="mrf-row-2">
+                    <div class="mrf-field">
+                        <label>Nama Dokter</label>
+                        <input type="text" id="mrf_dokter_nama" class="mrf-input" readonly>
+                    </div>
+                    <div class="mrf-field">
+                        <label>Poli / Ruangan</label>
+                        <input type="text" id="mrf_poli" class="mrf-input" readonly>
+                    </div>
+                </div>
+                <div class="mrf-field">
+                    <label>Keluhan / Anamnesis</label>
+                    <textarea id="mrf_anamnesis" class="mrf-textarea" rows="3"
+                        placeholder="Keluhan pasien saat masuk..."></textarea>
+                </div>
+                <div class="mrf-field">
+                    <label>Riwayat Alergi</label>
+                    <input type="text" id="mrf_alergi" class="mrf-input" placeholder="Tidak ada / sebutkan...">
+                </div>
+                <div class="mrf-field">
+                    <label>Pemeriksaan Fisik</label>
+                    <textarea id="mrf_fisik" class="mrf-textarea" rows="3"
+                        placeholder="TTV dan temuan pemeriksaan fisik..."></textarea>
+                </div>
+                <div class="mrf-row-2">
+                    <div class="mrf-field">
+                        <label>Diagnosa Utama</label>
+                        <input type="text" id="mrf_diagnosa_utama" class="mrf-input"
+                            placeholder="Nama diagnosa utama...">
+                    </div>
+                    <div class="mrf-field">
+                        <label>Kode ICD-10 Utama</label>
+                        <input type="text" id="mrf_icd10_utama" class="mrf-input" placeholder="misal: J18.0">
+                    </div>
+                </div>
+                <div class="mrf-field">
+                    <label>Diagnosa Sekunder (pisahkan dengan baris baru)</label>
+                    <textarea id="mrf_diagnosa_sekunder" class="mrf-textarea" rows="2"
+                        placeholder="Diagnosa sekunder / komplikasi..."></textarea>
+                </div>
+                <div class="mrf-field">
+                    <label>Nama Operasi / Tindakan (pisahkan dengan baris baru)</label>
+                    <textarea id="mrf_operasi" class="mrf-textarea" rows="2"
+                        placeholder="Nama tindakan atau prosedur..."></textarea>
+                </div>
+                <div class="mrf-row-3">
+                    <div class="mrf-field">
+                        <label>Laboratorium</label>
+                        <textarea id="mrf_laboratorium" class="mrf-textarea" rows="3"
+                            placeholder="Hasil lab..."></textarea>
+                    </div>
+                    <div class="mrf-field">
+                        <label>Radiologi</label>
+                        <textarea id="mrf_radiologi" class="mrf-textarea" rows="3"
+                            placeholder="Hasil radiologi..."></textarea>
+                    </div>
+                    <div class="mrf-field">
+                        <label>Penunjang Lain</label>
+                        <textarea id="mrf_penunjang_lain" class="mrf-textarea" rows="3"
+                            placeholder="EKG, spirometri, dll..."></textarea>
+                    </div>
+                </div>
+                <div class="mrf-field">
+                    <label>Terapi / Obat yang Diberikan</label>
+                    <textarea id="mrf_terapi" class="mrf-textarea" rows="3"
+                        placeholder="Daftar obat dan terapi..."></textarea>
+                </div>
+                <div class="mrf-field">
+                    <label>Instruksi Tindak Lanjut</label>
+                    <textarea id="mrf_tindak_lanjut" class="mrf-textarea" rows="2"
+                        placeholder="Kontrol, rawat inap, dll..."></textarea>
+                </div>
+                <div class="mrf-row-3">
+                    <div class="mrf-field">
+                        <label>Cara Keluar</label>
+                        <select id="mrf_cara_keluar" class="mrf-input">
+                            <option value="">-- Pilih --</option>
+                            <option value="1">1. Diijinkan Pulang</option>
+                            <option value="2">2. Melarikan Diri</option>
+                            <option value="3">3. Pindah Rumah Sakit</option>
+                            <option value="4">4. Pulang Atas Permintaan Sendiri</option>
+                            <option value="5">5. Dirujuk Ke...</option>
+                        </select>
+                    </div>
+                    <div class="mrf-field">
+                        <label>Keadaan Keluar</label>
+                        <select id="mrf_keadaan_keluar" class="mrf-input">
+                            <option value="">-- Pilih --</option>
+                            <option value="1">1. Sembuh</option>
+                            <option value="2">2. Membaik</option>
+                            <option value="3">3. Belum Sembuh</option>
+                            <option value="4">4. Meninggal &lt; 48 Jam</option>
+                        </select>
+                    </div>
+                    <div class="mrf-field">
+                        <label>Dirujuk Ke</label>
+                        <input type="text" id="mrf_dirujuk" class="mrf-input" placeholder="Nama RS tujuan...">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-resume-footer">
+                <button type="button" class="resume-btn resume-btn-outline" id="btnBatalResume">Batal</button>
+                <button type="button" class="resume-btn resume-btn-primary" id="btnSimpanResume">💾 Simpan
+                    Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL TANDA TANGAN DIGITAL DPJP ================= -->
+    <div id="modalTtdResume" class="modal-resume-overlay hidden">
+        <div class="modal-resume-box ttd-modal-box">
+            <div class="modal-resume-header">
+                <h3>Verifikasi &amp; Tanda Tangan Digital DPJP</h3>
+                <button type="button" class="modal-resume-close" id="btnTtdClose">✕</button>
+            </div>
+            <div class="modal-resume-body">
+                <div class="ttd-dpjp-info">
+                    <span class="ttd-dpjp-label">Dokter Penanggung Jawab Pelayanan (DPJP):</span>
+                    <strong id="ttdModalDokterNama">-</strong>
+                </div>
+                <div id="ttdMasterPreviewWrap" class="ttd-master-preview hidden">
+                    <div class="ttd-preview-label">Tanda tangan digital tersimpan:</div>
+                    <div class="ttd-preview-img-box">
+                        <img id="ttdMasterPreviewImg" src="" alt="TTD Tersimpan">
+                    </div>
+                    <button type="button" id="btnTtdGambarUlang" class="resume-btn resume-btn-outline"
+                        style="margin-top:8px;">
+                        ✎ Gambar Ulang TTD
+                    </button>
+                </div>
+                <div id="ttdCanvasWrap" class="ttd-canvas-wrap hidden">
+                    <div class="ttd-canvas-header">
+                        <span>Silakan tanda tangan pada area di bawah ini:</span>
+                        <div class="ttd-canvas-tools">
+                            <button type="button" id="btnTtdPakaiMaster" class="resume-btn resume-btn-outline hidden"
+                                style="padding:4px 10px;font-size:.75rem;">
+                                ↩ Pakai TTD Tersimpan
+                            </button>
+                            <button type="button" id="btnTtdClear" class="verif-btn-batal">🗑 Bersihkan</button>
+                        </div>
+                    </div>
+                    <canvas id="ttdResumeCanvas"></canvas>
+                </div>
+            </div>
+            <div class="modal-resume-footer">
+                <button type="button" class="resume-btn resume-btn-outline" id="btnTtdBatal">Batal</button>
+                <button type="button" class="resume-btn resume-btn-primary" id="btnTtdSubmit">✔ Verifikasi &amp;
+                    Tandatangani</button>
+            </div>
+        </div>
+    </div>
+

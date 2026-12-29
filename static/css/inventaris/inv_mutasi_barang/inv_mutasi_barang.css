@@ -1,0 +1,1284 @@
+/* =====================================================
+   MUTASI BARANG - INVENTARIS
+   Struktur dan gaya mengikuti Penerimaan Barang
+   ===================================================== */
+
+:root {
+    --mutasi-primary: #0b5b83;
+    --mutasi-primary-dark: #084766;
+    --mutasi-accent: #0ea5e9;
+    --mutasi-text: #1f2937;
+    --mutasi-muted: #64748b;
+    --mutasi-border: #dbe3ea;
+    --mutasi-bg: #f5f8fb;
+    --mutasi-white: #ffffff;
+    --mutasi-radius: 12px;
+    --mutasi-shadow: 0 12px 35px rgba(15, 45, 65, .14);
+}
+
+.mutasi-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.mutasi-page-header .page-title {
+    margin: 0;
+    color: var(--mutasi-text);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.mutasi-page-header .page-subtitle {
+    margin: 5px 0 0;
+    color: var(--mutasi-muted);
+    font-size: 13px;
+}
+
+.mutasi-list-panel,
+.mutasi-form-section {
+    background: var(--mutasi-white);
+    border: 1px solid var(--mutasi-border);
+    border-radius: var(--mutasi-radius);
+    box-shadow: 0 3px 12px rgba(15, 45, 65, .04);
+}
+
+.mutasi-list-panel {
+    padding: 18px;
+}
+
+.mutasi-list-panel .top-controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mutasi-list-panel .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 155px;
+}
+
+.mutasi-list-panel .filter-group label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mutasi-list-panel .filter-search {
+    flex: 1;
+    min-width: 230px;
+}
+
+.mutasi-list-panel input,
+.mutasi-form-grid input,
+.mutasi-form-grid textarea,
+.mutasi-detail-table input,
+.mutasi-form-grid select {
+    box-sizing: border-box;
+    font: inherit;
+}
+
+.mutasi-list-panel .filter-group input,
+.mutasi-form-grid input,
+.mutasi-form-grid select,
+.mutasi-form-grid textarea {
+    width: 100%;
+    min-height: 39px;
+    padding: 9px 11px;
+    color: var(--mutasi-text);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.mutasi-list-panel .filter-group input:focus,
+.mutasi-form-grid input:focus,
+.mutasi-form-grid select:focus,
+.mutasi-form-grid textarea:focus {
+    border-color: var(--mutasi-accent);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+}
+
+.mutasi-page-header .btn-primary,
+.mutasi-modal .btn-primary,
+.mutasi-modal .btn-secondary,
+.mutasi-modal .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.mutasi-page-header .btn-primary,
+.mutasi-modal .btn-primary {
+    color: #fff;
+    background: linear-gradient(110deg, var(--mutasi-primary-dark), var(--mutasi-accent));
+    border: 1px solid transparent;
+}
+
+.mutasi-page-header .btn-primary:hover,
+.mutasi-modal .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.mutasi-modal .btn-secondary {
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #dbe3ea;
+}
+
+.mutasi-modal .btn-secondary:hover {
+    background: #e8eef4;
+}
+
+.mutasi-modal .btn-outline {
+    color: var(--mutasi-primary);
+    background: #fff;
+    border: 1px solid #9cc6da;
+}
+
+.mutasi-modal .btn-outline:hover {
+    background: #eff8fc;
+}
+
+.mutasi-page-header .btn-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.mutasi-list-panel .table-container,
+.mutasi-modal .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mutasi-list-table,
+.mutasi-detail-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+}
+
+.mutasi-list-table {
+    min-width: 1050px;
+}
+
+.mutasi-list-table th,
+.mutasi-detail-table th {
+    padding: 11px 10px;
+    color: #fff;
+    background: #0b5278;
+    border-right: 1px solid rgba(255,255,255,.12);
+    font-size: 11px;
+    font-weight: 650;
+    text-align: left;
+}
+
+.mutasi-list-table th:first-child,
+.mutasi-detail-table th:first-child {
+    border-radius: 7px 0 0 0;
+}
+
+.mutasi-list-table th:last-child,
+.mutasi-detail-table th:last-child {
+    border-radius: 0 7px 0 0;
+}
+
+.mutasi-list-table td,
+.mutasi-detail-table td {
+    padding: 10px;
+    color: #334155;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 12px;
+}
+
+.mutasi-list-table tbody tr:hover,
+.mutasi-detail-table tbody tr:hover {
+    background: #f7fbfd;
+}
+
+.mutasi-modal .text-center {
+    text-align: center !important;
+}
+
+.mutasi-list-panel .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 38px 15px;
+    color: var(--mutasi-muted);
+    font-size: 13px;
+}
+
+.mutasi-list-panel .empty-icon {
+    margin-bottom: 4px;
+    font-size: 28px;
+}
+
+/* MODAL */
+.mutasi-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(15, 23, 42, .58);
+    backdrop-filter: blur(3px);
+}
+
+.mutasi-modal .modal-box {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 100%);
+    max-height: 94vh;
+    overflow: hidden;
+    background: #f8fafc;
+    border-radius: 14px;
+    box-shadow: var(--mutasi-shadow);
+}
+
+.mutasi-modal .modal-box.modal-wide {
+    width: min(1450px, 100%);
+}
+
+.mutasi-modal .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    background: #fff;
+    border-bottom: 1px solid var(--mutasi-border);
+}
+
+.mutasi-modal .modal-header h3 {
+    margin: 0;
+    color: var(--mutasi-text);
+    font-size: 18px;
+}
+
+.mutasi-modal .modal-header p {
+    margin: 5px 0 0;
+    color: var(--mutasi-muted);
+    font-size: 12px;
+}
+
+.mutasi-modal .modal-close {
+    width: 34px;
+    height: 34px;
+    color: #64748b;
+    background: #f1f5f9;
+    border: 0;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.mutasi-modal .modal-close:hover {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.mutasi-modal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 22px;
+    overflow: auto;
+}
+
+.mutasi-modal .section-box,
+.mutasi-modal .summary-panel {
+    padding: 17px;
+    background: #fff;
+    border: 1px solid var(--mutasi-border);
+    border-radius: var(--mutasi-radius);
+    box-shadow: 0 3px 12px rgba(15, 45, 65, .04);
+}
+
+.mutasi-modal .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mutasi-modal .section-heading h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.mutasi-modal .section-heading p {
+    margin: 4px 0 0;
+    color: var(--mutasi-muted);
+    font-size: 11px;
+}
+
+.mutasi-modal .section-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--mutasi-primary);
+    background: #eaf5fb;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.mutasi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px 15px;
+}
+
+.mutasi-form-grid .form-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mutasi-form-grid .form-row label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mutasi-form-grid .mutasi-form-full {
+    grid-column: span 3;
+}
+
+.mutasi-form-grid textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+
+.mutasi-modal .required {
+    color: #dc2626;
+}
+
+/* CATATAN DETAIL */
+.mutasi-modal .detail-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 13px;
+    padding: 10px 12px;
+    color: #24566f;
+    background: #eff8fc;
+    border: 1px solid #d8edf7;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mutasi-modal .note-icon {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* TABEL DETAIL */
+.mutasi-detail-table {
+    min-width: 1050px;
+}
+
+.mutasi-detail-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 10px 8px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.mutasi-detail-table td {
+    padding: 7px;
+    vertical-align: middle;
+}
+
+.mutasi-detail-table input,
+.mutasi-detail-table select {
+    width: 100%;
+    min-width: 65px;
+    min-height: 34px;
+    padding: 6px 7px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.mutasi-detail-table input:focus,
+.mutasi-detail-table select:focus {
+    border-color: var(--mutasi-accent);
+    outline: 2px solid rgba(14, 165, 233, .12);
+}
+
+.mutasi-detail-table input[readonly],
+.mutasi-detail-table .readonly {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.mutasi-detail-table .total-row td {
+    background: #edf4f8;
+    border-bottom: 0;
+}
+
+.mutasi-detail-table .label-total {
+    color: #16435d;
+    font-weight: 750;
+    text-align: right;
+}
+
+.mutasi-detail-table .uang {
+    text-align: right;
+}
+
+.mutasi-modal .detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.mutasi-modal .table-helper {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* RINGKASAN */
+.mutasi-modal .summary-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.mutasi-modal .summary-title h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.mutasi-modal .summary-title span {
+    color: var(--mutasi-muted);
+    font-size: 11px;
+}
+
+.mutasi-modal .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mutasi-modal .summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e7edf2;
+    border-radius: 8px;
+}
+
+.mutasi-modal .summary-item span {
+    color: var(--mutasi-muted);
+    font-size: 10px;
+}
+
+.mutasi-modal .summary-item strong {
+    color: #334155;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.mutasi-modal .summary-grand-total {
+    background: #edf7fc;
+    border-color: #cde7f4;
+}
+
+.mutasi-modal .summary-grand-total strong {
+    color: var(--mutasi-primary-dark);
+    font-size: 15px;
+}
+
+/* FOOTER */
+.mutasi-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 14px 22px;
+    background: #fff;
+    border-top: 1px solid var(--mutasi-border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .mutasi-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mutasi-form-grid .mutasi-form-full {
+        grid-column: span 2;
+    }
+
+    .mutasi-modal .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .mutasi-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mutasi-page-header .btn-primary {
+        width: 100%;
+    }
+
+    .mutasi-list-panel .top-controls,
+    .mutasi-list-panel .filter-group,
+    .mutasi-list-panel .filter-search {
+        width: 100%;
+    }
+
+    .mutasi-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mutasi-form-grid .mutasi-form-full {
+        grid-column: auto;
+    }
+
+    .mutasi-modal {
+        padding: 8px;
+    }
+
+    .mutasi-modal .modal-box,
+    .mutasi-modal .modal-box.modal-wide {
+        max-height: 98vh;
+        border-radius: 10px;
+    }
+
+    .mutasi-modal .modal-header,
+    .mutasi-modal .modal-body,
+    .mutasi-modal .modal-footer {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .mutasi-modal .detail-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mutasi-modal .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =======================================================
+   POPUP PENCARIAN BARANG MUTASI
+======================================================= */
+
+.inv-mutasi-search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(15, 23, 42, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.inv-mutasi-search-popup {
+    width: 600px;
+    max-width: 100%;
+    max-height: 80vh;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.inv-mutasi-search-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inv-mutasi-search-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.inv-mutasi-search-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.inv-mutasi-search-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.inv-mutasi-search-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,.12);
+}
+
+.inv-mutasi-search-results {
+    margin-top: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.inv-mutasi-search-item {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.inv-mutasi-search-item:hover,
+.inv-mutasi-search-item.active {
+    background: #eff6ff;
+}
+
+.inv-mutasi-search-item strong {
+    display: block;
+    color: #0f4563;
+}
+
+.inv-mutasi-search-item small {
+    color: #64748b;
+}
+
+.inv-mutasi-search-empty {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inv-mutasi-search-close {
+    border: none;
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 7px 11px;
+    cursor: pointer;
+}
+
+/* =======================================================
+   TOMBOL AKSI MUTASI - ICON DETAIL & HAPUS
+======================================================= */
+
+.invMutasi_aksi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.invMutasi_aksi .btn-icon {
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.invMutasi_aksi .btn-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+.invMutasi_aksi .btn-detail:hover {
+    background: #e0f2fe;
+}
+
+.invMutasi_aksi .btn-hapus:hover {
+    background: #fee2e2;
+}
+
+
+/* =======================================================
+   POPUP DETAIL MUTASI BARANG
+======================================================= */
+
+#invMutasi_modalDetail {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+#invMutasi_modalDetail .mutasi-detail-container {
+    width: 96%;
+    max-width: 1600px;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: mutasiDetailShow 0.2s ease;
+}
+
+@keyframes mutasiDetailShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+
+#invMutasi_modalDetail .mutasi-detail-header {
+    position: relative;
+    padding: 22px 30px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+#invMutasi_modalDetail .mutasi-detail-header h3 {
+    margin: 0;
+    color: #17375e;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#invMutasi_modalDetail .mutasi-detail-header p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#invMutasi_modalDetail .mutasi-detail-close {
+    position: absolute;
+    right: 25px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#invMutasi_modalDetail .mutasi-detail-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =======================================================
+   CONTENT
+======================================================= */
+
+#invMutasi_modalDetail .mutasi-detail-content {
+    padding: 24px 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+#invMutasi_modalDetail .mutasi-detail-section {
+    margin-bottom: 24px;
+}
+
+#invMutasi_modalDetail .mutasi-detail-section h4 {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    color: #17375e;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 2px solid #0e7490;
+}
+
+/* =======================================================
+   INFORMASI MUTASI
+======================================================= */
+
+#invMutasi_modalDetail .mutasi-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+}
+
+#invMutasi_modalDetail .mutasi-detail-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+#invMutasi_modalDetail .mutasi-detail-field label {
+    width: 115px;
+    min-width: 115px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+#invMutasi_modalDetail .mutasi-detail-field strong {
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#invMutasi_modalDetail .mutasi-detail-field.full {
+    grid-column: 1 / -1;
+}
+
+/* =======================================================
+   TABEL DETAIL
+======================================================= */
+
+#invMutasi_modalDetail .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+}
+
+#invMutasi_modalDetail .table-detail-mutasi {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #334155;
+}
+
+#invMutasi_modalDetail .table-detail-mutasi thead th {
+    padding: 12px 10px;
+    background: #0b5875;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+#invMutasi_modalDetail .table-detail-mutasi tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#invMutasi_modalDetail .table-detail-mutasi tbody tr:hover {
+    background: #f1f7fa;
+}
+
+/* =======================================================
+   RIWAYAT FIFO
+======================================================= */
+
+#invMutasi_modalDetail .invMutasi_detailBatchRow td {
+    padding: 15px !important;
+    background: #f8fafc;
+    text-align: left !important;
+    white-space: normal !important;
+}
+
+#invMutasi_modalDetail .invMutasi_detailBatch h4 {
+    margin: 0 0 12px;
+    color: #17375e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#invMutasi_modalDetail .invMutasi_detailBatch .table-detail-mutasi {
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+}
+
+/* =======================================================
+   STATUS
+======================================================= */
+
+#invMutasi_modalDetail .status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#invMutasi_modalDetail .status-aktif {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+#invMutasi_modalDetail .status-nonaktif {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =======================================================
+   FOOTER
+======================================================= */
+
+#invMutasi_modalDetail .mutasi-detail-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 30px 22px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+#invMutasi_modalDetail .mutasi-detail-footer .btn-secondary {
+    min-width: 105px;
+    padding: 10px 25px;
+    border: 1px solid #0b5875;
+    border-radius: 7px;
+    background: #0b5875;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#invMutasi_modalDetail .mutasi-detail-footer .btn-secondary:hover {
+    background: #08445c;
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media (max-width: 768px) {
+    #invMutasi_modalDetail {
+        padding: 10px;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-container {
+        width: 100%;
+        max-height: 95vh;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-header {
+        padding: 18px 45px;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-content {
+        padding: 15px;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 15px;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-field.full {
+        grid-column: auto;
+    }
+
+    #invMutasi_modalDetail .mutasi-detail-field label {
+        width: 100px;
+        min-width: 100px;
+    }
+}
+
+
+/* =====================================================
+   POPUP VERIFIKASI STOK MUTASI BARANG
+===================================================== */
+
+.swal-verifikasi-stok {
+    width: 1100px !important;
+    max-width: 95% !important;
+    padding: 25px 30px !important;
+    border-radius: 8px !important;
+    font-family: Arial, sans-serif;
+}
+
+.swal-verifikasi-stok .swal2-title {
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    color: #555 !important;
+    margin-top: 15px !important;
+    margin-bottom: 20px !important;
+}
+
+.swal-verifikasi-stok .swal2-html-container {
+    margin: 0 !important;
+    overflow-x: auto;
+    color: #555;
+    font-size: 15px;
+}
+
+/* HEADER INFORMASI MUTASI */
+.verifikasi-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 25px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.verifikasi-info {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    color: #666;
+    font-size: 15px;
+}
+
+.verifikasi-info small {
+    font-size: 14px;
+    color: #777;
+}
+
+.verifikasi-info strong {
+    color: #424242;
+    font-weight: 700;
+}
+
+/* SUMMARY JUMLAH DATA */
+.verifikasi-summary-count {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 10px 0 15px;
+    color: #555;
+    font-size: 15px;
+}
+
+.verifikasi-summary-count strong {
+    font-weight: 700;
+}
+
+.text-success {
+    color: #16a34a !important;
+}
+
+.text-danger {
+    color: #dc2626 !important;
+}
+
+/* TABLE WRAPPER */
+.verifikasi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 10px 0 15px;
+}
+
+/* TABLE */
+.verifikasi-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #555;
+}
+
+.verifikasi-table thead th {
+    background: #0b5875;
+    color: #fff;
+    font-weight: 600;
+    padding: 11px 9px;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid #0b5875;
+}
+
+.verifikasi-table tbody td {
+    padding: 10px 9px;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.verifikasi-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.verifikasi-table tbody td:nth-child(2) {
+    text-align: left;
+    min-width: 170px;
+}
+
+.verifikasi-table tbody td:nth-child(2) strong {
+    color: #333;
+    font-weight: 700;
+}
+
+/* STATUS BADGE */
+.verifikasi-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.verifikasi-status.success {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.verifikasi-status.danger {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* SUMMARY HASIL VERIFIKASI */
+.verifikasi-summary {
+    padding: 12px 15px;
+    margin-top: 12px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.verifikasi-summary strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.verifikasi-summary p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.verifikasi-summary.success {
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.verifikasi-summary.danger {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+/* BUTTON SWEETALERT */
+.swal-verifikasi-stok .swal2-actions {
+    margin-top: 22px !important;
+}
+
+.swal-verifikasi-stok .swal2-confirm,
+.swal-verifikasi-stok .swal2-cancel {
+    min-width: 85px;
+    padding: 10px 18px !important;
+    border-radius: 4px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .swal-verifikasi-stok {
+        width: 95% !important;
+        padding: 20px 12px !important;
+    }
+
+    .swal-verifikasi-stok .swal2-title {
+        font-size: 21px !important;
+    }
+
+    .verifikasi-header {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .verifikasi-summary-count {
+        gap: 8px 15px;
+        font-size: 13px;
+    }
+
+    .verifikasi-table {
+        font-size: 12px;
+    }
+
+    .verifikasi-table thead th,
+    .verifikasi-table tbody td {
+        padding: 8px 6px;
+    }
+}
+
+/* SWEETALERT Z-INDEX */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.swal2-popup {
+    z-index: 1000000 !important;
+}

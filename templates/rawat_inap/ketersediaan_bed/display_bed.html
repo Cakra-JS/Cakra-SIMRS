@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Ketersediaan Bed — DSmartHealth</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .tv-header {
+            background: linear-gradient(125deg, #101b33 0%, #182848 65%, #243b69 100%);
+            color: #fff;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #e88b4f;
+        }
+        .tv-brand { display: flex; align-items: center; gap: 14px; }
+        .tv-brand img {
+            width: 48px; height: 48px; object-fit: contain;
+            background: #fff; border-radius: 10px; padding: 4px;
+        }
+        .tv-brand h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
+        .tv-brand p { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+        .tv-clock-box { text-align: right; }
+        .tv-clock { font-size: 26px; font-weight: 800; letter-spacing: 1px; color: #fff; }
+        .tv-date { font-size: 12.5px; color: #cbd5e1; }
+        .tv-updated { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+
+        .tv-main {
+            padding: 18px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* 5 KPI Cards */
+        .tv-summary-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+        .tv-kpi-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .tv-kpi-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+        }
+        .ico-total { background: #f1f5f9; }
+        .ico-tersedia { background: #dcfce7; }
+        .ico-terisi { background: #dbeafe; }
+        .ico-clean { background: #fef3c7; }
+        .ico-rusak { background: #fee2e2; }
+
+        .tv-kpi-info { flex: 1; min-width: 0; }
+        .tv-kpi-lbl { font-size: 11px; font-weight: 700; color: #475569; letter-spacing: 0.3px; }
+        .tv-kpi-num-row {
+            display: flex; align-items: baseline; justify-content: space-between;
+            gap: 8px; margin-top: 2px;
+        }
+        .tv-kpi-val { font-size: 30px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+        .val-green { color: #16a34a; }
+        .val-blue { color: #1d4ed8; }
+        .val-amber { color: #d97706; }
+        .val-red { color: #dc2626; }
+        .tv-kpi-pct {
+            padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+        }
+        .pct-green { background: #dcfce7; color: #15803d; }
+        .pct-blue { background: #dbeafe; color: #1d4ed8; }
+        .pct-amber { background: #fef3c7; color: #b45309; }
+        .pct-red { background: #fee2e2; color: #b91c1c; }
+
+        /* 2-Column Main Layout */
+        .tv-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 18px;
+            align-items: start;
+            flex: 1;
+        }
+        .tv-bangsal-panel {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .tv-bangsal-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+        .tv-beds-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .tv-bed-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+        .tv-bed-card.is-tersedia {
+            border: 1.5px solid #22c55e;
+            background: #fafffb;
+        }
+        .tv-bed-ico {
+            width: 40px; height: 40px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; flex-shrink: 0;
+        }
+        .tv-bed-meta { flex: 1; min-width: 0; }
+        .tv-bed-kamar { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .tv-bed-no { font-size: 13.5px; font-weight: 600; color: #334155; }
+        .tv-bed-kelas { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+        .tv-status-pill {
+            padding: 3px 9px; border-radius: 6px;
+            font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .pill-TERISI { background: #2563eb; color: #fff; }
+        .pill-TERSEDIA { background: #16a34a; color: #fff; }
+        .pill-CLEANING_RESERVED { background: #f59e0b; color: #fff; }
+        .pill-RUSAK { background: #dc2626; color: #fff; }
+
+        /* Right Panel: Ketersediaan Per Kelas */
+        .tv-class-panel {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .tv-class-title {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 14px;
+        }
+        .tv-class-head {
+            display: grid;
+            grid-template-columns: 1fr 65px 55px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #64748b;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tv-class-row {
+            padding: 11px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .tv-class-row:last-child { border-bottom: none; }
+        .tv-class-nums {
+            display: grid;
+            grid-template-columns: 1fr 65px 55px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .tv-class-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .tv-class-bar-fill {
+            height: 100%;
+            background: #22c55e;
+            border-radius: 999px;
+        }
+
+        .tv-footer {
+            background: #182848;
+            color: #cbd5e1;
+            padding: 10px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .tv-legend { display: flex; gap: 18px; align-items: center; }
+        .tv-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+        .tv-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .dot-green { background: #22c55e; }
+        .dot-blue { background: #2563eb; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-red { background: #dc2626; }
+
+        @media (max-width: 1150px) {
+            .tv-summary-5 { grid-template-columns: repeat(2, 1fr); }
+            .tv-layout-2 { grid-template-columns: 1fr; }
+            .tv-beds-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header class="tv-header">
+        <div class="tv-brand">
+            <img id="tvLogo" src="" alt="Logo" style="display:none;">
+            <div>
+                <h1 id="tvRsName">DISPLAY KETERSEDIAAN BED RAWAT INAP</h1>
+                <p id="tvRsAddr">DSmartHealth • Informasi Ketersediaan Tempat Tidur Real-Time</p>
+            </div>
+        </div>
+        <div class="tv-clock-box">
+            <div class="tv-clock" id="tvClock">--:--:--</div>
+            <div class="tv-date" id="tvDate">-</div>
+            <div class="tv-updated">Terakhir diperbarui: <strong id="tvUpdatedAt">-</strong></div>
+        </div>
+    </header>
+
+    <main class="tv-main">
+        <section class="tv-summary-5">
+            <div class="tv-kpi-card">
+                <div class="tv-kpi-icon ico-total">🛏️</div>
+                <div class="tv-kpi-info">
+                    <div class="tv-kpi-lbl">TOTAL BED</div>
+                    <div class="tv-kpi-num-row"><span class="tv-kpi-val" id="tvSumTotal">0</span></div>
+                </div>
+            </div>
+            <div class="tv-kpi-card">
+                <div class="tv-kpi-icon ico-tersedia">🛏️</div>
+                <div class="tv-kpi-info">
+                    <div class="tv-kpi-lbl">TERSEDIA (KOSONG)</div>
+                    <div class="tv-kpi-num-row">
+                        <span class="tv-kpi-val val-green" id="tvSumTersedia">0</span>
+                        <span class="tv-kpi-pct pct-green" id="tvPctTersedia">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tv-kpi-card">
+                <div class="tv-kpi-icon ico-terisi">🛏️</div>
+                <div class="tv-kpi-info">
+                    <div class="tv-kpi-lbl">TERISI</div>
+                    <div class="tv-kpi-num-row">
+                        <span class="tv-kpi-val val-blue" id="tvSumTerisi">0</span>
+                        <span class="tv-kpi-pct pct-blue" id="tvPctTerisi">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tv-kpi-card">
+                <div class="tv-kpi-icon ico-clean">🧹</div>
+                <div class="tv-kpi-info">
+                    <div class="tv-kpi-lbl">DIBERSIHKAN</div>
+                    <div class="tv-kpi-num-row">
+                        <span class="tv-kpi-val val-amber" id="tvSumClean">0</span>
+                        <span class="tv-kpi-pct pct-amber" id="tvPctClean">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tv-kpi-card">
+                <div class="tv-kpi-icon ico-rusak">🛠️</div>
+                <div class="tv-kpi-info">
+                    <div class="tv-kpi-lbl">RUSAK / PERBAIKAN</div>
+                    <div class="tv-kpi-num-row">
+                        <span class="tv-kpi-val val-red" id="tvSumRusak">0</span>
+                        <span class="tv-kpi-pct pct-red" id="tvPctRusak">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tv-layout-2">
+            <div id="tvBangsalPanel" class="tv-bangsal-panel"></div>
+
+            <aside class="tv-class-panel">
+                <div class="tv-class-title">Ketersediaan Per Kelas</div>
+                <div class="tv-class-head">
+                    <span>Kelas</span>
+                    <span style="text-align:right;">Tersedia</span>
+                    <span style="text-align:right;">Total</span>
+                </div>
+                <div id="tvClassList"></div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="tv-footer">
+        <div class="tv-legend">
+            <span class="tv-leg-item"><i class="tv-dot dot-green"></i> Tersedia</span>
+            <span class="tv-leg-item"><i class="tv-dot dot-blue"></i> Terisi</span>
+            <span class="tv-leg-item"><i class="tv-dot dot-yellow"></i> Dibersihkan / Reserved</span>
+            <span class="tv-leg-item"><i class="tv-dot dot-red"></i> Rusak / Perbaikan</span>
+        </div>
+        <div id="tvSlideIndicator">Halaman 1 / 1</div>
+    </footer>
+
+    <script>
+        let _tvRooms = [];
+        let _tvPage = 0;
+        const _tvPageSize = 4;
+
+        function escTv(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function updateTvClock() {
+            const now = new Date();
+            document.getElementById("tvClock").textContent = now.toLocaleTimeString("id-ID", { hour12: false });
+            document.getElementById("tvDate").textContent = now.toLocaleDateString("id-ID", {
+                weekday: "long", day: "2-digit", month: "long", year: "numeric"
+            });
+        }
+
+        function getBedVisTv(bucket, statusBed) {
+            if (bucket === "TERSEDIA") return { ico: "ico-tersedia", icon: "🛏️", pill: "pill-TERSEDIA", text: "TERSEDIA" };
+            if (bucket === "TERISI") return { ico: "ico-terisi", icon: "🛏️", pill: "pill-TERISI", text: "TERISI" };
+            if (bucket === "CLEANING_RESERVED") {
+                return { ico: "ico-clean", icon: "🧹", pill: "pill-CLEANING_RESERVED", text: statusBed === "RESERVED" ? "RESERVED" : "✓ DIBERSIHKAN" };
+            }
+            return { ico: "ico-rusak", icon: "🛏️", pill: "pill-RUSAK", text: `⚠ ${statusBed || "RUSAK"}` };
+        }
+
+        function renderTvSlide() {
+            const panel = document.getElementById("tvBangsalPanel");
+            const activeRooms = _tvRooms.filter((r) => r.total > 0);
+            const totalPages = Math.max(1, Math.ceil(activeRooms.length / _tvPageSize));
+            if (_tvPage >= totalPages) _tvPage = 0;
+            const slice = activeRooms.slice(_tvPage * _tvPageSize, (_tvPage + 1) * _tvPageSize);
+
+            document.getElementById("tvSlideIndicator").textContent = `Halaman ${_tvPage + 1} / ${totalPages}`;
+            panel.innerHTML = slice.map((r) => {
+                const cards = [];
+                (r.kamars || []).forEach((km) => {
+                    (km.beds || []).forEach((b) => {
+                        const vis = getBedVisTv(b.bucket, b.status_bed);
+                        cards.push(`
+                            <div class="tv-bed-card ${b.bucket === "TERSEDIA" ? "is-tersedia" : ""}">
+                                <div class="tv-bed-ico ${vis.ico}">${vis.icon}</div>
+                                <div class="tv-bed-meta">
+                                    <div class="tv-bed-kamar">Kamar ${escTv(km.kamar_kode)}</div>
+                                    <div class="tv-bed-no">Bed ${escTv(b.no_bed)}</div>
+                                    <div class="tv-bed-kelas">${escTv(r.kelas_nama)}</div>
+                                </div>
+                                <span class="tv-status-pill ${vis.pill}">${escTv(vis.text)}</span>
+                            </div>
+                        `);
+                    });
+                });
+                return `
+                    <section>
+                        <div class="tv-bangsal-title">BANGSAL ${escTv(r.ruangan_nama)} (${escTv(r.kelas_nama)})</div>
+                        <div class="tv-beds-grid-3">${cards.join("")}</div>
+                    </section>
+                `;
+            }).join("") || `<div style="text-align:center;color:#64748b;padding:40px;">Belum ada data bed rawat inap</div>`;
+        }
+
+        function renderTvClasses(classes) {
+            const el = document.getElementById("tvClassList");
+            el.innerHTML = (classes || []).map((c) => `
+                <div class="tv-class-row">
+                    <div class="tv-class-nums">
+                        <span>${escTv(c.kelas_nama)}</span>
+                        <span style="text-align:right; color:#15803d;">${c.tersedia}</span>
+                        <span style="text-align:right;">${c.total}</span>
+                    </div>
+                    <div class="tv-class-bar">
+                        <div class="tv-class-bar-fill" style="width:${c.persen}%;"></div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function fetchTvData() {
+            try {
+                const res = await fetch("/api/public/display-bed");
+                const data = await res.json();
+                if (!data.success) return;
+
+                if (data.profil?.nama_rs) {
+                    document.getElementById("tvRsName").textContent = `${data.profil.nama_rs} — Ketersediaan Bed`;
+                }
+                if (data.profil?.alamat) {
+                    document.getElementById("tvRsAddr").textContent = data.profil.alamat;
+                }
+                if (data.profil?.logo_url) {
+                    const logo = document.getElementById("tvLogo");
+                    logo.src = data.profil.logo_url;
+                    logo.style.display = "block";
+                }
+
+                document.getElementById("tvUpdatedAt").textContent = data.updated_at || "-";
+                const s = data.summary || {};
+                document.getElementById("tvSumTotal").textContent = s.total ?? 0;
+                document.getElementById("tvSumTersedia").textContent = s.tersedia ?? 0;
+                document.getElementById("tvSumTerisi").textContent = s.terisi ?? 0;
+                document.getElementById("tvSumClean").textContent = s.dibersihkan ?? 0;
+                document.getElementById("tvSumRusak").textContent = s.rusak ?? 0;
+
+                document.getElementById("tvPctTersedia").textContent = `${s.pct_tersedia ?? 0}%`;
+                document.getElementById("tvPctTerisi").textContent = `${s.pct_terisi ?? 0}%`;
+                document.getElementById("tvPctClean").textContent = `${s.pct_dibersihkan ?? 0}%`;
+                document.getElementById("tvPctRusak").textContent = `${s.pct_rusak ?? 0}%`;
+
+                _tvRooms = data.rooms || [];
+                renderTvClasses(data.by_class || []);
+                renderTvSlide();
+            } catch (err) {
+                console.error("fetchTvData error:", err);
+            }
+        }
+
+        updateTvClock();
+        setInterval(updateTvClock, 1000);
+        fetchTvData();
+        setInterval(fetchTvData, 10000);
+        setInterval(() => {
+            const activeRooms = _tvRooms.filter((r) => r.total > 0);
+            const totalPages = Math.max(1, Math.ceil(activeRooms.length / _tvPageSize));
+            if (totalPages > 1) {
+                _tvPage = (_tvPage + 1) % totalPages;
+                renderTvSlide();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

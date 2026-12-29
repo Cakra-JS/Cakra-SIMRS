@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pengantar Rawat Inap — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; color: #000; background: #f1f5f9; padding: 16px; }
+        .no-print { max-width: 210mm; margin: 0 auto 12px auto; display: flex; justify-content: flex-end; gap: 8px; }
+        .btn-action { padding: 7px 16px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+        .page { width: 210mm; margin: 0 auto; background: #fff; padding: 12mm 14mm; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+        .form-code { text-align: right; font-size: 10px; margin-bottom: 4px; }
+        .doc-table { width: 100%; border-collapse: collapse; border: 1.5px solid #000; }
+        .doc-table td, .doc-table th { border: 1px solid #000; padding: 5px 8px; vertical-align: top; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header-left img { width: 48px; height: 48px; object-fit: contain; }
+        .rs-name { font-size: 15px; font-weight: 700; text-align: center; }
+        .rs-addr { font-size: 9px; text-align: center; line-height: 1.35; }
+        .mini-tbl { width: 100%; border-collapse: collapse; }
+        .mini-tbl td { border: none; border-bottom: 1px solid #000; padding: 3px 6px; font-size: 10.5px; }
+        .mini-tbl tr:last-child td { border-bottom: none; }
+        .title-band { background: #000; color: #fff; text-align: center; font-weight: 700; font-size: 13px; padding: 5px; letter-spacing: 0.6px; margin-top: 8px; margin-bottom: 8px; }
+        .lbl { width: 28%; font-weight: 600; }
+        .colon { width: 14px; text-align: center; }
+        .sig-row { width: 100%; border-collapse: collapse; }
+        .sig-row td { width: 50%; border: none !important; text-align: center; padding: 10px 8px; font-size: 11px; }
+        .sig-space { height: 64px; display: flex; align-items: center; justify-content: center; }
+        .sig-img { max-height: 58px; max-width: 150px; }
+        .footer-tagline { text-align: right; color: #0284c7; font-style: italic; font-family: Georgia, serif; font-size: 11px; margin-top: 6px; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 10mm 12mm; width: auto; }
+        }
+    </style>
+</head>
+<body>
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    <div class="page">
+        <div class="form-code">RM. 014-REV. 2/FORM/RM/V/2023</div>
+
+        <table class="doc-table">
+            <tr>
+                <td style="width: 56%;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp. {{ telp_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 44%; padding: 0;">
+                    <table class="mini-tbl">
+                        <tr><td style="width: 96px;">No. RM</td><td>: {{ pasien.no_rm }}</td></tr>
+                        <tr><td>Nama</td><td>: {{ pasien.nama_lengkap }}</td></tr>
+                        <tr><td>Tgl. Lahir/Umur</td><td>: {{ pasien.tanggal_lahir }} / {{ pasien.umur }} <span style="float:right; font-weight:700;">{{ pasien.jenis_kelamin }}</span></td></tr>
+                        <tr><td>Alamat</td><td>: {{ pasien.alamat }}</td></tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-band">FORMULIR PENGANTAR RAWAT INAP</div>
+
+        <table class="doc-table">
+            <tr>
+                <td class="lbl">Jalur Masuk</td>
+                <td class="colon">:</td>
+                <td>
+                    <span style="margin-right:24px;">{{ '☑' if pengantar.jalur_masuk == 'IGD' else '☐' }} IGD</span>
+                    <span>{{ '☑' if (pengantar.jalur_masuk or 'Rawat Jalan') == 'Rawat Jalan' else '☐' }} Rawat Jalan</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="lbl" style="height:56px;">Diagnosis</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.diagnosis or pasien.default_diagnosis or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl" style="height:44px;">Rencana Tindakan</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.rencana_tindakan or pasien.default_tindakan or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">DPJP</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.dpjp or pasien.nama_dokter or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Ruang Perawatan</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.ruang_perawatan or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Kamar Perawatan</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.kamar_perawatan or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Pembiayaan</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.pembiayaan or pasien.pembiayaan_default or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Petugas Pemesan Kamar</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.petugas_pemesan_kamar or '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Konfirmasi Pesan Kamar</td>
+                <td class="colon">:</td>
+                <td>{{ pengantar.konfirmasi_pesan_kamar or '-' }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" style="padding: 6px 10px;">
+                    <table class="sig-row">
+                        <tr>
+                            <td>
+                                <div style="height:16px;"></div>
+                                Petugas Admisi
+                                <div class="sig-space">
+                                    {% if pengantar.ttd_petugas_admisi %}
+                                    <img src="{{ pengantar.ttd_petugas_admisi }}" class="sig-img" alt="TTD Admisi">
+                                    {% endif %}
+                                </div>
+                                ( {{ pengantar.petugas_admisi_nama or '................................................' }} )<br>
+                                <small>Tanda tangan dan nama terang</small>
+                            </td>
+                            <td>
+                                Cilacap, {{ pengantar.tanggal_surat or '........................................' }}<br>
+                                Dokter Pengirim
+                                <div class="sig-space">
+                                    {% if pengantar.ttd_dokter_pengirim %}
+                                    <img src="{{ pengantar.ttd_dokter_pengirim }}" class="sig-img" alt="TTD Dokter">
+                                    {% endif %}
+                                </div>
+                                ( {{ pengantar.dokter_pengirim_nama or pasien.nama_dokter or '................................................' }} )<br>
+                                <small>Tanda tangan dan nama terang</small>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

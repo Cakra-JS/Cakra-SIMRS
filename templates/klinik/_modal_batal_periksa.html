@@ -1,0 +1,42 @@
+<!-- ================= MODAL BATAL PERIKSA / RAWAT INAP ================= -->
+<div id="modalBatalPeriksa" class="ic-modal-overlay hidden">
+    <div class="modal-box ic-modal-box" style="max-width:580px;">
+        <div class="modal-header ic-modal-header">
+            <div>
+                <h3 style="margin:0;">Pembatalan Pemeriksaan / Rawat Inap</h3>
+                <small style="opacity:0.85;">Memerlukan alasan pembatalan &amp; approval atasan (Manager)</small>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseBPModal">✖</button>
+        </div>
+
+        <div class="modal-body ic-modal-body">
+            <input type="hidden" id="bp_kunjungan_id">
+            <div class="ic-patient-banner" style="grid-template-columns: repeat(3, 1fr);">
+                <div><strong>No RM:</strong> <span id="bp_no_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="bp_nama">-</span></div>
+                <div><strong>No Kunjungan:</strong> <span id="bp_kunjungan">-</span></div>
+            </div>
+
+            <div id="bpBlockedAlert" class="bp-blocked-alert hidden"></div>
+
+            <div id="bpFormWrap">
+                <div class="ic-field" style="margin-bottom:10px;">
+                    <label>Approval Atasan (Jabatan: Manager) <span style="color:#dc2626;">*</span></label>
+                    <select id="bp_approver_pegawai_id">
+                        <option value="">-- Pilih Atasan (Manager) --</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Alasan Pembatalan <span style="color:#dc2626;">*</span></label>
+                    <textarea id="bp_alasan" rows="3" class="aa-textarea"
+                        placeholder="Tuliskan alasan pembatalan..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer ic-modal-footer">
+            <button type="button" id="btnCancelBPModal" class="btn-batal-rencana">Tutup</button>
+            <button type="button" id="btnSubmitBatalPeriksa" class="btn-batal-periksa-submit">🚫 Konfirmasi Pembatalan</button>
+        </div>
+    </div>
+</div>

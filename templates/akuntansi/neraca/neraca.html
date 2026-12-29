@@ -1,0 +1,445 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block title %}Laporan Neraca{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/akuntansi/neraca.css') }}?v=1.0.0"
+>
+
+<div class="neraca-page">
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="neraca-header">
+        <div>
+            <h2>Laporan Neraca</h2>
+            <p>
+                Laporan posisi keuangan yang menampilkan aset,
+                kewajiban, dan ekuitas perusahaan.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =================================================
+         FILTER LAPORAN
+    ================================================== -->
+
+    <div class="neraca-filter-card">
+
+        <div class="neraca-filter-group">
+
+            <label for="filterTanggalNeraca">
+                Tanggal Neraca
+            </label>
+
+            <input
+                type="date"
+                id="filterTanggalNeraca"
+                class="form-control"
+            >
+
+        </div>
+
+
+        <div class="neraca-filter-group neraca-search-group">
+
+            <label for="filterSearchNeraca">
+                Pencarian
+            </label>
+
+            <input
+                type="text"
+                id="filterSearchNeraca"
+                class="form-control"
+                placeholder="Cari kode rekening atau nama rekening..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div class="neraca-filter-actions">
+
+            <button
+                type="button"
+                id="btnFilterNeraca"
+                class="btn-neraca-primary"
+            >
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetNeraca"
+                class="btn-neraca-secondary"
+            >
+                <i class="fas fa-sync-alt"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         INFORMASI PERIODE
+    ================================================== -->
+
+    <div class="neraca-info-card">
+
+        <div class="neraca-info-item">
+
+            <span>Tanggal Laporan</span>
+
+            <strong id="infoTanggalNeraca">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="neraca-info-item">
+
+            <span>Jumlah Rekening</span>
+
+            <strong id="infoJumlahRekeningNeraca">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
+    <div
+        id="loadingNeraca"
+        class="neraca-loading"
+        style="display:none;"
+    >
+
+        <div class="neraca-spinner"></div>
+
+        <p>
+            Memuat laporan neraca...
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         DATA KOSONG
+    ================================================== -->
+
+    <div
+        id="emptyNeraca"
+        class="neraca-empty"
+    >
+
+        <i class="fas fa-balance-scale"></i>
+
+        <p>
+            Silakan pilih tanggal laporan,
+            kemudian klik Tampilkan.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         TABEL NERACA
+    ================================================== -->
+
+    <div
+        id="listNeraca"
+        class="neraca-table-card"
+        style="display:none;"
+    >
+
+        <div class="neraca-table-toolbar">
+
+            <div>
+                <h3>Rincian Laporan Neraca</h3>
+
+                <p>
+                    Posisi keuangan berdasarkan tanggal laporan.
+                </p>
+            </div>
+
+
+            <div class="neraca-tree-actions">
+
+                <button
+                    type="button"
+                    id="btnBukaSemuaNeraca"
+                    class="btn-neraca-outline"
+                >
+                    <i class="fas fa-expand-alt"></i>
+                    Buka Semua
+                </button>
+
+                <button
+                    type="button"
+                    id="btnTutupSemuaNeraca"
+                    class="btn-neraca-outline"
+                >
+                    <i class="fas fa-compress-alt"></i>
+                    Tutup Semua
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="neraca-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th style="width:55px;">
+                            No
+                        </th>
+
+                        <th style="width:180px;">
+                            Kode Rekening
+                        </th>
+
+                        <th>
+                            Nama Rekening
+                        </th>
+
+                        <th style="width:230px;">
+                            Saldo
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tbodyNeraca">
+
+                    <!-- DATA DARI JAVASCRIPT -->
+
+                </tbody>
+
+
+                <tfoot>
+
+                    <tr class="neraca-grand-total">
+
+                        <td colspan="3">
+                            TOTAL NERACA
+                        </td>
+
+                        <td
+                            id="totalNeraca"
+                            class="text-end"
+                        >
+                            0,00
+                        </td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         RINGKASAN NERACA
+    ================================================== -->
+
+    <div class="neraca-summary-card">
+
+        <div class="neraca-summary-header">
+
+            <h3>
+                <i class="fas fa-chart-pie"></i>
+                Ringkasan Neraca
+            </h3>
+
+        </div>
+
+
+        <div class="neraca-summary-body">
+
+            <div class="neraca-summary-grid">
+
+                <!-- TOTAL ASET -->
+
+                <div class="neraca-summary-item">
+
+                    <span>Total Aset</span>
+
+                    <strong id="totalAsetNeraca">
+                        0,00
+                    </strong>
+
+                    <small>
+                        Aset Lancar dan Aset Tetap
+                    </small>
+
+                </div>
+
+
+                <!-- TOTAL KEWAJIBAN -->
+
+                <div class="neraca-summary-item">
+
+                    <span>Total Kewajiban</span>
+
+                    <strong id="totalKewajibanNeraca">
+                        0,00
+                    </strong>
+
+                    <small>
+                        Kewajiban Jangka Pendek dan Panjang
+                    </small>
+
+                </div>
+
+
+                <!-- TOTAL EKUITAS -->
+
+                <div class="neraca-summary-item">
+
+                    <span>Total Ekuitas</span>
+
+                    <strong id="totalEkuitasNeraca">
+                        0,00
+                    </strong>
+
+                    <small>
+                        Modal dan Saldo Laba
+                    </small>
+
+                </div>
+
+
+                <!-- KEWAJIBAN + EKUITAS -->
+
+                <div class="neraca-summary-item">
+
+                    <span>Total Kewajiban + Ekuitas</span>
+
+                    <strong id="totalKewajibanEkuitasNeraca">
+                        0,00
+                    </strong>
+
+                    <small>
+                        Total sumber pendanaan
+                    </small>
+
+                </div>
+
+
+                <!-- SELISIH -->
+
+                <div class="neraca-summary-item neraca-summary-highlight">
+
+                    <span>Selisih Neraca</span>
+
+                    <strong id="selisihNeraca">
+                        0,00
+                    </strong>
+
+                    <small id="statusNeraca">
+                        -
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FOOTER / ACTION
+    ================================================== -->
+
+    <div class="neraca-footer-card">
+
+        <div class="neraca-footer-info">
+
+            <span>
+                Jumlah rekening:
+            </span>
+
+            <strong id="footerJumlahRekeningNeraca">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="neraca-footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakNeraca"
+                class="btn-neraca-secondary"
+            >
+                <i class="fas fa-print"></i>
+                Cetak
+            </button>
+
+            <button
+                type="button"
+                id="btnExportNeraca"
+                class="btn-neraca-primary"
+            >
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERMISSION
+====================================================== -->
+
+<script>
+    const CAN_VIEW_NERACA =
+        {{ permissions.can_view | default(false) | tojson }};
+</script>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/neraca/neraca.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

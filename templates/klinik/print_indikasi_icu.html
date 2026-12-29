@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikasi Pasien Masuk ICU — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 16px;
+        }
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 18px auto;
+            background: #fff;
+            padding: 12mm 14mm;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-code {
+            text-align: right;
+            font-size: 10.5px;
+            margin-bottom: 3px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .doc-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8.5px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 3px 6px;
+            font-size: 10.5px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 6px;
+            margin: 8px 0 6px 0;
+        }
+        .sub-center {
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .meta-lines {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+        .meta-lines td {
+            padding: 2px 4px;
+            vertical-align: top;
+        }
+        .chk-box {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 1.2px solid #000;
+            text-align: center;
+            line-height: 11px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .prio-block {
+            margin-bottom: 14px;
+            line-height: 1.45;
+            font-size: 12px;
+        }
+        .prio-indent {
+            padding-left: 20px;
+        }
+        .footer-tagline {
+            margin-top: auto;
+            text-align: right;
+            color: #0284c7;
+            font-style: italic;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            padding-top: 10px;
+        }
+        .sig-footer {
+            width: 100%;
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sig-box {
+            width: 260px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .sig-space {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sig-space img {
+            max-height: 62px;
+            max-width: 180px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: 280mm;
+                padding: 8mm 12mm;
+                page-break-after: always;
+            }
+            .page:last-child {
+                page-break-after: auto;
+            }
+            .title-bar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak RM. 048</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'Priscilla Medical Center' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    <!-- HALAMAN 1 -->
+    <div class="page">
+        <div class="form-code">RM. 048/FORM/RM/VI/2022</div>
+
+        <table class="doc-table">
+            <tr>
+                <td style="width: 62%; padding: 6px 8px;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp. {{ telp_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 38%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 82px;">No. RM</td>
+                            <td>: {{ pasien.no_rm }}</td>
+                        </tr>
+                        <tr>
+                            <td>Nama</td>
+                            <td>: {{ pasien.nama_lengkap }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tgl. Lahir/Umur</td>
+                            <td style="display:flex; justify-content:space-between;">
+                                <span>: {{ pasien.tanggal_lahir }}</span>
+                                <span>( {{ 'L' if pasien.jk_code == 'L' else ('P' if pasien.jk_code == 'P' else 'L / P') }} )</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ruang</td>
+                            <td>: {{ pasien.ruangan_nama }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-bar">INDIKASI PASIEN MASUK ICU</div>
+        <div class="sub-center">Diisi oleh dokter</div>
+
+        <table class="meta-lines">
+            <tr>
+                <td style="width: 170px;">Diagnosa medis</td>
+                <td style="width: 12px;">:</td>
+                <td><strong>{{ icu.diagnosa_medis or '-' }}</strong></td>
+            </tr>
+            <tr>
+                <td>Dokter penanggung jawab</td>
+                <td>:</td>
+                <td><strong>{{ icu.dokter_pj or '-' }}</strong></td>
+            </tr>
+        </table>
+
+        <p style="margin-bottom: 14px; line-height: 1.45;">
+            Pasien tersebut memerlukan perawatan intensif di ICU dan termasuk kriteria golongan pasien:<br>
+            (Beri tanda &radic; pada kotak sesuai kriteria pasien)
+        </p>
+
+        <div class="prio-block">
+            <div><span class="chk-box">{{ '✓' if icu.prioritas_1 else '' }}</span><strong>PRIORITAS 1 (SATU)</strong></div>
+            <div class="prio-indent">
+                Pasien sakit kritis, memerlukan terapi intensif dan titrasi, dukungan/bantuan Ventilasi, alat penunjang sistem organ/sistem lain, infus obat-obat vasoaktif/inotropik, obat anti aritmia, serta pengobatan lain secara kontinyu dan tertitrasi.
+                <div style="margin-top: 6px;">
+                    Contoh :<br>
+                    - Paska bedah kardiotorasik<br>
+                    - Sepsis berat<br>
+                    - Gangguan asam basa (PaO2 &lt; 50 dan pH &lt; 7,1 atau &gt; 7,7), gangguan elektrolit yang mengancam jiwa (sodium &lt; 110 atau &gt; 170, Potasium &lt; 2,0 atau &gt; 7,0 dan Calcium &gt; 5 mg/dL).
+                </div>
+            </div>
+        </div>
+
+        <div class="prio-block">
+            <div><span class="chk-box">{{ '✓' if icu.prioritas_2 else '' }}</span><strong>PRIORITAS 2 (DUA)</strong></div>
+            <div class="prio-indent">
+                Pasien yang memerlukan pemantauan canggih di ICU, misal pemantauan intensif menggunakan pulmonary arterial kateter. Sebab sangat beresiko bila tidak mendapatkan terapi intensif segera.
+                <div style="margin-top: 6px;">
+                    Contoh :<br>
+                    - Pasien yang menderita penyakit dasar jantung-paru<br>
+                    - Gagal ginjal akut dan berat<br>
+                    - Pasien yang telah mengalami pembedahan mayor
+                </div>
+            </div>
+        </div>
+
+        <div class="prio-block">
+            <div><span class="chk-box">{{ '✓' if icu.prioritas_3 else '' }}</span><strong>PRIORITAS 3 (TIGA)</strong></div>
+            <div class="prio-indent">
+                Pasien sakit kritis, yang tidak stabil status kesehatan sebelumnya, yang disebabkan penyakit yang mendasarinya atau penyakit akutnya, secara sendirian atau kombinasi.
+                <div style="margin-top: 6px;">
+                    Contoh :<br>
+                    - Pasien dengan keganasan disertai penyulit infeksi<br>
+                    - Pericardial tamponade<br>
+                    - Sumbatan jalan nafas<br>
+                    - Pasien penyakit jantung disertai komplikasi penyakit akut berat<br>
+                    - Penyakit paru disertai komplikasi penyakit akut berat
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div class="page">
+        <div class="form-code">RM. 048/FORM/RM/VI/2022</div>
+
+        <div style="margin-top: 14px; margin-bottom: 14px; font-weight: 700; font-size: 12px;">
+            PENGECUALIAN/TIDAK INDIKASI
+        </div>
+
+        <div class="prio-block" style="margin-bottom: 10px;">
+            <span class="chk-box">{{ '✓' if icu.pengecualian_dnr else '' }}</span>
+            Pasien yang memenuhi kriteria masuk tetapi menolak tunjangan hidup yang agresif dan hanya demi perawatan yang aman (DNR).
+        </div>
+
+        <div class="prio-block" style="margin-bottom: 24px;">
+            <span class="chk-box">{{ '✓' if icu.pengecualian_vegetatif else '' }}</span>
+            Pasien dalam keadaan vegetatif permanen.
+        </div>
+
+        <div class="sig-footer">
+            <div class="sig-box">
+                <div style="text-align:left; padding-left: 24px;">
+                    Cilacap, {{ icu.tanggal_periksa_fmt or '.........................' }}<br>
+                    Pukul {{ icu.pukul_periksa or '.....................' }} WIB
+                </div>
+                <div style="margin-top: 18px;">Dokter yang memeriksa</div>
+                <div class="sig-space">
+                    {% if icu.ttd_dokter %}
+                        <img src="{{ icu.ttd_dokter }}" alt="TTD Dokter">
+                    {% endif %}
+                </div>
+                <div>({{ icu.dokter_pemeriksa or '..............................................' }})</div>
+                <div>Nama terang dan tanda tangan</div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

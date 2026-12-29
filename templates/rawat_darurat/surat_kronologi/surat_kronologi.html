@@ -1,0 +1,57 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_darurat/surat_kronologi/surat_kronologi.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Surat Pernyataan Kronologi Kejadian (Klaim BPJS)</h2>
+
+<div class="sk-toolbar">
+    <div class="sk-toolbar-left">
+        <input type="date" id="skStartDate" class="sk-select" title="Tanggal Mulai">
+        <span style="font-size:13px; color:#475569;">s/d</span>
+        <input type="date" id="skEndDate" class="sk-select" title="Tanggal Selesai">
+        <input type="text" id="skSearchInput" class="sk-search-input" placeholder="Cari No. RM, Nama Pasien, No. Kunjungan, No. SEP...">
+        <select id="skStatusFilter" class="sk-select">
+            <option value="all">Semua Kunjungan</option>
+            <option value="wajib_bpjs">Wajib BPJS (Trauma / Cedera)</option>
+            <option value="sudah">Sudah Ada Surat Kronologi</option>
+            <option value="belum">Belum Diisi</option>
+        </select>
+        <select id="skLimit" class="sk-select">
+            <option value="20" selected>20 / hal</option>
+            <option value="50">50 / hal</option>
+            <option value="100">100 / hal</option>
+        </select>
+        <button type="button" id="btnRefreshSkList" class="sk-btn-secondary">🔍 Tampilkan</button>
+    </div>
+</div>
+
+<div class="sk-table-card">
+    <table class="sk-table">
+        <thead>
+            <tr>
+                <th style="width:45px; text-align:center;">No</th>
+                <th style="width:140px;">No. Kunjungan</th>
+                <th style="width:130px;">Tgl. Kunjungan</th>
+                <th style="width:90px;">No. RM</th>
+                <th>Nama Pasien</th>
+                <th style="width:165px;">Penjamin / No. SEP</th>
+                <th style="width:170px;">Jenis &amp; Waktu Kejadian</th>
+                <th style="width:145px;">Status Surat</th>
+                <th style="width:190px; text-align:center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tbodySuratKronologi">
+            <tr><td colspan="9" class="sk-empty">Memuat data kunjungan IGD...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+{% include "rawat_darurat/surat_kronologi/_modal_surat_kronologi.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_darurat/surat_kronologi/surat_kronologi.js') }}?v=1.0.0"></script>
+{% endblock %}

@@ -1,0 +1,1624 @@
+
+/* =========================================================
+   INV KONDISI ASET
+   DSmartHealth
+========================================================= */
+
+
+/* =========================================================
+   PAGE CONTAINER
+========================================================= */
+
+.inv-kondisi-aset {
+    width: 100%;
+    padding-bottom: 20px;
+    color: #1e293b;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.inv-kondisi-aset *,
+#invKondisi_modal *,
+#invKondisi_modalDetail * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.inv-kondisi-aset .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inv-kondisi-aset .page-header h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.inv-kondisi-aset .page-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================================
+   PANEL
+========================================================= */
+
+.inv-kondisi-aset .panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.inv-kondisi-aset .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.inv-kondisi-aset .panel-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.inv-kondisi-aset .panel-header h3 i {
+    margin-right: 7px;
+    color: #0ea5e9;
+}
+
+.inv-kondisi-aset .panel-body {
+    padding: 18px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.inv-kondisi-aset .btn-primary,
+#invKondisi_modal .btn-primary,
+#invKondisi_modalDetail .btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid #0877c9;
+    border-radius: 7px;
+    background: linear-gradient(to bottom, #0877c9, #0564ad);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inv-kondisi-aset .btn-primary:hover,
+#invKondisi_modal .btn-primary:hover {
+    background: #075da5;
+    border-color: #075da5;
+    box-shadow: 0 3px 8px rgba(8, 119, 201, 0.2);
+}
+
+.inv-kondisi-aset .btn-secondary,
+#invKondisi_modal .btn-secondary,
+#invKondisi_modalDetail .btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inv-kondisi-aset .btn-secondary:hover,
+#invKondisi_modal .btn-secondary:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.inv-kondisi-aset button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   FILTER GRID
+========================================================= */
+
+.inv-kondisi-aset .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.inv-kondisi-aset .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.inv-kondisi-aset .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.inv-kondisi-aset .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.inv-kondisi-aset .form-control {
+    width: 100%;
+    min-height: 39px;
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inv-kondisi-aset .form-control:focus,
+#invKondisi_modal .form-control:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.inv-kondisi-aset .form-control::placeholder,
+#invKondisi_modal .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.inv-kondisi-aset textarea.form-control,
+#invKondisi_modal textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.inv-kondisi-aset .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.inv-kondisi-aset .filter-actions button {
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.inv-kondisi-aset .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.inv-kondisi-aset .data-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.inv-kondisi-aset .data-table thead th {
+    padding: 12px 11px;
+    background: #f1f5f9;
+    color: #334155;
+    border-bottom: 1px solid #dbe3ed;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.inv-kondisi-aset .data-table tbody td {
+    padding: 11px;
+    border-bottom: 1px solid #e9eef5;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.inv-kondisi-aset .data-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.inv-kondisi-aset .data-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.inv-kondisi-aset .data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.inv-kondisi-aset .data-table .text-center {
+    text-align: center;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.inv-kondisi-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inv-kondisi-badge.ringan {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.inv-kondisi-badge.berat {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.inv-kondisi-badge.dihapuskan {
+    color: #374151;
+    background: #e5e7eb;
+    border: 1px solid #d1d5db;
+}
+
+
+/* =========================================================
+   ACTION BUTTON
+========================================================= */
+
+.inv-kondisi-aset .aksi-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.inv-kondisi-aset .btn-aksi {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2563eb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inv-kondisi-aset .btn-aksi:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.inv-kondisi-aset .btn-aksi.edit {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.inv-kondisi-aset .btn-aksi.delete {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.inv-kondisi-aset .btn-aksi.delete:hover {
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.inv-kondisi-aset .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.inv-kondisi-aset .pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inv-kondisi-aset .btn-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inv-kondisi-aset .btn-pagination:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   MODAL OVERLAY
+========================================================= */
+
+#invKondisi_modal,
+#invKondisi_modalDetail {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+#invKondisi_modal.active,
+#invKondisi_modalDetail.active {
+    display: flex;
+}
+
+
+/* =========================================================
+   MODAL BOX
+========================================================= */
+
+#invKondisi_modal .modal-box,
+#invKondisi_modalDetail .modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: invKondisiModalShow 0.2s ease;
+}
+
+#invKondisi_modal .modal-box.modal-wide,
+#invKondisi_modalDetail .modal-box.modal-wide {
+    max-width: 750px;
+}
+
+@keyframes invKondisiModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+#invKondisi_modal .modal-header,
+#invKondisi_modalDetail .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 21px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+#invKondisi_modal .modal-header h3,
+#invKondisi_modalDetail .modal-header h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#invKondisi_modal .modal-header p,
+#invKondisi_modalDetail .modal-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+#invKondisi_modal .modal-close,
+#invKondisi_modalDetail .modal-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#invKondisi_modal .modal-close:hover,
+#invKondisi_modalDetail .modal-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+
+/* =========================================================
+   MODAL BODY
+========================================================= */
+
+#invKondisi_modal .modal-body,
+#invKondisi_modalDetail .modal-body {
+    padding: 22px;
+    overflow-y: auto;
+}
+
+#invKondisi_modal .modal-body .form-group {
+    margin-bottom: 17px;
+}
+
+#invKondisi_modal .modal-body .form-group:last-child {
+    margin-bottom: 0;
+}
+
+#invKondisi_modal .modal-body .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#invKondisi_modal .modal-body .form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+#invKondisi_modal .required {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   INFO BOX
+========================================================= */
+
+#invKondisi_modal .info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #075985;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#invKondisi_modal .info-box i {
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+
+#invKondisi_modal .modal-footer,
+#invKondisi_modalDetail .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 21px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   DETAIL ASET
+========================================================= */
+
+#invKondisi_modalDetail .detail-aset-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+#invKondisi_modalDetail .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#invKondisi_modalDetail .detail-item label,
+#invKondisi_modalDetail .detail-status-box label {
+    color: #64748b;
+    font-size: 11px;
+}
+
+#invKondisi_modalDetail .detail-item strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DETAIL STATUS
+========================================================= */
+
+#invKondisi_modalDetail .detail-status-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+#invKondisi_modalDetail .detail-status-box label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   TIMELINE RIWAYAT
+========================================================= */
+
+#invKondisi_modalDetail .detail-riwayat-section {
+    margin-top: 23px;
+}
+
+#invKondisi_modalDetail .detail-riwayat-section h4 {
+    margin: 0 0 18px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#invKondisi_modalDetail .detail-riwayat-section h4 i {
+    margin-right: 7px;
+    color: #0ea5e9;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline {
+    position: relative;
+    margin-left: 8px;
+    padding-left: 24px;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 2px;
+    background: #dbe3ed;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 13px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: -25px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #0ea5e9;
+    box-shadow: 0 0 0 1px #0ea5e9;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item .tanggal {
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item .judul {
+    margin-bottom: 5px;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#invKondisi_modalDetail .inv-kondisi-timeline-item .keterangan {
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.inv-kondisi-aset .empty-state,
+#invKondisi_modalDetail .empty-state {
+    padding: 30px 15px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .inv-kondisi-aset .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inv-kondisi-aset .filter-actions {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .inv-kondisi-aset .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inv-kondisi-aset .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inv-kondisi-aset .filter-actions {
+        grid-column: auto;
+    }
+
+    .inv-kondisi-aset .pagination-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #invKondisi_modal,
+    #invKondisi_modalDetail {
+        padding: 10px;
+    }
+
+    #invKondisi_modal .modal-box,
+    #invKondisi_modalDetail .modal-box {
+        max-height: 95vh;
+    }
+
+    #invKondisi_modal .modal-body,
+    #invKondisi_modalDetail .modal-body {
+        padding: 16px;
+    }
+
+    #invKondisi_modalDetail .detail-aset-box {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .inv-kondisi-aset .panel-body {
+        padding: 12px;
+    }
+
+    .inv-kondisi-aset .page-header h2 {
+        font-size: 18px;
+    }
+
+    #invKondisi_modal .modal-footer,
+    #invKondisi_modalDetail .modal-footer {
+        padding: 12px;
+    }
+
+}
+
+/* =========================================================
+   POPUP MODAL TAMBAH KONDISI ASET
+========================================================= */
+
+#invKondisi_modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#invKondisi_modal.show {
+    display: flex;
+}
+
+#invKondisi_modal .modal-box {
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.20);
+    animation: popupKondisiAset .2s ease-out;
+}
+
+/* HEADER */
+#invKondisi_modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 21px;
+    border-bottom: 1px solid #e8edf2;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+#invKondisi_modal .modal-header h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#invKondisi_modal .modal-header p {
+    margin: 5px 0 0;
+    color: #8491a1;
+    font-size: 11px;
+}
+
+#invKondisi_modal .modal-close {
+    border: none;
+    background: transparent;
+    color: #718096;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* BODY */
+#invKondisi_modal .modal-body {
+    padding: 22px;
+    overflow-y: auto;
+}
+
+/* =========================================================
+   BARIS ASET - TANGGAL - STATUS
+========================================================= */
+
+#invKondisi_modal .kondisi-form-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+#invKondisi_modal .kondisi-form-grid .form-group {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+/* FORM GROUP */
+#invKondisi_modal .form-group {
+    margin-bottom: 18px;
+}
+
+#invKondisi_modal .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#invKondisi_modal .required {
+    color: #e05252;
+}
+
+/* INPUT */
+#invKondisi_modal .form-control {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d6dde5;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+    transition: .2s ease;
+}
+
+#invKondisi_modal .form-control:focus {
+    border-color: #1592d0;
+    box-shadow: 0 0 0 3px rgba(21, 146, 208, .10);
+}
+
+/* TEXTAREA KETERANGAN */
+#invKondisi_modal .kondisi-field-keterangan {
+    width: 100%;
+    margin-top: 3px;
+}
+
+#invKondisi_modal .kondisi-field-keterangan textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+#invKondisi_modal .form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #94a0ae;
+    font-size: 10px;
+}
+
+/* =========================================================
+   AUTOCOMPLETE PENCARIAN ASET
+========================================================= */
+
+#invKondisi_modal .kondisi-field-aset {
+    position: relative;
+}
+
+#invKondisi_modal .kondisi-autocomplete-list {
+    position: absolute;
+    top: calc(100% - 12px);
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    display: none;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .14);
+}
+
+#invKondisi_modal .kondisi-autocomplete-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-bottom: 1px solid #edf1f5;
+    background: #fff;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+}
+
+#invKondisi_modal .kondisi-autocomplete-item:hover {
+    background: #f0f8fc;
+}
+
+#invKondisi_modal .kondisi-autocomplete-item strong {
+    color: #16466a;
+    font-size: 12px;
+}
+
+#invKondisi_modal .kondisi-autocomplete-item small {
+    color: #8793a2;
+    font-size: 10px;
+}
+
+#invKondisi_modal .kondisi-autocomplete-empty {
+    padding: 13px;
+    color: #8994a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================================
+   INFO BOX
+========================================================= */
+
+#invKondisi_modal .info-box {
+    padding: 12px 14px;
+    border: 1px solid #c8e8f5;
+    border-radius: 7px;
+    background: #effaff;
+    color: #28718f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+#invKondisi_modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 14px 20px;
+    border-top: 1px solid #e8edf2;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+/* ANIMATION */
+@keyframes popupKondisiAset {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   SWEETALERT2 DI ATAS MODAL
+========================================================= */
+
+.swal2-container {
+    z-index: 100000 !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    #invKondisi_modal {
+        padding: 12px;
+    }
+
+    #invKondisi_modal .modal-box {
+        max-height: 95vh;
+    }
+
+    #invKondisi_modal .kondisi-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #invKondisi_modal .modal-header,
+    #invKondisi_modal .modal-body {
+        padding: 15px;
+    }
+
+    #invKondisi_modal .modal-footer {
+        padding: 12px 15px;
+    }
+
+    #invKondisi_modal .kondisi-field-keterangan textarea {
+        min-height: 120px;
+    }
+}
+
+/* =========================================================
+   SWEETALERT2 - SELALU DI ATAS MODAL
+========================================================= */
+
+.swal2-container {
+    z-index: 100000 !important;
+}
+
+.swal2-backdrop-show {
+    z-index: 99999 !important;
+}
+
+.swal2-popup {
+    z-index: 100001 !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE MODAL
+========================================================= */
+
+@media (max-width: 768px) {
+    #invKondisi_modal {
+        padding: 12px;
+    }
+
+    #invKondisi_modal .modal-box {
+        max-height: 95vh;
+    }
+
+    #invKondisi_modal .modal-header,
+    #invKondisi_modal .modal-body {
+        padding: 15px;
+    }
+
+    #invKondisi_modal .modal-footer {
+        padding: 12px 15px;
+    }
+}
+
+/* =========================================================
+   UPLOAD DOKUMEN KONDISI ASET
+========================================================= */
+
+#invKondisi_modal .kondisi-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 25px 15px;
+    border: 2px dashed #b9cbd8;
+    border-radius: 9px;
+    background: #f8fbfd;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#invKondisi_modal .kondisi-dropzone:hover,
+#invKondisi_modal .kondisi-dropzone:focus {
+    border-color: #1592d0;
+    background: #effaff;
+    outline: none;
+}
+
+.kondisi-dropzone-icon {
+    color: #1689c4;
+    font-size: 30px;
+}
+
+.kondisi-dropzone strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.kondisi-dropzone span,
+.kondisi-dropzone small {
+    color: #8491a1;
+    font-size: 11px;
+}
+
+.kondisi-preview-dokumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.kondisi-preview-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e0e7ed;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.kondisi-preview-item img {
+    display: block;
+    width: 100%;
+    height: 105px;
+    object-fit: cover;
+}
+
+.kondisi-preview-pdf {
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8fafc;
+    color: #d34b4b;
+    font-size: 28px;
+}
+
+.kondisi-preview-nama {
+    display: block;
+    padding: 8px;
+    overflow: hidden;
+    color: #475569;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kondisi-preview-hapus {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   AUTOCOMPLETE ASET - KEYBOARD NAVIGATION
+========================================================= */
+
+#invKondisi_modal .kondisi-autocomplete-list {
+    top: calc(100% - 12px);
+    z-index: 10000;
+}
+
+#invKondisi_modal .kondisi-autocomplete-item.active,
+#invKondisi_modal .kondisi-autocomplete-item:hover {
+    background: #eaf5fc;
+    border-left: 3px solid #0877c9;
+}
+
+#invKondisi_modal .kondisi-autocomplete-item {
+    width: 100%;
+    cursor: pointer;
+}
+
+#invKondisi_modal .kondisi-autocomplete-empty {
+    padding: 13px;
+    color: #8994a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================================
+   REDESIGN MODAL DETAIL RIWAYAT KONDISI ASET
+========================================================= */
+
+/* OVERLAY */
+#invKondisi_modalDetail {
+    padding: 25px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* UKURAN POPUP */
+#invKondisi_modalDetail .modal-box {
+    width: 100%;
+    max-width: 1000px !important;
+    max-height: 90vh;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* HEADER */
+#invKondisi_modalDetail .modal-header {
+    padding: 22px 26px;
+    min-height: 76px;
+}
+
+#invKondisi_modalDetail .modal-header h3 {
+    font-size: 20px;
+    font-weight: 750;
+    color: #0f172a;
+}
+
+#invKondisi_modalDetail .modal-header p {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* BODY */
+#invKondisi_modalDetail .modal-body {
+    padding: 26px;
+    overflow-y: auto;
+    max-height: calc(90vh - 145px);
+}
+
+/* INFORMASI ASET */
+#invKondisi_modalDetail .detail-aset-box {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 22px;
+    border-radius: 11px;
+    background: #f8fafc;
+}
+
+#invKondisi_modalDetail .detail-item {
+    gap: 8px;
+}
+
+#invKondisi_modalDetail .detail-item label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#invKondisi_modalDetail .detail-item strong {
+    font-size: 15px;
+    color: #1e293b;
+}
+
+/* STATUS TERAKHIR */
+#invKondisi_modalDetail .detail-status-box {
+    margin-top: 20px;
+    padding: 20px 22px;
+    border-radius: 11px;
+}
+
+#invKondisi_modalDetail .detail-status-box label {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#invKondisi_modalDetail .detail-status-box strong {
+    font-size: 15px;
+}
+
+/* JUDUL TIMELINE */
+#invKondisi_modalDetail .detail-riwayat-section {
+    margin-top: 28px;
+}
+
+#invKondisi_modalDetail .detail-riwayat-section h4 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   TIMELINE - SESUAI CLASS JAVASCRIPT
+========================================================= */
+
+#invKondisi_modalDetail .kondisi-history-item {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    padding-bottom: 24px;
+}
+
+#invKondisi_modalDetail .kondisi-history-marker {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #0ea5e9;
+    border: 3px solid #e0f2fe;
+    box-shadow: 0 0 0 2px #0ea5e9;
+    z-index: 1;
+}
+
+#invKondisi_modalDetail .kondisi-history-content {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #ffffff;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04);
+}
+
+#invKondisi_modalDetail .kondisi-history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#invKondisi_modalDetail .kondisi-history-top strong {
+    font-size: 16px;
+    font-weight: 750;
+    color: #1e293b;
+}
+
+#invKondisi_modalDetail .kondisi-history-top span {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#invKondisi_modalDetail .kondisi-history-room {
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 14px;
+}
+
+#invKondisi_modalDetail .kondisi-history-content p {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* DOKUMEN */
+#invKondisi_modalDetail .kondisi-history-document {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 11px 13px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+/* FOOTER */
+#invKondisi_modalDetail .modal-footer {
+    padding: 17px 26px;
+    min-height: 65px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #invKondisi_modalDetail {
+        padding: 10px;
+    }
+
+    #invKondisi_modalDetail .modal-box {
+        max-height: 95vh;
+    }
+
+    #invKondisi_modalDetail .modal-body {
+        padding: 16px;
+        max-height: calc(95vh - 130px);
+    }
+
+    #invKondisi_modalDetail .detail-aset-box {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #invKondisi_modalDetail .kondisi-history-content {
+        padding: 14px;
+    }
+
+    #invKondisi_modalDetail .kondisi-history-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   DOKUMEN PENDUKUNG TIMELINE
+========================================================= */
+
+#invKondisi_modalDetail .kondisi-history-attachments {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#invKondisi_modalDetail .attachment-label {
+    display: block;
+    margin-bottom: 11px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#invKondisi_modalDetail .attachment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#invKondisi_modalDetail .btn-kondisi-dokumen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#invKondisi_modalDetail .btn-kondisi-dokumen:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+}
+
+#invKondisi_modalDetail .btn-kondisi-dokumen i {
+    font-size: 16px;
+}
+
+/* =========================================================
+   POPUP PREVIEW FOTO / DOKUMEN
+========================================================= */
+
+.kondisi-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(15, 23, 42, 0.85);
+}
+
+.kondisi-preview-box {
+    width: 100%;
+    max-width: 1100px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.kondisi-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.kondisi-preview-header strong {
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.kondisi-preview-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.kondisi-preview-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: #f8fafc;
+}
+
+.kondisi-preview-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.kondisi-preview-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#invKondisi_lightboxDokumen {
+    position: fixed;
+    inset: 0;
+    z-index: 100010;
+}
+
+#invKondisi_lightboxDokumen .kondisi-preview-box {
+    width: 95%;
+    max-width: 1100px;
+    height: 90vh;
+}
+
+.icon-aksi-kondisi {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    vertical-align: middle;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0;
+    display: inline-block;
+}
+
+.btn-icon.btn-detail-kondisi {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 4px;
+}

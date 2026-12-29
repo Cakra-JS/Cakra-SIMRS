@@ -1,0 +1,274 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_mutasi_barang/inv_mutasi_barang.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header mutasi-page-header">
+    <div>
+        <h2 class="page-title">Mutasi Barang</h2>
+        <p class="page-subtitle">Pemindahan stok barang inventaris antar ruangan</p>
+    </div>
+    <button type="button" id="invMutasi_btnBukaModal" class="btn-primary">
+        <span class="btn-icon">＋</span> Tambah Mutasi
+    </button>
+</div>
+
+<!-- FILTER DAN LIST MUTASI -->
+<section class="panel mutasi-list-panel">
+    <div class="top-controls">
+        <div class="filter-group">
+            <label for="invMutasi_filterTanggalMulai">Dari Tanggal</label>
+            <input type="date" id="invMutasi_filterTanggalMulai">
+        </div>
+
+        <div class="filter-group">
+            <label for="invMutasi_filterTanggalSelesai">Sampai Tanggal</label>
+            <input type="date" id="invMutasi_filterTanggalSelesai">
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="invMutasi_filterPencarian">Pencarian</label>
+            <input type="text"
+                   id="invMutasi_filterPencarian"
+                   placeholder="Cari nomor mutasi / ruangan / user">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="list-table mutasi-list-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>No. Mutasi</th>
+                    <th>Tanggal Mutasi</th>
+                    <th>Ruangan Asal</th>
+                    <th>Ruangan Tujuan</th>
+                    <th>Jumlah Jenis Barang</th>
+                    <th>User</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="invMutasi_tabelDaftar">
+                <!-- Data mutasi dari API -->
+            </tbody>
+        </table>
+
+        <div id="invMutasi_kondisiKosong" class="empty-state" style="display:none;">
+            <div class="empty-icon">📦</div>
+            <strong>Belum ada mutasi barang</strong>
+            <span>Data mutasi barang akan tampil di bagian ini.</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL MUTASI BARANG -->
+<div id="invMutasi_modalForm" class="modal-overlay mutasi-modal" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3>Tambah Mutasi Barang</h3>
+                <p>Lengkapi informasi ruangan asal, ruangan tujuan, dan barang yang dipindahkan.</p>
+            </div>
+            <button type="button"
+                    class="modal-close"
+                    id="invMutasi_btnTutupModal"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- DATA HEADER MUTASI -->
+            <form id="invMutasi_formHeader" class="section-box" novalidate>
+                <div class="section-heading">
+                    <div>
+                        <h3>Data Mutasi</h3>
+                        <p>Informasi dokumen dan lokasi perpindahan barang.</p>
+                    </div>
+                    <span class="section-step">01</span>
+                </div>
+
+                <div class="mutasi-form-grid">
+                    <div class="form-row">
+                        <label for="invMutasi_nomorDokumen">No. Mutasi</label>
+                        <input type="text"
+                               id="invMutasi_nomorDokumen"
+                               readonly
+                               placeholder="Otomatis saat disimpan">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="invMutasi_tanggalTransaksi">Tanggal Mutasi <span class="required">*</span></label>
+                        <input type="datetime-local"
+                               id="invMutasi_tanggalTransaksi"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="invMutasi_ruanganAsal">Ruangan Asal</label>
+                        <input
+                            type="text"
+                            id="invMutasi_ruanganAsal"
+                            value="{{ ruangan_asal_nama }}"
+                            readonly
+                        >
+                        <input
+                            type="hidden"
+                            id="invMutasi_ruanganAsalId"
+                            value="{{ ruangan_asal_id }}"
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <label for="invMutasi_ruanganTujuan">Ruangan Tujuan <span class="required">*</span></label>
+                        <select id="invMutasi_ruanganTujuan" required>
+                            <option value="">Pilih ruangan tujuan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row mutasi-form-full">
+                        <label for="invMutasi_keterangan">Keterangan</label>
+                        <textarea id="invMutasi_keterangan"
+                                  rows="2"
+                                  placeholder="Catatan tambahan mutasi (opsional)"></textarea>
+                    </div>
+                </div>
+            </form>
+
+            <!-- DETAIL BARANG -->
+            <section class="section-box">
+                <div class="section-heading">
+                    <div>
+                        <h3>Detail Barang</h3>
+                        <p>Pilih barang dari stok ruangan asal, kemudian tentukan jumlah yang akan dipindahkan.</p>
+                    </div>
+                    <span class="section-step">02</span>
+                </div>
+
+                <div class="detail-note">
+                    <span class="note-icon">ⓘ</span>
+                    <span>Stok yang dimutasi akan diambil berdasarkan FIFO dari batch ruangan asal. Informasi batch dan harga perolehan dipertahankan pada ruangan tujuan.</span>
+                </div>
+
+                <form id="invMutasi_formDetail">
+                    <div class="table-wrapper">
+                        <table class="table-detail mutasi-detail-table" id="invMutasi_tabelDetail">
+                            <colgroup>
+                                <col style="width:48px">
+                                <col style="width:125px">
+                                <col style="width:260px">
+                                <col style="width:130px">
+                                <col style="width:145px">
+                                <col style="width:135px">
+                                <col style="width:130px">
+                                <col style="width:75px">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Kode Barang</th>
+                                    <th>Nama Barang</th>
+                                    <th>Satuan</th>
+                                    <th>Stok Tersedia</th>
+                                    <th>Qty Mutasi</th>
+                                    <th>Satuan Mutasi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invMutasi_tabelDetailBody">
+                                <!-- Baris detail dibuat oleh JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="label-total">TOTAL QTY MUTASI</td>
+                                    <td>
+                                        <input type="text"
+                                               id="invMutasi_totalStokTersedia"
+                                               class="readonly"
+                                               readonly
+                                               placeholder="0">
+                                    </td>
+                                    <td>
+                                        <input type="text"
+                                               id="invMutasi_totalQtyMutasi"
+                                               class="readonly uang"
+                                               readonly
+                                               placeholder="0">
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button type="button"
+                                id="invMutasi_btnTambahBarang"
+                                class="btn-outline">
+                            ＋ Tambah Barang
+                        </button>
+                        <span class="table-helper">Geser tabel ke samping untuk melihat seluruh kolom.</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RINGKASAN MUTASI -->
+            <section class="summary-panel">
+                <div class="summary-title">
+                    <h3>Ringkasan Mutasi</h3>
+                    <span>Informasi jumlah perpindahan</span>
+                </div>
+                <div class="summary-grid mutasi-summary-grid">
+                    <div class="summary-item">
+                        <span>Ruangan Asal</span>
+                        <strong id="invMutasi_ringkasanAsal">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Ruangan Tujuan</span>
+                        <strong id="invMutasi_ringkasanTujuan">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Jenis Barang</span>
+                        <strong id="invMutasi_ringkasanJumlahJenis">0</strong>
+                    </div>
+                    <div class="summary-item summary-grand-total">
+                        <span>Total Qty Mutasi</span>
+                        <strong id="invMutasi_ringkasanTotalQty">0</strong>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="invMutasi_btnBatal" class="btn-secondary">Batal</button>
+            <button type="button" id="invMutasi_btnSimpan" class="btn-primary">💾 Simpan Mutasi</button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PERMISSIONS_MUTASI_BARANG = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+
+    window.INV_MUTASI_RUANGAN_ASAL_ID = {{ ruangan_asal_id | tojson }};
+</script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/inventaris/inv_mutasi_barang/inv_mutasi_barang.js'
+) }}?v=1.0.0"></script>
+{% endblock %}

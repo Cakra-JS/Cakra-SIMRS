@@ -1,0 +1,80 @@
+{% extends "layouts/base_display.html" %}
+
+{% block content %}
+
+<div class="da-wrapper">
+
+    <!-- =============================================
+         HEADER — Logo + Judul + Jam
+    ============================================= -->
+    <div class="da-header">
+        <div class="da-header-left">
+            <img src="{{ url_for('static', filename='images/shd.png') }}" alt="Logo" class="da-logo">
+            <div>
+                <div class="da-title">DISPLAY ANTRIAN POLIKLINIK</div>
+                <div class="da-subtitle">Priscilla Medical Center</div>
+            </div>
+        </div>
+        <div class="da-header-right">
+            <div class="da-clock" id="daClock">--:--:--</div>
+            <div class="da-date" id="daDate">--</div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         STATISTIK GLOBAL
+    ============================================= -->
+    <div class="da-stats-bar">
+        <div class="da-stat-item">
+            <span class="da-stat-icon">🏥</span>
+            <span class="da-stat-label">Total Poliklinik</span>
+            <span class="da-stat-value" id="statPoliklinik">0</span>
+        </div>
+        <div class="da-stat-item">
+            <span class="da-stat-icon">👥</span>
+            <span class="da-stat-label">Total Pasien</span>
+            <span class="da-stat-value" id="statTotal">0</span>
+        </div>
+        <div class="da-stat-item stat-menunggu">
+            <span class="da-stat-icon">⏳</span>
+            <span class="da-stat-label">Menunggu</span>
+            <span class="da-stat-value" id="statMenunggu">0</span>
+        </div>
+        <div class="da-stat-item stat-dilayani">
+            <span class="da-stat-icon">🩺</span>
+            <span class="da-stat-label">Dilayani</span>
+            <span class="da-stat-value" id="statDilayani">0</span>
+        </div>
+        <div class="da-stat-item stat-selesai">
+            <span class="da-stat-icon">✅</span>
+            <span class="da-stat-label">Selesai</span>
+            <span class="da-stat-value" id="statSelesai">0</span>
+        </div>
+    </div>
+
+    <!-- =============================================
+         GRID KARTU POLIKLINIK
+    ============================================= -->
+    <div class="da-grid" id="daGrid">
+        <!-- Diisi oleh JS -->
+        <div class="da-empty-state" id="daEmpty">
+            <div class="da-empty-icon">🏥</div>
+            <div class="da-empty-text">Belum ada antrian poliklinik hari ini</div>
+            <div class="da-empty-sub">Data akan muncul otomatis saat ada kunjungan</div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         RUNNING TEXT
+    ============================================= -->
+    <div class="da-footer">
+        <div class="da-marquee">
+            <span>Smart Health Digital — Harap Menunggu Antrian Anda Di Panggil — Terima Kasih Atas Kesabaran Anda — Silakan Menuju Poliklinik Sesuai Ruangan Yang Tertera</span>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/klinik/display_antrian/display_antrian.js') }}?v=2.0.0"></script>
+
+{% endblock %}

@@ -1,0 +1,591 @@
+/* =====================================================================
+   DASHBOARD INDIKATOR RAWAT INAP (SIRS) — EMERALD GREEN THEME
+   ===================================================================== */
+.sirs-page {
+    padding: 14px 18px 28px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.sirs-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.sirs-breadcrumb strong {
+    color: #0e5a51;
+}
+
+.sirs-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sirs-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b463f;
+}
+
+.sirs-subtitle {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #5b6b68;
+}
+
+.sirs-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sirs-print-banner {
+    display: none;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 12px;
+}
+
+/* ---------------- BUTTONS & CONTROLS ---------------- */
+.sirs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.14s ease;
+    white-space: nowrap;
+}
+
+.sirs-btn-primary {
+    background: #0e5a51;
+    color: #ffffff;
+}
+
+.sirs-btn-primary:hover {
+    background: #0b463f;
+}
+
+.sirs-btn-outline {
+    background: #ffffff;
+    color: #0e5a51;
+    border-color: #8fd1bf;
+}
+
+.sirs-btn-outline:hover {
+    background: #e8f7f2;
+}
+
+.sirs-control {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c6ddd6;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #1e293b;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.sirs-control:focus {
+    border-color: #147a6e;
+    box-shadow: 0 0 0 3px rgba(20, 122, 110, 0.14);
+}
+
+.sirs-control-xs {
+    padding: 4px 8px;
+    font-size: 11.5px;
+    width: auto;
+    min-width: 205px;
+}
+
+/* ---------------- CARD & FILTER ---------------- */
+.sirs-card {
+    background: #ffffff;
+    border: 1px solid #d4e8e1;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(14, 90, 81, 0.04);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.sirs-filter-card {
+    padding: 12px 16px 14px;
+}
+
+.sirs-preset-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed #dbece6;
+}
+
+.sirs-preset-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0e5a51;
+    margin-right: 4px;
+}
+
+.sirs-preset-btn {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid #c2ded5;
+    background: #f5fbf8;
+    color: #0e5a51;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sirs-preset-btn.is-active,
+.sirs-preset-btn:hover {
+    background: #0e5a51;
+    color: #ffffff;
+    border-color: #0e5a51;
+}
+
+.sirs-filter-grid {
+    display: grid;
+    grid-template-columns: 150px 150px 1fr 180px 160px auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.sirs-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sirs-filter-group label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0e5a51;
+}
+
+/* ---------------- CENSUS STRIP ---------------- */
+.sirs-census-strip {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.sirs-census-item {
+    background: #ffffff;
+    border: 1px solid #d7ebe4;
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sirs-census-label {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.sirs-census-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0b463f;
+}
+
+.sirs-txt-warn {
+    color: #b45309;
+}
+
+.sirs-txt-danger {
+    color: #dc2626;
+}
+
+/* ---------------- 6 SIRS KPI CARDS ---------------- */
+.sirs-kpi-6 {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.sirs-kpi-card {
+    background: #ffffff;
+    border: 1px solid #d3e7e0;
+    border-top: 4px solid #147a6e;
+    border-radius: 12px;
+    padding: 12px 13px;
+    box-shadow: 0 3px 10px rgba(14, 90, 81, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sirs-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.sirs-kpi-code {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #0e5a51;
+    background: #e3f4ee;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.sirs-status-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.sirs-status-badge.tone-good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sirs-status-badge.tone-warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sirs-status-badge.tone-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sirs-status-badge.tone-info {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.sirs-status-badge.tone-muted {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.sirs-kpi-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.sirs-kpi-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 2px 0;
+}
+
+.sirs-kpi-num small {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 3px;
+}
+
+.sirs-kpi-meta {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.sirs-kpi-std {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed #e2eee9;
+    font-size: 11px;
+    color: #0e5a51;
+}
+
+/* ---------------- CHARTS ---------------- */
+.sirs-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.sirs-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, #0e5a51 0%, #147a6e 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.sirs-header-note {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.sirs-count-pill {
+    font-size: 11.5px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.sirs-detail-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sirs-chart-wrap {
+    padding: 12px 14px;
+    height: 280px;
+    position: relative;
+}
+
+/* ---------------- TABLES ---------------- */
+.sirs-table-wrap {
+    overflow-x: auto;
+}
+
+.sirs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.sirs-table thead th {
+    background: #eef7f4;
+    color: #0b463f;
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid #cce3dc;
+    white-space: nowrap;
+}
+
+.sirs-table thead th.num,
+.sirs-table tbody td.num,
+.sirs-table tfoot td.num {
+    text-align: right;
+}
+
+.sirs-table tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #edf4f1;
+    vertical-align: middle;
+}
+
+.sirs-table tbody tr:hover {
+    background: #f7fcfa;
+}
+
+.sirs-table tfoot td {
+    padding: 9px 10px;
+    background: #e3f4ee;
+    color: #0b463f;
+    font-weight: 700;
+    border-top: 2px solid #9fd4c3;
+}
+
+.sirs-empty-cell {
+    text-align: center;
+    padding: 24px 12px !important;
+    color: #64748b;
+}
+
+.sirs-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sirs-chip-good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sirs-chip-warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sirs-chip-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sirs-chip-hidup {
+    background: #e3f4ee;
+    color: #0e5a51;
+}
+
+/* ---------------- FORMULA FOOTNOTE ---------------- */
+.sirs-formula-box {
+    background: #f4fbf8;
+    border: 1px solid #cfe6de;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 12px;
+    color: #334155;
+}
+
+.sirs-formula-box h4 {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    color: #0b463f;
+}
+
+.sirs-formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 14px;
+}
+
+/* ---------------- TOAST ---------------- */
+.sirs-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10050;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0e5a51;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.sirs-toast.is-error {
+    background: #dc2626;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1320px) {
+    .sirs-kpi-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sirs-census-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sirs-filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .sirs-charts-grid,
+    .sirs-formula-grid {
+        grid-template-columns: 1fr;
+    }
+    .sirs-kpi-6,
+    .sirs-census-strip,
+    .sirs-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .sirs-kpi-6,
+    .sirs-census-strip,
+    .sirs-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------------- DARK MODE ---------------- */
+body.dark-mode .sirs-page {
+    color: #e2e8f0;
+}
+body.dark-mode .sirs-title {
+    color: #6ee7b7;
+}
+body.dark-mode .sirs-card,
+body.dark-mode .sirs-kpi-card,
+body.dark-mode .sirs-census-item {
+    background: #132220;
+    border-color: #24423d;
+    color: #e2e8f0;
+}
+body.dark-mode .sirs-kpi-num,
+body.dark-mode .sirs-census-val {
+    color: #a7f3d0;
+}
+body.dark-mode .sirs-control {
+    background: #0f1c1a;
+    border-color: #294c46;
+    color: #e2e8f0;
+}
+body.dark-mode .sirs-table thead th {
+    background: #18302c;
+    color: #a7f3d0;
+    border-color: #264a44;
+}
+body.dark-mode .sirs-table tbody td {
+    border-color: #1f3935;
+}
+body.dark-mode .sirs-table tbody tr:hover {
+    background: #172b28;
+}
+body.dark-mode .sirs-formula-box {
+    background: #11211e;
+    border-color: #24423d;
+    color: #cbd5e1;
+}
+
+/* ---------------- PRINT MODE ---------------- */
+@media print {
+    .no-print,
+    .sidebar,
+    .topbar,
+    .navbar,
+    .app-sidebar,
+    .app-header {
+        display: none !important;
+    }
+    .sirs-print-banner {
+        display: flex !important;
+    }
+    .sirs-page {
+        padding: 0;
+    }
+    .sirs-card,
+    .sirs-kpi-card,
+    .sirs-census-item {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}

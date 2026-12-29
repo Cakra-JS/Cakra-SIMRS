@@ -1,0 +1,915 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/keuangan/pembayaran_supplier.css') }}?v=2.0.0">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Pembayaran Supplier</h2>
+        <p class="page-subtitle">
+            Kelola pembayaran hutang atas pembelian dari seluruh unit.
+        </p>
+    </div>
+
+    <button type="button" id="btnTambahPembayaran" class="btn-primary">
+        ＋ Pembayaran Baru
+    </button>
+</div>
+
+
+<!-- =====================================================
+     FILTER PEMBAYARAN
+===================================================== -->
+<section class="filter-panel">
+
+    <div class="filter-group">
+        <label for="filterTanggalMulai">Tanggal</label>
+        <input type="date" id="filterTanggalMulai">
+        <span>s/d</span>
+        <input type="date" id="filterTanggalSelesai">
+    </div>
+
+    <div class="filter-group filter-search">
+        <label for="filterPencarian">Pencarian</label>
+        <input
+            type="search"
+            id="filterPencarian"
+            placeholder="Cari nomor pembayaran / supplier / invoice..."
+            autocomplete="off">
+    </div>
+
+    <div class="filter-group">
+        <label for="filterSupplier">Supplier</label>
+        <select id="filterSupplier" class="filter-select">
+            <option value="">Semua Supplier</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="filterStatus">Status Pembayaran</label>
+        <select id="filterStatus" class="filter-select">
+            <option value="">Semua Status</option>
+        </select>
+    </div>
+
+    <div class="filter-actions">
+        <button type="button" id="btnFilter" class="btn-primary">
+            Tampilkan
+        </button>
+
+        <button type="button" id="btnResetFilter" class="btn-secondary">
+            Reset
+        </button>
+
+        <button type="button" id="btnExportExcel" class="btn-export">
+            Export Excel
+        </button>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RINGKASAN KEUANGAN
+===================================================== -->
+<section class="summary-grid">
+
+    <div class="summary-card">
+        <span class="summary-label">Total Hutang Supplier</span>
+        <strong id="summaryTotalHutang">Rp 0</strong>
+    </div>
+
+    <div class="summary-card">
+        <span class="summary-label">Total Sudah Dibayar</span>
+        <strong id="summaryTotalDibayar">Rp 0</strong>
+    </div>
+
+    <div class="summary-card">
+        <span class="summary-label">Sisa Hutang</span>
+        <strong id="summarySisaHutang">Rp 0</strong>
+    </div>
+
+    <div class="summary-card">
+        <span class="summary-label">Pembayaran Periode Ini</span>
+        <strong id="summaryPembayaranPeriode">Rp 0</strong>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DAFTAR TAGIHAN PENERIMAAN BARANG
+===================================================== -->
+<section class="table-panel">
+
+    <div class="section-heading">
+        <div>
+            <h3>Daftar Tagihan Penerimaan Barang</h3>
+            <p>
+                Daftar seluruh penerimaan barang dari Gudang Farmasi,
+                Gudang Umum, Gizi dan Bank Darag
+            </p>
+        </div>
+
+        <span id="totalDataTagihan" class="total-data">
+            0 data
+        </span>
+    </div>
+
+
+    <!-- FILTER UNIT DAN STATUS -->
+    <div class="filter-panel filter-tagihan">
+
+        <div class="filter-group">
+            <label for="filterUnitPenerimaan">Unit Penerimaan</label>
+
+            <select id="filterUnitPenerimaan" class="filter-select">
+                <option value="">Semua Unit</option>
+                <option value="FARMASI">Gudang Farmasi</option>
+                <option value="INVENTARIS">Gudang Inventaris</option>
+                <option value="GIZI">Gizi</option>
+                <option value="BANK_DARAH">Bank Darah</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="filterStatusTagihan">Status Tagihan</label>
+
+            <select id="filterStatusTagihan" class="filter-select">
+                <option value="">Semua Status</option>
+                <option value="BELUM_DIBAYAR">Belum Dibayar</option>
+                <option value="SEBAGIAN">Dibayar Sebagian</option>
+                <option value="LUNAS">Lunas</option>
+            </select>
+        </div>
+
+    </div>
+
+
+    <!-- TABEL PENERIMAAN -->
+    <div class="table-container">
+
+        <table class="data-table" id="tableTagihanPenerimaan">
+
+            <thead>
+                <tr>
+                    <th style="width:50px;">No</th>
+                    <th>Unit</th>
+                    <th>Tanggal Terima</th>
+                    <th>No. Penerimaan</th>
+                    <th>No. Faktur</th>
+                    <th>Supplier</th>
+                    <th class="text-right">Total Tagihan</th>
+                    <th class="text-right">Sudah Dibayar</th>
+                    <th class="text-right">Sisa Tagihan</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyTagihanPenerimaan">
+
+                <tr>
+                    <td colspan="11" class="empty-state">
+                        Data tagihan penerimaan belum tersedia.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RIWAYAT PEMBAYARAN SUPPLIER
+===================================================== -->
+<section class="table-panel">
+
+    <div class="section-heading">
+        <div>
+            <h3>Daftar Pembayaran Supplier</h3>
+            <p>Riwayat transaksi pembayaran hutang supplier.</p>
+        </div>
+
+        <span id="totalDataPembayaran" class="total-data">
+            0 data
+        </span>
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table" id="tablePembayaranSupplier">
+
+            <thead>
+                <tr>
+                    <th style="width:55px;">No</th>
+                    <th>Tanggal</th>
+                    <th>Unit</th>
+                    <th>No. Pembayaran</th>
+                    <th>No. Faktur</th>
+                    <th>Supplier</th>
+                    <th>Metode Pembayaran</th>
+                    <th class="text-right">Jumlah Dibayar</th>
+                    <th>Status</th>
+                    <th style="width:130px;">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyPembayaranSupplier">
+
+                <tr>
+                    <td colspan="10" class="empty-state">
+                        Data pembayaran supplier belum tersedia.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MODAL DETAIL PEMBAYARAN
+===================================================== -->
+<div id="modalDetailPembayaranSupplier"
+     class="modal-overlay"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalDetailPembayaranTitle">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="modalDetailPembayaranTitle">
+                    Detail Pembayaran Supplier
+                </h3>
+
+                <p>
+                    Informasi transaksi pembayaran supplier.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="btnTutupDetailPembayaran"
+                class="btn-close"
+                aria-label="Tutup">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>Nomor Pembayaran</span>
+                    <strong id="detailNomorPembayaran">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Tanggal Pembayaran</span>
+                    <strong id="detailTanggalPembayaran">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Supplier</span>
+                    <strong id="detailSupplier">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Metode Pembayaran</span>
+                    <strong id="detailMetodePembayaran">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Rekening / Kas</span>
+                    <strong id="detailRekeningPembayaran">-</strong>
+                </div>
+
+                <div class="detail-item detail-item-full">
+                    <span>Catatan</span>
+                    <strong id="detailCatatanPembayaran">-</strong>
+                </div>
+
+            </div>
+
+
+            <h4 class="detail-section-title">
+                Rincian Tagihan
+            </h4>
+
+
+            <div class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Unit</th>
+                            <th>No. Faktur / Penerimaan</th>
+                            <th class="text-right">Total Tagihan</th>
+                            <th class="text-right">Dibayarkan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbodyDetailTagihanSupplier">
+
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Belum ada rincian tagihan.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="detail-total">
+                <span>Total Pembayaran</span>
+                <strong id="detailTotalPembayaran">
+                    Rp 0
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                id="btnPrintPembayaran"
+                class="btn-secondary">
+                Cetak
+            </button>
+
+            <button
+                type="button"
+                id="btnTutupDetailPembayaranFooter"
+                class="btn-primary">
+                Tutup
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL KONFIRMASI PEMBAYARAN
+===================================================== -->
+<div id="modalKonfirmasiPembayaran"
+     class="modal-overlay modal-confirm"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-sm"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="judulKonfirmasiPembayaran">
+
+        <div class="modal-header">
+
+            <h3 id="judulKonfirmasiPembayaran">
+                Konfirmasi Pembayaran
+            </h3>
+
+            <button
+                type="button"
+                id="btnTutupKonfirmasiPembayaran"
+                class="btn-close"
+                aria-label="Tutup">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <p id="pesanKonfirmasiPembayaran">
+                Apakah pembayaran supplier akan disimpan?
+            </p>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                id="btnBatalKonfirmasiPembayaran"
+                class="btn-secondary">
+                Batal
+            </button>
+
+            <button
+                type="button"
+                id="btnYaKonfirmasiPembayaran"
+                class="btn-primary">
+                Ya, Lanjutkan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL DETAIL DAN PEMBAYARAN SUPPLIER
+===================================================== -->
+<div id="modalDetailTagihanSupplier"
+     class="modal-overlay"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalDetailTagihanTitle">
+
+        <!-- HEADER -->
+        <div class="modal-header">
+            <div>
+                <h3 id="modalDetailTagihanTitle">
+                    Detail Tagihan Supplier
+                </h3>
+                <p>
+                    Informasi penerimaan barang dan pembayaran supplier.
+                </p>
+            </div>
+
+            <button type="button"
+                    id="btnTutupDetailTagihan"
+                    class="btn-close-modal"
+                    onclick="tutupModalDetailTagihanSupplier()"
+                    aria-label="Tutup">
+                ×
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+            <!-- =========================================
+                 INFORMASI PENERIMAAN
+            ========================================== -->
+            <section class="form-section">
+
+                <div class="form-section-title">
+                    Informasi Penerimaan
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <span>Unit Penerimaan</span>
+                        <strong id="detailTagihanUnit">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Nomor Penerimaan</span>
+                        <strong id="detailTagihanNomor">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Tanggal Terima</span>
+                        <strong id="detailTagihanTanggal">-</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Nomor Faktur</span>
+                        <strong id="detailTagihanFaktur">-</strong>
+                    </div>
+
+                    <div class="detail-item detail-item-full">
+                        <span>Supplier</span>
+                        <strong id="detailTagihanSupplier">-</strong>
+                    </div>
+
+                    <div class="detail-item detail-item-full">
+                        <span>Keterangan</span>
+                        <strong id="detailTagihanKeterangan">-</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 RINCIAN BARANG
+            ========================================== -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h4>Rincian Barang</h4>
+                        <p>
+                            Daftar barang yang diterima dari supplier.
+                        </p>
+                    </div>
+
+                    <span id="detailTagihanJumlahItem"
+                          class="total-data">
+                        0 item
+                    </span>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="data-table"
+                           id="tableDetailTagihanSupplier">
+
+                        <thead>
+                            <tr>
+                                <th style="width:50px;">No</th>
+                                <th>Kode Barang</th>
+                                <th>Nama Barang</th>
+                                <th>Nomor Batch</th>
+                                <th>Expired Date</th>
+                                <th class="text-right">Qty</th>
+                                <th class="text-right">Harga Satuan</th>
+                                <th class="text-right">Diskon</th>
+                                <th class="text-right">PPN</th>
+                                <th class="text-right">PPh</th>
+                                <th class="text-right">Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodyDetailBarangSupplier">
+                            <tr>
+                                <td colspan="11" class="empty-state">
+                                    Belum ada detail barang.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 RINGKASAN TAGIHAN
+            ========================================== -->
+            <section class="form-section">
+
+                <div class="form-section-title">
+                    Ringkasan Tagihan
+                </div>
+
+                <div class="detail-grid detail-grid-summary">
+
+                    <div class="detail-item">
+                        <span>Total Item</span>
+                        <strong id="detailTagihanTotalItem">0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total Qty</span>
+                        <strong id="detailTagihanTotalQty">0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total Harga</span>
+                        <strong id="detailTagihanTotalHarga">Rp 0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total Diskon</span>
+                        <strong id="detailTagihanTotalDiskon">Rp 0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total PPN</span>
+                        <strong id="detailTagihanTotalPPN">Rp 0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total PPh</span>
+                        <strong id="detailTagihanTotalPPh">Rp 0</strong>
+                    </div>
+                
+                    <div class="detail-item">
+                        <span>Total Nilai Tagihan</span>
+                        <strong id="detailTagihanTotalNilai">Rp 0</strong>
+                    </div>
+                
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 FORM PEMBAYARAN SUPPLIER
+            ========================================== -->
+            <section class="form-section"
+                     id="sectionFormPembayaranSupplier">
+
+                <div class="form-section-title">
+                    Form Pembayaran Supplier
+                </div>
+
+                <form id="formPembayaranSupplier">
+
+                    
+
+                    <div class="payment-form-layout">
+
+                        <!-- HISTORY PEMBAYARAN SUPPLIER -->
+                        <div id="sectionHistoryPembayaranSupplier"
+                             class="payment-section"
+                             style="display: none;">
+                                            
+                            <div class="form-section-title">
+                                History Pembayaran Supplier
+                            </div>
+                        
+                            <div id="containerHistoryPembayaranSupplier">
+                            </div>
+                        
+                        </div>
+
+                        <!-- KOLOM KIRI -->
+                        <section class="payment-form-section">
+
+                            <div class="form-section-title">
+                                Informasi Pembayaran
+                            </div>
+
+                            <div class="payment-field-grid">
+
+                                <div class="form-group">
+                                    <label for="nomorPembayaran">
+                                        No. Penyetoran
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="nomorPembayaran"
+                                           readonly
+                                           placeholder="Otomatis">
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="tanggalPembayaran">
+                                        Tgl Pembayaran
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="date"
+                                           id="tanggalPembayaran">
+                                </div>
+                                
+
+
+                            </div>
+
+                            <!-- METODE PEMBAYARAN DINAMIS -->
+                            <div class="payment-subsection">
+
+                                <div class="form-section-title">
+                                    Rincian Metode Pembayaran
+                                </div>
+
+                                <div id="containerDetailMetodePembayaran">
+                                    <div class="empty-state">
+                                        Belum ada metode pembayaran yang ditambahkan.
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        id="btnTambahMetodePembayaran"
+                                        class="btn-secondary">
+                                    + Tambah Metode Pembayaran
+                                </button>
+
+                            </div>
+
+                            <!-- KOLOM KANAN -->
+                        <section class="payment-form-section">
+
+                            <div class="form-section-title">
+                                Ringkasan Pembayaran
+                            </div>
+
+                            <div class="payment-summary-fields">
+
+                                <div class="form-group">
+                                    <label for="totalKeseluruhan">
+                                        Total Keseluruhan
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="totalKeseluruhan"
+                                           value="0,00"
+                                           readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalUangMuka">
+                                        Total Uang Muka
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="totalUangMuka"
+                                           value="0,00"
+                                           readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalTagihanPembayaran">
+                                        Total Tagihan
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="totalTagihanPembayaran"
+                                           value="0,00"
+                                           readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jumlahPembulatan">
+                                        Jumlah Pembulatan
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="jumlahPembulatan"
+                                           value="0,00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jumlahPembayaran">
+                                        Total Yang Dibayarkan
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input type="text"
+                                           id="jumlahPembayaran"
+                                           value="0,00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biayaAdministrasi">
+                                        Biaya Administrasi
+                                    </label>
+                                    <input type="text"
+                                           id="biayaAdministrasi"
+                                           value="0,00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biayaOngkosKirim">
+                                        Biaya Ongkos Kirim
+                                    </label>
+                                    <input type="text"
+                                           id="biayaOngkosKirim"
+                                           value="0,00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="totalSisaTagihan">
+                                        Total Sisa Tagihan
+                                    </label>
+                                    <input type="text"
+                                           id="totalSisaTagihan"
+                                           value="0,00"
+                                           readonly>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                            <!-- INFORMASI PENERIMA -->
+                            <div class="payment-subsection">
+
+                                <div class="form-section-title">
+                                    Informasi Penerima
+                                </div>
+
+                                <div class="payment-field-grid">
+
+                                    <div class="form-group">
+                                        <label for="namaPenerima">
+                                            Nama Penerima
+                                        </label>
+                                        <input type="text"
+                                               id="namaPenerima">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="alamatPenerima">
+                                            Alamat Penerima
+                                        </label>
+                                        <textarea id="alamatPenerima"
+                                                  rows="2"></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="untukPembayaran">
+                                            Untuk Pembayaran
+                                        </label>
+                                        <input type="text"
+                                               id="untukPembayaran">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        
+
+                    </div>
+
+                    <!-- KETERANGAN -->
+                    <div class="payment-notes">
+
+                        <div class="form-group">
+                            <label for="keteranganPembayaran">
+                                Keterangan Pembayaran
+                            </label>
+                            <textarea id="keteranganPembayaran"
+                                      rows="3"
+                                      placeholder="Masukkan keterangan pembayaran..."></textarea>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+            <button type="button"
+                   class="btn-tutup-detail"
+                   onclick="tutupModalDetailTagihanSupplier()">
+               Tutup
+            </button>
+
+            <button type="button"
+                    id="btnSimpanPembayaran"
+                    class="btn-primary">
+                Simpan Pembayaran
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERMISSIONS
+===================================================== -->
+<script>
+    window.PERMISSIONS = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script src="{{ url_for(
+    'static',
+    filename='js/keuangan/pembayaran_supplier/pembayaran_supplier.js'
+) }}?v=2.0.0"></script>
+
+{% endblock %}

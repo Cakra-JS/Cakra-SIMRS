@@ -1,0 +1,674 @@
+
+/* ============================================================
+   DSMARTHEALTH
+   BEDAH CENTRAL - SIGN IN CHECKLIST
+   File: ok_sign_in.css
+============================================================ */
+
+/* ============================================================
+   OVERLAY & MODAL
+============================================================ */
+
+.ok-sign-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+}
+
+.ok-sign-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1050px;
+    max-height: 92vh;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: okSignInShow 0.2s ease;
+}
+
+@keyframes okSignInShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.ok-sign-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        #084772 0%,
+        #0EA5E9 100%
+    );
+}
+
+.ok-sign-header-info h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ok-sign-header-info p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ok-sign-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.17);
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-sign-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   BODY
+============================================================ */
+
+.ok-sign-body {
+    flex: 1;
+    min-height: 150px;
+    padding: 22px;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.ok-sign-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ok-sign-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.ok-sign-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ============================================================
+   SECTION
+============================================================ */
+
+.ok-sign-section {
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.ok-sign-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    background: #f8fafc;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ok-sign-total-item {
+    padding: 4px 9px;
+    border-radius: 20px;
+    color: #0369a1;
+    background: #e0f2fe;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   INFORMASI PASIEN - 4 KOLOM HORIZONTAL
+============================================================ */
+
+.ok-sign-patient-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 14px;
+    padding: 18px;
+}
+
+.ok-sign-info-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ok-sign-info-label {
+    display: inline;
+    flex-shrink: 0;
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ok-sign-info-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .ok-sign-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .ok-sign-patient-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px;
+    }
+}
+
+
+
+/* ============================================================
+   CHECKLIST
+============================================================ */
+
+.ok-sign-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.ok-sign-item {
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #ffffff;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.ok-sign-item:hover {
+    border-color: #bae6fd;
+    background: #fcfeff;
+}
+
+.ok-sign-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ok-sign-item-top {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+}
+
+.ok-sign-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    color: #0369a1;
+    background: #e0f2fe;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ok-sign-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ok-sign-item-name {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.ok-sign-required {
+    margin-left: 5px;
+    color: #dc2626;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ok-sign-item-description {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   PILIHAN JAWABAN - POSISI KANAN
+============================================================ */
+
+.ok-sign-answer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 310px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.ok-sign-answer label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #334155;
+    background: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-sign-answer label:hover {
+    border-color: #7dd3fc;
+    background: #f0f9ff;
+}
+
+.ok-sign-answer label:has(input:checked) {
+    border-color: #0284c7;
+    color: #0369a1;
+    background: #f0f9ff;
+    font-weight: 600;
+}
+
+.ok-sign-answer input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+/* ============================================================
+   CATATAN
+============================================================ */
+
+.ok-sign-note {
+    display: block;
+    width: calc(100% - 41px);
+    min-height: 58px;
+    margin: 12px 0 0 41px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    color: #334155;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+.ok-sign-note::placeholder {
+    color: #94a3b8;
+}
+
+.ok-sign-note:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .ok-sign-item-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ok-sign-answer {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+        padding-left: 41px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ok-sign-answer {
+        padding-left: 0;
+    }
+
+    .ok-sign-note {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+
+/* ============================================================
+   PILIHAN JAWABAN
+============================================================ */
+
+.ok-sign-answer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-left: 41px;
+}
+
+.ok-sign-answer label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #334155;
+    background: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-sign-answer label:hover {
+    border-color: #7dd3fc;
+    background: #f0f9ff;
+}
+
+.ok-sign-answer label:has(input:checked) {
+    border-color: #0284c7;
+    color: #0369a1;
+    background: #f0f9ff;
+    font-weight: 600;
+}
+
+.ok-sign-answer input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+/* ============================================================
+   CATATAN
+============================================================ */
+
+.ok-sign-note {
+    display: block;
+    width: calc(100% - 41px);
+    min-height: 58px;
+    margin: 12px 0 0 41px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    color: #334155;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+.ok-sign-note::placeholder {
+    color: #94a3b8;
+}
+
+.ok-sign-note:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+/* ============================================================
+   EMPTY & LOADING
+============================================================ */
+
+.ok-sign-empty,
+.ok-sign-loading {
+    padding: 40px 15px;
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+.ok-sign-loading::before {
+    content: "";
+    display: block;
+    width: 27px;
+    height: 27px;
+    margin: 0 auto 12px;
+    border: 3px solid #e0f2fe;
+    border-top-color: #0284c7;
+    border-radius: 50%;
+    animation: okSignSpin 0.8s linear infinite;
+}
+
+@keyframes okSignSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.ok-sign-error {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.ok-sign-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    color: #dc2626;
+    background: #fee2e2;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ok-sign-error-message {
+    margin-bottom: 18px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.ok-sign-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 22px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.ok-sign-footer-info {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-sign-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ============================================================
+   BUTTON
+============================================================ */
+
+.ok-sign-btn {
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-sign-btn-secondary {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.ok-sign-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.ok-sign-btn-primary {
+    color: #ffffff;
+    background: #0284c7;
+}
+
+.ok-sign-btn-primary:hover:not(:disabled) {
+    background: #0369a1;
+}
+
+.ok-sign-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .ok-sign-overlay {
+        padding: 10px;
+    }
+
+    .ok-sign-modal {
+        max-height: 96vh;
+    }
+
+    .ok-sign-body {
+        padding: 14px;
+    }
+
+    .ok-sign-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .ok-sign-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .ok-sign-footer-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .ok-sign-header {
+        padding: 15px;
+    }
+
+    .ok-sign-header-info h3 {
+        font-size: 16px;
+    }
+
+    .ok-sign-patient-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .ok-sign-checklist {
+        padding: 10px;
+    }
+
+    .ok-sign-item {
+        padding: 12px;
+    }
+
+    .ok-sign-answer {
+        padding-left: 0;
+    }
+
+    .ok-sign-note {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .ok-sign-footer-info {
+        line-height: 1.5;
+    }
+}

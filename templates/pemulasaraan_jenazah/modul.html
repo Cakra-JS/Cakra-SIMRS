@@ -1,0 +1,14 @@
+{% extends "layouts/base_modul.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='css/pemulasaraan_jenazah.css') }}?v=1.0.0">{% endblock %}
+{% block content %}
+<main id="pj-app" data-page="{{ page }}" data-csrf="{{ csrf }}">
+  <header class="pj-header"><div><span class="pj-eyebrow">PELAYANAN PENUNJANG</span><h1>{{ title }}</h1><p>Pencatatan pelayanan dan serah terima jenazah.</p></div><label>Ruangan pelayanan<select id="pj-room" aria-label="Ruangan pelayanan"></select></label></header>
+  <div id="pj-message" role="status" aria-live="polite" hidden></div>
+  <div class="pj-toolbar"><div class="pj-filters"><label>Dari<input type="date" id="pj-start"></label><label>Sampai<input type="date" id="pj-end"></label><label id="pj-search-label">Cari pasien<input id="pj-search" type="search" placeholder="Nama / nomor RM"></label><label id="pj-status-label">Status<select id="pj-status"><option value="">Semua status</option><option>DITERIMA</option><option>DALAM_PELAYANAN</option><option>DISERAHKAN</option><option>DIBATALKAN</option></select></label></div><div id="pj-tools" class="pj-actions"><button id="pj-refresh" type="button" class="secondary">Muat ulang</button></div></div>
+  <section id="pj-workspace" aria-live="polite"></section>
+  <section id="pj-detail" hidden aria-label="Detail pelayanan"></section>
+  <dialog id="pj-dialog"><form id="pj-form"><header><h2 id="pj-form-title"></h2><button type="button" class="pj-close secondary" aria-label="Tutup formulir">Tutup</button></header><div id="pj-fields"></div><div id="pj-form-error" role="alert" hidden></div><footer><button type="button" class="pj-close secondary">Tutup</button><button id="pj-save" type="submit">Simpan</button></footer></form></dialog>
+</main>
+<script id="pj-reports" type="application/json">{{ reports|tojson }}</script>
+{#<script src="{{ url_for('static',filename='js/pemulasaraan_jenazah.js') }}?v=1.0.0" defer></script>#}
+{% endblock %}

@@ -1,0 +1,764 @@
+/* =========================================================
+   DSMARTHEALTH - EXECUTIVE DASHBOARD
+   ========================================================= */
+
+#main:has(#exec-dashboard) {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#main:has(#exec-dashboard) .content {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    min-width: 0;
+}
+
+.exec-dashboard {
+    --brand-navy: #0e5a51;
+    --brand-navy-deep: #093732;
+    --brand-navy-soft: #147a6e;
+    --brand-orange: #10b981;
+    --brand-orange-hover: #059669;
+    --brand-orange-soft: #ecfdf5;
+    --brand-gold: #eab308;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #0f2f2b;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.exec-dashboard * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HERO HEADER & CONTROLS
+   ========================================================= */
+
+.exec-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #093732 0%, #0e5a51 55%, #147a6e 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 3px solid #2dd4bf;
+    box-shadow: 0 10px 26px rgba(9, 55, 50, 0.16);
+}
+
+.exec-hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0) 70%);
+    pointer-events: none;
+}
+
+.exec-hero-info,
+.exec-controls {
+    position: relative;
+    z-index: 1;
+}
+
+.exec-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #a7f3d0;
+    margin-bottom: 6px;
+}
+
+.exec-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28);
+}
+
+.exec-hero h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.exec-subtitle {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #d1fae5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.exec-role-badge {
+    background: rgba(234, 179, 8, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.exec-sep {
+    opacity: 0.55;
+}
+
+.exec-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.exec-period-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: rgba(6, 36, 32, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.exec-pill {
+    border: none;
+    background: transparent;
+    color: #d1fae5;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.exec-pill:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.exec-pill.active {
+    background: #10b981;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+}
+
+.exec-date-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.exec-date-range input[type="date"] {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 12px;
+    color: #0f2f2b;
+}
+
+.exec-date-sep {
+    font-size: 12px;
+    color: #d1fae5;
+}
+
+.exec-btn-primary,
+.exec-btn-secondary {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.exec-btn-primary {
+    background: var(--brand-orange);
+    color: #ffffff;
+}
+
+.exec-btn-primary:hover {
+    background: var(--brand-orange-hover);
+}
+
+.exec-btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+.exec-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.exec-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   SECTION HEADERS
+   ========================================================= */
+
+.exec-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exec-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.exec-section-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0e5a51;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.exec-section-note {
+    font-size: 12px;
+    color: #526e69;
+}
+
+.exec-badge-live {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #6ee7b7;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.6px;
+}
+
+.exec-period-chip {
+    background: #e6f4ef;
+    color: #0e5a51;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+/* =========================================================
+   LIVE OPERATIONAL STRIP (6 CARDS)
+   ========================================================= */
+
+.exec-live-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.exec-live-card {
+    background: #ffffff;
+    border: 1px solid #dbe7e3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(9, 55, 50, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.exec-live-card.exec-live-warn {
+    border-left: 4px solid #eab308;
+}
+
+.exec-live-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #526e69;
+    line-height: 1.3;
+}
+
+.exec-live-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.exec-live-row strong {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0e5a51;
+}
+
+.exec-live-sub {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.exec-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #e2ece8;
+    overflow: hidden;
+}
+
+.exec-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0e5a51, #10b981);
+    transition: width 0.4s ease;
+}
+
+/* =========================================================
+   PRIMARY KPI GRID (4 CARDS)
+   ========================================================= */
+
+.exec-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exec-kpi-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid #dbe7e3;
+    border-top: 4px solid #147a6e;
+    box-shadow: 0 4px 14px rgba(9, 55, 50, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.exec-kpi-blue { border-top-color: #147a6e; }
+.exec-kpi-teal { border-top-color: #10b981; }
+.exec-kpi-indigo { border-top-color: #0e5a51; }
+.exec-kpi-amber { border-top-color: #eab308; }
+
+.exec-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.exec-kpi-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.exec-kpi-delta {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.exec-kpi-delta.up {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.exec-kpi-delta.down {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.exec-kpi-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.exec-kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.exec-kpi-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.exec-kpi-meta strong {
+    color: #1e293b;
+}
+
+/* =========================================================
+   CARDS & CHARTS
+   ========================================================= */
+
+.exec-card {
+    background: #ffffff;
+    border: 1px solid #dbe7e3;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(9, 55, 50, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.exec-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.exec-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.exec-card-header p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.exec-charts-row-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+.exec-charts-row-sub {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exec-chart-box {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.exec-chart-box.exec-chart-tall {
+    height: 290px;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.exec-tables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.exec-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.exec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.exec-table th {
+    text-align: left;
+    padding: 9px 10px;
+    background: #f4faf8;
+    color: #0e5a51;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #dbe7e3;
+    white-space: nowrap;
+}
+
+.exec-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #eef5f2;
+    color: #0f2f2b;
+    vertical-align: middle;
+}
+
+.exec-table tbody tr:hover {
+    background: #f4faf8;
+}
+
+.exec-table th.num,
+.exec-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.exec-empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 22px 10px !important;
+}
+
+.exec-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.exec-badge-ok { background: #dcfce7; color: #166534; }
+.exec-badge-warn { background: #fef3c7; color: #92400e; }
+.exec-badge-danger { background: #fee2e2; color: #991b1b; }
+.exec-badge-info { background: #e0f2fe; color: #075985; }
+
+.exec-bed-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.exec-bed-track {
+    flex: 1;
+    min-width: 60px;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.exec-bed-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #147a6e;
+}
+
+.exec-bed-fill.high {
+    background: #d97706;
+}
+
+/* =========================================================
+   QUICK MODULE ACCESS
+   ========================================================= */
+
+.exec-pill-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0e5a51;
+    background: #e6f4ef;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.exec-module-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.exec-module-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid #cce3dc;
+    background: #f6fbf9;
+    color: #0e5a51;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.exec-module-chip:hover {
+    background: #147a6e;
+    border-color: #10b981;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 122, 110, 0.18);
+}
+
+.exec-module-chip img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* =========================================================
+   DARK MODE OVERRIDES (MENGATASI base_modul.css)
+   ========================================================= */
+
+body.dark-mode #main:has(#exec-dashboard) .content {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode #exec-dashboard {
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-section-head h2,
+body.dark-mode #exec-dashboard .exec-card-header h3,
+body.dark-mode #exec-dashboard .exec-kpi-value,
+body.dark-mode #exec-dashboard .exec-live-row strong,
+body.dark-mode #exec-dashboard .exec-kpi-meta strong {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-section-note,
+body.dark-mode #exec-dashboard .exec-card-header p,
+body.dark-mode #exec-dashboard .exec-live-label,
+body.dark-mode #exec-dashboard .exec-live-sub,
+body.dark-mode #exec-dashboard .exec-kpi-title,
+body.dark-mode #exec-dashboard .exec-kpi-meta {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-live-card,
+body.dark-mode #exec-dashboard .exec-kpi-card,
+body.dark-mode #exec-dashboard .exec-card {
+    background: #102622 !important;
+    border-color: #1f4039 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode #exec-dashboard .exec-table th {
+    background: #0b1e1b !important;
+    color: #cbd5e1 !important;
+    border-bottom-color: #1f4039 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-table td {
+    color: #e2e8f0 !important;
+    border-bottom-color: #19342f !important;
+}
+
+body.dark-mode #exec-dashboard .exec-table tbody tr:hover {
+    background: #16332e !important;
+}
+
+body.dark-mode #exec-dashboard .exec-progress-track,
+body.dark-mode #exec-dashboard .exec-bed-track {
+    background: #1f4039 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-module-chip {
+    background: #0b1e1b !important;
+    border-color: #1f4039 !important;
+    color: #e2f1ed !important;
+}
+
+body.dark-mode #exec-dashboard .exec-module-chip:hover {
+    background: #147a6e !important;
+    border-color: #2dd4bf !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #exec-dashboard .exec-kpi-pill {
+    background: #333944 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode #exec-dashboard .exec-date-range input[type="date"] {
+    background: #1f232a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1360px) {
+    .exec-live-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .exec-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1080px) {
+    .exec-charts-row-main,
+    .exec-charts-row-sub,
+    .exec-tables-grid {
+        grid-template-columns: 1fr;
+    }
+    .exec-controls {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .exec-live-grid,
+    .exec-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    .exec-hero {
+        padding: 16px;
+    }
+    .exec-hero h1 {
+        font-size: 20px;
+    }
+}

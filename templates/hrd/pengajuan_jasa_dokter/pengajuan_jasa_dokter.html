@@ -1,0 +1,505 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hrd/pengajuan_jasa_dokter/pengajuan_jasa_dokter.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="jasa-page-header">
+    <div>
+        <h2 class="jasa-page-title">Pengajuan Jasa Dokter</h2>
+        <p class="jasa-page-subtitle">
+            Kelola pengajuan jasa dokter berdasarkan periode.
+        </p>
+    </div>
+</div>
+
+<!-- FILTER PERIODE -->
+<div class="jasa-filter-card">
+
+    <div class="jasa-filter-heading">
+        <div class="jasa-filter-icon">▦</div>
+
+        <div>
+            <h3>Periode Pengajuan</h3>
+            <p>Pilih periode jasa dokter yang akan ditampilkan.</p>
+        </div>
+    </div>
+
+    <div class="jasa-filter-form">
+
+        <!-- Dropdown periode -->
+        <div class="jasa-filter-field">
+            <label for="filterPeriodeJasaDokter">Periode</label>
+
+            <select id="filterPeriodeJasaDokter">
+                <option value="">-- Pilih Periode --</option>
+            </select>
+        </div>
+
+        <!-- Tanggal mulai periode -->
+        <div class="jasa-filter-field">
+            <label for="tanggalMulaiPeriodeJasaDokter">
+                Tanggal Mulai Periode
+            </label>
+
+            <input
+                type="date"
+                id="tanggalMulaiPeriodeJasaDokter"
+                readonly
+            >
+        </div>
+
+        <!-- Tanggal akhir periode -->
+        <div class="jasa-filter-field">
+            <label for="tanggalAkhirPeriodeJasaDokter">
+                Tanggal Akhir Periode
+            </label>
+
+            <input
+                type="date"
+                id="tanggalAkhirPeriodeJasaDokter"
+                readonly
+            >
+        </div>
+
+        <!-- Tombol tampilkan -->
+        <button
+            type="button"
+            class="jasa-btn jasa-btn-primary"
+            id="btnTampilkanJasaDokter">
+            <span>⌕</span> Tampilkan
+        </button>
+
+        <!-- Tombol buat pengajuan -->
+        {% if permissions.can_add %}
+        <button
+            type="button"
+            class="jasa-btn jasa-btn-primary"
+            id="btnBuatPengajuanJasaDokter">
+            <span>+</span> Buat Pengajuan
+        </button>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- RINGKASAN KHUSUS JASA DOKTER -->
+<div class="jasa-summary">
+
+    <div class="jasa-summary-card jasa-summary-blue">
+        <div class="jasa-summary-top">
+            <span class="jasa-summary-label">Total Dokter</span>
+            <span class="jasa-summary-icon">♙</span>
+        </div>
+
+        <div class="jasa-summary-value" id="totalDokterJasa">0</div>
+
+        <p>Dokter dalam periode terpilih</p>
+    </div>
+
+    <div class="jasa-summary-card jasa-summary-green">
+        <div class="jasa-summary-top">
+            <span class="jasa-summary-label">Sudah Diajukan</span>
+            <span class="jasa-summary-icon">✓</span>
+        </div>
+
+        <div class="jasa-summary-value" id="totalSudahDiajukanJasa">0</div>
+
+        <p>Pengajuan jasa dokter tercatat</p>
+    </div>
+
+    <div class="jasa-summary-card jasa-summary-purple">
+        <div class="jasa-summary-top">
+            <span class="jasa-summary-label">Belum Diajukan</span>
+            <span class="jasa-summary-icon">◷</span>
+        </div>
+
+        <div class="jasa-summary-value" id="totalBelumDiajukanJasa">0</div>
+
+        <p>Dokter belum diajukan</p>
+    </div>
+
+    <div class="jasa-summary-card jasa-summary-orange">
+        <div class="jasa-summary-top">
+            <span class="jasa-summary-label">Total Estimasi Jasa</span>
+            <span class="jasa-summary-icon">Rp</span>
+        </div>
+
+        <div class="jasa-summary-value" id="totalEstimasiJasaDokter">Rp0</div>
+
+        <p>Estimasi jasa pada periode terpilih</p>
+    </div>
+
+</div>
+
+<!-- DAFTAR PENGAJUAN -->
+<div class="jasa-list-card">
+
+    <div class="jasa-list-header">
+        <div>
+            <h3>Daftar Pengajuan Jasa Dokter</h3>
+            <p id="labelPeriodeJasaDokter">
+                Pilih periode, lalu klik Tampilkan.
+            </p>
+        </div>
+    </div>
+
+    <!-- PENCARIAN -->
+    <div class="jasa-toolbar">
+        <div class="jasa-search">
+            <label for="cariDokterJasa">Cari Dokter</label>
+
+            <input
+                type="search"
+                id="cariDokterJasa"
+                placeholder="Cari nama dokter..."
+                autocomplete="off">
+        </div>
+    </div>
+
+    <!-- TABEL DAFTAR PENGAJUAN -->
+<div class="jasa-table-wrapper">
+
+    <table class="jasa-table">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Periode Pengajuan</th>
+                <th>Dokter</th>
+                <th>Kode Objek Pajak</th>
+                <th>Total Tarif</th>
+                <th>Total Jasa</th>
+                <th>Adjustment Fee</th>
+                <th>Total Pajak</th>
+                <th>Total Pengajuan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyPengajuanJasaDokter">
+            <tr>
+                <td colspan="11">
+                    <div class="jasa-empty-state">
+                        <div class="jasa-empty-icon">▦</div>
+                        <h4>Data pengajuan belum ditampilkan</h4>
+                        <p>
+                            Pilih periode, lalu klik Tampilkan
+                            untuk memuat daftar jasa dokter.
+                        </p>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</div>
+
+
+
+<!-- POPUP BUAT PENGAJUAN JASA DOKTER -->
+<div
+    class="jasa-modal-overlay"
+    id="modalBuatPengajuanJasaDokter"
+    style="display: none;"
+>
+    <div
+        class="jasa-modal jasa-modal-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judulModalJasaDokter"
+    >
+
+        <!-- HEADER POPUP -->
+        <div class="jasa-modal-header">
+            <div>
+                <h2 id="judulModalJasaDokter">Buat Pengajuan Jasa Dokter</h2>
+                <p>Lengkapi data pengajuan dan periksa rincian jasa dokter.</p>
+            </div>
+
+            <button
+                type="button"
+                class="jasa-modal-close"
+                id="btnTutupModalJasaDokter"
+                aria-label="Tutup popup"
+            >&times;</button>
+        </div>
+
+        <!-- ISI POPUP -->
+        <div class="jasa-modal-body">
+
+            <!-- FILTER DAN IDENTITAS PENGAJUAN -->
+            <section class="jasa-modal-section">
+                <div class="jasa-modal-section-title">
+                    <h3>Data Pencarian Jasa</h3>
+                    <p>Isi kriteria untuk mencari pelayanan dokter pada periode terpilih.</p>
+                </div>
+
+                <div class="jasa-modal-form-grid">
+
+                    <div class="jasa-modal-field">
+                        <label for="modalJenisJasaDokter">Jenis Jasa</label>
+                        <select id="modalJenisJasaDokter">
+                            <option value="">-- Pilih Jenis Jasa --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalPeriodeJasaDokter">Periode Jasa</label>
+                        <select id="modalPeriodeJasaDokter">
+                            <option value="">-- Pilih Periode --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTanggalMulaiJasaDokter">Tanggal Mulai Periode</label>
+                        <input type="date" id="modalTanggalMulaiJasaDokter" readonly>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTanggalAkhirJasaDokter">Tanggal Akhir Periode</label>
+                        <input type="date" id="modalTanggalAkhirJasaDokter" readonly>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalCaraBayarJasaDokter">Cara Bayar</label>
+                        <select id="modalCaraBayarJasaDokter">
+                            <option value="">-- Semua Cara Bayar --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalPenjaminJasaDokter">Penjamin</label>
+                        <select id="modalPenjaminJasaDokter">
+                            <option value="">-- Semua Penjamin --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalInstalasiJasaDokter">Instalasi</label>
+                        <select id="modalInstalasiJasaDokter">
+                            <option value="">-- Pilih Instalasi --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalNamaDokterJasa">Nama Dokter</label>
+                        <div class="jasa-modal-doctor-lookup">
+                            <input
+                                type="text"
+                                id="modalNamaDokterJasa"
+                                placeholder="Pilih atau cari dokter..."
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                id="btnLookupDokterJasa"
+                                title="Cari dokter"
+                            >⌕</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="jasa-modal-search-actions">
+                    <button
+                        type="button"
+                        class="jasa-btn jasa-btn-primary"
+                        id="btnCariRincianJasaDokter"
+                    >
+                        ⌕ Cari Rincian Jasa
+                    </button>
+                </div>
+            </section>
+
+            <!-- TABEL RINCIAN JASA -->
+            <section class="jasa-modal-section">
+                <div class="jasa-modal-section-title">
+                    <h3>Tabel Daftar Jasa</h3>
+                    <p>Rincian pelayanan yang masuk dalam kriteria pencarian.</p>
+                </div>
+
+                <div class="jasa-modal-table-wrapper">
+                    <table class="jasa-modal-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Tanggal Pembayaran</th>
+                                <th>No. Pembayaran</th>
+                                <th>Tanggal Pendaftaran</th>
+                                <th>No. Pendaftaran</th>
+                                <th>Cara Bayar</th>
+                                <th>Penjamin</th>
+                                <th>Instalasi</th>
+                                <th>No. Rekam Medis</th>
+                                <th>Nama Pasien</th>
+                                <th>Tanggal Tindakan</th>
+                                <th>Kelas Pelayanan</th>
+                                <th>Nama Tindakan</th>
+                                <th>Komponen Tarif</th>
+                                <th>Jumlah Tarif</th>
+                                <th>Jumlah Jasa</th>
+                                <th>Jumlah Pengajuan</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tbodyRincianJasaDokter">
+                            <tr>
+                                <td colspan="17">
+                                    <div class="jasa-modal-empty">
+                                        <div class="jasa-modal-empty-icon">▦</div>
+                                        <h4>Rincian jasa belum dimuat</h4>
+                                        <p>Isi filter, lalu klik Cari Rincian Jasa.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                        <tfoot>
+                            <tr>
+                                <th colspan="14" class="jasa-modal-total-label">
+                                    Total
+                                </th>
+                                <th id="modalTotalTarifJasa">Rp0</th>
+                                <th id="modalTotalJasaDokter">Rp0</th>
+                                <th id="modalTotalPengajuanJasa">Rp0</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DATA PENGAJUAN -->
+            <section class="jasa-modal-section">
+                <div class="jasa-modal-section-title">
+                    <h3>Data Pengajuan</h3>
+                    <p>Informasi pengajuan dan nilai totalnya.</p>
+                </div>
+
+                <div class="jasa-modal-form-grid jasa-modal-summary-grid">
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTanggalPengajuanJasa">Tanggal Pengajuan</label>
+                        <input
+                            type="datetime-local"
+                            id="modalTanggalPengajuanJasa"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalKodeObjekPajakJasa">Kode Objek Pajak</label>
+                        <select id="modalKodeObjekPajakJasa">
+                            <option value="">-- Pilih Kode Objek Pajak --</option>
+                        </select>
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalNomorPengajuanJasa">No. Pengajuan Jasa</label>
+                        <input
+                            type="text"
+                            id="modalNomorPengajuanJasa"
+                            value="Otomatis"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTotalTarifPengajuan">Total Tarif</label>
+                        <input
+                            type="text"
+                            id="modalTotalTarifPengajuan"
+                            value="Rp0"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTotalJasaPengajuan">Total Jasa</label>
+                        <input
+                            type="text"
+                            id="modalTotalJasaPengajuan"
+                            value="Rp0"
+                            readonly
+                        >
+                    </div>
+
+                    
+                    <div class="jasa-modal-field">
+                        <label for="modalAdjustmentFeeJasa">Total Adjustment Fee</label>
+                        <input
+                            type="text"
+                            id="modalAdjustmentFeeJasa"
+                            value="Rp0"
+                            placeholder="Masukkan adjustment fee"
+                            autocomplete="off"
+                            inputmode="numeric"
+                        >
+                    </div>
+
+
+                    <div class="jasa-modal-field">
+                        <label for="modalTotalPajakPengajuanJasa">Total Pajak</label>
+                        <input
+                            type="text"
+                            id="modalTotalPajakPengajuanJasa"
+                            value="Rp0"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="jasa-modal-field jasa-modal-total-final">
+                        <label for="modalTotalPengajuanFinalJasa">Total Pengajuan</label>
+                        <input
+                            type="text"
+                            id="modalTotalPengajuanFinalJasa"
+                            value="Rp0"
+                            readonly
+                        >
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FOOTER POPUP -->
+        <div class="jasa-modal-footer">
+            <button
+                type="button"
+                class="jasa-btn jasa-btn-secondary"
+                id="btnBatalPengajuanJasaDokter"
+            >
+                Batal
+            </button>
+
+            <button
+                type="button"
+                class="jasa-btn jasa-btn-primary"
+                id="btnSimpanPengajuanJasaDokter"
+            >
+                Simpan Pengajuan
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- HAK AKSES -->
+<script>
+const CAN_VIEW = {{ permissions.can_view | default(false) | tojson }};
+const CAN_ADD = {{ permissions.can_add | default(false) | tojson }};
+const CAN_EDIT = {{ permissions.can_edit | default(false) | tojson }};
+const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<!-- JS dibuat nanti setelah struktur data disepakati -->
+<script src="{{ url_for('static', filename='js/hrd/pengajuan_jasa_dokter/pengajuan_jasa_dokter.js') }}?v=1.0.0"></script>
+
+
+
+{% endblock %}

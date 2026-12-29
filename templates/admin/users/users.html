@@ -1,0 +1,934 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/users/users.css') }}?v=1.2.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Manajemen User & Hak Akses</h2>
+
+<div class="users-tabs">
+
+    <!-- NAVIGASI 4 TAB UTAMA -->
+    <input type="radio" name="usersTab" id="tabUser" checked>
+    <input type="radio" name="usersTab" id="tabRole">
+    <input type="radio" name="usersTab" id="tabModul">
+    <input type="radio" name="usersTab" id="tabMenu">
+
+    <div class="tabs-navigation">
+
+        <label for="tabUser">👤 Manajemen User</label>
+
+        <label for="tabRole">🔐 Role Akses</label>
+
+        <label for="tabModul">▦ Master Modul</label>
+
+        <label for="tabMenu">☷ Master Menu</label>
+
+    </div>
+
+    <div class="tabs-content">
+
+
+        <!-- =====================================================
+             TAB 1 : MANAJEMEN USER
+        ====================================================== -->
+
+        <section class="tab-panel panel-user">
+
+            <div class="top-controls">
+
+                {% if permissions.can_add %}
+                <button class="btn-add-icon"
+                        type="button"
+                        onclick="openAddUser()"
+                        title="Tambah User">
+                    <img src="{{ url_for('static', filename='icons/add.png') }}">
+                </button>
+                {% endif %}
+
+                <input type="text"
+                       id="searchUsername"
+                       placeholder="Cari username..."
+                       onkeyup="filterUser()">
+
+                <input type="text"
+                       id="searchNama"
+                       placeholder="Cari nama pegawai..."
+                       onkeyup="filterUser()">
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="users-table">
+
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Pegawai</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th width="80">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTableBody">
+
+                        {% for u in users %}
+                        <tr id="row-{{ u[0] }}">
+
+                            <td>{{ u[1] }}</td>
+                            <td>{{ u[5] }}</td>
+                            <td>{{ u[6] }}</td>
+
+                            <td>
+                                {% if u[3] %}
+                                    <span class="status-active">Aktif</span>
+                                {% else %}
+                                    <span class="status-nonactive">Nonaktif</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if permissions.can_edit %}
+                                <button type="button"
+                                        class="btn-action edit"
+                                        onclick="openEditUser({{ u[0] }})">
+                                    <img src="{{ url_for('static', filename='icons/pencil.png') }}">
+                                </button>
+                                <button type="button"
+                                        class="btn-action"
+                                        title="Daftarkan / Kelola Face ID"
+                                        onclick="openAdminFaceEnroll({{ u[0] }})">
+                                    📷
+                                </button>
+                                {% endif %}
+
+                                {% if permissions.can_delete %}
+                                <button type="button"
+                                        class="btn-action delete"
+                                        onclick="deleteUser({{ u[0] }})">
+                                    <img src="{{ url_for('static', filename='icons/hapus.png') }}">
+                                </button>
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TAB 2 : ROLE AKSES
+        ====================================================== -->
+
+        <section class="tab-panel panel-role">
+
+            <div class="role-toolbar">
+
+                <div>
+                    <h3>Pengaturan Role Akses</h3>
+                    <p>Kelola role dan hak akses pengguna DSmartHealth.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-add-role"
+                        onclick="openAddRole()">
+                    <span>+</span> Tambah Role
+                </button>
+
+            </div>
+
+
+            <div class="role-layout">
+
+                <!-- DAFTAR ROLE -->
+                <div class="role-list-container">
+
+                    <div class="role-list-header">
+                        <h4>Daftar Role</h4>
+
+                        <span id="roleCount">
+                            {{ roles|length }} Role
+                        </span>
+                    </div>
+
+                    <div class="role-search">
+
+                        <input type="text"
+                               id="searchRole"
+                               placeholder="Cari nama role..."
+                               onkeyup="filterRole()">
+
+                    </div>
+
+                    <div class="role-list" id="roleList">
+
+                        {% for r in roles %}
+
+                        <div class="role-item"
+                             id="role-item-{{ r[0] }}"
+                             data-role-id="{{ r[0] }}"
+                             data-role-name="{{ r[1] }}"
+                             onclick="selectRole({{ r[0] }})">
+
+                            <div class="role-avatar">
+                                {{ r[1][0]|upper }}
+                            </div>
+
+                            <div class="role-info">
+                                <strong>{{ r[1] }}</strong>
+                                <small>Role Pengguna</small>
+                            </div>
+
+                            <div class="role-item-actions">
+
+                                <button type="button"
+                                        class="btn-role-edit"
+                                        title="Edit Role"
+                                        onclick="event.stopPropagation(); openEditRole({{ r[0] }})">
+                                    ✎
+                                </button>
+
+                                <button type="button"
+                                        class="btn-role-delete"
+                                        title="Hapus Role"
+                                        onclick="event.stopPropagation(); deleteRole({{ r[0] }})">
+                                    ×
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                        {% if not roles %}
+                        <div class="role-empty">
+                            Belum ada data role.
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAIL ROLE -->
+                <div class="role-detail-container">
+
+                    <input type="hidden" id="selectedRoleId">
+
+                    <div class="role-detail-header">
+
+                        <div>
+                            <span class="role-label">ROLE TERPILIH</span>
+
+                            <h3 id="selectedRoleName">
+                                Pilih Role
+                            </h3>
+
+                            <p>
+                                Pengaturan hak akses modul, menu, dan ruangan.
+                            </p>
+                        </div>
+
+                        <span class="role-id" id="selectedRoleCode">
+                            Role ID: -
+                        </span>
+
+                    </div>
+
+
+                    <!-- HAK AKSES MODUL -->
+                    <div class="access-section">
+
+                        <div class="access-heading">
+
+                            <h4>Hak Akses Modul</h4>
+
+                            <span id="moduleCount">
+                                0 Modul
+                            </span>
+
+                        </div>
+
+                        <p class="access-description">
+                            Tentukan modul yang dapat diakses oleh role ini.
+                        </p>
+
+                        <div class="module-toolbar">
+
+                            <input type="text"
+                                   id="searchModule"
+                                   placeholder="Cari modul..."
+                                   onkeyup="filterModule()">
+
+                            <button type="button"
+                                    class="btn-select-all"
+                                    onclick="toggleAllModules(true)">
+                                Pilih Semua
+                            </button>
+
+                            <button type="button"
+                                    class="btn-unselect-all"
+                                    onclick="toggleAllModules(false)">
+                                Hapus Semua
+                            </button>
+
+                        </div>
+
+                        <div class="module-access-grid" id="moduleAccessGrid">
+
+                            <div class="access-loading">
+                                Memuat data modul...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HAK AKSES MENU -->
+                    <div class="access-section menu-access-section">
+
+                        <div class="access-heading">
+                            <h4>Hak Akses Menu</h4>
+                            <span>Pengaturan CRUD</span>
+                        </div>
+
+                        <p class="access-description">
+                            Tentukan hak akses setiap menu berdasarkan modul.
+                        </p>
+
+                        <div class="menu-toolbar">
+
+                            <select id="filterMenuModule"
+                                    onchange="renderRoleMenus()">
+
+                                <option value="0">Pilih Modul</option>
+
+                            </select>
+
+                            <input type="text"
+                                   id="searchMenu"
+                                   placeholder="Cari menu..."
+                                   onkeyup="filterRoleMenu()">
+
+                        </div>
+
+                        <div class="menu-access-container">
+
+                            <table class="menu-access-table">
+
+                                <thead id="menuAccessHead">
+                                    <tr>
+
+                                        <th>Nama Menu</th>
+
+                                        <th>
+                                            <input type="checkbox"
+                                                   id="checkAllView"
+                                                   onchange="toggleAllMenuPermission('can_view', this.checked)">
+                                            Lihat
+                                        </th>
+
+                                        <th>
+                                            <input type="checkbox"
+                                                   id="checkAllAdd"
+                                                   onchange="toggleAllMenuPermission('can_add', this.checked)">
+                                            Tambah
+                                        </th>
+
+                                        <th>
+                                            <input type="checkbox"
+                                                   id="checkAllEdit"
+                                                   onchange="toggleAllMenuPermission('can_edit', this.checked)">
+                                            Edit
+                                        </th>
+
+                                        <th>
+                                            <input type="checkbox"
+                                                   id="checkAllDelete"
+                                                   onchange="toggleAllMenuPermission('can_delete', this.checked)">
+                                            Hapus
+                                        </th>
+
+                                    </tr>
+                                </thead>
+
+                                <tbody id="menuAccessBody">
+
+                                    <tr>
+                                        <td colspan="5" class="menu-empty">
+                                            Pilih modul untuk melihat daftar menu.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HAK AKSES RUANGAN -->
+                    <div class="access-section">
+
+                        <div class="access-heading">
+
+                            <h4>Hak Akses Ruangan / Klinik</h4>
+
+                            <span id="clinicCount">
+                                0 Ruangan
+                            </span>
+
+                        </div>
+
+                        <p class="access-description">
+                            Tentukan ruangan yang dapat diakses oleh role ini.
+                        </p>
+
+                        <div class="clinic-toolbar">
+
+                            <input type="text"
+                                   id="searchClinic"
+                                   placeholder="Cari ruangan..."
+                                   onkeyup="filterClinic()">
+
+                            <button type="button"
+                                    class="btn-select-all"
+                                    onclick="toggleAllClinics(true)">
+                                Pilih Semua
+                            </button>
+
+                            <button type="button"
+                                    class="btn-unselect-all"
+                                    onclick="toggleAllClinics(false)">
+                                Hapus Semua
+                            </button>
+
+                        </div>
+
+                        <div class="clinic-access-grid" id="clinicAccessGrid">
+
+                            <div class="access-loading">
+                                Memuat data ruangan...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SIMPAN HAK AKSES -->
+                    <div class="role-footer">
+
+                        <span id="roleSaveInfo">
+                            Pengaturan hak akses role terpilih.
+                        </span>
+
+                        <button type="button"
+                                class="btn-save-role"
+                                onclick="saveRoleAccess()">
+
+                            💾 Simpan Hak Akses
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TAB 3 : MASTER MODUL
+        ====================================================== -->
+
+        <section class="tab-panel panel-modul">
+
+            <div class="role-toolbar">
+
+                <div>
+                    <h3>Master Modul</h3>
+                    <p>Kelola daftar modul aplikasi DSmartHealth.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-add-role"
+                        onclick="openAddModul()">
+                    <span>+</span> Tambah Modul
+                </button>
+
+            </div>
+
+
+            <div class="module-master-container">
+
+                <div class="module-master-toolbar">
+
+                    <input type="text"
+                           id="searchMasterModul"
+                           placeholder="Cari kode atau nama modul..."
+                           onkeyup="filterMasterModul()">
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="users-table">
+
+                        <thead>
+                            <tr>
+                                <th width="60">No</th>
+                                <th>Kode Modul</th>
+                                <th>Nama Modul</th>
+                                <th>Route</th>
+                                <th>Status</th>
+                                <th width="120">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="masterModulTableBody">
+
+                            <tr>
+                                <td colspan="6" class="menu-empty">
+                                    Data modul akan ditampilkan di sini.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TAB 4 : MASTER MENU
+        ====================================================== -->
+
+        <section class="tab-panel panel-menu">
+
+            <div class="role-toolbar">
+
+                <div>
+                    <h3>Master Menu</h3>
+                    <p>Kelola menu dan navigasi setiap modul DSmartHealth.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-add-role"
+                        onclick="openAddMenu()">
+                    <span>+</span> Tambah Menu
+                </button>
+
+            </div>
+
+
+            <div class="menu-master-container">
+
+                <div class="menu-master-toolbar">
+
+                    <input type="text"
+                           id="searchMasterMenu"
+                           placeholder="Cari nama atau kode menu..."
+                           onkeyup="filterMasterMenu()">
+
+                    <select id="filterMasterMenuModule"
+                            onchange="loadMasterMenus()">
+
+                        <option value="">Semua Modul</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="users-table">
+
+                        <thead>
+                            <tr>
+                                <th width="60">No</th>
+                                <th>Nama Menu</th>
+                                <th>Modul</th>
+                                <th>Route</th>
+                                <th>Grup Menu</th>
+                                <th>Urutan</th>
+                                <th width="120">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="masterMenuTableBody">
+
+                            <tr>
+                                <td colspan="7" class="menu-empty">
+                                    Data menu akan ditampilkan di sini.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     MODAL TAMBAH USER
+============================================================ -->
+
+{% if permissions.can_add %}
+
+<div class="modal" id="modalAdd">
+
+    <div class="modal-box">
+
+        <h3>Tambah User</h3>
+
+        <form id="formAddUser" class="form-grid">
+
+            <div class="form-row">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="form-row">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div class="form-row">
+                <label>Pegawai</label>
+
+                <select name="pegawai_id" required>
+                    <option value="">-- pilih pegawai --</option>
+
+                    {% for p in pegawai %}
+                    <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Role</label>
+
+                <select name="role_id" required>
+                    <option value="">-- pilih role --</option>
+
+                    {% for r in roles %}
+                    <option value="{{ r[0] }}">{{ r[1] }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+
+                <button class="btn-save" type="submit">
+                    Simpan
+                </button>
+
+                <button class="btn-cancel"
+                        type="button"
+                        onclick="closeAddUser()">
+                    Batal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ============================================================
+     MODAL EDIT USER
+============================================================ -->
+
+{% if permissions.can_edit %}
+
+<div class="modal" id="modalEdit">
+
+    <div class="modal-box">
+
+        <h3>Edit User</h3>
+
+        <form id="formEditUser" class="form-grid">
+
+            <input type="hidden" name="id" id="edit_id">
+
+            <div class="form-row">
+                <label>Username</label>
+
+                <input type="text"
+                       id="edit_username"
+                       name="username"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Password</label>
+
+                <input type="password"
+                       id="edit_password"
+                       name="password">
+            </div>
+
+            <div class="form-row">
+                <label>Pegawai</label>
+
+                <select name="pegawai_id"
+                        id="edit_pegawai_id"
+                        required>
+
+                    {% for p in pegawai %}
+                    <option value="{{ p[0] }}">{{ p[1] }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Role</label>
+
+                <select name="role_id"
+                        id="edit_role_id"
+                        required>
+
+                    {% for r in roles %}
+                    <option value="{{ r[0] }}">{{ r[1] }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Status</label>
+
+                <select name="status" id="edit_status">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+
+                <button class="btn-save" type="submit">
+                    Update
+                </button>
+
+                <button class="btn-cancel"
+                        type="button"
+                        onclick="closeEditUser()">
+                    Batal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ============================================================
+     MODAL TAMBAH ROLE
+============================================================ -->
+
+<div class="modal" id="modalAddRole">
+
+    <div class="modal-box">
+
+        <h3>Tambah Role</h3>
+
+        <form id="formAddRole" class="form-grid">
+
+            <div class="form-row">
+                <label>Nama Role</label>
+
+                <input type="text"
+                       name="role_nama"
+                       id="add_role_nama"
+                       placeholder="Masukkan nama role"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Status</label>
+
+                <select name="status">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+
+                <button class="btn-save" type="submit">
+                    Simpan
+                </button>
+
+                <button class="btn-cancel"
+                        type="button"
+                        onclick="closeAddRole()">
+                    Batal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     MODAL EDIT ROLE
+============================================================ -->
+
+<div class="modal" id="modalEditRole">
+
+    <div class="modal-box">
+
+        <h3>Edit Role</h3>
+
+        <form id="formEditRole" class="form-grid">
+
+            <input type="hidden"
+                   name="role_id"
+                   id="edit_role_id_master">
+
+            <div class="form-row">
+                <label>Nama Role</label>
+
+                <input type="text"
+                       name="role_nama"
+                       id="edit_role_nama"
+                       required>
+            </div>
+
+            <div class="form-row">
+                <label>Status</label>
+
+                <select name="status" id="edit_role_status">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="modal-actions-full">
+
+                <button class="btn-save" type="submit">
+                    Update
+                </button>
+
+                <button class="btn-cancel"
+                        type="button"
+                        onclick="closeEditRole()">
+                    Batal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT TAB UTAMA
+============================================================ -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const tabUser = document.getElementById("tabUser");
+    const tabRole = document.getElementById("tabRole");
+    const tabModul = document.getElementById("tabModul");
+    const tabMenu = document.getElementById("tabMenu");
+
+    tabModul?.addEventListener("change", function() {
+
+        if (this.checked && typeof loadMasterModuls === "function") {
+            loadMasterModuls();
+        }
+
+    });
+
+    tabMenu?.addEventListener("change", function() {
+
+        if (this.checked && typeof loadMasterMenus === "function") {
+            loadMasterMenus();
+        }
+
+    });
+
+});
+
+</script>
+
+
+<!-- ============================================================
+     USERS JS
+============================================================ -->
+
+<script src="{{ url_for('static', filename='js/admin/users/users.js') }}?v=1.2.0"></script>
+
+<script>
+function openAdminFaceEnroll(usersId) {
+    if (window.FaceBiometric && typeof window.FaceBiometric.openEnrollModal === "function") {
+        window.FaceBiometric.openEnrollModal({ targetUsersId: usersId });
+    } else {
+        alert("Modul Face ID masih dimuat. Silakan coba sesaat lagi.");
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,1244 @@
+/* SweetAlert2 harus tampil di atas modal Bootstrap */
+.swal2-container {
+    z-index: 20000 !important;
+}
+/* ===============================
+   PENGAJUAN JASA DOKTER
+================================ */
+
+.jasa-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.jasa-page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.jasa-page-subtitle {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ===============================
+   FILTER PERIODE
+================================ */
+
+.jasa-filter-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.jasa-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.jasa-filter-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.jasa-filter-heading h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.jasa-filter-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.jasa-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Dropdown periode */
+.jasa-filter-field {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 220px;
+}
+
+/* Input tanggal mulai dan akhir */
+.jasa-filter-field:has(input[type="date"]) {
+    flex: 0 0 160px;
+    width: 160px;
+    min-width: 150px;
+}
+
+/* Tombol tidak melebar */
+.jasa-filter-form .jasa-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.jasa-filter-field label,
+.jasa-search label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.jasa-filter-field select,
+.jasa-filter-field input[type="date"],
+.jasa-search input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.jasa-filter-field select:focus,
+.jasa-search input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* BUTTON */
+
+.jasa-btn {
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.jasa-btn-primary {
+    background: #0879b9;
+    color: #fff;
+}
+
+.jasa-btn-primary:hover {
+    background: #075985;
+}
+
+/* ===============================
+   SUMMARY JASA DOKTER
+================================ */
+
+.jasa-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.jasa-summary-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.jasa-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.jasa-summary-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.jasa-summary-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.jasa-summary-value {
+    margin-top: 15px;
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.jasa-summary-card p {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.jasa-summary-blue .jasa-summary-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.jasa-summary-green .jasa-summary-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.jasa-summary-purple .jasa-summary-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.jasa-summary-orange .jasa-summary-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+/* ===============================
+   DAFTAR PENGAJUAN
+================================ */
+
+.jasa-list-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.jasa-list-header {
+    padding: 22px 22px 16px;
+}
+
+.jasa-list-header h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.jasa-list-header p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.jasa-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 22px 18px;
+}
+
+.jasa-search {
+    width: 280px;
+    max-width: 100%;
+}
+
+.jasa-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.jasa-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.jasa-table thead {
+    background: #f1f5f9;
+}
+
+.jasa-table th {
+    padding: 14px 16px;
+    color: #475569;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.jasa-table td {
+    padding: 14px 16px;
+    color: #334155;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.jasa-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* EMPTY STATE */
+
+.jasa-empty-state {
+    padding: 38px 20px;
+    text-align: center;
+    white-space: normal;
+}
+
+.jasa-empty-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.jasa-empty-state h4 {
+    margin: 0;
+    color: #334155;
+    font-size: 15px;
+}
+
+.jasa-empty-state p {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1100px) {
+    .jasa-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .jasa-page-title {
+        font-size: 21px;
+    }
+
+    .jasa-filter-card {
+        padding: 16px;
+    }
+
+    .jasa-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .jasa-filter-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .jasa-btn {
+        width: 100%;
+    }
+
+    .jasa-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .jasa-summary-card {
+        padding: 16px;
+    }
+
+    .jasa-toolbar {
+        padding: 0 16px 16px;
+    }
+
+    .jasa-list-header {
+        padding: 18px 16px 14px;
+    }
+}
+
+/* Panel daftar: judul, pencarian, tabel berada dalam satu kotak */
+.jasa-list-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Beri jarak dalam panel */
+.jasa-list-header {
+    padding: 22px 22px 12px;
+}
+
+/* Toolbar pencarian */
+.jasa-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 0 22px 16px;
+}
+
+/* Tabel dan empty state dibungkus kotak bagian dalam */
+.jasa-table-wrapper {
+    margin: 0 22px 22px;
+    width: auto;
+    overflow-x: auto;
+    border: 1px solid #dbe5ef;
+    border-radius: 9px;
+}
+
+/* Header tabel */
+.jasa-table thead {
+    background: #f1f5f9;
+}
+
+/* Empty state berada di dalam area tabel */
+.jasa-empty-state {
+    min-height: 150px;
+    padding: 38px 20px;
+    text-align: center;
+    white-space: normal;
+    background: #fff;
+    border-top: 1px solid #dbe5ef;
+    box-sizing: border-box;
+}
+
+
+
+/* =====================================================
+   POPUP BUAT PENGAJUAN JASA DOKTER
+===================================================== */
+
+/* Overlay gelap di belakang popup */
+.jasa-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.58);
+    box-sizing: border-box;
+}
+
+/* Kotak popup besar dan lebar */
+.jasa-modal-wide {
+    display: flex;
+    flex-direction: column;
+    width: min(96vw, 1600px);
+    max-width: 1600px;
+    height: 92vh;
+    max-height: 92vh;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+    overflow: hidden;
+}
+
+/* Header popup */
+.jasa-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 26px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+    flex: 0 0 auto;
+}
+
+.jasa-modal-header h2 {
+    margin: 0;
+    color: #084772;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.jasa-modal-header p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.jasa-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.jasa-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Area isi popup dapat di-scroll */
+.jasa-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 22px 26px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+/* Setiap bagian di dalam popup */
+.jasa-modal-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.jasa-modal-section:last-child {
+    margin-bottom: 0;
+}
+
+.jasa-modal-section-title {
+    margin-bottom: 18px;
+}
+
+.jasa-modal-section-title h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.jasa-modal-section-title p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Form filter popup */
+.jasa-modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.jasa-modal-field {
+    min-width: 0;
+}
+
+.jasa-modal-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.jasa-modal-field input,
+.jasa-modal-field select {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+}
+
+.jasa-modal-field input:focus,
+.jasa-modal-field select:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.jasa-modal-field input[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+/* Input dokter + tombol lookup */
+.jasa-modal-doctor-lookup {
+    display: flex;
+    gap: 7px;
+}
+
+.jasa-modal-doctor-lookup input {
+    flex: 1;
+    min-width: 0;
+}
+
+.jasa-modal-doctor-lookup button {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0369a1;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.jasa-modal-doctor-lookup button:hover {
+    background: #e0f2fe;
+}
+
+/* Tombol cari rincian */
+.jasa-modal-search-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+/* Tabel rincian: lebar sesuai kolom, scroll horizontal */
+.jasa-modal-table-wrapper {
+    width: 100%;
+    max-height: 420px;
+    overflow: auto;
+    border: 1px solid #dbe5ef;
+    border-radius: 9px;
+}
+
+.jasa-modal-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+}
+
+.jasa-modal-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #eaf2f8;
+}
+
+.jasa-modal-table th,
+.jasa-modal-table td {
+    padding: 11px 13px;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #edf2f7;
+    color: #334155;
+    font-size: 12px;
+    text-align: left;
+}
+
+.jasa-modal-table th {
+    color: #334155;
+    font-weight: 700;
+}
+
+.jasa-modal-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.jasa-modal-table tfoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: #f1f5f9;
+}
+
+.jasa-modal-table tfoot th {
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+.jasa-modal-total-label {
+    text-align: right !important;
+}
+
+/* Empty state di tabel popup */
+.jasa-modal-empty {
+    min-width: 500px;
+    padding: 38px 20px;
+    text-align: center;
+    white-space: normal;
+}
+
+.jasa-modal-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+    border-radius: 11px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 22px;
+}
+
+.jasa-modal-empty h4 {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+}
+
+.jasa-modal-empty p {
+    margin: 7px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Ringkasan pengajuan */
+.jasa-modal-summary-grid {
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+}
+
+.jasa-modal-total-final input {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #075985;
+    font-weight: 700;
+}
+
+/* Footer popup */
+.jasa-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 26px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+    flex: 0 0 auto;
+}
+
+.jasa-btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.jasa-btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+/* Hindari scroll halaman di belakang popup */
+body.jasa-modal-open {
+    overflow: hidden;
+}
+
+/* =====================================================
+   RESPONSIVE POPUP
+===================================================== */
+
+@media (max-width: 1200px) {
+    .jasa-modal-form-grid,
+    .jasa-modal-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jasa-modal-wide {
+        width: 98vw;
+        height: 94vh;
+        max-height: 94vh;
+    }
+}
+
+@media (max-width: 640px) {
+    .jasa-modal-overlay {
+        padding: 8px;
+    }
+
+    .jasa-modal-wide {
+        width: 100%;
+        height: 96vh;
+        max-height: 96vh;
+        border-radius: 10px;
+    }
+
+    .jasa-modal-header {
+        padding: 15px;
+    }
+
+    .jasa-modal-header h2 {
+        font-size: 17px;
+    }
+
+    .jasa-modal-body {
+        padding: 12px;
+    }
+
+    .jasa-modal-section {
+        padding: 14px;
+    }
+
+    .jasa-modal-form-grid,
+    .jasa-modal-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jasa-modal-footer {
+        padding: 12px 15px;
+    }
+
+    .jasa-modal-footer .jasa-btn {
+        flex: 1;
+        padding: 0 12px;
+    }
+
+    .jasa-modal-table-wrapper {
+        max-height: 350px;
+    }
+}
+
+/* Nominal di tabel: Rp di kiri, angka di kanan */
+#tbodyRincianJasaDokter td:nth-child(15),
+#tbodyRincianJasaDokter td:nth-child(16),
+#tbodyRincianJasaDokter td:nth-child(17),
+.jasa-modal-table tfoot th:nth-child(15),
+.jasa-modal-table tfoot th:nth-child(16),
+.jasa-modal-table tfoot th:nth-child(17) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Nominal ringkasan Data Pengajuan */
+#modalTotalTarifPengajuan,
+#modalTotalJasaPengajuan,
+#modalAdjustmentFeeJasa,
+#modalTotalPajakPengajuanJasa,
+#modalTotalPengajuanFinalJasa {
+    text-align: right;
+    direction: ltr;
+}
+
+
+/* =========================================
+   TOMBOL AKSI DAFTAR PENGAJUAN JASA DOKTER
+========================================= */
+
+.jasa-table td:last-child {
+    width: 110px;
+    min-width: 110px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.employee-actions .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border: 1px solid #dbe5ef;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.employee-actions .btn-icon:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.employee-actions .btn-icon span {
+    font-size: 17px;
+    line-height: 1;
+    color: #475569;
+}
+
+.employee-actions .btn-icon img {
+    display: block;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* Tombol hapus */
+.employee-actions .btn-delete-jasa:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+/* Tombol edit */
+.employee-actions .btn-edit-jasa:hover {
+    background: #fffbeb;
+    border-color: #fcd34d;
+}
+
+/* Tombol detail */
+.employee-actions .btn-detail-jasa:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+/* Responsif */
+@media (max-width: 640px) {
+    .jasa-table td:last-child {
+        width: 110px;
+        min-width: 110px;
+    }
+
+    .employee-actions {
+        gap: 5px;
+    }
+
+    .employee-actions .btn-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    .employee-actions .btn-icon img {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+/* ==================================================
+   POPUP DETAIL PENGAJUAN JASA DOKTER
+   ================================================== */
+
+.swal2-popup.swal-detail-jasa-dokter {
+    width: min(1200px, 96vw) !important;
+    max-width: 96vw;
+    max-height: 92vh;
+    padding: 24px;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.swal-detail-jasa-dokter .swal2-title {
+    color: #084772;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.swal-detail-jasa-dokter .swal2-html-container {
+    margin: 0;
+    max-height: 68vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    text-align: left;
+}
+
+/* Informasi header */
+.detail-jasa-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-jasa-info {
+    padding: 12px 14px;
+    background: #f3f8fc;
+    border: 1px solid #dbe8f1;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.detail-jasa-info .label {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.detail-jasa-info .value {
+    color: #173b55;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Pembungkus tabel */
+.detail-jasa-table-wrapper {
+    width: 100%;
+    max-height: 42vh;
+    overflow: auto;
+    border: 1px solid #dbe4ec;
+    border-radius: 8px;
+}
+
+/* Tabel rincian */
+.detail-jasa-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.detail-jasa-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 11px 10px;
+    background: #084772;
+    color: #fff;
+    text-align: left;
+    font-weight: 600;
+}
+
+.detail-jasa-table thead th:first-child {
+    text-align: center;
+}
+
+.detail-jasa-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8edf2;
+    color: #334155;
+    background: #fff;
+}
+
+.detail-jasa-table tbody tr:nth-child(even) td {
+    background: #f7fafc;
+}
+
+.detail-jasa-table tbody tr:hover td {
+    background: #eaf4fb;
+}
+
+.detail-jasa-table .text-center {
+    text-align: center;
+}
+
+.detail-jasa-table .text-right {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ringkasan nominal */
+.detail-jasa-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.detail-jasa-summary table {
+    width: min(100%, 380px);
+    border-collapse: collapse;
+}
+
+.detail-jasa-summary td {
+    padding: 7px 10px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.detail-jasa-summary td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.detail-jasa-summary .grand-total td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: #eaf4fb;
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+    border-top: 2px solid #0e7490;
+}
+
+/* Tombol tutup */
+.swal-detail-jasa-dokter .swal2-confirm {
+    padding: 10px 28px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+    .swal2-popup.swal-detail-jasa-dokter {
+        padding: 16px;
+    }
+
+    .swal-detail-jasa-dokter .swal2-title {
+        font-size: 19px;
+    }
+
+    .detail-jasa-header {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-jasa-table-wrapper {
+        max-height: 45vh;
+    }
+
+    .detail-jasa-summary table {
+        width: 100%;
+    }
+}
+
+
+.detail-jasa-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-bottom: 20px;
+}
+
+.detail-jasa-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #f3f8fc;
+    border: 1px solid #dbe8f1;
+    border-radius: 8px;
+}
+
+.detail-jasa-info .label {
+    flex: 0 0 125px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.detail-jasa-info .value {
+    color: #173b55;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .detail-jasa-header {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   RINGKASAN NOMINAL DETAIL JASA DOKTER
+   ========================================== */
+
+.detail-jasa-summary {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #dbe4ec;
+    box-sizing: border-box;
+}
+
+.detail-jasa-summary table {
+    width: 360px;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.detail-jasa-summary td {
+    padding: 7px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #475569;
+    border: none;
+}
+
+.detail-jasa-summary td:first-child {
+    width: 55%;
+    text-align: left;
+}
+
+.detail-jasa-summary td:last-child {
+    width: 45%;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Total pengajuan */
+.detail-jasa-summary .grand-total td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: #eaf4fb;
+    color: #084772;
+    font-size: 14px;
+    font-weight: 700;
+    border-top: 2px solid #0e7490;
+}
+
+.detail-jasa-summary .grand-total td:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.detail-jasa-summary .grand-total td:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 600px) {
+    .detail-jasa-summary table {
+        width: 100%;
+    }
+
+    .detail-jasa-summary td {
+        padding: 7px 6px;
+        font-size: 12px;
+    }
+
+    .detail-jasa-summary .grand-total td {
+        font-size: 13px;
+    }
+}

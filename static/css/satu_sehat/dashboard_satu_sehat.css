@@ -1,0 +1,257 @@
+/* =========================================================
+   DASHBOARD SATUSEHAT (EXTEND KUNJUNGAN STYLE)
+========================================================= */
+
+/* =========================
+   TITLE (SAMA)
+========================= */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #084772;
+}
+
+/* =========================
+   FILTER AREA (SAMA STYLE)
+========================= */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.filter-group input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+/* SEARCH */
+#filterSearch {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    width: 260px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#filterSearch:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* FILTER BOX */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    margin-left: 53px;
+}
+
+/* SELECT */
+.filter-select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+    outline: none;
+    min-width: 200px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.20);
+}
+
+/* BUTTON REFRESH */
+.btn-export {
+    background: #1E9E64;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-export:hover {
+    background: #158353;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+/* SCROLL */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+}
+
+/* =========================
+   TABLE STYLE (REUSE)
+========================= */
+.kunjungan-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    min-width: 1200px;
+}
+
+/* HEADER */
+.kunjungan-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+}
+
+.kunjungan-table thead th:first-child {
+    border-top-left-radius: 16px;
+}
+.kunjungan-table thead th:last-child {
+    border-top-right-radius: 16px;
+}
+
+/* BODY */
+.kunjungan-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: middle;
+}
+
+.kunjungan-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* =========================
+   STATUS BADGE (CUSTOM SATUSEHAT)
+========================= */
+.badge-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* SUCCESS */
+.badge-success {
+    background: #22c55e;
+    color: #fff;
+}
+
+/* FAILED */
+.badge-failed {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* PENDING */
+.badge-pending {
+    background: #facc15;
+    color: #000;
+}
+
+/* =========================
+   ACTION BUTTON
+========================= */
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-action {
+    border: none;
+    background: #f1f5f9;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-action:hover {
+    background: #e2e8f0;
+    transform: scale(1.1);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty-state {
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .top-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    #filterSearch {
+        width: 100%;
+    }
+
+    .filter-box {
+        flex-direction: column;
+        margin-left: 0;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+
+    .table-container {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .kunjungan-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,472 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block content %}
+<div class="rb-page-wrap">
+    <div class="rb-header-row">
+        <h2 class="page-title" style="color:#182848; margin:0;">Surat Rujukan Balik</h2>
+        <button type="button" id="btnBuatRujukanBalik" class="rb-btn-primary">+ Buat Surat Rujukan Balik</button>
+    </div>
+
+    <div class="rb-filter-bar">
+        <div class="rb-filter-group">
+            <label>Periode:</label>
+            <input type="date" id="rbFilterStart">
+            <span>s/d</span>
+            <input type="date" id="rbFilterEnd">
+        </div>
+        <input type="text" id="rbFilterSearch" placeholder="Cari Nomor Surat / No RM / Nama Pasien / Tujuan...">
+        <button type="button" id="btnRbCari" class="rb-btn-navy">Cari</button>
+    </div>
+
+    <div class="rb-table-wrap">
+        <table class="rb-table">
+            <thead>
+                <tr>
+                    <th style="width:45px; text-align:center;">No</th>
+                    <th>Nomor Surat</th>
+                    <th>Tanggal</th>
+                    <th>No. RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Tujuan (Yth.)</th>
+                    <th>Diagnosis</th>
+                    <th>Dokter / DPJP</th>
+                    <th style="width:180px; text-align:center;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="rbTableBody">
+                <tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= MODAL BUAT / EDIT SURAT RUJUKAN BALIK ================= -->
+<div id="modalRujukanBalik" class="rb-modal-overlay hidden">
+    <div class="rb-modal-box">
+        <div class="rb-modal-header">
+            <div>
+                <h3 style="margin:0;">Surat Rujukan Balik</h3>
+                <small style="opacity:0.85;">Formulir rujukan balik pasien ke PPK 1 / FKTP</small>
+            </div>
+            <button type="button" class="rb-close-btn" id="btnCloseRBModal">✖</button>
+        </div>
+
+        <div class="rb-modal-body">
+            <input type="hidden" id="rb_id">
+            <input type="hidden" id="rb_kunjungan_id">
+            <input type="hidden" id="rb_pasien_id">
+
+            <!-- Cari Pasien / Kunjungan -->
+            <div class="rb-search-panel">
+                <label style="font-weight:700; font-size:12.5px; color:#182848;">Cari Pasien / Kunjungan (Auto-fill Diagnosis &amp; Terapi SOAP)</label>
+                <div style="position:relative; margin-top:4px;">
+                    <input type="text" id="rb_search_pasien" class="rb-input" placeholder="Ketik No. RM, Nama Pasien, atau No. Kunjungan...">
+                    <div id="rb_suggest_box" class="rb-suggest-box hidden"></div>
+                </div>
+            </div>
+
+            <!-- Identitas Pasien -->
+            <div class="rb-patient-banner">
+                <div><strong>No. RM:</strong> <span id="rb_disp_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="rb_disp_nama">-</span></div>
+                <div><strong>Tgl Lahir / JK:</strong> <span id="rb_disp_tgl">-</span> (<span id="rb_disp_jk">-</span>)</div>
+                <div><strong>Alamat:</strong> <span id="rb_disp_alamat">-</span></div>
+            </div>
+
+            <div class="rb-grid-2">
+                <div class="rb-field">
+                    <label>Nomor Surat <small style="color:#64748b;">(kosongkan untuk auto-generate)</small></label>
+                    <input type="text" id="rb_nomor_surat" class="rb-input" placeholder="SRB-YYYYMMDD-0001">
+                </div>
+                <div class="rb-field">
+                    <label>Yth. (Tujuan PPK 1 / FKTP / Dokter)</label>
+                    <textarea id="rb_tujuan_yth" rows="2" class="rb-input" placeholder="Contoh: Kepala Puskesmas Sampang / dr. ..."></textarea>
+                </div>
+                <div class="rb-field">
+                    <label>Yang telah saudara kirim dengan diagnosis</label>
+                    <textarea id="rb_diagnosis" rows="3" class="rb-input" placeholder="Diagnosis pasien..."></textarea>
+                </div>
+                <div class="rb-field">
+                    <label>Terapi dan tindakan yang telah diberikan</label>
+                    <textarea id="rb_terapi_tindakan" rows="3" class="rb-input" placeholder="Obat-obatan dan tindakan yang diberikan..."></textarea>
+                </div>
+            </div>
+
+            <div class="rb-section-title">Tindak Lanjut yang Dianjurkan</div>
+            <div class="rb-tl-list">
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_kontrol">
+                    <span>Kontrol kembali ke Rumah Sakit pada tanggal :</span>
+                    <input type="date" id="rb_tl_kontrol_tanggal" class="rb-input-inline">
+                </label>
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_rujukan_tidak_stabil">
+                    <span>Membuat rujukan baru di PPK 1/FKTP dikarenakan kondisi belum stabil</span>
+                </label>
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_rujukan_kondisi_lain">
+                    <span>Membuat rujukan baru di PPK 1/FKTP dikarenakan ada kondisi lain, ke poliklinik :</span>
+                    <input type="text" id="rb_tl_rujukan_poliklinik" class="rb-input-inline" placeholder="Nama poliklinik...">
+                </label>
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_prb">
+                    <span>Dikelola sebagai pasien rujukan balik dan melanjutkan pengobatan di PPK 1/FKTP</span>
+                </label>
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_selesai">
+                    <span>Pengobatan/perawatan selesai</span>
+                </label>
+                <label class="rb-tl-item">
+                    <input type="checkbox" id="rb_tl_lain_lain">
+                    <span>Lain-lain :</span>
+                    <input type="text" id="rb_tl_lain_lain_ket" class="rb-input-inline" placeholder="Keterangan lain...">
+                </label>
+            </div>
+
+            <div class="rb-grid-3" style="margin-top:12px;">
+                <div class="rb-field">
+                    <label>Kota</label>
+                    <input type="text" id="rb_kota_surat" class="rb-input" value="Cilacap">
+                </div>
+                <div class="rb-field">
+                    <label>Tanggal Surat</label>
+                    <input type="date" id="rb_tanggal_surat" class="rb-input">
+                </div>
+                <div class="rb-field">
+                    <label>Dokter Pemeriksa / DPJP</label>
+                    <input type="text" id="rb_dokter_nama" class="rb-input" placeholder="Nama lengkap & gelar dokter...">
+                </div>
+            </div>
+
+            <div class="rb-sign-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong style="font-size:12.5px; color:#182848;">Tanda Tangan Dokter Pemeriksa / DPJP</strong>
+                    <button type="button" id="btnClearRBPad" class="rb-btn-clear">Bersihkan</button>
+                </div>
+                <canvas id="rbPadDokter" class="rb-canvas" width="420" height="95"></canvas>
+            </div>
+        </div>
+
+        <div class="rb-modal-footer">
+            <button type="button" id="btnCancelRBModal" class="rb-btn-cancel">Batal</button>
+            <button type="button" id="btnPrintRBModal" class="rb-btn-navy">🖨️ Simpan &amp; Cetak</button>
+            <button type="button" id="btnSimpanRB" class="rb-btn-primary">💾 Simpan Surat</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.rb-page-wrap { padding: 12px 18px; }
+.rb-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.rb-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; background: #fff; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0; }
+.rb-filter-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #334155; }
+.rb-filter-bar input[type="date"], .rb-filter-bar input[type="text"] { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+#rbFilterSearch { min-width: 280px; flex: 1; }
+.rb-btn-primary { background: #e88b4f; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.rb-btn-navy { background: #182848; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rb-btn-cancel { background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rb-table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; }
+.rb-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 920px; }
+.rb-table thead th { background: #182848; color: #fff; padding: 10px 12px; text-align: left; border-bottom: 2px solid #e88b4f; font-weight: 700; }
+.rb-table tbody td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.rb-table tbody tr:hover { background: #f8fafc; }
+.rb-act-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 8px; font-size: 12px; cursor: pointer; margin-right: 4px; }
+.rb-act-btn.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+.rb-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index: 1050; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.rb-modal-overlay.hidden { display: none !important; }
+.rb-modal-box { background: #fff; width: 95%; max-width: 920px; max-height: 92vh; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.rb-modal-header { background: linear-gradient(135deg, #182848 0%, #243b6b 100%); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #e88b4f; }
+.rb-close-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
+.rb-modal-body { padding: 16px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
+.rb-modal-footer { padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
+
+.rb-search-panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.rb-suggest-box { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; max-height: 220px; overflow-y: auto; z-index: 30; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.rb-suggest-box.hidden { display: none; }
+.rb-suggest-item { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 12.5px; }
+.rb-suggest-item:hover { background: #fff7ed; }
+
+.rb-patient-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 14px; background: #edf2f7; border: 1px solid #cbd5e1; border-left: 4px solid #182848; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; }
+.rb-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+.rb-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; }
+.rb-field { display: flex; flex-direction: column; gap: 4px; }
+.rb-field label { font-size: 12px; font-weight: 600; color: #334155; }
+.rb-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; font-family: inherit; }
+.rb-section-title { background: #182848; color: #fff; font-weight: 700; font-size: 12.5px; padding: 6px 12px; border-radius: 6px; margin: 12px 0 8px 0; }
+.rb-tl-list { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; }
+.rb-tl-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #1e293b; cursor: pointer; }
+.rb-input-inline { padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12.5px; min-width: 180px; }
+.rb-sign-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-top: 12px; max-width: 450px; }
+.rb-canvas { width: 100%; height: 95px; border: 1.5px dashed #94a3b8; border-radius: 6px; cursor: crosshair; touch-action: none; }
+.rb-btn-clear { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; }
+@media (max-width: 768px) { .rb-grid-2, .rb-grid-3 { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const startEl = document.getElementById("rbFilterStart");
+    const endEl = document.getElementById("rbFilterEnd");
+    const searchEl = document.getElementById("rbFilterSearch");
+    const tbody = document.getElementById("rbTableBody");
+    const modal = document.getElementById("modalRujukanBalik");
+
+    const now = new Date();
+    const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, "0"), d = String(now.getDate()).padStart(2, "0");
+    startEl.value = `${y}-${m}-01`;
+    endEl.value = `${y}-${m}-${d}`;
+
+    const esc = (s) => { const div = document.createElement("div"); div.textContent = s ?? ""; return div.innerHTML; };
+
+    // Canvas TTD
+    const canvas = document.getElementById("rbPadDokter");
+    const ctx = canvas.getContext("2d");
+    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#182848";
+    let drawing = false, hasSign = false;
+
+    const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
+    };
+    const startDraw = (e) => { drawing = true; hasSign = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); if (e.cancelable) e.preventDefault(); };
+    const moveDraw = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.cancelable) e.preventDefault(); };
+    const endDraw = () => { drawing = false; };
+    canvas.addEventListener("mousedown", startDraw); canvas.addEventListener("mousemove", moveDraw); window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false }); canvas.addEventListener("touchmove", moveDraw, { passive: false }); canvas.addEventListener("touchend", endDraw);
+
+    function clearPad() { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSign = false; }
+    function loadPadImg(url) {
+        clearPad();
+        if (!url) return;
+        const img = new Image();
+        img.onload = () => { ctx.drawImage(img, 0, 0, canvas.width, canvas.height); hasSign = true; };
+        img.src = url;
+    }
+    document.getElementById("btnClearRBPad").addEventListener("click", clearPad);
+
+    async function loadList() {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px; color:#64748b;">Memuat data...</td></tr>';
+        try {
+            const params = new URLSearchParams({ start_date: startEl.value, end_date: endEl.value, search: searchEl.value.trim() });
+            const res = await fetch(`/api/klinik/rujukan-balik/list?${params}`);
+            const json = await res.json();
+            const rows = json.data || [];
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Belum ada Surat Rujukan Balik pada periode ini.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map((r, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td><b>${esc(r.nomor_surat)}</b></td>
+                    <td>${esc(r.tanggal_surat)}</td>
+                    <td>${esc(r.no_rm)}</td>
+                    <td><b>${esc(r.nama_lengkap)}</b></td>
+                    <td>${esc(r.tujuan_yth)}</td>
+                    <td>${esc(r.diagnosis)}</td>
+                    <td>${esc(r.dokter_nama)}</td>
+                    <td style="text-align:center;">
+                        <button type="button" class="rb-act-btn" onclick="window.open('/klinik/print/rujukan-balik/${r.rujukan_balik_id}', '_blank')" title="Cetak">🖨️</button>
+                        <button type="button" class="rb-act-btn js-rb-edit" data-id="${r.rujukan_balik_id}" title="Edit">✏️</button>
+                        <button type="button" class="rb-act-btn del js-rb-del" data-id="${r.rujukan_balik_id}" title="Hapus">🗑️</button>
+                    </td>
+                </tr>
+            `).join("");
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#dc2626;">Gagal memuat data.</td></tr>';
+        }
+    }
+
+    function resetModal() {
+        document.getElementById("rb_id").value = "";
+        document.getElementById("rb_kunjungan_id").value = "";
+        document.getElementById("rb_pasien_id").value = "";
+        document.getElementById("rb_search_pasien").value = "";
+        document.getElementById("rb_disp_rm").textContent = "-";
+        document.getElementById("rb_disp_nama").textContent = "-";
+        document.getElementById("rb_disp_tgl").textContent = "-";
+        document.getElementById("rb_disp_jk").textContent = "-";
+        document.getElementById("rb_disp_alamat").textContent = "-";
+        document.getElementById("rb_nomor_surat").value = "";
+        document.getElementById("rb_tujuan_yth").value = "";
+        document.getElementById("rb_diagnosis").value = "";
+        document.getElementById("rb_terapi_tindakan").value = "";
+        ["rb_tl_kontrol", "rb_tl_rujukan_tidak_stabil", "rb_tl_rujukan_kondisi_lain", "rb_tl_prb", "rb_tl_selesai", "rb_tl_lain_lain"].forEach(id => {
+            document.getElementById(id).checked = false;
+        });
+        document.getElementById("rb_tl_kontrol_tanggal").value = "";
+        document.getElementById("rb_tl_rujukan_poliklinik").value = "";
+        document.getElementById("rb_tl_lain_lain_ket").value = "";
+        document.getElementById("rb_kota_surat").value = "Cilacap";
+        document.getElementById("rb_tanggal_surat").value = `${y}-${m}-${d}`;
+        document.getElementById("rb_dokter_nama").value = "";
+        clearPad();
+    }
+
+    document.getElementById("btnBuatRujukanBalik").addEventListener("click", () => {
+        resetModal();
+        modal.classList.remove("hidden");
+    });
+    const closeRB = () => modal.classList.add("hidden");
+    document.getElementById("btnCloseRBModal").addEventListener("click", closeRB);
+    document.getElementById("btnCancelRBModal").addEventListener("click", closeRB);
+
+    // Search kunjungan autocomplete
+    const searchInp = document.getElementById("rb_search_pasien");
+    const suggestBox = document.getElementById("rb_suggest_box");
+    let _searchTimer = null;
+    searchInp.addEventListener("input", () => {
+        clearTimeout(_searchTimer);
+        const q = searchInp.value.trim();
+        if (q.length < 1) { suggestBox.classList.add("hidden"); return; }
+        _searchTimer = setTimeout(async () => {
+            const res = await fetch(`/api/klinik/rujukan-balik/search-kunjungan?q=${encodeURIComponent(q)}`);
+            const json = await res.json();
+            const list = json.data || [];
+            if (!list.length) {
+                suggestBox.innerHTML = '<div class="rb-suggest-item">Pasien tidak ditemukan</div>';
+            } else {
+                suggestBox.innerHTML = list.map((it, i) => `
+                    <div class="rb-suggest-item" data-idx="${i}">
+                        <b>${esc(it.no_rm)}</b> — ${esc(it.nama_lengkap)} <span style="color:#64748b;">(${esc(it.nomor_kunjungan)} • ${esc(it.tgl_kunjungan)})</span>
+                    </div>
+                `).join("");
+                suggestBox.querySelectorAll(".rb-suggest-item").forEach((el, idx) => {
+                    el.addEventListener("click", () => {
+                        const it = list[idx];
+                        document.getElementById("rb_kunjungan_id").value = it.kunjungan_id;
+                        document.getElementById("rb_pasien_id").value = it.pasien_id;
+                        document.getElementById("rb_disp_rm").textContent = it.no_rm;
+                        document.getElementById("rb_disp_nama").textContent = it.nama_lengkap;
+                        document.getElementById("rb_disp_tgl").textContent = it.tanggal_lahir;
+                        document.getElementById("rb_disp_jk").textContent = it.jenis_kelamin;
+                        document.getElementById("rb_disp_alamat").textContent = it.alamat;
+                        if (it.diagnosis) document.getElementById("rb_diagnosis").value = it.diagnosis;
+                        if (it.terapi_tindakan) document.getElementById("rb_terapi_tindakan").value = it.terapi_tindakan;
+                        if (it.nama_dokter) document.getElementById("rb_dokter_nama").value = it.nama_dokter;
+                        if (it.ttd_dokter) loadPadImg(it.ttd_dokter);
+                        searchInp.value = `${it.no_rm} - ${it.nama_lengkap}`;
+                        suggestBox.classList.add("hidden");
+                    });
+                });
+            }
+            suggestBox.classList.remove("hidden");
+        }, 250);
+    });
+
+    async function saveRB() {
+        const pasien_id = document.getElementById("rb_pasien_id").value;
+        if (!pasien_id) {
+            Swal.fire({ icon: "warning", title: "Pilih Pasien", text: "Cari dan pilih pasien terlebih dahulu.", didOpen: () => { const c = document.querySelector(".swal2-container"); if (c) c.style.zIndex = "99999"; } });
+            return null;
+        }
+        const payload = {
+            rujukan_balik_id: document.getElementById("rb_id").value || null,
+            kunjungan_id: document.getElementById("rb_kunjungan_id").value || null,
+            pasien_id: Number(pasien_id),
+            nomor_surat: document.getElementById("rb_nomor_surat").value.trim(),
+            tujuan_yth: document.getElementById("rb_tujuan_yth").value.trim(),
+            diagnosis: document.getElementById("rb_diagnosis").value.trim(),
+            terapi_tindakan: document.getElementById("rb_terapi_tindakan").value.trim(),
+            tl_kontrol: document.getElementById("rb_tl_kontrol").checked,
+            tl_kontrol_tanggal: document.getElementById("rb_tl_kontrol_tanggal").value,
+            tl_rujukan_tidak_stabil: document.getElementById("rb_tl_rujukan_tidak_stabil").checked,
+            tl_rujukan_kondisi_lain: document.getElementById("rb_tl_rujukan_kondisi_lain").checked,
+            tl_rujukan_poliklinik: document.getElementById("rb_tl_rujukan_poliklinik").value.trim(),
+            tl_prb: document.getElementById("rb_tl_prb").checked,
+            tl_selesai: document.getElementById("rb_tl_selesai").checked,
+            tl_lain_lain: document.getElementById("rb_tl_lain_lain").checked,
+            tl_lain_lain_ket: document.getElementById("rb_tl_lain_lain_ket").value.trim(),
+            kota_surat: document.getElementById("rb_kota_surat").value.trim(),
+            tanggal_surat: document.getElementById("rb_tanggal_surat").value,
+            dokter_nama: document.getElementById("rb_dokter_nama").value.trim(),
+            ttd_dokter: hasSign ? canvas.toDataURL("image/png") : "",
+        };
+
+        const res = await fetch("/api/klinik/rujukan-balik/upsert", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (!json.success) {
+            Swal.fire({ icon: "error", title: "Gagal", text: json.message, didOpen: () => { const c = document.querySelector(".swal2-container"); if (c) c.style.zIndex = "99999"; } });
+            return null;
+        }
+        await loadList();
+        return json.rujukan_balik_id;
+    }
+
+    document.getElementById("btnSimpanRB").addEventListener("click", async () => {
+        const id = await saveRB();
+        if (id) {
+            closeRB();
+            Swal.fire({ icon: "success", title: "Berhasil Disimpan", timer: 1600, showConfirmButton: false });
+        }
+    });
+
+    document.getElementById("btnPrintRBModal").addEventListener("click", async () => {
+        const id = await saveRB();
+        if (id) {
+            closeRB();
+            window.open(`/klinik/print/rujukan-balik/${id}`, "_blank");
+        }
+    });
+
+    tbody.addEventListener("click", async (e) => {
+        const editBtn = e.target.closest(".js-rb-edit");
+        if (editBtn) {
+            const res = await fetch(`/api/klinik/rujukan-balik/${editBtn.dataset.id}`);
+            const json = await res.json();
+            if (!json.success) return;
+            const r = json.data;
+            resetModal();
+            document.getElementById("rb_id").value = r.rujukan_balik_id;
+            document.getElementById("rb_kunjungan_id").value = r.kunjungan_id || "";
+            document.getElementById("rb_pasien_id").value = r.pasien_id;
+            document.getElementById("rb_disp_rm").textContent = r.no_rm;
+            document.getElementById("rb_disp_nama").textContent = r.nama_lengkap;
+            document.getElementById("rb_disp_tgl").textContent = r.tanggal_lahir;
+            document.getElementById("rb_disp_jk").textContent = r.jenis_kelamin_label;
+            document.getElementById("rb_disp_alamat").textContent = r.alamat;
+            document.getElementById("rb_nomor_surat").value = r.nomor_surat || "";
+            document.getElementById("rb_tujuan_yth").value = r.tujuan_yth || "";
+            document.getElementById("rb_diagnosis").value = r.diagnosis || "";
+            document.getElementById("rb_terapi_tindakan").value = r.terapi_tindakan || "";
+            document.getElementById("rb_tl_kontrol").checked = !!r.tl_kontrol;
+            document.getElementById("rb_tl_kontrol_tanggal").value = r.tl_kontrol_tanggal || "";
+            document.getElementById("rb_tl_rujukan_tidak_stabil").checked = !!r.tl_rujukan_tidak_stabil;
+            document.getElementById("rb_tl_rujukan_kondisi_lain").checked = !!r.tl_rujukan_kondisi_lain;
+            document.getElementById("rb_tl_rujukan_poliklinik").value = r.tl_rujukan_poliklinik || "";
+            document.getElementById("rb_tl_prb").checked = !!r.tl_prb;
+            document.getElementById("rb_tl_selesai").checked = !!r.tl_selesai;
+            document.getElementById("rb_tl_lain_lain").checked = !!r.tl_lain_lain;
+            document.getElementById("rb_tl_lain_lain_ket").value = r.tl_lain_lain_ket || "";
+            document.getElementById("rb_kota_surat").value = r.kota_surat || "Cilacap";
+            document.getElementById("rb_tanggal_surat").value = r.tanggal_surat || "";
+            document.getElementById("rb_dokter_nama").value = r.dokter_nama || "";
+            loadPadImg(r.ttd_dokter || "");
+            modal.classList.remove("hidden");
+            return;
+        }
+
+        const delBtn = e.target.closest(".js-rb-del");
+        if (delBtn) {
+            const c = await Swal.fire({ icon: "warning", title: "Hapus Surat?", showCancelButton: true, confirmButtonText: "Hapus" });
+            if (!c.isConfirmed) return;
+            await fetch(`/api/klinik/rujukan-balik/${delBtn.dataset.id}`, { method: "DELETE" });
+            loadList();
+        }
+    });
+
+    document.getElementById("btnRbCari").addEventListener("click", loadList);
+    searchEl.addEventListener("keydown", (e) => { if (e.key === "Enter") loadList(); });
+    startEl.addEventListener("change", loadList);
+    endEl.addEventListener("change", loadList);
+    loadList();
+});
+</script>
+{% endblock %}

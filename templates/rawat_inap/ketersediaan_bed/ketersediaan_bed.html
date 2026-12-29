@@ -1,0 +1,182 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/ketersediaan_bed/ketersediaan_bed.css') }}?v=1.1.0">
+{% endblock %}
+
+{% block content %}
+<div class="kb-page">
+    <div class="kb-header-row">
+        <h2 class="kb-title">Display Ketersediaan Bed (Real-Time)</h2>
+        <div class="kb-header-actions">
+            <span class="kb-updated-pill">Update: <strong id="kbLastUpdated">-</strong></span>
+            <a href="/display/bed" target="_blank" class="kb-btn-navy">📺 Layar TV</a>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="kb-filter-bar">
+        <div class="kb-filters-left">
+            <div class="kb-filter-item">
+                <label>Filter</label>
+                <select id="kbFilterKelas" class="kb-select">
+                    <option value="">Semua Kelas</option>
+                </select>
+            </div>
+            <div class="kb-filter-item">
+                <label>Semua Bangsal/Gedung</label>
+                <select id="kbFilterRuangan" class="kb-select">
+                    <option value="">Semua Bangsal/Gedung</option>
+                </select>
+            </div>
+            <div class="kb-filter-item">
+                <label>Status Bed</label>
+                <select id="kbFilterStatus" class="kb-select" style="min-width:250px;">
+                    <option value="">Semua / Tersedia / Terisi / Pembersihan / Rusak</option>
+                    <option value="TERSEDIA">Tersedia (Kosong)</option>
+                    <option value="TERISI">Terisi</option>
+                    <option value="CLEANING_RESERVED">Dibersihkan / Reserved</option>
+                    <option value="RUSAK">Rusak / Perbaikan</option>
+                </select>
+            </div>
+            <label class="kb-autorefresh-wrap" title="Perbarui otomatis setiap 10 detik">
+                <input type="checkbox" id="kbAutoRefreshChk" checked>
+                <span class="kb-switch"></span>
+                <span id="kbAutoRefreshLabel">Auto-Refresh: On (10s)</span>
+            </label>
+        </div>
+        <div class="kb-filters-right">
+            <button type="button" id="btnKbExport" class="kb-btn-green">🖨️ Cetak / Export</button>
+        </div>
+    </div>
+
+    <!-- 5 Summary KPI Cards -->
+    <div class="kb-summary-5">
+        <div class="kb-kpi-card">
+            <div class="kb-kpi-icon kb-ico-total">🛏️</div>
+            <div class="kb-kpi-info">
+                <div class="kb-kpi-lbl">TOTAL BED</div>
+                <div class="kb-kpi-num-row">
+                    <span class="kb-kpi-val" id="kbSumTotal">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="kb-kpi-card">
+            <div class="kb-kpi-icon kb-ico-tersedia">🛏️</div>
+            <div class="kb-kpi-info">
+                <div class="kb-kpi-lbl">TERSEDIA (KOSONG)</div>
+                <div class="kb-kpi-num-row">
+                    <span class="kb-kpi-val kb-val-green" id="kbSumTersedia">0</span>
+                    <span class="kb-kpi-pct kb-pct-green" id="kbPctTersedia">0%</span>
+                </div>
+            </div>
+        </div>
+        <div class="kb-kpi-card">
+            <div class="kb-kpi-icon kb-ico-terisi">🛏️</div>
+            <div class="kb-kpi-info">
+                <div class="kb-kpi-lbl">TERISI</div>
+                <div class="kb-kpi-num-row">
+                    <span class="kb-kpi-val kb-val-blue" id="kbSumTerisi">0</span>
+                    <span class="kb-kpi-pct kb-pct-blue" id="kbPctTerisi">0%</span>
+                </div>
+            </div>
+        </div>
+        <div class="kb-kpi-card">
+            <div class="kb-kpi-icon kb-ico-clean">🧹</div>
+            <div class="kb-kpi-info">
+                <div class="kb-kpi-lbl">DIBERSIHKAN</div>
+                <div class="kb-kpi-num-row">
+                    <span class="kb-kpi-val kb-val-amber" id="kbSumClean">0</span>
+                    <span class="kb-kpi-pct kb-pct-amber" id="kbPctClean">0%</span>
+                </div>
+            </div>
+        </div>
+        <div class="kb-kpi-card">
+            <div class="kb-kpi-icon kb-ico-rusak">🛠️</div>
+            <div class="kb-kpi-info">
+                <div class="kb-kpi-lbl">RUSAK / PERBAIKAN</div>
+                <div class="kb-kpi-num-row">
+                    <span class="kb-kpi-val kb-val-red" id="kbSumRusak">0</span>
+                    <span class="kb-kpi-pct kb-pct-red" id="kbPctRusak">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main 2-Column Layout -->
+    <div class="kb-main-layout">
+        <!-- Left: Bangsal & 3-Col Bed Cards -->
+        <div id="kbBangsalContainer" class="kb-bangsal-panel">
+            <div class="kb-loading">Memuat data ketersediaan bed...</div>
+        </div>
+
+        <!-- Right: Ketersediaan Per Kelas -->
+        <aside class="kb-class-panel">
+            <h3 class="kb-class-title">Ketersediaan Per Kelas</h3>
+            <div class="kb-class-head">
+                <span>Kelas</span>
+                <span style="text-align:right;">Tersedia</span>
+                <span style="text-align:right;">Total</span>
+            </div>
+            <div id="kbClassList" class="kb-class-list">
+                <div style="color:#94a3b8; font-size:12.5px; padding:12px 0;">Memuat...</div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Modal Detail & Booking / Ubah Status Bed -->
+<div id="modalBedDetail" class="kb-modal-overlay hidden">
+    <div class="kb-modal">
+        <div class="kb-modal-header">
+            <div>
+                <h3 id="kbModalTitle">Detail Bed</h3>
+                <p id="kbModalSubtitle">-</p>
+            </div>
+            <button type="button" id="btnCloseKbModal" class="kb-modal-close">&times;</button>
+        </div>
+        <div class="kb-modal-body">
+            <input type="hidden" id="kb_modal_bed_id">
+            <div class="kb-info-banner">
+                <div><span>Ruangan</span><strong id="kb_m_ruangan">-</strong></div>
+                <div><span>Kelas</span><strong id="kb_m_kelas">-</strong></div>
+                <div><span>Kamar / Bed</span><strong id="kb_m_kamar_bed">-</strong></div>
+                <div><span>Status Saat Ini</span><strong id="kb_m_status">-</strong></div>
+            </div>
+
+            <div id="kbPatientBox" class="kb-patient-box hidden">
+                <h4>Pasien yang Menempati Bed</h4>
+                <div class="kb-patient-grid">
+                    <div><span>No. RM</span><strong id="kb_p_rm">-</strong></div>
+                    <div><span>Nama Pasien</span><strong id="kb_p_nama">-</strong></div>
+                    <div><span>No. Kunjungan</span><strong id="kb_p_nokunj">-</strong></div>
+                    <div><span>DPJP</span><strong id="kb_p_dokter">-</strong></div>
+                    <div><span>Penjamin</span><strong id="kb_p_penjamin">-</strong></div>
+                    <div><span>Tgl Masuk Kamar</span><strong id="kb_p_tgl">-</strong></div>
+                </div>
+                <div class="kb-patient-note">
+                    Untuk memindahkan kamar atau memulangkan pasien, lakukan melalui menu <a href="/rawat_inap/daftar_pasien_inap">Daftar Pasien Rawat Inap</a>.
+                </div>
+            </div>
+
+            <div id="kbStatusEditBox" class="kb-status-edit">
+                <label>Ubah Status / Booking Bed:</label>
+                <div class="kb-status-btns">
+                    <button type="button" class="kb-st-btn kb-st-tersedia" data-status="TERSEDIA">✅ Tersedia</button>
+                    <button type="button" class="kb-st-btn kb-st-cleaning" data-status="RESERVED">📅 Booking / Reserved</button>
+                    <button type="button" class="kb-st-btn kb-st-cleaning" data-status="CLEANING">🧹 Dibersihkan</button>
+                    <button type="button" class="kb-st-btn kb-st-rusak" data-status="MAINTENANCE">🔧 Perbaikan</button>
+                    <button type="button" class="kb-st-btn kb-st-rusak" data-status="RUSAK">⛔ Rusak</button>
+                </div>
+            </div>
+        </div>
+        <div class="kb-modal-footer">
+            <button type="button" id="btnTutupKbModal" class="kb-btn-secondary">Tutup</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/ketersediaan_bed/ketersediaan_bed.js') }}?v=1.1.0"></script>
+{% endblock %}

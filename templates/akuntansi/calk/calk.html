@@ -1,0 +1,207 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/akuntansi/calk.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="calk-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Catatan atas Laporan Keuangan</h2>
+        </div>
+    </div>
+
+
+    <!-- FILTER LAPORAN -->
+    <div class="calk-filter">
+
+        <div class="filter-group">
+            <label for="filterTanggalAwalCalk">Tanggal Awal</label>
+            <input type="date" id="filterTanggalAwalCalk">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterTanggalAkhirCalk">Tanggal Akhir</label>
+            <input type="date" id="filterTanggalAkhirCalk">
+        </div>
+
+        <div class="filter-actions">
+
+            <button
+                type="button"
+                id="btnFilterCalk"
+                class="btn-filter">
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetCalk"
+                class="btn-reset">
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI PERIODE -->
+    <div class="calk-info">
+
+        <div class="info-item">
+            <span class="info-label">Periode Laporan</span>
+            <strong id="infoPeriodeCalk">-</strong>
+        </div>
+
+    </div>
+
+
+    <!-- CONTAINER LAPORAN -->
+    <div id="containerCalk"
+         class="calk-container">
+
+
+        <!-- LOADING -->
+        <div class="calk-loading"
+             id="loadingCalk"
+             style="display:none;">
+
+            <div class="loading-spinner"></div>
+
+            <span>Memuat catatan atas laporan keuangan...</span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="calk-empty"
+             id="emptyCalk"
+             style="display:none;">
+
+            <div class="empty-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+
+            <h3>Catatan atas Laporan Keuangan Tidak Ditemukan</h3>
+
+            <p>
+                Tidak terdapat data catatan laporan keuangan
+                pada periode yang dipilih.
+            </p>
+
+        </div>
+
+
+        <!-- DAFTAR CATATAN LAPORAN KEUANGAN -->
+        <div id="listCalk"
+             class="calk-list">
+
+            <!--
+                ISI CATATAN ATAS LAPORAN KEUANGAN
+                DIBENTUK MELALUI JAVASCRIPT.
+
+                STRUKTUR CATATAN:
+
+                1. Informasi Umum
+                2. Kebijakan Akuntansi
+                3. Penjelasan Pos-pos Laporan Keuangan
+                4. Informasi Tambahan
+
+                Setiap catatan dapat memiliki:
+                - Nomor catatan
+                - Judul catatan
+                - Uraian
+                - Rincian tabel
+                - Nilai nominal
+            -->
+
+        </div>
+
+    </div>
+
+
+    <!-- RINGKASAN CATATAN LAPORAN KEUANGAN -->
+    <div class="calk-grand-total"
+         id="grandTotalCalk">
+
+        <div class="grand-total-header">
+            <h3>Ringkasan Catatan atas Laporan Keuangan</h3>
+        </div>
+
+        <div class="grand-total-content">
+
+            <div class="grand-total-item">
+                <span>Jumlah Catatan</span>
+                <strong id="summaryJumlahCatatan">0</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Jumlah Bagian</span>
+                <strong id="summaryJumlahBagian">0</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Periode Laporan</span>
+                <strong id="summaryPeriodeCalk">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="calk-footer">
+
+        <span id="footerPeriodeCalk">
+            Catatan atas Laporan Keuangan
+        </span>
+
+        <div class="footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakCalk"
+                class="btn-cetak">
+                <i class="fas fa-file-pdf"></i>
+                Cetak PDF
+            </button>
+
+            <button
+                type="button"
+                id="btnExportCalk"
+                class="btn-export">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KONFIGURASI PERMISSION -->
+<script>
+    const CAN_VIEW_CALK =
+        {{ permissions.can_view | default(false) | tojson }};
+</script>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/calk/calk.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Display Antrian Pendaftaran</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/antrian/display_antrian_pendaftaran.css') }}?v=2.0.0">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="display-wrapper">
+
+    <!-- HEADER -->
+    <div class="header-display">
+        <div class="header-left">
+            <div class="brand-icon-box">
+                <img src="{{ url_for('static', filename='images/shd.png') }}" alt="Smart Health Digital">
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="judul-display">ANTRIAN PENDAFTARAN</div>
+            <div class="nama-rs" id="nama_rs">D - SMART HEALTH</div>
+        </div>
+        <div class="header-right">
+            <div class="jam-display" id="jam_rs">00:00:00</div>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-display">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER RUNNING TEXT -->
+    <div class="footer-display">
+        <div class="footer-label">📢 PENGUMUMAN</div>
+        <div class="running-text">
+            <div class="running-track">
+                <span class="running-message" id="footer_rs">
+                    SELAMAT DATANG DI LAYANAN PENDAFTARAN — Silakan ambil nomor antrian dan tunggu giliran Anda dipanggil
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

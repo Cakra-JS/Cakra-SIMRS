@@ -1,0 +1,84 @@
+<!-- MODAL TAMBAH ITEM OBAT PEMBERIAN (RM. 023) -->
+<div id="modalTambahObatPemberian" class="sk-modal-overlay hidden" style="z-index:10250;">
+    <div class="sk-modal" style="max-width:560px;">
+        <div class="sk-modal-header">
+            <div>
+                <h3>Tambah Item Pemberian Obat</h3>
+                <p>Pilih dari master obat atau ketik nama obat secara manual</p>
+            </div>
+            <button type="button" id="btnCloseModalObatPemberian" class="sk-modal-close">&times;</button>
+        </div>
+        <div class="sk-modal-body">
+            <input type="hidden" id="po_obat_id">
+            <div class="sk-field" style="position:relative;">
+                <label>Nama Obat *</label>
+                <input type="text" id="po_nama_obat" placeholder="Ketik minimal 2 huruf untuk mencari master obat atau ketik bebas..." autocomplete="off">
+                <div id="po_obat_dropdown" class="hidden" style="position:absolute; left:0; right:0; top:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px; max-height:200px; overflow-y:auto; z-index:20; box-shadow:0 8px 20px rgba(15,23,42,0.15);"></div>
+            </div>
+            <div class="sk-grid-3" style="grid-template-columns:1fr 1fr;">
+                <div class="sk-field">
+                    <label>Kelompok Rute *</label>
+                    <select id="po_kelompok_rute">
+                        <option value="INJEKSI">Injeksi</option>
+                        <option value="PO" selected>P/O (Per Oral)</option>
+                        <option value="LAIN_LAIN">Lain-lain (Infus / Topikal / Tetes)</option>
+                    </select>
+                </div>
+                <div class="sk-field">
+                    <label>Dosis / Aturan Pakai</label>
+                    <input type="text" id="po_dosis" placeholder="Contoh: 3 x 1 amp / 500 mg">
+                </div>
+            </div>
+            <div class="sk-field">
+                <label>Keterangan (Ket.)</label>
+                <input type="text" id="po_keterangan" placeholder="Catatan instruksi dokter / kondisi khusus...">
+            </div>
+        </div>
+        <div class="sk-modal-footer">
+            <button type="button" id="btnBatalModalObatPemberian" class="sk-btn-secondary">Batal</button>
+            <button type="button" id="btnSimpanModalObatPemberian" class="sk-btn-primary">💾 Simpan Item Obat</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CATAT JAM & PARAF PEMBERIAN OBAT -->
+<div id="modalCatatPemberianLog" class="sk-modal-overlay hidden" style="z-index:10260;">
+    <div class="sk-modal" style="max-width:500px;">
+        <div class="sk-modal-header">
+            <div>
+                <h3>Catat Pemberian Obat</h3>
+                <p id="po_log_obat_label">Item obat</p>
+            </div>
+            <button type="button" id="btnCloseModalLogPemberian" class="sk-modal-close">&times;</button>
+        </div>
+        <div class="sk-modal-body">
+            <input type="hidden" id="po_log_jadwal_id">
+            <div class="sk-grid-3" style="grid-template-columns:1fr 1fr;">
+                <div class="sk-field">
+                    <label>Tanggal Pemberian *</label>
+                    <input type="date" id="po_log_tanggal">
+                </div>
+                <div class="sk-field">
+                    <label>Jam Pemberian *</label>
+                    <input type="time" id="po_log_jam">
+                </div>
+            </div>
+            <div class="sk-field">
+                <label>Status Pemberian *</label>
+                <select id="po_log_status">
+                    <option value="DIBERIKAN">✅ Diberikan</option>
+                    <option value="DITUNDA">⏸️ Ditunda</option>
+                    <option value="DITOLAK">⛔ Ditolak / Dihentikan</option>
+                </select>
+            </div>
+            <div class="sk-field">
+                <label>Catatan (Opsional / Alasan jika Ditunda/Ditolak)</label>
+                <input type="text" id="po_log_catatan" placeholder="Contoh: TD pasien rendah, pasien puasa, atau selesai infus...">
+            </div>
+        </div>
+        <div class="sk-modal-footer">
+            <button type="button" id="btnBatalModalLogPemberian" class="sk-btn-secondary">Batal</button>
+            <button type="button" id="btnSimpanModalLogPemberian" class="sk-btn-primary">💾 Simpan Jam &amp; Paraf</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,331 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/pendaftaran.css') }}?v=1.2.0">
+{% endblock %}
+
+{% block content %}
+<div id="pendaftaran-dashboard" class="pd-dash">
+
+    <!-- =====================================================
+         1. HEADER & FILTER PERIODE
+    ====================================================== -->
+    <section class="pd-hero">
+        <div class="pd-hero-left">
+            <div class="pd-eyebrow">
+                <span class="pd-dot"></span>
+                <span>MODUL PENDAFTARAN</span>
+                <span class="pd-sep">•</span>
+                <span id="pdPeriodBadge">Tahun Ini</span>
+            </div>
+            <h1>Dashboard Pendaftaran Pasien</h1>
+            <p class="pd-subtitle">
+                Pemantauan terpadu pasien <strong>Rawat Jalan</strong>, <strong>Rawat Darurat</strong>, dan
+                <strong>Rawat Inap</strong> beserta klasifikasi <strong>Pasien Baru</strong> &amp; <strong>Pasien Lama</strong>.
+            </p>
+
+            <div class="pd-quick-links">
+                <a href="{{ url_for('pendaftaran.pendaftaran_pasien') }}" class="pd-qlink">+ Daftar Rawat Jalan</a>
+                <a href="{{ url_for('pendaftaran.pendaftaran_rawat_darurat') }}" class="pd-qlink">+ Daftar Rawat Darurat</a>
+                <a href="{{ url_for('pendaftaran.pendaftaran_rawat_inap') }}" class="pd-qlink">+ Daftar Rawat Inap</a>
+                <a href="{{ url_for('pendaftaran.kunjungan_pasien') }}" class="pd-qlink pd-qlink-ghost">Daftar Kunjungan</a>
+            </div>
+        </div>
+
+        <div class="pd-controls">
+            <div class="pd-period-pills" role="group" aria-label="Filter Periode">
+                <button type="button" class="pd-pill" data-period="today">Hari Ini</button>
+                <button type="button" class="pd-pill" data-period="7d">7 Hari</button>
+                <button type="button" class="pd-pill" data-period="30d">30 Hari</button>
+                <button type="button" class="pd-pill" data-period="month">Bulan Ini</button>
+                <button type="button" class="pd-pill active" data-period="year">Tahun Ini</button>
+            </div>
+            <div class="pd-date-range">
+                <input type="date" id="pdStartDate" aria-label="Tanggal Mulai">
+                <span>s/d</span>
+                <input type="date" id="pdEndDate" aria-label="Tanggal Selesai">
+                <button type="button" id="pdApplyCustom" class="pd-btn-orange">Terapkan</button>
+                <button type="button" id="pdRefreshBtn" class="pd-btn-ghost" title="Muat Ulang">↻</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="pdAlert" class="pd-alert" hidden role="alert"></div>
+
+        <!-- New Queue Display Card -->
+        <section class="pd-queue-card">
+            <div class="queue-card">
+                <div class="queue-badge">Sedang Dilayani</div>
+                <div class="queue-loket">Loket Pendaftaran 01</div>
+                <h1 class="queue-number" id="currentQueueNumber">A-001</h1>
+                <p class="queue-info">Silakan menuju ke loket pendaftaran utama.</p>
+                <div class="queue-actions">
+                    <button class="pd-btn-orange" id="nextQueueBtn">Panggil Berikutnya</button>
+                    <button class="pd-btn-ghost" id="recallQueueBtn">Panggil Ulang</button>
+                </div>
+            </div>
+        </section>
+
+    <!-- =====================================================
+         2. RINGKASAN PASIEN BARU & PASIEN LAMA
+    ====================================================== -->
+    <section class="pd-kpi-grid">
+        <article class="pd-kpi-card pd-kpi-navy">
+            <div class="pd-kpi-label">Total Pendaftaran</div>
+            <div class="pd-kpi-val" id="pdTotalPendaftaran">0</div>
+            <div class="pd-kpi-sub">Gabungan Rawat Jalan, Rawat Darurat &amp; Rawat Inap</div>
+        </article>
+
+        <article class="pd-kpi-card pd-kpi-orange">
+            <div class="pd-kpi-label">
+                Pasien Baru
+                <span class="pd-pct-badge pd-pct-orange" id="pdPersenBaru">0%</span>
+            </div>
+            <div class="pd-kpi-val" id="pdPasienBaru">0</div>
+            <div class="pd-kpi-sub">Kunjungan pertama kali terdaftar</div>
+        </article>
+
+        <article class="pd-kpi-card pd-kpi-slate">
+            <div class="pd-kpi-label">
+                Pasien Lama
+                <span class="pd-pct-badge pd-pct-navy" id="pdPersenLama">0%</span>
+            </div>
+            <div class="pd-kpi-val" id="pdPasienLama">0</div>
+            <div class="pd-kpi-sub">Pasien kontrol / kunjungan berulang</div>
+        </article>
+
+        <article class="pd-kpi-card pd-kpi-teal">
+            <div class="pd-kpi-label">Operasional Hari Ini</div>
+            <div class="pd-kpi-val" id="pdHariIni">0</div>
+            <div class="pd-kpi-sub">
+                Antrian Aktif: <strong id="pdAntrianAktif">0</strong> • Sedang Rawat Inap: <strong id="pdInapAktifTop">0</strong>
+            </div>
+        </article>
+    </section>
+
+    <!-- =====================================================
+         3. KARTU DETAIL 3 LAYANAN (RJ, RD, RI)
+    ====================================================== -->
+    <section class="pd-services-grid">
+        <!-- RAWAT JALAN -->
+        <article class="pd-service-card pd-srv-rj">
+            <div class="pd-srv-head">
+                <div>
+                    <span class="pd-srv-tag">INSTALASI 1</span>
+                    <h3>Pasien Rawat Jalan</h3>
+                </div>
+                <div class="pd-srv-total" id="rjTotal">0</div>
+            </div>
+
+            <div class="pd-srv-split">
+                <div class="pd-split-box pd-box-baru">
+                    <span>Pasien Baru</span>
+                    <strong id="rjBaru">0</strong>
+                </div>
+                <div class="pd-split-box pd-box-lama">
+                    <span>Pasien Lama</span>
+                    <strong id="rjLama">0</strong>
+                </div>
+            </div>
+
+            <div class="pd-ratio-bar" title="Proporsi Pasien Baru vs Lama">
+                <div class="pd-ratio-baru" id="rjRatioBaru" style="width: 50%;"></div>
+            </div>
+
+            <div class="pd-srv-foot">
+                <span>Hari Ini: <strong id="rjHariIni">0</strong></span>
+                <span>Antrian Aktif: <strong id="rjAntrian">0</strong></span>
+            </div>
+        </article>
+
+        <!-- RAWAT DARURAT -->
+        <article class="pd-service-card pd-srv-rd">
+            <div class="pd-srv-head">
+                <div>
+                    <span class="pd-srv-tag">INSTALASI 2 (IGD)</span>
+                    <h3>Pasien Rawat Darurat</h3>
+                </div>
+                <div class="pd-srv-total" id="rdTotal">0</div>
+            </div>
+
+            <div class="pd-srv-split">
+                <div class="pd-split-box pd-box-baru">
+                    <span>Pasien Baru</span>
+                    <strong id="rdBaru">0</strong>
+                </div>
+                <div class="pd-split-box pd-box-lama">
+                    <span>Pasien Lama</span>
+                    <strong id="rdLama">0</strong>
+                </div>
+            </div>
+
+            <div class="pd-ratio-bar" title="Proporsi Pasien Baru vs Lama">
+                <div class="pd-ratio-baru" id="rdRatioBaru" style="width: 50%;"></div>
+            </div>
+
+            <div class="pd-srv-foot">
+                <span>Hari Ini: <strong id="rdHariIni">0</strong></span>
+                <span>Antrian Aktif: <strong id="rdAntrian">0</strong></span>
+            </div>
+        </article>
+
+        <!-- RAWAT INAP -->
+        <article class="pd-service-card pd-srv-ri">
+            <div class="pd-srv-head">
+                <div>
+                    <span class="pd-srv-tag">ADMISI INAP</span>
+                    <h3>Pasien Rawat Inap</h3>
+                </div>
+                <div class="pd-srv-total" id="riTotal">0</div>
+            </div>
+
+            <div class="pd-srv-split">
+                <div class="pd-split-box pd-box-baru">
+                    <span>Pasien Baru</span>
+                    <strong id="riBaru">0</strong>
+                </div>
+                <div class="pd-split-box pd-box-lama">
+                    <span>Pasien Lama</span>
+                    <strong id="riLama">0</strong>
+                </div>
+            </div>
+
+            <div class="pd-ratio-bar" title="Proporsi Pasien Baru vs Lama">
+                <div class="pd-ratio-baru" id="riRatioBaru" style="width: 50%;"></div>
+            </div>
+
+            <div class="pd-srv-foot">
+                <span>Sedang Dirawat: <strong id="riDirawat">0</strong></span>
+                <span>Bed Terisi: <strong id="riBedInfo">0 / 0</strong></span>
+            </div>
+        </article>
+    </section>
+
+    <!-- =====================================================
+         4. GRAFIK TREN & KOMPOSISI
+    ====================================================== -->
+    <section class="pd-charts-main">
+        <div class="pd-card">
+            <div class="pd-card-head">
+                <div>
+                    <h3>Tren Kunjungan per Layanan</h3>
+                    <p id="pdTrendSubtitle">Perbandingan volume Rawat Jalan, Rawat Darurat, dan Rawat Inap</p>
+                </div>
+            </div>
+            <div class="pd-chart-box pd-chart-tall">
+                <canvas id="pdChartTrend"></canvas>
+            </div>
+        </div>
+
+        <div class="pd-card">
+            <div class="pd-card-head">
+                <div>
+                    <h3>Pasien Baru vs Pasien Lama</h3>
+                    <p>Proporsi status pengunjung pada periode terpilih</p>
+                </div>
+            </div>
+            <div class="pd-chart-box pd-chart-tall">
+                <canvas id="pdChartBaruLama"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="pd-charts-sub">
+        <div class="pd-card">
+            <div class="pd-card-head">
+                <div>
+                    <h3>Proporsi Unit Layanan</h3>
+                    <p>Rawat Jalan, Rawat Darurat &amp; Rawat Inap</p>
+                </div>
+            </div>
+            <div class="pd-chart-box">
+                <canvas id="pdChartLayanan"></canvas>
+            </div>
+        </div>
+
+        <div class="pd-card">
+            <div class="pd-card-head">
+                <div>
+                    <h3>Komposisi Cara Bayar / Penjamin</h3>
+                    <p>Distribusi kunjungan berdasarkan penjamin</p>
+                </div>
+            </div>
+            <div class="pd-chart-box">
+                <canvas id="pdChartPenjamin"></canvas>
+            </div>
+        </div>
+
+        <div class="pd-card">
+            <div class="pd-card-head">
+                <div>
+                    <h3>Wilayah / Kelurahan Terbanyak</h3>
+                    <p>Asal domisili pasien terdaftar</p>
+                </div>
+            </div>
+            <div class="pd-chart-box">
+                <canvas id="pdChartDaerah"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         5. TABEL MONITORING PASIEN TERPADU
+    ====================================================== -->
+    <section class="pd-card">
+        <div class="pd-table-toolbar">
+            <div>
+                <h3>Daftar Pendaftaran Pasien</h3>
+                <p>Pilih filter layanan/status atau pencarian, lalu klik <strong>Tampilkan</strong> untuk memuat data (maks. 100 terbaru).</p>
+            </div>
+
+            <form id="pdListForm" class="pd-table-filters">
+                <div class="pd-tabs" role="tablist" aria-label="Filter Layanan">
+                    <button type="button" class="pd-tab active" data-layanan="ALL">Semua</button>
+                    <button type="button" class="pd-tab" data-layanan="RJ">Rawat Jalan</button>
+                    <button type="button" class="pd-tab" data-layanan="RD">Rawat Darurat</button>
+                    <button type="button" class="pd-tab" data-layanan="RI">Rawat Inap</button>
+                </div>
+
+                <select id="pdFilterStatus" aria-label="Filter Pasien Baru/Lama">
+                    <option value="ALL">Semua Pasien (Baru &amp; Lama)</option>
+                    <option value="PASIEN BARU">Pasien Baru Saja</option>
+                    <option value="PASIEN LAMA">Pasien Lama Saja</option>
+                </select>
+
+                <input type="search" id="pdSearchInput" placeholder="Cari No RM / Nama / No Kunjungan...">
+
+                <button type="submit" id="pdSubmitListBtn" class="pd-btn-submit-list">Tampilkan</button>
+                <button type="button" id="pdClearListBtn" class="pd-btn-reset-list">Kosongkan</button>
+            </form>
+        </div>
+
+        <div class="pd-table-wrap">
+            <table class="pd-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>No Kunjungan</th>
+                        <th>No RM</th>
+                        <th>Nama Pasien</th>
+                        <th>Layanan</th>
+                        <th>Ruangan / Poli</th>
+                        <th>Dokter / DPJP</th>
+                        <th>Status Pasien</th>
+                        <th>Cara Bayar</th>
+                        <th>Status Layanan</th>
+                    </tr>
+                </thead>
+                <tbody id="pdTableBody">
+                    <tr><td colspan="11" class="pd-empty">Pilih filter lalu klik <strong>Tampilkan</strong> untuk memuat daftar pasien.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pendaftaran/dashboard.js') }}?v=1.2.0"></script>
+{% endblock %}

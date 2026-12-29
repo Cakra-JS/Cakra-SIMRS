@@ -1,0 +1,1767 @@
+
+/* =========================================================
+   DSMARThealth
+   MODUL : BANK DARAH
+   HALAMAN: PERMINTAAN DARAH PASIEN
+   FILE  : bd_pemintaan_darah.css
+   ========================================================= */
+
+.bd-pemintaan-page {
+    width: 100%;
+    color: #263445;
+    font-size: 13px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.bd-pemintaan-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.bd-pemintaan-page .page-title {
+    margin: 0;
+    color: #243449;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.bd-pemintaan-page .page-subtitle {
+    margin: 5px 0 0;
+    color: #78879a;
+    font-size: 12px;
+}
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.bd-pemintaan-page .btn-primary,
+.bd-pemintaan-page .btn-secondary,
+.bd-pemintaan-page .btn-outline,
+.modal-box .btn-primary,
+.modal-box .btn-secondary,
+.modal-box .btn-outline {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.bd-pemintaan-page .btn-primary,
+.modal-box .btn-primary {
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.bd-pemintaan-page .btn-primary:hover,
+.modal-box .btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.bd-pemintaan-page .btn-secondary,
+.modal-box .btn-secondary {
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #dbe2ea;
+}
+
+.bd-pemintaan-page .btn-secondary:hover,
+.modal-box .btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.bd-pemintaan-page .btn-outline,
+.modal-box .btn-outline {
+    color: #2563eb;
+    background: #fff;
+    border: 1px solid #bfdbfe;
+}
+
+.bd-pemintaan-page .btn-outline:hover,
+.modal-box .btn-outline:hover {
+    background: #eff6ff;
+}
+
+.bd-pemintaan-page button:disabled,
+.modal-box button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.bd-pemintaan-page .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.bd-pemintaan-page .summary-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 88px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e6ebf1;
+    border-radius: 9px;
+    box-shadow: 0 2px 7px rgba(25, 42, 70, 0.04);
+}
+
+.bd-pemintaan-page .summary-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.bd-pemintaan-page .summary-blue {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.bd-pemintaan-page .summary-orange {
+    color: #d97706;
+    background: #ffedd5;
+}
+
+.bd-pemintaan-page .summary-purple {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.bd-pemintaan-page .summary-green {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.bd-pemintaan-page .summary-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.bd-pemintaan-page .summary-card strong {
+    display: block;
+    color: #263445;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   PANEL
+   ========================================================= */
+
+.bd-pemintaan-page .panel {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e6ebf1;
+    border-radius: 9px;
+    box-shadow: 0 2px 7px rgba(25, 42, 70, 0.035);
+}
+
+.bd-pemintaan-page .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.bd-pemintaan-page .panel-heading h3 {
+    margin: 0;
+    color: #29384b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.bd-pemintaan-page .panel-heading p {
+    margin: 4px 0 0;
+    color: #8491a2;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FILTER PERMINTAAN DARAH - RESPONSIVE
+========================================================= */
+
+.bd-pemintaan-page .top-controls {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.15fr)
+        minmax(0, 1.5fr)
+        110px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bd-pemintaan-page .filter-group {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+}
+
+.bd-pemintaan-page .filter-group label {
+    display: block;
+    margin: 0;
+    color: #526174;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bd-pemintaan-page .filter-group input,
+.bd-pemintaan-page .filter-group select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 7px 10px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #d5dde7;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.bd-pemintaan-page .filter-group input:focus,
+.bd-pemintaan-page .filter-group select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.bd-pemintaan-page .filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.bd-pemintaan-page .filter-actions button {
+    width: 100%;
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* RESET BUTTON */
+.bd-pemintaan-page .panel-heading > #btnResetFilter {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   TABLET / LAPTOP KECIL
+========================================================= */
+
+@media (max-width: 1200px) {
+    .bd-pemintaan-page .top-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .bd-pemintaan-page .filter-group {
+        grid-template-columns: 105px minmax(0, 1fr);
+    }
+
+    .bd-pemintaan-page .filter-search {
+        grid-column: 1 / 2;
+    }
+
+    .bd-pemintaan-page .filter-actions {
+        grid-column: 2 / 3;
+        align-self: end;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .bd-pemintaan-page .panel {
+        padding: 13px;
+    }
+
+    .bd-pemintaan-page .panel-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .bd-pemintaan-page .top-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+    }
+
+    .bd-pemintaan-page .filter-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .bd-pemintaan-page .filter-group label {
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .bd-pemintaan-page .filter-group input,
+    .bd-pemintaan-page .filter-group select {
+        width: 100%;
+        height: 42px;
+        font-size: 13px;
+    }
+
+    .bd-pemintaan-page .filter-search {
+        grid-column: auto;
+    }
+
+    .bd-pemintaan-page .filter-actions {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .bd-pemintaan-page .filter-actions button {
+        width: 100%;
+        height: 42px;
+    }
+
+    .bd-pemintaan-page .panel-heading > #btnResetFilter {
+        width: auto;
+    }
+}
+
+/* =========================================================
+   MOBILE KECIL
+========================================================= */
+
+@media (max-width: 380px) {
+    .bd-pemintaan-page .panel {
+        padding: 11px;
+    }
+
+    .bd-pemintaan-page .filter-group input,
+    .bd-pemintaan-page .filter-group select {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.bd-pemintaan-page .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e7ecf2;
+    border-radius: 7px;
+}
+
+.bd-pemintaan-page .list-table,
+.modal-box .table-detail {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.bd-pemintaan-page .list-table {
+    min-width: 1000px;
+}
+
+.bd-pemintaan-page .list-table thead th,
+.modal-box .table-detail thead th {
+    padding: 11px 10px;
+    color: #526174;
+    background: #f4f7fa;
+    border-bottom: 1px solid #e1e7ee;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.bd-pemintaan-page .list-table tbody td,
+.modal-box .table-detail tbody td {
+    padding: 11px 10px;
+    color: #405066;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+
+.bd-pemintaan-page .list-table tbody tr:hover,
+.modal-box .table-detail tbody tr:hover {
+    background: #f8fbff;
+}
+
+.bd-pemintaan-page .list-table tbody tr:last-child td,
+.modal-box .table-detail tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bd-pemintaan-page .text-center {
+    text-align: center !important;
+}
+
+.bd-pemintaan-page .empty-cell {
+    padding: 35px 15px !important;
+    color: #94a3b8 !important;
+    text-align: center;
+}
+
+/* =========================================================
+   TABLE FOOTER / PAGINATION
+   ========================================================= */
+
+.bd-pemintaan-page .table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 13px;
+    color: #8491a2;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.bd-pemintaan-page .pagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bd-pemintaan-page .pagination button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    color: #526174;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.bd-pemintaan-page .pagination button:hover,
+.bd-pemintaan-page .pagination button.active {
+    color: #fff;
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.bd-pemintaan-page .pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+.bd-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bd-status-draft {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.bd-status-diajukan {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.bd-status-verifikasi {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.bd-status-crossmatch {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.bd-status-siap-distribusi {
+    color: #0e7490;
+    background: #cffafe;
+}
+
+.bd-status-distribusi {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.bd-status-diterima,
+.bd-status-selesai {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.bd-status-ditolak {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* =========================================================
+   TABLE ACTION
+   ========================================================= */
+
+.bd-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.bd-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    color: #526174;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bd-action-btn:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.bd-action-btn.danger:hover {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* =========================================================
+   MODAL OVERLAY
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: none;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.modal-overlay.show {
+    display: flex !important;
+}
+
+.modal-box {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    max-height: calc(100vh - 36px);
+    overflow: hidden;
+    background: #fff;
+    border-radius: 11px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+    animation: bdModalShow 0.2s ease;
+}
+
+.modal-box.modal-wide {
+    max-width: 1100px;
+}
+
+.modal-box.modal-small {
+    max-width: 540px;
+}
+
+@keyframes bdModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.modal-box .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.modal-box .modal-header h3 {
+    margin: 0;
+    color: #26364a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-box .modal-header p {
+    margin: 4px 0 0;
+    color: #8995a5;
+    font-size: 11px;
+}
+
+.modal-box .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: #64748b;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-box .modal-close:hover {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+/* =========================================================
+   MODAL BODY / FOOTER
+   ========================================================= */
+
+.modal-box .modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 20px;
+}
+
+.modal-box .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 13px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e8edf3;
+}
+
+/* =========================================================
+   SECTION BOX
+   ========================================================= */
+
+.modal-box .section-box {
+    margin-bottom: 16px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e3e9f0;
+    border-radius: 8px;
+}
+
+.modal-box .section-box:last-child {
+    margin-bottom: 0;
+}
+
+.modal-box .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.modal-box .section-heading h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modal-box .section-heading p {
+    margin: 4px 0 0;
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.modal-box .section-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FORM GRID - 3 KOLOM
+   ========================================================= */
+
+.modal-box .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px 15px;
+}
+
+.modal-box .form-grid-two {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 15px;
+}
+
+/* Label di kiri, input di kanan */
+.modal-box .form-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.modal-box .form-row label {
+    margin: 0;
+    color: #526174;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.modal-box .form-full {
+    grid-column: 1 / -1;
+}
+
+.modal-box .form-row input,
+.modal-box .form-row select,
+.modal-box .form-row textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 10px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #d5dde7;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Tampilan tablet */
+@media (max-width: 1100px) {
+    .modal-box .form-grid,
+    .modal-box .form-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 650px) {
+    .modal-box .form-grid,
+    .modal-box .form-grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-box .form-row {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+}
+
+/* =========================================================
+   AUTOCOMPLETE PASIEN
+   ========================================================= */
+
+.modal-box .autocomplete-wrapper {
+    position: relative;
+}
+
+.modal-box .suggest-box,
+.modal-box .bd-autocomplete-list {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    display: none;
+    max-height: 230px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.13);
+}
+
+.modal-box .suggest-box.show,
+.modal-box .bd-autocomplete-list.show {
+    display: block;
+}
+
+.modal-box .suggest-box > div,
+.modal-box .bd-autocomplete-list > div,
+.modal-box .suggestion-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf1f5;
+    cursor: pointer;
+}
+
+.modal-box .suggest-box > div:last-child,
+.modal-box .bd-autocomplete-list > div:last-child,
+.modal-box .suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.modal-box .suggest-box > div:hover,
+.modal-box .bd-autocomplete-list > div:hover,
+.modal-box .suggestion-item:hover,
+.modal-box .suggestion-item.active {
+    background: #eff6ff;
+}
+
+/* =========================================================
+   DETAIL TOOLBAR
+   ========================================================= */
+
+.modal-box .detail-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+.modal-box .detail-toolbar strong {
+    display: block;
+    color: #334155;
+    font-size: 11px;
+}
+
+.modal-box .detail-toolbar small {
+    display: block;
+    margin-top: 3px;
+    color: #8995a5;
+    font-size: 10px;
+}
+
+/* =========================================================
+   DETAIL TABLE
+   ========================================================= */
+
+.modal-box .table-detail {
+    min-width: 650px;
+}
+
+.modal-box .table-detail th,
+.modal-box .table-detail td {
+    padding: 10px 9px;
+}
+
+.modal-box .table-detail .empty-row td {
+    padding: 25px 12px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.modal-box .table-detail input,
+.modal-box .table-detail select {
+    width: 100%;
+    min-width: 75px;
+    min-height: 32px;
+    padding: 6px 8px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #d5dde7;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.modal-box .table-detail input:focus,
+.modal-box .table-detail select:focus {
+    border-color: #60a5fa;
+    outline: none;
+}
+
+/* =========================================================
+   INPUT SUFFIX
+   ========================================================= */
+
+.modal-box .input-suffix {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.modal-box .input-suffix input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 6px 0 0 6px;
+}
+
+.modal-box .input-suffix span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    padding: 0 9px;
+    color: #64748b;
+    background: #f1f5f9;
+    border: 1px solid #d5dde7;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    font-size: 11px;
+}
+
+/* =========================================================
+   DETAIL CONTENT / EMPTY STATE
+   ========================================================= */
+
+.modal-box .empty-state {
+    padding: 30px 15px;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+}
+
+.modal-box .empty-state strong {
+    display: block;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.modal-box .detail-section {
+    margin-bottom: 18px;
+}
+
+.modal-box .detail-section h4 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    color: #334155;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 13px;
+}
+
+.modal-box .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.modal-box .detail-item span {
+    display: block;
+    margin-bottom: 4px;
+    color: #8491a2;
+    font-size: 10px;
+}
+
+.modal-box .detail-item strong {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .bd-pemintaan-page .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bd-pemintaan-page .top-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .bd-pemintaan-page .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .bd-pemintaan-page .filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .bd-pemintaan-page .filter-actions button {
+        width: auto;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bd-pemintaan-page .page-header {
+        align-items: flex-start;
+    }
+
+    .bd-pemintaan-page .page-title {
+        font-size: 18px;
+    }
+
+    .bd-pemintaan-page .panel {
+        padding: 12px;
+    }
+
+    .bd-pemintaan-page .top-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .bd-pemintaan-page .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-box {
+        max-height: calc(100vh - 20px);
+    }
+
+    .modal-box .modal-header,
+    .modal-box .modal-body,
+    .modal-box .modal-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .modal-box .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .bd-pemintaan-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bd-pemintaan-page .page-header > .btn-primary {
+        width: 100%;
+    }
+
+    .bd-pemintaan-page .summary-grid {
+        gap: 8px;
+    }
+
+    .bd-pemintaan-page .summary-card {
+        min-height: 75px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .bd-pemintaan-page .summary-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        font-size: 16px;
+    }
+
+    .bd-pemintaan-page .summary-card strong {
+        font-size: 18px;
+    }
+
+    .bd-pemintaan-page .summary-card span {
+        font-size: 10px;
+    }
+
+    .bd-pemintaan-page .top-controls {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .bd-pemintaan-page .filter-search {
+        grid-column: auto;
+    }
+
+    .bd-pemintaan-page .filter-actions {
+        grid-column: auto;
+    }
+
+    .bd-pemintaan-page .filter-actions button {
+        width: 100%;
+    }
+
+    .modal-box .form-grid,
+    .modal-box .form-grid-two {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-box .form-full {
+        grid-column: auto;
+    }
+
+    .modal-box .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-box .detail-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .modal-box .detail-toolbar button {
+        width: 100%;
+    }
+
+    .modal-box .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .modal-box .modal-footer button {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   POPUP PILIH KOMPONEN DARAH
+   ========================================================= */
+
+#modalKomponenDarah .modal-box.modal-small {
+    max-width: 760px;
+    width: 100%;
+}
+
+/* Daftar komponen */
+#modalKomponenDarah .daftar-komponen-darah {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Kartu komponen */
+#modalKomponenDarah .item-komponen-darah {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* Header komponen */
+#modalKomponenDarah .komponen-darah-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+}
+
+#modalKomponenDarah .komponen-darah-header strong {
+    color: #26364a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#modalKomponenDarah .komponen-darah-header span {
+    padding: 4px 9px;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Daftar kantong */
+#modalKomponenDarah .daftar-kantong-darah {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Item kantong */
+#modalKomponenDarah .item-kantong-darah {
+    padding: 10px 12px;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Komponen tanpa stok */
+#modalKomponenDarah .item-komponen-darah
+.komponen-darah-header span:has(+ .tidak-tersedia) {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #modalKomponenDarah .modal-box.modal-small {
+        max-width: 100%;
+    }
+
+    #modalKomponenDarah .daftar-kantong-darah {
+        grid-template-columns: 1fr;
+    }
+
+    #modalKomponenDarah .komponen-darah-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   POPUP PILIH KOMPONEN DARAH
+   ========================================================= */
+
+#modalKomponenDarah .modal-box.modal-small {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Area isi popup */
+#modalKomponenDarah .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Header pencarian */
+#modalKomponenDarah .header-daftar-komponen {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+}
+
+#modalKomponenDarah .header-daftar-komponen label {
+    margin: 0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#modalKomponenDarah .header-daftar-komponen input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+    outline: none;
+    color: #334155;
+    background: #fff;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+#modalKomponenDarah .header-daftar-komponen input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* Daftar komponen - scroll vertikal */
+#modalKomponenDarah .daftar-komponen-darah {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 430px;
+    min-height: 120px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 6px 2px 2px;
+}
+
+/* Scrollbar */
+#modalKomponenDarah .daftar-komponen-darah::-webkit-scrollbar {
+    width: 6px;
+}
+
+#modalKomponenDarah .daftar-komponen-darah::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+#modalKomponenDarah .daftar-komponen-darah::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Kartu komponen */
+#modalKomponenDarah .item-komponen-darah {
+    flex-shrink: 0;
+    padding: 13px 14px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#modalKomponenDarah .komponen-darah-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+}
+
+#modalKomponenDarah .komponen-darah-header strong {
+    color: #26364a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#modalKomponenDarah .komponen-darah-header span {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#modalKomponenDarah .komponen-darah-header .tersedia {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+#modalKomponenDarah .komponen-darah-header .tidak-tersedia {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* Daftar kantong */
+#modalKomponenDarah .daftar-kantong-darah {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#modalKomponenDarah .item-kantong-darah {
+    padding: 10px 12px;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Pesan kosong */
+#modalKomponenDarah .empty-state {
+    padding: 25px 15px;
+    color: #64748b;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Footer tetap di bawah */
+#modalKomponenDarah .modal-footer {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #modalKomponenDarah .modal-box.modal-small {
+        max-width: 100%;
+        max-height: 94vh;
+    }
+
+    #modalKomponenDarah .header-daftar-komponen {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    #modalKomponenDarah .daftar-komponen-darah {
+        max-height: 55vh;
+    }
+
+    #modalKomponenDarah .daftar-kantong-darah {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Riwayat transfusi dan alergi */
+.form-row-inline {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-row-inline > label {
+    margin-bottom: 0;
+}
+
+.radio-inline-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.radio-inline-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.radio-inline-group input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .form-row-inline {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .radio-inline-group {
+        justify-content: flex-start;
+    }
+}
+
+.komponen-detail-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge-stok-komponen {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-stok-komponen.tersedia {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-stok-komponen.tidak-tersedia {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.bd-action-btn i {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.bd-action-btn {
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   DETAIL POPUP PERMINTAAN DARAH
+===================================================== */
+
+.bd-detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bd-detail-section {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.bd-detail-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #183b5b;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.bd-detail-section-title i {
+    color: #2874d0;
+    width: 18px;
+}
+
+/* GRID TETAP 3 KOLOM */
+.bd-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+/* LABEL DAN NILAI BERDAMPINGAN */
+.bd-detail-field {
+    display: grid;
+    grid-template-columns: minmax(90px, 42%) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bd-detail-field label {
+    font-size: 11px;
+    color: #788695;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.bd-detail-field div {
+    font-size: 12px;
+    color: #263849;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* INDIKASI DAN CATATAN */
+.bd-detail-full {
+    margin-top: 12px;
+}
+
+.bd-detail-full .bd-detail-field {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+    background: #f8fafc;
+    border-radius: 7px;
+    padding: 11px 13px;
+}
+
+/* TABEL KOMPONEN DARAH */
+.bd-detail-section .table-container {
+    overflow-x: auto;
+}
+
+.bd-detail-section .list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bd-detail-section .list-table th,
+.bd-detail-section .list-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.bd-detail-section .list-table tfoot th {
+    background: #f5f8fc;
+    color: #183b5b;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bd-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bd-detail-field {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .bd-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-detail-field {
+        grid-template-columns: 120px minmax(0, 1fr);
+    }
+
+    .bd-detail-full .bd-detail-field {
+        grid-template-columns: 120px minmax(0, 1fr);
+    }
+}
+
+
+/* Center isi tabel Detail Permintaan Darah */
+.bd-detail-section .list-table tbody td {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* Header tabel juga center */
+.bd-detail-section .list-table thead th {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* Footer tabel center */
+.bd-detail-section .list-table tfoot th {
+    text-align: center !important;
+}
+
+
+/* =====================================================
+   TABEL DETAIL PERMINTAAN DARAH
+===================================================== */
+
+/* Bungkus tabel */
+.bd-detail-section .table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+/* Struktur tabel */
+.bd-detail-section .list-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+/* Header */
+.bd-detail-section .list-table thead th {
+    background: #f1f6fa;
+    color: #29465e;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center !important;
+    padding: 12px 10px;
+    border: 1px solid #dce4ec;
+    white-space: nowrap;
+}
+
+/* Isi tabel */
+.bd-detail-section .list-table tbody td {
+    color: #465363;
+    font-size: 12px;
+    text-align: center !important;
+    vertical-align: middle;
+    padding: 12px 10px;
+    border: 1px solid #e3e9ef;
+}
+
+/* Baris bergantian */
+.bd-detail-section .list-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Efek hover */
+.bd-detail-section .list-table tbody tr:hover {
+    background: #edf6ff;
+}
+
+/* Footer total */
+.bd-detail-section .list-table tfoot th {
+    background: #eaf3f9;
+    color: #294b65;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center !important;
+    padding: 12px 10px;
+    border: 1px solid #dce4ec;
+}
+
+/* Kolom nomor dan angka */
+.bd-detail-section .list-table td strong {
+    color: #294b65;
+    font-weight: 700;
+}
+
+/* Tabel kosong */
+.bd-detail-section .list-table .empty-cell {
+    text-align: center !important;
+    padding: 18px;
+    color: #8995a2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bd-detail-section .table-container {
+        overflow-x: auto;
+    }
+
+    .bd-detail-section .list-table {
+        min-width: 650px;
+    }
+}

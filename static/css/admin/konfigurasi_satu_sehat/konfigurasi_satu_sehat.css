@@ -1,0 +1,483 @@
+/* ==========================
+   PAGE TITLE
+========================== */
+.page-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* ==========================
+   SECTION BOX
+========================== */
+.section-box {
+    padding: 18px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.section-box h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* ==========================
+   GRID SYSTEM
+========================== */
+.grid-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.grid-col {
+    flex: 1;
+    min-width: 320px;
+}
+
+/* ==========================
+   FORM ROW
+========================== */
+.form-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.form-row label {
+    width: 150px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+/* ==========================
+   INPUT STYLE
+========================== */
+input,
+select {
+    padding: 7px 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #1E90FF;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(30,144,255,0.15);
+}
+
+/* ==========================
+   INPUT WIDTH
+========================== */
+.input-long {
+    width: 360px;
+}
+
+.input-medium {
+    width: 260px;
+}
+
+.input-short {
+    width: 160px;
+}
+
+/* ==========================
+   REQUIRED TEXT
+========================== */
+.req {
+    color: red;
+    font-size: 11px;
+}
+
+/* ==========================
+   INVALID FIELD
+========================== */
+.invalid-field {
+    border: 1px solid red !important;
+    background: #fff !important;
+}
+
+/* ==========================
+   ACTION BUTTONS
+========================== */
+.action-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.action-row button {
+    min-width: 180px;
+    height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.2s ease-in-out;
+    white-space: nowrap;
+}
+
+/* Primary */
+.btn-primary {
+    background: #1E90FF;
+    color: #fff;
+}
+.btn-primary:hover {
+    background: #1877d3;
+}
+
+/* Secondary */
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Info */
+.btn-info {
+    background: #0dcaf0;
+    color: #000;
+}
+.btn-info:hover {
+    background: #0bb5d6;
+}
+
+/* Success */
+.btn-success {
+    background: #198754;
+    color: #fff;
+}
+.btn-success:hover {
+    background: #146c43;
+}
+
+/* Disabled */
+button:disabled {
+    opacity: 0.5;
+    background: #bcbcbc !important;
+    color: #fff !important;
+    cursor: not-allowed;
+}
+
+/* ==========================
+   STATUS BADGE
+========================== */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.status-connected {
+    background: #d1f7e0;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.status-failed {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* ==========================
+   LOADING OVERLAY
+========================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 100000; /* DI BAWAH SWEET ALERT */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 16px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #ffffff33;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================
+   SWEET ALERT FIX (WAJIB)
+   Supaya selalu paling atas
+========================== */
+.swal2-container {
+    z-index: 20000 !important;
+}
+
+.swal2-popup {
+    z-index: 20001 !important;
+}
+
+.swal2-backdrop-show {
+    z-index: 19999 !important;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 900px) {
+    .grid-container {
+        flex-direction: column;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-row label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .input-long,
+    .input-medium,
+    .input-short {
+        width: 100%;
+    }
+
+    .action-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-row button {
+        width: 100%;
+    }
+}
+
+/* ==========================
+   TOGGLE SWITCH FIX TOTAL
+========================== */
+
+.switch-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;     /* panjang pas */
+    height: 16px;    /* tinggi kecil */
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 16px;
+    background-color: #d1d5db;
+    border-radius: 20px;
+    transition: 0.2s ease;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 12px;
+    width: 12px;
+    left: 2px;
+    top: 2px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s ease;
+}
+
+/* ON */
+.switch input:checked + .slider {
+    background-color: #198754;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+.status-text {
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: -110px;  /* geser mendekat ke toggle */
+}
+
+/* ==========================
+   STATUS ROW CENTER FIX
+========================== */
+
+.status-row {
+    align-items: center;   /* bikin tengah vertikal */
+}
+
+.status-row label {
+    margin-top: 0;         /* hapus margin-top 6px bawaan */
+}
+
+/* Paksa SweetAlert selalu di atas */
+.swal2-popup {
+    z-index: 999999 !important;
+}
+
+
+/* =====================================================
+   KONFIGURASI INA-CBG
+===================================================== */
+
+.connection-result {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.connection-result-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #193653;
+}
+
+.connection-result-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status-pending {
+    background: #e9ecef;
+    color: #495057;
+    border: 1px solid #ced4da;
+}
+
+.connection-message {
+    font-size: 13px;
+    color: #555;
+}
+
+.btn-eye {
+    width: 38px;
+    height: 34px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.btn-eye:hover {
+    background: #f1f5f9;
+}
+
+#formConfigEklaim .form-row {
+    align-items: center;
+}
+
+#formConfigEklaim .form-row label {
+    margin-top: 0;
+}
+
+#formConfigEklaim .action-row {
+    margin-top: 20px;
+}
+
+/* =========================================
+   ENCRYPTION KEY - INPUT + BUTTON EYE
+========================================= */
+
+#formConfigEklaim .form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#formConfigEklaim .form-row label {
+    margin-top: 0;
+}
+
+#formConfigEklaim #eklaim_encryption_key {
+    width: 360px;
+    padding-right: 10px;
+}
+
+#formConfigEklaim .btn-eye {
+    width: 38px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+#formConfigEklaim .btn-eye:hover {
+    background: #e9ecef;
+    border-color: #1E90FF;
+    color: #1E90FF;
+}
+
+#formConfigEklaim .btn-eye i {
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    #formConfigEklaim .form-row {
+        flex-wrap: wrap;
+    }
+
+    #formConfigEklaim #eklaim_encryption_key {
+        width: 100%;
+        max-width: 360px;
+    }
+}

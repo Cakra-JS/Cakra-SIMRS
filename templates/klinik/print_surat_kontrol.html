@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Rencana Kontrol — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000; background: #f1f5f9; padding: 16px; line-height: 1.5; }
+        .no-print { max-width: 210mm; margin: 0 auto 12px auto; display: flex; justify-content: flex-end; gap: 8px; }
+        .btn-action { padding: 7px 16px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+        .page { width: 210mm; margin: 0 auto; background: #fff; padding: 14mm 16mm; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+        .kop-wrap { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #182848; }
+        .kop-wrap img { width: 52px; height: 52px; object-fit: contain; }
+        .kop-text { flex: 1; text-align: center; }
+        .kop-title { font-size: 16px; font-weight: 700; color: #182848; }
+        .kop-addr { font-size: 10px; color: #333; }
+        .doc-title { text-align: center; margin: 14px 0; }
+        .doc-title h2 { font-size: 14px; font-weight: 700; text-decoration: underline; }
+        .doc-nomor { font-size: 12px; margin-top: 2px; }
+        .info-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        .info-tbl td { padding: 4px 6px; vertical-align: top; }
+        .info-tbl td.lbl { width: 185px; font-weight: 600; }
+        .info-tbl td.col { width: 14px; text-align: center; }
+        .box-plan { border: 1px solid #334155; border-radius: 6px; padding: 10px 14px; margin: 12px 0; background: #f8fafc; }
+        .sig-section { margin-top: 28px; display: flex; justify-content: flex-end; }
+        .sig-box { width: 250px; text-align: center; }
+        .sig-space { height: 68px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+        .sig-img { max-height: 62px; max-width: 160px; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 12mm 14mm; width: auto; }
+        }
+    </style>
+</head>
+<body>
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    <div class="page">
+        <div class="kop-wrap">
+            <img src="{{ logo_url }}" alt="Logo">
+            <div class="kop-text">
+                <div class="kop-title">{{ nama_instansi }}</div>
+                <div class="kop-addr">
+                    {% if alamat_instansi %}{{ alamat_instansi }}{% endif %}
+                    {% if telp_instansi %} | Telp. {{ telp_instansi }}{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="doc-title">
+            <h2>SURAT RENCANA KONTROL RAWAT JALAN</h2>
+            <div class="doc-nomor">Nomor : {{ sk.nomor_surat or '-' }}</div>
+        </div>
+
+        <table class="info-tbl">
+            <tr><td class="lbl">No. Rekam Medis</td><td class="col">:</td><td>{{ pasien.no_rm }}</td></tr>
+            <tr><td class="lbl">Nama Pasien</td><td class="col">:</td><td><b>{{ pasien.nama_lengkap }}</b></td></tr>
+            <tr><td class="lbl">Tanggal Lahir / JK</td><td class="col">:</td><td>{{ pasien.tanggal_lahir }} ({{ pasien.jenis_kelamin }})</td></tr>
+            <tr><td class="lbl">Penjamin</td><td class="col">:</td><td>{{ pasien.penjamin_nama }}</td></tr>
+            {% if sk.no_sep or pasien.default_no_sep %}
+            <tr><td class="lbl">No. SEP</td><td class="col">:</td><td><b>{{ sk.no_sep or pasien.default_no_sep }}</b></td></tr>
+            {% endif %}
+            {% if sk.no_kartu or pasien.default_no_kartu %}
+            <tr><td class="lbl">No. Kartu BPJS</td><td class="col">:</td><td>{{ sk.no_kartu or pasien.default_no_kartu }}</td></tr>
+            {% endif %}
+        </table>
+
+        <div class="box-plan">
+            <table class="info-tbl" style="margin:0;">
+                <tr><td class="lbl">Tanggal Rencana Kontrol</td><td class="col">:</td><td><b>{{ sk.tanggal_kontrol or pasien.default_tgl_kontrol or '-' }}</b></td></tr>
+                <tr><td class="lbl">Poliklinik Tujuan</td><td class="col">:</td><td>{{ sk.poli_tujuan or pasien.default_poli_tujuan or '-' }}</td></tr>
+                <tr><td class="lbl">Dokter Tujuan / DPJP</td><td class="col">:</td><td>{{ sk.dokter_tujuan or pasien.default_dokter_tujuan or '-' }}</td></tr>
+                <tr><td class="lbl">Diagnosa</td><td class="col">:</td><td>{{ sk.diagnosa or pasien.default_diagnosa or '-' }}</td></tr>
+                <tr><td class="lbl">Rencana Tindak Lanjut</td><td class="col">:</td><td>{{ sk.rencana_tindak_lanjut or pasien.default_keterangan or '-' }}</td></tr>
+            </table>
+        </div>
+
+        <p style="margin-top:10px;">Demikian surat rencana kontrol ini dibuat untuk dapat dipergunakan sebagaimana mestinya pada kunjungan kontrol berikutnya.</p>
+
+        <div class="sig-section">
+            <div class="sig-box">
+                <div>Dokter Pemeriksa / DPJP</div>
+                <div class="sig-space">
+                    {% if sk.ttd_dokter %}<img src="{{ sk.ttd_dokter }}" class="sig-img" alt="TTD Dokter">{% endif %}
+                </div>
+                <div style="font-weight:700;">({{ sk.dokter_tujuan or pasien.dokter_asal or '____________________' }})</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,363 @@
+.page-title {
+    margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.icu-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.icu-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.icu-search-input {
+    width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.icu-select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.icu-table-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    overflow-x: auto;
+}
+
+.icu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.icu-table thead th {
+    background: #084772;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.icu-table thead th:first-child { border-top-left-radius: 8px; }
+.icu-table thead th:last-child { border-top-right-radius: 8px; }
+
+.icu-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.icu-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.icu-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 24px !important;
+}
+
+.icu-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 2px 2px 2px 0;
+}
+
+.icu-badge-p1 { background: #fee2e2; color: #b91c1c; }
+.icu-badge-p2 { background: #fef3c7; color: #b45309; }
+.icu-badge-p3 { background: #dbeafe; color: #1d4ed8; }
+.icu-badge-exc { background: #ffedd5; color: #9a3412; }
+.icu-badge-empty { background: #f1f5f9; color: #64748b; }
+
+.icu-btn-action {
+    background: #0f4c81;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icu-btn-cetak {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.icu-btn-secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icu-btn-print {
+    background: #182848;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icu-btn-save {
+    background: #e88b4f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* MODAL */
+.icu-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.icu-modal-overlay.hidden {
+    display: none !important;
+}
+
+.icu-modal-box {
+    background: #f8fafc;
+    width: min(960px, 96vw);
+    max-height: 92vh;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.icu-modal-header {
+    background: linear-gradient(90deg, #182848, #0f4c81);
+    color: #ffffff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icu-close-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.icu-modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.icu-patient-banner {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 14px;
+    font-size: 13px;
+}
+
+.icu-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.icu-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.icu-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.icu-field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.icu-field input {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+.icu-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #182848;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 4px;
+}
+
+.icu-prio-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.icu-prio-card {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.icu-prio-card.prio-1 { border-left: 4px solid #dc2626; }
+.icu-prio-card.prio-2 { border-left: 4px solid #d97706; }
+.icu-prio-card.prio-3 { border-left: 4px solid #2563eb; }
+
+.icu-prio-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.icu-prio-head input {
+    width: 17px;
+    height: 17px;
+}
+
+.icu-prio-desc {
+    font-size: 12px;
+    color: #334155;
+    margin-top: 4px;
+    line-height: 1.45;
+    padding-left: 25px;
+}
+
+.icu-exc-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.icu-exc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.icu-sign-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.icu-pad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+}
+
+.icu-btn-clear {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.icu-canvas {
+    width: 100%;
+    height: 95px;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.icu-modal-footer {
+    padding: 12px 20px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

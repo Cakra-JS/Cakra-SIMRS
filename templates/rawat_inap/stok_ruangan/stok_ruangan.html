@@ -1,0 +1,291 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/stok_ruangan/stok_ruangan.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="sr-page">
+    <!-- =========================================================
+         1. TOP HEADER BAR CARD
+         ========================================================= -->
+    <section class="sr-top-card">
+        <div class="sr-top-left">
+            <div class="sr-title-row">
+                <h2 class="sr-title">Stok Ruangan &amp; BHP (Floor Stock)</h2>
+                <span class="sr-realtime-pill">Real-Time</span>
+            </div>
+            <p class="sr-subtitle">
+                Kelola stok habis pakai (handscoon, nurse cap, spuit, dll.), pemakaian shift, serta permintaan amprah ke Gudang Farmasi.
+            </p>
+        </div>
+
+        <div class="sr-top-actions">
+            <div class="sr-room-select-wrap">
+                <span class="sr-room-ico">📋</span>
+                <label for="srRuanganSelect">Ruangan:</label>
+                <select id="srRuanganSelect" class="sr-room-select">
+                    <option value="Anggrek" selected>Anggrek</option>
+                    <option value="Melati">Melati</option>
+                    <option value="Mawar">Mawar</option>
+                    <option value="ICU">ICU / HCU</option>
+                </select>
+            </div>
+
+            <button type="button" class="sr-btn sr-btn-emerald" id="btnSrOpenPemakaian">
+                + Catat Pemakaian Ruangan
+            </button>
+            <button type="button" class="sr-btn sr-btn-blue" id="btnSrOpenAmprah">
+                📋 Buat Permintaan (Amprah)
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. FOUR KPI SUMMARY CARDS
+         ========================================================= -->
+    <section class="sr-kpi-grid" aria-label="Ringkasan Stok Ruangan">
+        <button type="button" class="sr-kpi-card sr-kpi-total" data-filter-status="">
+            <div class="sr-kpi-text">
+                <span class="sr-kpi-label">Total Item BHP</span>
+                <strong class="sr-kpi-value" id="srKpiTotal">12 Item</strong>
+            </div>
+            <div class="sr-kpi-icon-box sr-ico-slate">📦</div>
+        </button>
+
+        <button type="button" class="sr-kpi-card sr-kpi-aman" data-filter-status="AMAN">
+            <div class="sr-kpi-text">
+                <span class="sr-kpi-label">Stok Aman</span>
+                <strong class="sr-kpi-value sr-val-emerald" id="srKpiAman">10</strong>
+            </div>
+            <div class="sr-kpi-icon-box sr-ico-emerald">✓</div>
+        </button>
+
+        <button type="button" class="sr-kpi-card sr-kpi-menipis" data-filter-status="MENIPIS">
+            <div class="sr-kpi-text">
+                <span class="sr-kpi-label">Stok Menipis / Habis</span>
+                <strong class="sr-kpi-value sr-val-amber" id="srKpiMenipis">2</strong>
+                <span class="sr-kpi-hint">Klik untuk filter</span>
+            </div>
+            <div class="sr-kpi-icon-box sr-ico-amber">⚠</div>
+        </button>
+
+        <button type="button" class="sr-kpi-card sr-kpi-amprah" id="srKpiAmprahCard">
+            <div class="sr-kpi-text">
+                <span class="sr-kpi-label">Permintaan Aktif / Amprah</span>
+                <strong class="sr-kpi-value sr-val-blue" id="srKpiAmprah">2</strong>
+            </div>
+            <div class="sr-kpi-icon-box sr-ico-blue">⇄</div>
+        </button>
+    </section>
+
+    <!-- =========================================================
+         3. MINIMUM STOCK ALERT BANNER
+         ========================================================= -->
+    <section class="sr-alert-banner" id="srAlertBanner">
+        <div class="sr-alert-left">
+            <span class="sr-alert-ico">⚠</span>
+            <div id="srAlertText">
+                <strong>Peringatan Stok Minimum:</strong> 2 item di Ruangan Anggrek berada di bawah stok minimum: Handscoon Non-Steril (M) &amp; Nurse Cap.
+            </div>
+        </div>
+        <button type="button" class="sr-btn sr-btn-amber" id="btnSrAmprahLow">
+            Amprah Sekarang
+        </button>
+    </section>
+
+    <!-- =========================================================
+         4. TABBED DATA CARD (STOK / RIWAYAT PEMAKAIAN / AMPRAH)
+         ========================================================= -->
+    <section class="sr-main-card">
+        <div class="sr-tabs-bar">
+            <button type="button" class="sr-tab-btn is-active" data-tab="tabStok">
+                Daftar Stok Ruangan <span class="sr-tab-badge" id="badgeTabStok">12</span>
+            </button>
+            <button type="button" class="sr-tab-btn" data-tab="tabPemakaian">
+                Riwayat Pemakaian Ruangan <span class="sr-tab-badge" id="badgeTabPemakaian">2</span>
+            </button>
+            <button type="button" class="sr-tab-btn" data-tab="tabAmprah">
+                Permintaan / Amprah Gudang <span class="sr-tab-badge" id="badgeTabAmprah">2</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: DAFTAR STOK RUANGAN -->
+        <div class="sr-tab-pane is-active" id="tabStok">
+            <div class="sr-filter-bar">
+                <div class="sr-search-box">
+                    <span class="sr-search-ico">🔍</span>
+                    <input type="text" id="srSearchInput" placeholder="Cari kode atau nama barang BHP (mis: Handscoon, Spuit)..." autocomplete="off">
+                </div>
+                <select id="srFilterKategori" class="sr-select">
+                    <option value="">Semua Kategori</option>
+                    <option value="APD">APD</option>
+                    <option value="Umum">Umum</option>
+                    <option value="Injeksi &amp; Infus">Injeksi &amp; Infus</option>
+                    <option value="Perawatan Luka">Perawatan Luka</option>
+                </select>
+                <select id="srFilterStatus" class="sr-select">
+                    <option value="">Semua Status</option>
+                    <option value="AMAN">Aman</option>
+                    <option value="MENIPIS">Menipis</option>
+                    <option value="HABIS">Habis</option>
+                </select>
+            </div>
+
+            <div class="sr-table-wrap">
+                <table class="sr-table">
+                    <thead>
+                        <tr>
+                            <th style="width:95px;">KODE</th>
+                            <th>NAMA BARANG / BHP</th>
+                            <th style="width:155px;">KATEGORI</th>
+                            <th style="width:105px;">SATUAN</th>
+                            <th class="center" style="width:125px;">STOK TERSEDIA</th>
+                            <th class="center" style="width:105px;">MIN. STOK</th>
+                            <th class="center" style="width:115px;">STATUS</th>
+                            <th class="center" style="width:155px;">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="srStokBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: RIWAYAT PEMAKAIAN RUANGAN -->
+        <div class="sr-tab-pane" id="tabPemakaian">
+            <div class="sr-table-wrap">
+                <table class="sr-table">
+                    <thead>
+                        <tr>
+                            <th style="width:140px;">WAKTU &amp; SHIFT</th>
+                            <th style="width:130px;">NO. CATATAN</th>
+                            <th>NAMA BARANG / BHP</th>
+                            <th class="center" style="width:100px;">QTY PAKAI</th>
+                            <th style="width:170px;">PERAWAT / PETUGAS</th>
+                            <th>KETERANGAN / KEPERLUAN</th>
+                        </tr>
+                    </thead>
+                    <tbody id="srPemakaianBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: PERMINTAAN / AMPRAH GUDANG -->
+        <div class="sr-tab-pane" id="tabAmprah">
+            <div class="sr-table-wrap">
+                <table class="sr-table">
+                    <thead>
+                        <tr>
+                            <th style="width:145px;">NO. AMPRAH</th>
+                            <th style="width:135px;">TANGGAL</th>
+                            <th style="width:110px;">RUANGAN</th>
+                            <th>DAFTAR ITEM &amp; QTY DIMINTA</th>
+                            <th class="center" style="width:110px;">PRIORITAS</th>
+                            <th class="center" style="width:165px;">STATUS GUDANG</th>
+                        </tr>
+                    </thead>
+                    <tbody id="srAmprahBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- =========================================================
+     MODAL 1: CATAT PEMAKAIAN RUANGAN (SHIFT / FLOOR STOCK)
+     ========================================================= -->
+<div class="sr-modal-backdrop" id="modalSrPemakaian" style="display:none;">
+    <div class="sr-modal">
+        <div class="sr-modal-header sr-modal-emerald">
+            <h3>Catat Pemakaian Stok Ruangan (<span id="mdlPemakaianRuangan">Anggrek</span>)</h3>
+            <button type="button" class="sr-modal-close" data-close-modal="modalSrPemakaian">&times;</button>
+        </div>
+        <div class="sr-modal-body">
+            <div class="sr-form-grid">
+                <div class="sr-field sr-field-full">
+                    <label for="mdlPemakaianItem">Pilih Barang / BHP *</label>
+                    <select id="mdlPemakaianItem" class="sr-control"></select>
+                </div>
+                <div class="sr-field">
+                    <label for="mdlPemakaianStokInfo">Stok Tersedia Saat Ini</label>
+                    <input type="text" id="mdlPemakaianStokInfo" class="sr-control" readonly>
+                </div>
+                <div class="sr-field">
+                    <label for="mdlPemakaianQty">Jumlah Dipakai *</label>
+                    <input type="number" id="mdlPemakaianQty" class="sr-control" min="1" value="1">
+                </div>
+                <div class="sr-field">
+                    <label for="mdlPemakaianShift">Shift</label>
+                    <select id="mdlPemakaianShift" class="sr-control">
+                        <option value="Pagi">Shift Pagi</option>
+                        <option value="Siang">Shift Siang</option>
+                        <option value="Malam">Shift Malam</option>
+                    </select>
+                </div>
+                <div class="sr-field">
+                    <label for="mdlPemakaianPetugas">Petugas / Perawat</label>
+                    <input type="text" id="mdlPemakaianPetugas" class="sr-control" value="{{ session.get('display_name') or session.get('username') or 'Perawat Ruangan' }}">
+                </div>
+                <div class="sr-field sr-field-full">
+                    <label for="mdlPemakaianKet">Keterangan Pemakaian</label>
+                    <textarea id="mdlPemakaianKet" rows="2" class="sr-control" placeholder="Contoh: Pemakaian rutin troli tindakan shift pagi..."></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="sr-modal-footer">
+            <button type="button" class="sr-btn sr-btn-ghost" data-close-modal="modalSrPemakaian">Batal</button>
+            <button type="button" class="sr-btn sr-btn-emerald" id="btnMdlPemakaianSubmit">✓ Simpan Pemakaian</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: BUAT PERMINTAAN (AMPRAH) KE GUDANG FARMASI
+     ========================================================= -->
+<div class="sr-modal-backdrop" id="modalSrAmprah" style="display:none;">
+    <div class="sr-modal sr-modal-lg">
+        <div class="sr-modal-header sr-modal-blue">
+            <h3>Buat Permintaan (Amprah) ke Gudang Farmasi</h3>
+            <button type="button" class="sr-modal-close" data-close-modal="modalSrAmprah">&times;</button>
+        </div>
+        <div class="sr-modal-body">
+            <div class="sr-form-grid">
+                <div class="sr-field">
+                    <label>Ruangan Pemohon</label>
+                    <input type="text" id="mdlAmprahRuangan" class="sr-control" readonly>
+                </div>
+                <div class="sr-field">
+                    <label for="mdlAmprahPrioritas">Prioritas Permintaan</label>
+                    <select id="mdlAmprahPrioritas" class="sr-control">
+                        <option value="Rutin">Rutin (Reguler)</option>
+                        <option value="Urgent">Urgent / Segera</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sr-amprah-list-wrap">
+                <div class="sr-amprah-list-head">
+                    <span>Daftar Barang BHP yang Diajukan</span>
+                    <button type="button" class="sr-btn-xs sr-btn-blue-outline" id="btnMdlAddAmprahRow">+ Tambah Baris</button>
+                </div>
+                <div id="mdlAmprahRows"></div>
+            </div>
+
+            <div class="sr-field" style="margin-top:10px;">
+                <label for="mdlAmprahCatatan">Catatan untuk Gudang Farmasi</label>
+                <textarea id="mdlAmprahCatatan" rows="2" class="sr-control" placeholder="Contoh: Mohon disiapkan sebelum operan shift siang..."></textarea>
+            </div>
+        </div>
+        <div class="sr-modal-footer">
+            <button type="button" class="sr-btn sr-btn-ghost" data-close-modal="modalSrAmprah">Batal</button>
+            <button type="button" class="sr-btn sr-btn-blue" id="btnMdlAmprahSubmit">📤 Kirim Permintaan Amprah</button>
+        </div>
+    </div>
+</div>
+
+<div class="sr-toast" id="srToast" style="display:none;"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/stok_ruangan/stok_ruangan.js') }}?v=1.0.0"></script>
+{% endblock %}

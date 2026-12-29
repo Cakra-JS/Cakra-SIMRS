@@ -1,0 +1,1171 @@
+/* ===================================================
+   PENERIMAAN OBAT - STABLE FINAL VERSION
+=================================================== */
+
+/* ======================
+   FORM GRID & INPUTS
+====================== */
+.penerimaan-grid {
+    display: grid;
+    grid-template-columns: 320px 320px auto;
+    column-gap: 25px;
+    row-gap: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    height: 38px;
+}
+
+.form-row label {
+    width: 110px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+input, select, textarea {
+    border-radius: 8px;
+    border: 1px solid #cfd8dc;
+    padding: 6px 10px;
+    font-size: 13px;
+    background: #ffffff;
+    transition: 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 4px rgba(25,118,210,0.25);
+}
+
+/* KETERANGAN FIELD */
+.input-keterangan {
+    width: 100%;
+    height: 80px;
+    resize: none;
+}
+
+/* FORM BOX */
+.section-box {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+
+/* ============ DETAIL TABLE FIXED ============ */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 30px;
+}
+
+/* Min-width mengikuti jumlah kolom aktual */
+.table-detail {
+    min-width: 1950px;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    white-space: nowrap;
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Width setiap kolom */
+.table-detail th:nth-child(1),
+.table-detail td:nth-child(1) { width: 40px; text-align: center; }
+
+.table-detail th:nth-child(2),
+.table-detail td:nth-child(2) { width: 110px; }
+
+.table-detail th:nth-child(3),
+.table-detail td:nth-child(3) { width: 210px; }
+
+.table-detail th:nth-child(4),
+.table-detail td:nth-child(4) { width: 130px; }
+
+.table-detail th:nth-child(5),
+.table-detail td:nth-child(5) { width: 140px; }
+
+.table-detail th:nth-child(6),
+.table-detail td:nth-child(6) { width: 90px; }
+
+.table-detail th:nth-child(7),
+.table-detail td:nth-child(7) { width: 90px; }
+
+.table-detail th:nth-child(8),
+.table-detail td:nth-child(8) { width: 80px; text-align: center; }
+
+.table-detail th:nth-child(9),
+.table-detail td:nth-child(9),
+.table-detail th:nth-child(16),
+.table-detail td:nth-child(16),
+.table-detail th:nth-child(17),
+.table-detail td:nth-child(17) {
+    width: 120px;
+    text-align: right;
+}
+
+.table-detail th:nth-child(10),
+.table-detail td:nth-child(10),
+.table-detail th:nth-child(12),
+.table-detail td:nth-child(12),
+.table-detail th:nth-child(14),
+.table-detail td:nth-child(14) {
+    width: 60px;
+    text-align: center;
+}
+
+.table-detail th:nth-child(11),
+.table-detail td:nth-child(11),
+.table-detail th:nth-child(13),
+.table-detail td:nth-child(13),
+.table-detail th:nth-child(15),
+.table-detail td:nth-child(15) {
+    width: 110px;
+    text-align: right;
+}
+
+/* Sticky Header */
+.table-detail thead th {
+    position: sticky;
+    top: 0;
+    background: #f5faff;
+    z-index: 6;
+}
+
+/* Sticky Footer */
+.table-detail tfoot {
+    position: sticky;
+    bottom: 0;
+    background: #eef4ff;
+    z-index: 5;
+}
+
+/* Total label alignment */
+.total-row .label-total {
+    text-align: right;
+    padding-right: 15px;
+    font-weight: bold;
+}
+
+/* Total input styling */
+.total-row input {
+    font-weight: bold;
+    text-align: right;
+    background: #dfe9ff !important;
+    border: 1px solid #bcd0ff;
+}
+
+/* Ensure TOTAL row aligns with scrolling */
+.table-detail tfoot td {
+    border-top: 2px solid #bcd0ff;
+}
+
+
+/* Input number alignment */
+input.jml,
+input.qty-masuk {
+    text-align: center;
+}
+
+/* Rupiah value align right */
+input.uang {
+    text-align: right;
+}
+
+
+/* ======================
+   AUTOCOMPLETE SUPPLIER
+====================== */
+.form-row.supplier-row {
+    position: relative;
+}
+
+#supplier_suggestions {
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #d4d9e3;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 9999;
+    display: none;
+}
+
+#supplier_suggestions div {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#supplier_suggestions div:hover {
+    background: #e2eeff;
+}
+
+
+/* ======================
+   AUTOCOMPLETE OBAT
+====================== */
+td.cell-obat {
+    position: relative;
+}
+
+.suggest-obat {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.suggest-obat div {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.suggest-obat div:hover {
+    background: #1976d2;
+    color: #fff;
+}
+
+
+/* ======================
+      BUTTONS
+====================== */
+.btn-primary {
+    background: #1f77ff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #0f63dd;
+}
+
+.btn-secondary {
+    background: #e3e3e3;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.detail-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Qty Masuk lebih kecil */
+.table-detail th:nth-child(8),
+.table-detail td:nth-child(8) {
+    width: 65px !important;
+    text-align: center;
+}
+
+/* Diskon Persen lebih kecil */
+.table-detail th:nth-child(10),
+.table-detail td:nth-child(10) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* PPN Persen lebih kecil */
+.table-detail th:nth-child(12),
+.table-detail td:nth-child(12) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* PPh Persen lebih kecil */
+.table-detail th:nth-child(14),
+.table-detail td:nth-child(14) {
+    width: 55px !important;
+    text-align: center;
+}
+
+/* Elemen input persentase */
+input.diskon-persen,
+input.ppn-persen,
+input.pph-persen {
+    width: 50px !important;
+    text-align: center;
+}
+
+/* =========================
+   LIST HEADER (FILTER + ADD)
+========================= */
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.top-controls input[type="date"],
+.top-controls input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6d6d6;
+    font-size: 13px;
+}
+
+/* =========================
+   LIST TABLE CONTAINER
+========================= */
+.table-container {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.list-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.list-table thead th {
+    padding: 10px;
+    background: #084772;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.list-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e8e8e8;
+    white-space: nowrap;
+}
+
+.list-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+.empty-state {
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   MODAL (FULLSCREEN)
+========================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;           /* default hidden */
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #fff;
+    width: 95vw;
+    height: 95vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* HEADER */
+.modal-header {
+    padding: 14px 20px;
+    background: #184a78;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* BODY */
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* FOOTER */
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #ddd;
+    background: #fafafa;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.list-table td[colspan] {
+    padding: 20px;
+    font-style: italic;
+    color: #666;
+}
+
+.list-table thead th {
+    padding: 10px 12px;
+}
+/* HEADER TABLE ROUNDED */
+.list-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.list-table thead th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.list-table thead th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+input[disabled] {
+    background-color: #f5f7fa;
+    color: #555;
+    cursor: not-allowed;
+}
+input.readonly {
+    background-color: #f5f7fa;
+    pointer-events: none;
+}
+
+.cell-obat {
+    position: relative;
+    overflow: visible;
+}
+
+.obat-error {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    font-size: 11px;
+    color: #dc3545;
+    display: none;
+    white-space: nowrap;
+    z-index: 9999;
+}
+
+.is-invalid {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5;
+}
+
+.is-valid {
+    border: 2px solid #28a745 !important;
+    background-color: #f6fffa;
+}
+.item-suggest {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.item-suggest:hover,
+.item-suggest.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.table-detail input {
+    width: 100%;
+    height: 34px;
+    padding: 4px 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+
+/* kolom uang */
+.table-detail input.uang {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* kolom persen */
+.table-detail input[type="number"],
+.table-detail input.diskon-persen,
+.table-detail input.ppn-persen,
+.table-detail input.pph-persen {
+    text-align: center;
+    width: 60px;
+}
+
+.table-detail tfoot tr.total-row {
+    background: #f5f8ff;
+}
+
+.table-detail tfoot input {
+    background: #eef3ff;
+    border: 1px solid #c7d2fe;
+    font-weight: 600;
+}
+
+.table-detail tfoot input {
+    pointer-events: none;
+}
+
+.table-detail tbody tr:hover {
+    background: #f9fbff;
+}
+
+.table-detail input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+
+/* =====================================================
+   STATUS PEMBAYARAN PENERIMAAN OBAT
+===================================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 100px;
+}
+
+.status-belum-dibayar {
+    color: #dc2626;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.status-belum-lunas {
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.status-lunas {
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.aksi-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.aksi-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.aksi-icon:hover {
+    transform: scale(1.15);
+}
+
+
+/* =====================================================
+   POPUP DETAIL PENERIMAAN OBAT
+===================================================== */
+
+.swal-detail-penerimaan {
+    width: 95% !important;
+    max-width: 1600px !important;
+    padding: 24px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box;
+}
+
+.swal-detail-penerimaan .swal2-title {
+    color: #084772;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.swal-detail-penerimaan .swal2-html-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+.detail-penerimaan-popup {
+    width: 100%;
+    text-align: left;
+    color: #334155;
+}
+
+/* =====================================================
+   HEADER 3 KOLOM
+===================================================== */
+
+.detail-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+}
+
+.detail-header-column {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+}
+
+.detail-info-row {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+}
+
+.detail-info-row label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.detail-info-row strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   KOLOM 3 - KEUANGAN
+===================================================== */
+
+.detail-keuangan {
+    padding-left: 22px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.detail-keuangan .detail-info-row {
+    grid-template-columns: 110px minmax(0, 1fr);
+}
+
+.detail-keuangan .detail-info-row strong {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.total-nilai-row {
+    padding-top: 11px;
+    border-top: 1px solid #cbd5e1;
+}
+
+.total-nilai-row label {
+    font-weight: 700;
+    color: #084772;
+}
+
+.total-nilai-row strong {
+    color: #084772;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   RINGKASAN JUMLAH
+===================================================== */
+
+.detail-summary {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 11px 15px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.detail-summary > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-summary label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.detail-summary strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: #084772;
+}
+
+/* =====================================================
+   TABEL DETAIL OBAT
+===================================================== */
+
+.detail-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+}
+
+.detail-table-penerimaan {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    color: #334155;
+}
+
+.detail-table-penerimaan th {
+    padding: 11px 9px;
+    background: #084772;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    border-bottom: 2px solid #0ea5e9;
+}
+
+.detail-table-penerimaan td {
+    padding: 10px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.detail-table-penerimaan tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.detail-table-penerimaan tbody tr:hover {
+    background: #eff6ff;
+}
+
+.detail-table-penerimaan tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.detail-table-penerimaan td:nth-child(1),
+.detail-table-penerimaan td:nth-child(2),
+.detail-table-penerimaan td:nth-child(4),
+.detail-table-penerimaan td:nth-child(5) {
+    text-align: center;
+}
+
+.detail-table-penerimaan td:nth-child(3) {
+    text-align: left;
+    min-width: 260px;
+}
+
+/* =====================================================
+   TOMBOL TUTUP
+===================================================== */
+
+.swal-detail-penerimaan .swal2-confirm {
+    min-width: 100px;
+    padding: 10px 24px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #084772 !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .detail-header-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-keuangan {
+        padding-left: 0;
+        padding-top: 15px;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .detail-summary {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* Kolom Total Harga */
+.detail-table-penerimaan th:nth-child(8),
+.detail-table-penerimaan td:nth-child(8) {
+    min-width: 110px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.detail-table-penerimaan td.total-harga-item {
+    color: #084772;
+}
+
+
+
+
+/* =====================================================
+   POPUP VERIFIKASI STOK PENERIMAAN OBAT
+   STYLE DETAIL PENERIMAAN
+===================================================== */
+
+.swal-verifikasi-stok {
+    width: 1000px !important;
+    max-width: 95% !important;
+    padding: 24px 22px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box;
+}
+
+.swal-verifikasi-stok .swal2-title {
+    color: #084772;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.swal-verifikasi-stok .swal2-html-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-align: left !important;
+}
+
+/* =====================================================
+   INFORMASI PENERIMAAN
+===================================================== */
+
+.verifikasi-header {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #d5dfeb;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.verifikasi-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.verifikasi-info small {
+    flex: 0 0 105px;
+    color: #084772;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.verifikasi-info strong {
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* GARIS PEMISAH INFORMASI */
+
+.verifikasi-info:not(:last-child) {
+    border-right: 1px solid #e2e8f0;
+    padding-right: 12px;
+}
+
+/* =====================================================
+   RINGKASAN VERIFIKASI
+===================================================== */
+
+.verifikasi-summary-count {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #d5dfeb;
+    border-radius: 8px;
+    color: #334155;
+    font-size: 12px;
+}
+
+.verifikasi-summary-count strong {
+    font-weight: 700;
+    color: #084772;
+}
+
+.verifikasi-summary-count .text-success {
+    color: #15803d;
+}
+
+.verifikasi-summary-count .text-danger {
+    color: #dc2626;
+}
+
+/* =====================================================
+   TABEL VERIFIKASI
+===================================================== */
+
+.verifikasi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d5dfeb;
+    border-radius: 8px;
+}
+
+.verifikasi-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    color: #0f172a;
+}
+
+.verifikasi-table thead th {
+    padding: 11px 9px;
+    background: #084772;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    border-bottom: 1px solid #d5dfeb;
+}
+
+.verifikasi-table tbody td {
+    padding: 10px 9px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.verifikasi-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.verifikasi-table tbody tr:hover {
+    background: #eff6ff;
+}
+
+.verifikasi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.verifikasi-table tbody td:nth-child(2) {
+    text-align: left;
+    min-width: 220px;
+}
+
+/* =====================================================
+   STATUS VERIFIKASI
+===================================================== */
+
+.verifikasi-status {
+    display: inline-block;
+    min-width: 85px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.verifikasi-status.success {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.verifikasi-status.danger {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* =====================================================
+   KESIMPULAN
+===================================================== */
+
+.verifikasi-summary {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 7px;
+    border: 1px solid;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.verifikasi-summary.success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.verifikasi-summary.danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* =====================================================
+   TOMBOL
+===================================================== */
+
+.swal-verifikasi-stok .swal2-actions {
+    gap: 8px;
+    margin-top: 20px !important;
+}
+
+.swal-verifikasi-stok .swal2-confirm,
+.swal-verifikasi-stok .swal2-cancel {
+    min-width: 90px;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+    .swal-verifikasi-stok {
+        width: 95% !important;
+        padding: 16px !important;
+    }
+
+    .verifikasi-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .verifikasi-info:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0 0 10px;
+    }
+
+    .verifikasi-info small {
+        flex-basis: 110px;
+    }
+
+    .verifikasi-summary-count {
+        gap: 12px;
+    }
+}
+
+
+/* =====================================================
+   PENYESUAIAN AKHIR POPUP VERIFIKASI
+===================================================== */
+
+.swal-verifikasi-stok .swal2-icon {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.swal-verifikasi-stok .swal2-html-container {
+    text-align: left !important;
+}
+
+.verifikasi-header {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: 75px;
+}
+
+.verifikasi-info {
+    align-items: center;
+}
+
+.verifikasi-info:not(:last-child) {
+    border-right: 1px solid #d5dfeb;
+}
+
+.verifikasi-summary-count {
+    border-bottom: 1px solid #d5dfeb;
+}
+
+.verifikasi-table-wrapper {
+    margin-top: 4px;
+}
+
+.verifikasi-table tbody td {
+    border-right: 1px solid #edf1f5;
+}
+
+.verifikasi-table thead th {
+    border-right: 1px solid rgba(255,255,255,.12);
+}
+
+.verifikasi-table tbody td:last-child,
+.verifikasi-table thead th:last-child {
+    border-right: none;
+}
+
+.verifikasi-summary p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .verifikasi-info:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #d5dfeb;
+    }
+}

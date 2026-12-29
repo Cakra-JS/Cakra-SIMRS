@@ -1,0 +1,940 @@
+
+/* =========================================================
+   CATATAN ATAS LAPORAN KEUANGAN (CALK)
+   DSMartHealth
+   DESIGN SERAGAM DENGAN ARUS KAS & PERUBAHAN EKUITAS
+========================================================= */
+
+
+/* =========================================================
+   1. PAGE
+========================================================= */
+
+.calk-page {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.calk-page *,
+.calk-page *::before,
+.calk-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. HEADER
+========================================================= */
+
+.calk-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d8e6f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.calk-page .page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   3. FILTER
+========================================================= */
+
+.calk-filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 18px 15px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 9px rgba(15, 40, 65, 0.04);
+}
+
+.calk-filter .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.calk-filter .filter-group label {
+    color: #084772;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calk-filter .filter-group input {
+    width: 100%;
+    height: 41px;
+    padding: 8px 12px;
+    color: #34495e;
+    background: #ffffff;
+    border: 1px solid #cbddec;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: none;
+    outline: none;
+}
+
+.calk-filter .filter-group input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+}
+
+.calk-filter .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =========================================================
+   4. BUTTON FILTER
+========================================================= */
+
+.calk-filter .filter-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 85px;
+    height: 41px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calk-filter .btn-filter {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.calk-filter .btn-filter:hover {
+    color: #ffffff;
+    background: #063957;
+    border-color: #063957;
+}
+
+.calk-filter .btn-reset {
+    color: #34495e;
+    background: #eaf0f6;
+    border: 1px solid #eaf0f6;
+}
+
+.calk-filter .btn-reset:hover {
+    color: #084772;
+    background: #dceaf5;
+    border-color: #dceaf5;
+}
+
+.calk-filter button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   5. INFORMATION PERIODE
+========================================================= */
+
+.calk-info {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 20px;
+    background: #eff7fd;
+    border: 1px solid #cfe4f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.calk-info .info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 72px;
+    padding: 13px 16px;
+}
+
+.calk-info .info-label {
+    color: #66819b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.calk-info .info-item strong {
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   6. REPORT CONTAINER
+========================================================= */
+
+.calk-container {
+    width: 100%;
+    min-height: 180px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.calk-list {
+    width: 100%;
+}
+
+
+/* =========================================================
+   7. LOADING
+========================================================= */
+
+.calk-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    color: #084772;
+    text-align: center;
+}
+
+.calk-loading span {
+    margin-top: 13px;
+    color: #66819b;
+    font-size: 13px;
+}
+
+.calk-loading .loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #dceef8;
+    border-top-color: #0ea5e9;
+    border-radius: 50%;
+    animation: calkSpin 0.8s linear infinite;
+}
+
+@keyframes calkSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   8. EMPTY STATE
+========================================================= */
+
+.calk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    width: 100%;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    text-align: center;
+}
+
+.calk-empty .empty-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: #0ea5e9;
+    background: #eff7fd;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.calk-empty h3 {
+    margin: 0 0 8px;
+    color: #084772;
+    font-size: 15px;
+}
+
+.calk-empty p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. CALK CONTENT
+========================================================= */
+
+.calk-section {
+    width: 100%;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.calk-section:last-child {
+    margin-bottom: 0;
+}
+
+.calk-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    color: #084772;
+    background: #eff7fd;
+    border-bottom: 1px solid #d4e4f2;
+}
+
+.calk-section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    color: #ffffff;
+    background: #084772;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calk-section-header h3 {
+    margin: 0;
+    color: #084772;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.calk-section-body {
+    padding: 18px;
+    color: #34495e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.calk-section-body p {
+    margin: 0 0 12px;
+}
+
+.calk-section-body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   10. CALK SUBSECTION
+========================================================= */
+
+.calk-subsection {
+    margin-bottom: 18px;
+}
+
+.calk-subsection:last-child {
+    margin-bottom: 0;
+}
+
+.calk-subsection-title {
+    margin: 0 0 10px;
+    color: #084772;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calk-subsection-content {
+    color: #526579;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   11. CALK TABLE
+========================================================= */
+
+.calk-table-wrapper {
+    width: 100%;
+    margin-top: 12px;
+    overflow-x: auto;
+    border: 1px solid #d4e4f2;
+    border-radius: 9px;
+}
+
+.calk-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.calk-table thead th {
+    padding: 13px 16px;
+    color: #084772;
+    background: #f2f7fb;
+    border-bottom: 1px solid #dce7f0;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.calk-table tbody td {
+    padding: 12px 16px;
+    color: #34495e;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+
+.calk-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.calk-table th.text-right,
+.calk-table td.text-right {
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.calk-table .subtotal-row td {
+    color: #084772;
+    background: #f2f7fb;
+    font-weight: 800;
+}
+
+.calk-table .grand-total-row td {
+    color: #084772;
+    background: #eaf5fc;
+    border-top: 2px solid #0ea5e9;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   12. CALK DESCRIPTION
+========================================================= */
+
+.calk-description {
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    color: #526579;
+    background: #f8fbfd;
+    border-left: 3px solid #0ea5e9;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.calk-description:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   13. SUMMARY
+========================================================= */
+
+.calk-grand-total {
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.calk-grand-total .grand-total-header {
+    padding: 17px 20px;
+    color: #ffffff;
+    background: #084772;
+}
+
+.calk-grand-total .grand-total-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.calk-grand-total .grand-total-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+}
+
+.calk-grand-total .grand-total-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 95px;
+    padding: 16px;
+    background: #f2f7fb;
+    border: 1px solid #d9e7f2;
+    border-radius: 9px;
+}
+
+.calk-grand-total .grand-total-item span {
+    margin-bottom: 9px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.calk-grand-total .grand-total-item strong {
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   14. FOOTER
+========================================================= */
+
+.calk-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 40, 65, 0.04);
+}
+
+.calk-footer > span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.calk-footer .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.calk-footer .footer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 100px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calk-footer .btn-cetak {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.calk-footer .btn-cetak:hover {
+    color: #ffffff;
+    background: #063957;
+    border-color: #063957;
+}
+
+.calk-footer .btn-export {
+    color: #34495e;
+    background: #eaf0f6;
+    border: 1px solid #eaf0f6;
+}
+
+.calk-footer .btn-export:hover {
+    color: #084772;
+    background: #dceaf5;
+    border-color: #dceaf5;
+}
+
+
+/* =========================================================
+   15. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .calk-filter {
+        flex-wrap: wrap;
+    }
+
+    .calk-grand-total .grand-total-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   16. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .calk-page .page-header {
+        padding: 16px;
+    }
+
+    .calk-page .page-title {
+        font-size: 19px;
+    }
+
+    .calk-filter {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .calk-filter .filter-group {
+        width: 100%;
+    }
+
+    .calk-filter .filter-actions {
+        width: 100%;
+    }
+
+    .calk-filter .filter-actions button {
+        flex: 1;
+    }
+
+    .calk-info {
+        grid-template-columns: 1fr;
+    }
+
+    .calk-info .info-item {
+        padding: 12px;
+    }
+
+    .calk-info .info-item strong {
+        font-size: 13px;
+    }
+
+    .calk-container {
+        padding: 13px;
+    }
+
+    .calk-section-header {
+        padding: 12px;
+    }
+
+    .calk-section-body {
+        padding: 13px;
+    }
+
+    .calk-table {
+        min-width: 450px;
+    }
+
+    .calk-grand-total .grand-total-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .calk-grand-total .grand-total-item {
+        min-height: 90px;
+        padding: 12px;
+    }
+
+    .calk-grand-total .grand-total-item strong {
+        font-size: 15px;
+    }
+
+    .calk-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calk-footer .footer-actions {
+        width: 100%;
+    }
+
+    .calk-footer .footer-actions button {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   17. PRINT
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 15mm 15mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #222222 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 10pt !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .calk-page,
+    .calk-page * {
+        visibility: visible;
+    }
+
+    .calk-page {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        color: #222222 !important;
+        background: #ffffff !important;
+    }
+
+    .calk-page .page-header {
+        display: block !important;
+        padding: 0 0 12px !important;
+        margin-bottom: 8px !important;
+        text-align: center;
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 2px solid #333333 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .calk-page .page-title {
+        color: #111111 !important;
+        font-size: 17pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+    }
+
+    .calk-filter,
+    .calk-footer,
+    .calk-loading,
+    .calk-empty {
+        display: none !important;
+    }
+
+    .calk-info {
+        display: block !important;
+        margin: 12px 0 18px !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+    }
+
+    .calk-info .info-item {
+        min-height: auto !important;
+        padding: 0 !important;
+    }
+
+    .calk-info .info-label {
+        display: inline !important;
+        color: #333333 !important;
+        font-size: 9pt !important;
+    }
+
+    .calk-info .info-item strong {
+        display: inline !important;
+        margin-left: 8px;
+        color: #111111 !important;
+        font-size: 9pt !important;
+    }
+
+    .calk-container {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .calk-section {
+        margin-bottom: 16px !important;
+        border: 1px solid #999999 !important;
+        border-radius: 0 !important;
+        break-inside: avoid;
+    }
+
+    .calk-section-header {
+        padding: 9px 12px !important;
+        color: #111111 !important;
+        background: #eeeeee !important;
+        border-bottom: 1px solid #999999 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .calk-section-number {
+        color: #111111 !important;
+        background: #dddddd !important;
+        border: 1px solid #999999 !important;
+    }
+
+    .calk-section-header h3 {
+        color: #111111 !important;
+        font-size: 10pt !important;
+    }
+
+    .calk-section-body {
+        padding: 12px !important;
+        color: #222222 !important;
+        font-size: 9pt !important;
+        line-height: 1.6 !important;
+    }
+
+    .calk-subsection-title {
+        color: #111111 !important;
+        font-size: 9pt !important;
+    }
+
+    .calk-subsection-content {
+        color: #222222 !important;
+    }
+
+    .calk-description {
+        color: #222222 !important;
+        background: #f5f5f5 !important;
+        border-left: 2px solid #777777 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .calk-table-wrapper {
+        overflow: visible !important;
+        border: none !important;
+    }
+
+    .calk-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 8.5pt !important;
+    }
+
+    .calk-table th,
+    .calk-table td {
+        padding: 7px 8px !important;
+        color: #111111 !important;
+        border: 1px solid #999999 !important;
+    }
+
+    .calk-table thead th,
+    .calk-table .subtotal-row td,
+    .calk-table .grand-total-row td {
+        color: #111111 !important;
+        background: #eeeeee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .calk-grand-total {
+        margin-top: 18px !important;
+        border: 1px solid #999999 !important;
+        border-radius: 0 !important;
+        break-inside: avoid;
+    }
+
+    .calk-grand-total .grand-total-header {
+        padding: 10px 12px !important;
+        color: #111111 !important;
+        background: #eeeeee !important;
+        border-bottom: 1px solid #999999 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .calk-grand-total .grand-total-header h3 {
+        color: #111111 !important;
+        font-size: 10pt !important;
+    }
+
+    .calk-grand-total .grand-total-content {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .calk-grand-total .grand-total-item {
+        min-height: auto !important;
+        padding: 9px !important;
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+    }
+
+    .calk-grand-total .grand-total-item span {
+        color: #444444 !important;
+        font-size: 8pt !important;
+    }
+
+    .calk-grand-total .grand-total-item strong {
+        color: #111111 !important;
+        font-size: 10pt !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+}

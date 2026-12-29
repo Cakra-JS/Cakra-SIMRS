@@ -1,0 +1,232 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/konfigurasi_satu_sehat/konfigurasi_satu_sehat.css') }}?v=1.1.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Konfigurasi Bridging</h2>
+
+<!-- =====================================================
+     KONFIGURASI SATU SEHAT
+===================================================== -->
+
+<div class="section-box">
+
+    <h3>Konfigurasi Bridging Satu Sehat</h3>
+
+    <form id="formConfigSatuSehat" novalidate>
+
+        <div class="grid-container">
+
+            <div class="grid-col">
+
+                <div class="form-row">
+                    <label>Environment <span class="req">*</span></label>
+                    <select name="environment" class="input-short" data-required>
+                        <option value="">-- Pilih --</option>
+                        <option value="sandbox">Sandbox</option>
+                        <option value="production">Production</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Client ID <span class="req">*</span></label>
+                    <input type="text" name="client_id" class="input-long" data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>Client Secret <span class="req">*</span></label>
+                    <input type="password" name="client_secret" class="input-long" data-required>
+                </div>
+
+                <div class="form-row status-row">
+                    <label>Status Integrasi</label>
+
+                    <div class="switch-wrapper">
+                        <label class="switch">
+                            <input type="checkbox" id="is_active" name="is_active">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="status_label" class="status-text status-on">Aktif</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid-col">
+
+                <div class="form-row">
+                    <label>OAuth URL <span class="req">*</span></label>
+                    <input type="text" name="oauth_url" class="input-long" data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>FHIR Base URL <span class="req">*</span></label>
+                    <input type="text" name="fhir_base_url" class="input-long" data-required>
+                </div>
+
+                <div class="form-row">
+                    <label>Organization ID <span class="req">*</span></label>
+                    <input type="text" name="organization_id" class="input-medium" data-required>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="action-row">
+            <button type="button" id="btnTestConnection" class="btn-info">
+                🔗 Test Connection
+            </button>
+
+            <button type="submit" class="btn-primary">
+                💾 Simpan Konfigurasi
+            </button>
+
+            <button type="reset" class="btn-secondary">
+                Reset
+            </button>
+        </div>
+
+    </form>
+</div>
+
+
+<!-- =====================================================
+     KONFIGURASI INA-CBG
+===================================================== -->
+
+<div class="section-box">
+
+    <h3>Konfigurasi Bridging INA-CBG / E-Klaim</h3>
+
+    <form id="formConfigEklaim" novalidate>
+
+        <div class="grid-container">
+
+            <div class="grid-col">
+
+                <div class="form-row">
+                    <label>URL Server <span class="req">*</span></label>
+
+                    <input
+                        type="text"
+                        name="server_url"
+                        id="eklaim_server_url"
+                        class="input-long"
+                        placeholder="http://localhost/E-Klaim/ws.php"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <label>Encryption Key <span class="req">*</span></label>
+                                
+                    <input
+                        type="password"
+                        name="encryption_key"
+                        id="eklaim_encryption_key"
+                        class="input-long"
+                        placeholder="Masukkan Encryption Key"
+                        autocomplete="off"
+                    >
+                                
+                    <button
+                        type="button"
+                        id="btnToggleEncryptionKey"
+                        class="btn-eye"
+                        title="Tampilkan / sembunyikan key"
+                    >
+                        👁
+                    </button>
+                </div>
+
+                <div class="form-row status-row">
+
+                    <label>Status Bridging</label>
+
+                    <div class="switch-wrapper">
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                id="eklaim_status"
+                                name="status"
+                            >
+                            <span class="slider"></span>
+                        </label>
+
+                        <span
+                            id="eklaim_status_label"
+                            class="status-text status-off"
+                        >
+                            Nonaktif
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="action-row">
+
+            <button
+                type="button"
+                id="btnTestConnectionEklaim"
+                class="btn-info"
+            >
+                🔗 Tes Koneksi E-Klaim
+            </button>
+
+            <button type="submit" class="btn-primary">
+                💾 Simpan Konfigurasi
+            </button>
+
+            <button type="reset" class="btn-secondary">
+                Reset
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- HASIL TES KONEKSI -->
+
+    <div class="connection-result" id="eklaimConnectionResult">
+
+        <div class="connection-result-title">
+            Status Koneksi E-Klaim
+        </div>
+
+        <div class="connection-result-body">
+            <span class="status-badge status-pending">
+                Belum dilakukan pengujian
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LOADING OVERLAY
+===================================================== -->
+
+<div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Memproses konfigurasi... Mohon tunggu</p>
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/admin/konfigurasi_satu_sehat/konfigurasi_satu_sehat.js') }}?v=1.1.0"></script>
+
+{% endblock %}

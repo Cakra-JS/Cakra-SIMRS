@@ -1,0 +1,352 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block title %}Laporan Laba Rugi{% endblock %}
+
+{% block content %}
+
+<div class="laba-rugi-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+        <div>
+            <h3>Laporan Laba Rugi</h3>
+            <p>
+                Laporan pendapatan dan beban untuk mengetahui
+                laba atau rugi perusahaan.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         FILTER LAPORAN
+    ====================================================== -->
+
+    <div class="laba-rugi-filter">
+
+        <div class="filter-group">
+            <label for="filterStartLabaRugi">
+                Tanggal Awal
+            </label>
+
+            <input
+                type="date"
+                id="filterStartLabaRugi"
+                class="form-control"
+            >
+        </div>
+
+        <div class="filter-group">
+            <label for="filterEndLabaRugi">
+                Tanggal Akhir
+            </label>
+
+            <input
+                type="date"
+                id="filterEndLabaRugi"
+                class="form-control"
+            >
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="filterSearchLabaRugi">
+                Pencarian
+            </label>
+
+            <input
+                type="text"
+                id="filterSearchLabaRugi"
+                class="form-control"
+                placeholder="Cari kode rekening atau nama rekening..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="filter-actions">
+
+            <button
+                type="button"
+                id="btnFilterLabaRugi"
+                class="btn btn-primary"
+            >
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetLabaRugi"
+                class="btn btn-secondary"
+            >
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INFORMASI PERIODE
+    ====================================================== -->
+
+    <div class="laba-rugi-info">
+
+        <div class="info-item">
+
+            <span class="info-label">
+                Periode Laporan
+            </span>
+
+            <strong id="infoPeriodeLabaRugi">
+                -
+            </strong>
+
+        </div>
+
+        <div class="info-item">
+
+            <span class="info-label">
+                Jumlah Rekening
+            </span>
+
+            <strong id="infoJumlahRekeningLabaRugi">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOADING
+    ====================================================== -->
+
+    <div
+        id="loadingLabaRugi"
+        class="laba-rugi-loading"
+        style="display:none;"
+    >
+
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">
+                Loading...
+            </span>
+        </div>
+
+        <span>
+            Mengambil data laporan laba rugi...
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         DATA KOSONG
+    ====================================================== -->
+
+    <div
+        id="emptyLabaRugi"
+        class="laba-rugi-empty"
+    >
+
+        <i class="fas fa-file-invoice-dollar"></i>
+
+        <p>
+            Silakan pilih periode laporan,
+            kemudian klik Tampilkan.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         TABEL LAPORAN LABA RUGI
+    ====================================================== -->
+
+    <div
+        id="containerLabaRugi"
+        class="laba-rugi-container"
+    >
+
+        <div
+            id="listLabaRugi"
+            class="laba-rugi-list"
+            style="display:none;"
+        >
+            <!--
+                Data laporan dirender melalui JavaScript.
+            -->
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RINGKASAN LABA RUGI
+    ====================================================== -->
+
+    <div class="laba-rugi-summary">
+
+        <div class="summary-header">
+
+            <h5>
+                <i class="fas fa-chart-line"></i>
+                Ringkasan Laba Rugi
+            </h5>
+
+        </div>
+
+
+        <div class="summary-body">
+
+            <!-- PENDAPATAN -->
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Total Pendapatan
+                </span>
+
+                <strong
+                    id="totalPendapatanLabaRugi"
+                    class="summary-value"
+                >
+                    0,00
+                </strong>
+
+            </div>
+
+
+            <!-- BEBAN -->
+
+            <div class="summary-card">
+
+                <span class="summary-label">
+                    Total Beban
+                </span>
+
+                <strong
+                    id="totalBebanLabaRugi"
+                    class="summary-value"
+                >
+                    0,00
+                </strong>
+
+            </div>
+
+
+            <!-- LABA RUGI -->
+
+            <div class="summary-card summary-result">
+
+                <span class="summary-label">
+                    Laba / Rugi Bersih
+                </span>
+
+                <strong
+                    id="totalLabaRugiBersih"
+                    class="summary-value"
+                >
+                    0,00
+                </strong>
+
+                <span
+                    id="statusLabaRugi"
+                    class="summary-status"
+                >
+                    -
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER / ACTION
+    ====================================================== -->
+
+    <div class="laba-rugi-footer">
+
+        <div class="footer-info">
+
+            Jumlah rekening:
+
+            <strong id="footerJumlahRekeningLabaRugi">
+                0
+            </strong>
+
+        </div>
+
+        <div class="footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakLabaRugi"
+                class="btn btn-outline-primary"
+            >
+                <i class="fas fa-print"></i>
+                Cetak
+            </button>
+
+            <button
+                type="button"
+                id="btnExportLabaRugi"
+                class="btn btn-success"
+            >
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERMISSION
+====================================================== -->
+
+<script>
+    const CAN_VIEW_LABA_RUGI = {{
+        permissions.can_view | default(false) | tojson
+    }};
+</script>
+
+
+<!-- =====================================================
+     CSS
+====================================================== -->
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/akuntansi/laba_rugi.css'
+    ) }}?v=1.0.0"
+>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/akuntansi/laba_rugi/laba_rugi.js'
+    ) }}?v=1.0.0"
+></script>
+
+{% endblock %}

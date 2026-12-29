@@ -1,0 +1,317 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/bank_darah/bd_penerimaan_darah/bd_penerimaan_darah.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Penerimaan Darah</h2>
+        <p class="page-subtitle">Pencatatan penerimaan kantong darah dari PMI / UTD</p>
+    </div>
+    <button type="button" id="bd_btnOpenModal" class="btn-primary">
+        <span class="btn-icon">＋</span> Tambah Penerimaan
+    </button>
+</div>
+
+<!-- FILTER DAN DAFTAR PENERIMAAN -->
+<section class="panel">
+    <div class="top-controls">
+        <div class="filter-group">
+            <label for="bd_filterStart">Dari Tanggal</label>
+            <input type="date" id="bd_filterStart">
+        </div>
+        <div class="filter-group">
+            <label for="bd_filterEnd">Sampai Tanggal</label>
+            <input type="date" id="bd_filterEnd">
+        </div>
+        <div class="filter-group filter-search">
+            <label for="bd_filterSearch">Pencarian</label>
+            <input type="text" id="bd_filterSearch"
+                   placeholder="Cari No. Penerimaan / PMI-UTD / No. Dokumen / No. Kantong">
+        </div>
+    </div>
+
+    <div class="table-container">
+        
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>No. Penerimaan</th>
+                    <th>Tanggal Terima</th>
+                    <th>Asal Darah (PMI / UTD)</th>
+                    <th>No. Dokumen</th>
+                    <th>Jumlah Kantong</th>
+                    <th>Total Volume (ml)</th>
+                    <th>Total Biaya</th>
+                    <th>Sudah Dibayar</th>
+                    <th>Sisa Tagihan</th>
+                    <th>Petugas Penerima</th>
+                    <th>Status Pembayaran</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+        
+            <tbody id="bd_listPenerimaan">
+                <!-- Data penerimaan akan ditampilkan melalui JavaScript -->
+            </tbody>
+        </table>
+
+
+        <div id="bd_emptyState" class="empty-state" style="display:none;">
+            <div class="empty-icon">🩸</div>
+            <strong>Belum ada penerimaan darah</strong>
+            <span>Data penerimaan darah dari PMI / UTD akan tampil di bagian ini.</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL PENERIMAAN DARAH -->
+ <input
+    type="hidden"
+    id="default_ruangan_id"
+    value="{{ default_ruangan_id }}"
+>
+<div id="bd_modalPenerimaan" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-wide">
+        <div class="modal-header">
+            <div>
+                <h3>Tambah Penerimaan Darah</h3>
+                <p>Lengkapi dokumen pengiriman dan rincian setiap kantong darah yang diterima.</p>
+            </div>
+            <button type="button" class="modal-close" id="bd_btnCloseModal" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- DATA HEADER PENERIMAAN -->
+            <form id="bd_formPenerimaan" class="section-box" novalidate>
+                <div class="section-heading">
+                    <div>
+                        <h3>Informasi Penerimaan</h3>
+                        <p>Informasi asal darah, dokumen pengiriman, dan petugas penerima.</p>
+                    </div>
+                    <span class="section-step">01</span>
+                </div>
+
+                <div class="penerimaan-grid">
+                    <div class="form-row">
+                        <label for="bd_nomor_penerimaan">No. Penerimaan</label>
+                        <input type="text" id="bd_nomor_penerimaan" readonly placeholder="Otomatis saat disimpan">
+                    </div>
+
+                    <div class="form-row bd_pmi-row">
+                        <label for="bd_pmi_input">Asal Darah / PMI / UTD <span class="required">*</span></label>
+                        <input type="text" id="bd_pmi_input" autocomplete="off"
+                               placeholder="Cari nama PMI / UTD" required>
+                        <input type="hidden" id="bd_pmi_id">
+                        <div id="bd_pmi_suggestions" class="suggest-box"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bd_nomor_dokumen">Nomor Dokumen Pengiriman <span class="required">*</span></label>
+                        <input type="text" id="bd_nomor_dokumen" placeholder="Nomor surat / dokumen PMI" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bd_tanggal_terima">Tanggal & Jam Terima <span class="required">*</span></label>
+                        <input type="datetime-local" id="bd_tanggal_terima" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bd_petugas_pengirim">Petugas Pengirim</label>
+                        <input type="text" id="bd_petugas_pengirim" placeholder="Nama petugas dari PMI / UTD">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bd_petugas_penerima">Petugas Penerima</label>
+                        <input type="text" id="bd_petugas_penerima" readonly placeholder="Mengikuti user login">
+                    </div>
+
+                    
+                    <!-- KETERANGAN -->
+                    <div class="form-row row-2">
+                        <label for="bd_keterangan">Keterangan</label>
+                        <textarea
+                            id="bd_keterangan"
+                            placeholder="Catatan tambahan penerimaan (opsional)"
+                        ></textarea>
+                    </div>
+
+                    <!-- LAMPIRAN DOKUMEN -->
+                    <div class="form-row bd-lampiran-field">
+                        <label>Lampiran Dokumen</label>
+                    
+                        <div class="bd-lampiran-wrapper">
+                            <div id="bd_lampiran_dropzone"
+                                 class="bd-lampiran-dropzone"
+                                 tabindex="0">
+                        
+                                <icon></icon>
+                                <strong>Tambah Dokumen</strong>
+                                <span>Klik, drag & drop, atau Ctrl + V</span>
+                                <small>PDF, Excel, Word, JPG, PNG</small>
+                        
+                                <input
+                                    type="file"
+                                    id="bd_lampiran_input"
+                                    accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png"
+                                    multiple
+                                    hidden
+                                >
+                            </div>
+                        
+                            <div id="bd_lampiran_list"
+                                 class="bd-lampiran-list"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- INFORMASI PMI / UTD TERPILIH -->
+                <div id="bd_pmi_info" class="supplier-info" style="display:none;">
+                    <div class="supplier-info-title">
+                        <span class="supplier-avatar">🏥</span>
+                        <div>
+                            <strong id="bd_pmi_nama">-</strong>
+                            <small id="bd_pmi_kode">PMI / UTD</small>
+                        </div>
+                    </div>
+                    <div class="supplier-info-item">
+                        <span>Alamat</span>
+                        <strong id="bd_pmi_alamat">-</strong>
+                    </div>
+                    <div class="supplier-info-item">
+                        <span>Nomor Telepon</span>
+                        <strong id="bd_pmi_no_telp">-</strong>
+                    </div>
+                </div>
+            </form>
+
+            <!-- DETAIL KANTONG DARAH -->
+            <section class="section-box">
+                <div class="section-heading">
+                    <div>
+                        <h3>Detail Kantong Darah</h3>
+                        <p>Catat identitas setiap kantong sesuai label dan dokumen dari PMI / UTD.</p>
+                    </div>
+                    <span class="section-step">02</span>
+                </div>
+
+                <div class="detail-note">
+                    <span class="note-icon">ⓘ</span>
+                    <span>Satu penerimaan dapat berisi banyak kantong. Setiap kantong memiliki nomor identitas, komponen, golongan darah, tanggal kedaluwarsa, dan hasil verifikasi masing-masing. Kantong yang belum lolos verifikasi tidak boleh digunakan.</span>
+                </div>
+
+                <form id="bd_formDetail">
+                    <div class="table-wrapper">
+                        <table class="table-detail" id="bd_tableDetail">
+                            <colgroup>
+                                <col style="width:48px">
+                                <col style="width:165px">
+                                <col style="width:150px">
+                                <col style="width:95px">
+                                <col style="width:95px">
+                                <col style="width:105px">
+                                <col style="width:145px">
+                                <col style="width:145px">
+                                <col style="width:125px">
+                                <col style="width:130px">
+                                <col style="width:130px">
+                                <col style="width:135px">
+                                <col style="width:85px">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nomor Kantong</th>
+                                    <th>Komponen Darah</th>
+                                    <th>ABO</th>
+                                    <th>Rhesus</th>
+                                    <th>Volume (ml)</th>
+                                    <th>Tanggal Pengambilan</th>
+                                    <th>Tanggal Kedaluwarsa</th>
+                                    <th>Kondisi Kantong</th>
+                                    <th>Biaya per Kantong (Rp)</th>
+                                    <th>Hasil Verifikasi</th>
+                                    <th>Status Kantong</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bd_detailBody">
+                                <!-- Baris detail kantong dibuat oleh JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="5" class="label-total">TOTAL</td>
+                                    <td><input id="bd_tot_volume" class="readonly" readonly placeholder="0"></td>
+                                    <td colspan="3"></td>
+                                    <td><input id="bd_tot_biaya" class="uang readonly" readonly placeholder="0"></td>
+                                    <td colspan="3"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button type="button" id="bd_btnAddKantong" class="btn-outline">＋ Tambah Kantong</button>
+                        <span class="table-helper">Geser tabel ke samping untuk melihat seluruh kolom.</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RINGKASAN PENERIMAAN -->
+            <section class="summary-panel">
+                <div class="summary-title">
+                    <h3>Ringkasan Penerimaan</h3>
+                    <span>Rekap kantong darah yang diterima</span>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span>Jumlah Kantong</span>
+                        <strong id="bd_summary_jumlah">0 kantong</strong>
+                    </div>
+                
+                    <div class="summary-item">
+                        <span>Total Volume</span>
+                        <strong id="bd_summary_volume">0 ml</strong>
+                    </div>
+                
+                    <div class="summary-item">
+                        <span>Kantong Menunggu Verifikasi</span>
+                        <strong id="bd_summary_menunggu">0</strong>
+                    </div>
+                
+                    <div class="summary-item">
+                        <span>Total Biaya Pengadaan</span>
+                        <strong id="bd_summary_biaya">Rp 0</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="bd_btnBatal" class="btn-secondary">Batal</button>
+            <button type="button" id="bd_btnSimpan" class="btn-primary">💾 Simpan Penerimaan</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PERMISSIONS_BANK_DARAH = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<script src="{{ url_for('static', filename='js/bank_darah/bd_penerimaan_darah/bd_penerimaan_darah.js') }}?v=1.0.0"></script>
+
+{% endblock %}

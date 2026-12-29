@@ -1,0 +1,444 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/laboratorium/master_laboratorium.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Master Laboratorium</h2>
+
+<!-- ================= TAB MENU ================= -->
+<div class="lab-tabs">
+    <button class="lab-tab active" onclick="switchTab('pemeriksaan')">
+        Pemeriksaan Lab
+    </button>
+
+    <button class="lab-tab" onclick="switchTab('rujukan')">
+        Nilai Rujukan
+    </button>
+
+    <button class="lab-tab" onclick="switchTab('usia')">
+        Usia Laboratorium
+    </button>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ================= TAB PEMERIKSAAN =================== -->
+<!-- ===================================================== -->
+<div id="tab-pemeriksaan" class="lab-tab-content active">
+
+<div class="top-controls">
+
+    <input
+        type="text"
+        id="searchPemeriksaan"
+        placeholder="Cari nama pemeriksaan...">
+
+    <button class="btn-primary" onclick="openAddPemeriksaan()">
+        + Tambah Pemeriksaan
+    </button>
+
+</div>
+
+<div class="table-container">
+<div class="table-scroll">
+
+<table class="eresep-table">
+
+<thead>
+<tr>
+<th style="width:60px;">No</th>
+<th>Jenis Pemeriksaan</th>
+<th>Nama Pemeriksaan</th>
+<th>Tindakan</th>
+<th>Status</th>
+<th style="width:120px;">Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tbodyPemeriksaanLab">
+
+<tr>
+<td colspan="6" style="text-align:center;">
+Memuat data...
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- ================= TAB NILAI RUJUKAN ================= -->
+<!-- ===================================================== -->
+<div id="tab-rujukan" class="lab-tab-content">
+
+<div class="top-controls">
+
+<select id="filterPemeriksaan">
+<option value="">-- Pilih Pemeriksaan --</option>
+</select>
+
+<select id="filterDetail">
+<option value="">-- Pilih Parameter --</option>
+</select>
+
+<button class="btn-primary" onclick="openAddRujukan()">
++ Tambah Nilai Rujukan
+</button>
+
+</div>
+
+
+<div class="table-container">
+<div class="table-scroll">
+
+<table class="eresep-table">
+
+<thead>
+<tr>
+<th style="width:60px;">No</th>
+<th>Parameter</th>
+<th>Jenis Kelamin</th>
+<th>Usia</th>
+<th>Nilai Min</th>
+<th>Nilai Max</th>
+<th style="width:120px;">Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tbodyNilaiRujukan">
+
+<tr>
+<td colspan="7" style="text-align:center;">
+Pilih pemeriksaan terlebih dahulu
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- ================= TAB USIA LAB ====================== -->
+<!-- ===================================================== -->
+<div id="tab-usia" class="lab-tab-content">
+
+<div class="top-controls">
+
+<button class="btn-primary" onclick="openAddUsia()">
++ Tambah Usia
+</button>
+
+</div>
+
+<div class="table-container">
+<div class="table-scroll">
+
+<table class="eresep-table">
+
+<thead>
+<tr>
+<th style="width:60px;">No</th>
+<th>Nama Usia</th>
+<th>Satuan</th>
+<th>Umur Min</th>
+<th>Umur Max</th>
+<th>Status</th>
+<th style="width:120px;">Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tbodyUsiaLab">
+
+<tr>
+<td colspan="7" style="text-align:center;">
+Memuat data...
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- ================= MODAL PEMERIKSAAN ================= -->
+<!-- ===================================================== -->
+
+<div id="modalPemeriksaan" class="modal-overlay hidden">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<span>Tambah Pemeriksaan Lab</span>
+<button class="modal-close" onclick="closeModalPemeriksaan()">×</button>
+</div>
+
+<div class="modal-body">
+
+<div class="form-row-horizontal">
+    <label>Jenis Pemeriksaan</label>
+
+    <div class="input-area">
+        <select id="jenis_pemeriksaan">
+            <option value="">-- Pilih Jenis Pemeriksaan --</option>
+        </select>
+
+        <button class="btn-add-mini" onclick="openTambahJenis()">
+            +
+        </button>
+    </div>
+</div>
+
+
+<div class="form-row-horizontal">
+    <label>Nama Pemeriksaan</label>
+    <input type="text" id="nama_pemeriksaan">
+</div>
+
+
+<div class="form-row-horizontal">
+    <label>Tindakan</label>
+    <select id="tindakan_id"></select>
+</div>
+
+
+<div class="form-row-horizontal">
+    <label>Detail Pemeriksaan</label>
+
+    <div style="flex:1">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama Detail</th>
+                    <th>Satuan</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+           <tbody id="detailContainer">
+
+            <tr>
+            
+            <td>
+                <input type="text" placeholder="Kode">
+            </td>
+
+            <td>
+                <input type="text" placeholder="Nama Detail">
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Satuan</option>
+                </select>
+            </td>
+
+            <td style="display:flex; gap:6px;">
+                <button type="button" onclick="tambahDetail()">+</button>
+                <button type="button">🗑</button>
+            </td>
+
+            </tr>
+
+            </tbody>
+            </table>
+
+    </div>
+</div>
+
+
+<div class="form-row-usia">
+
+    <label class="label-usia">Hasil Berdasarkan Usia</label>
+
+    <div class="usia-checkbox" id="usia_container">
+        <!-- diisi dari JS -->
+    </div>
+</div>
+
+
+<div class="form-row-horizontal">
+    <label>Status</label>
+    <select id="status">
+        <option value="true">Aktif</option>
+        <option value="false">Nonaktif</option>
+    </select>
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-secondary" onclick="closeModalPemeriksaan()">
+Batal
+</button>
+
+<button class="btn-primary" onclick="simpanPemeriksaan()">
+Simpan
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- ================= MODAL NILAI RUJUKAN =============== -->
+<!-- ===================================================== -->
+
+<div id="modalRujukan" class="modal-overlay hidden">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<span>Tambah Nilai Rujukan</span>
+<button class="modal-close" onclick="closeModalRujukan()">×</button>
+</div>
+
+<div class="modal-body">
+
+<div class="form-row">
+<label>Parameter Pemeriksaan</label>
+<select id="lab_pemeriksaan_detail_id"></select>
+</div>
+
+<div class="form-row">
+<label>Jenis Kelamin</label>
+<select id="jenis_kelamin">
+<option value="L">Laki-laki</option>
+<option value="P">Perempuan</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Usia</label>
+<select id="lab_usia_id"></select>
+</div>
+
+<div class="form-row">
+<label>Nilai Minimum</label>
+<input type="number" id="nilai_min">
+</div>
+
+<div class="form-row">
+<label>Nilai Maksimum</label>
+<input type="number" id="nilai_max">
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-secondary" onclick="closeModalRujukan()">
+Batal
+</button>
+
+<button class="btn-primary" onclick="simpanRujukan()">
+Simpan
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- ================= MODAL USIA LAB ==================== -->
+<!-- ===================================================== -->
+
+<div id="modalUsia" class="modal-overlay hidden">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<span>Tambah Usia Laboratorium</span>
+<button class="modal-close" onclick="closeModalUsia()">×</button>
+</div>
+
+<div class="modal-body">
+
+<div class="form-row">
+<label>Nama Usia</label>
+<input type="text" id="nama_usia">
+</div>
+
+<div class="form-row">
+<label>Satuan Umur</label>
+<select id="satuan_umur">
+<option value="HARI">Hari</option>
+<option value="BULAN">Bulan</option>
+<option value="TAHUN">Tahun</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Umur Minimum</label>
+<input type="number" id="umur_min">
+</div>
+
+<div class="form-row">
+<label>Umur Maksimum</label>
+<input type="number" id="umur_max">
+</div>
+
+<div class="form-row">
+<label>Status</label>
+<select id="status_usia">
+<option value="true">Aktif</option>
+<option value="false">Nonaktif</option>
+</select>
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-secondary" onclick="closeModalUsia()">
+Batal
+</button>
+
+<button class="btn-primary" onclick="simpanUsia()">
+Simpan
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+
+<script src="{{ url_for('static', filename='js/laboratorium/master_laboratorium/master_laboratorium.js') }}?v=1.0.0"></script>
+
+{% endblock %}

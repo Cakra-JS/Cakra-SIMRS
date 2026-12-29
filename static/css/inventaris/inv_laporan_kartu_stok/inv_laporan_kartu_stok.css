@@ -1,0 +1,576 @@
+
+/* =========================================================
+   LAPORAN KARTU STOK - DSMARTHEALTH
+========================================================= */
+
+.inv-kartu-stok-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 20px clamp(12px, 1.5vw, 24px);
+    color: #334155;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Mencegah padding dan border membuat elemen melebar keluar parent */
+.inv-kartu-stok-container *,
+.inv-kartu-stok-container *::before,
+.inv-kartu-stok-container *::after {
+    box-sizing: border-box;
+}
+
+.inv-kartu-stok-container > *,
+.inv-kartu-stok-filter,
+.inv-kartu-stok-summary,
+.inv-kartu-stok-table-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.inv-kartu-stok-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inv-kartu-stok-header h3 {
+    margin: 0;
+    color: #084772;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.inv-kartu-stok-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inv-kartu-stok-header-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inv-kartu-stok-header-action button,
+.inv-kartu-stok-filter-action button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.inv-kartu-stok-filter {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.inv-kartu-stok-filter-header {
+    background: linear-gradient(
+        to right,
+        #084772 0%,
+        #0EA5E9 100%
+    );
+    padding: 12px 16px;
+    color: #ffffff;
+}
+
+.inv-kartu-stok-filter-header h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inv-kartu-stok-filter-body {
+    padding: 16px;
+}
+
+.inv-kartu-stok-filter-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.inv-kartu-stok-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.inv-kartu-stok-form-group label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.inv-kartu-stok-form-group .form-control {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 37px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #334155;
+    background-color: #ffffff;
+}
+
+.inv-kartu-stok-form-group .form-control:focus {
+    border-color: #0EA5E9;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.12);
+}
+
+.inv-kartu-stok-filter-action {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.inv-kartu-stok-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.inv-kartu-stok-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.inv-kartu-stok-summary-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2fe;
+    color: #0284c7;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.inv-kartu-stok-summary-card span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.inv-kartu-stok-summary-card strong {
+    display: block;
+    color: #084772;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   TABLE CONTAINER
+========================================================= */
+
+.inv-kartu-stok-table-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.inv-kartu-stok-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.inv-kartu-stok-table-header h5 {
+    margin: 0 0 4px;
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.inv-kartu-stok-table-header span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.inv-kartu-stok-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   TABLE UTAMA
+========================================================= */
+
+.inv-kartu-stok-table {
+    width: 100%;
+    min-width: 1100px;
+    max-width: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 13px;
+    color: #334155;
+}
+
+.inv-kartu-stok-table th,
+.inv-kartu-stok-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.inv-kartu-stok-table thead th {
+    background: #ffffff;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Header group utama */
+
+.inv-kartu-stok-table thead tr:first-child th {
+    border-bottom: 1px solid #cbd5e1;
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+/* Header subkolom */
+
+.inv-kartu-stok-table thead tr:nth-child(2) th {
+    background: #f8fafc;
+    text-align: center;
+    font-size: 12px;
+    padding: 9px 8px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+/* =========================================================
+   GROUP SATUAN BESAR
+========================================================= */
+
+.inv-kartu-stok-table .group-satuan-besar {
+    border-left: 2px solid #cbd5e1;
+}
+
+.inv-kartu-stok-table thead tr:first-child th.group-satuan-besar {
+    text-align: center;
+    border-right: 1px solid #cbd5e1;
+}
+
+.inv-kartu-stok-table thead tr:nth-child(2) th.group-satuan-besar:last-of-type {
+    border-right: 2px solid #cbd5e1;
+}
+
+/* =========================================================
+   GROUP SATUAN KECIL
+========================================================= */
+
+.inv-kartu-stok-table .group-satuan-kecil {
+    border-left: 1px solid #cbd5e1;
+}
+
+.inv-kartu-stok-table thead tr:first-child th.group-satuan-kecil {
+    text-align: center;
+    border-right: 2px solid #cbd5e1;
+}
+
+/* =========================================================
+   GARIS PEMBATAS KOLOM
+========================================================= */
+
+/*
+   Susunan kolom:
+   1 Tanggal
+   2 Jenis Transaksi
+   3 Nomor Batch
+   4 Nama Barang
+   5 Keterangan
+   6-8 Satuan Besar
+   9-11 Satuan Kecil
+*/
+
+.inv-kartu-stok-table tbody td:nth-child(6),
+.inv-kartu-stok-table tfoot th:nth-child(2) {
+    border-left: 2px solid #cbd5e1;
+}
+
+.inv-kartu-stok-table tbody td:nth-child(9),
+.inv-kartu-stok-table tfoot th:nth-child(5) {
+    border-left: 2px solid #cbd5e1;
+}
+
+.inv-kartu-stok-table tbody td:nth-child(11),
+.inv-kartu-stok-table tfoot th:last-child {
+    border-right: 2px solid #cbd5e1;
+}
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+.inv-kartu-stok-table tbody td {
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.inv-kartu-stok-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.inv-kartu-stok-table tbody tr:last-child td {
+    border-bottom: 1px solid #cbd5e1;
+}
+
+/* Tanggal */
+
+.inv-kartu-stok-table tbody td:first-child {
+    white-space: nowrap;
+}
+
+/* Keterangan */
+
+.inv-kartu-stok-table .kolom-keterangan {
+    min-width: 190px;
+}
+
+.inv-kartu-stok-table tbody td:nth-child(5) {
+    min-width: 190px;
+    white-space: normal;
+    line-height: 1.7;
+}
+
+/* Kolom angka */
+
+.inv-kartu-stok-table tbody td:nth-child(n+6) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Alignment */
+
+.inv-kartu-stok-table .text-center {
+    text-align: center !important;
+}
+
+.inv-kartu-stok-table .text-right {
+    text-align: right !important;
+}
+
+/* =========================================================
+   TABLE FOOTER
+========================================================= */
+
+.inv-kartu-stok-table tfoot th {
+    background: #f1f5f9;
+    color: #084772;
+    font-weight: 700;
+    padding: 12px 10px;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: none;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.inv-kartu-stok-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.inv-kartu-stok-empty i {
+    display: block;
+    margin-bottom: 12px;
+    color: #94a3b8;
+    font-size: 38px;
+}
+
+.inv-kartu-stok-empty h5 {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.inv-kartu-stok-empty p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1400px) {
+    .inv-kartu-stok-filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .inv-kartu-stok-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        margin: 0;
+    }
+
+    .inv-kartu-stok-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inv-kartu-stok-header-action {
+        width: 100%;
+    }
+
+    .inv-kartu-stok-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inv-kartu-stok-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .inv-kartu-stok-table {
+        min-width: 1100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .inv-kartu-stok-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inv-kartu-stok-filter-action {
+        flex-direction: column;
+    }
+
+    .inv-kartu-stok-filter-action button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .inv-kartu-stok-container {
+        padding: 0;
+        width: 100%;
+    }
+
+    .inv-kartu-stok-header-action,
+    .inv-kartu-stok-filter,
+    .inv-kartu-stok-summary {
+        display: none !important;
+    }
+
+    .inv-kartu-stok-table-container {
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .inv-kartu-stok-table-header {
+        padding: 0 0 10px;
+        border: none;
+    }
+
+    .inv-kartu-stok-table-wrapper {
+        overflow: visible;
+    }
+
+    .inv-kartu-stok-table {
+        width: 100%;
+        min-width: 0;
+        font-size: 9px;
+    }
+
+    .inv-kartu-stok-table th,
+    .inv-kartu-stok-table td {
+        padding: 6px 5px;
+        color: #000000 !important;
+        border-color: #999999 !important;
+    }
+
+    .inv-kartu-stok-table thead th,
+    .inv-kartu-stok-table tfoot th {
+        background: #eeeeee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .inv-kartu-stok-table tbody tr {
+        page-break-inside: avoid;
+    }
+
+    .inv-kartu-stok-empty {
+        display: none !important;
+    }
+}

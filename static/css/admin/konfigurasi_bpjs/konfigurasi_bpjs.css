@@ -1,0 +1,580 @@
+/* ==========================================================
+   PAGE TITLE
+========================================================== */
+
+.page-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #222;
+}
+
+/* ==========================================================
+   SECTION
+========================================================== */
+
+.section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-box h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    color: #0b4d78;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   WRAPPER
+========================================================== */
+
+.config-wrapper {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.config-card {
+    flex: 1;
+    background: #fafafa;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+/* ==========================================================
+   CARD HEADER
+========================================================== */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.card-header h4 {
+    margin: 0;
+    color: #0b4d78;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   FORM
+========================================================== */
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-row label {
+    width: 120px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ==========================================================
+   INPUT
+========================================================== */
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: .2s;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+input:focus {
+    outline: none;
+    border-color: #1E90FF;
+    box-shadow: 0 0 0 3px rgba(30,144,255,.15);
+}
+
+/* ==========================================================
+   TOGGLE
+========================================================== */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 86px;
+    height: 30px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #ececec;
+    border: 1px solid #cfcfcf;
+    border-radius: 30px;
+    transition: .25s;
+}
+
+.slider::before {
+    content: "OFF";
+    position: absolute;
+    right: 6px;
+    top: 3px;
+    width: 38px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 22px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #666;
+    transition: .25s;
+}
+
+.switch input:checked + .slider {
+    background: #f5f5f5;
+}
+
+.switch input:checked + .slider::before {
+    content: "ON";
+    transform: translateX(-38px);
+    background: #007bff;
+    color: #fff;
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.action-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+}
+
+.action-row button {
+    min-width: 180px;
+    height: 42px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: #1976d2;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1565c0;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #5b636a;
+}
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    color: #fff;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255,255,255,.3);
+    border-top: 6px solid #fff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================
+   SWEET ALERT
+========================================================== */
+
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.swal2-popup {
+    z-index: 1000000 !important;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width:1200px){
+
+    .config-wrapper{
+        flex-direction:column;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .form-row{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .form-row label{
+        width:100%;
+        margin-bottom:6px;
+    }
+
+    .action-row{
+        flex-direction:column;
+    }
+
+    .action-row button{
+        width:100%;
+    }
+
+}
+
+/* ==========================================================
+   KONFIGURASI ANJUNGAN
+========================================================== */
+
+.table-responsive{
+    margin-top:20px;
+    overflow-x:auto;
+    background:#fff;
+    border:1px solid #dcdcdc;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.table-anjungan{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#fff;
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.table-anjungan thead th{
+    background:#0b4d78;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+    padding:12px 10px;
+    white-space:nowrap;
+    border:none;
+}
+
+.table-anjungan thead th:first-child{
+    border-top-left-radius:12px;
+}
+
+.table-anjungan thead th:last-child{
+    border-top-right-radius:12px;
+}
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+.table-anjungan tbody td{
+    padding:10px;
+    font-size:13px;
+    vertical-align:middle;
+    border-bottom:1px solid #e9ecef;
+}
+
+.table-anjungan tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.table-anjungan tbody tr:nth-child(even){
+    background:#fafafa;
+}
+
+.table-anjungan tbody tr:hover{
+    background:#eef7ff;
+}
+
+/* ==========================================================
+   STATUS
+========================================================== */
+
+.badge-status{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.badge-active{
+    background:#d4edda;
+    color:#155724;
+}
+
+.badge-inactive{
+    background:#f8d7da;
+    color:#721c24;
+}
+
+/* ==========================================================
+   AKSI
+========================================================== */
+
+.col-action{
+    text-align:center;
+    white-space:nowrap;
+}
+
+.btn-action{
+    border:none;
+    background:none;
+    cursor:pointer;
+    padding:4px;
+}
+
+.btn-action img{
+    width:18px;
+    height:18px;
+    opacity:.85;
+    transition:.15s;
+}
+
+.btn-action:hover img{
+    transform:scale(1.25);
+    opacity:1;
+}
+
+/* ==========================================================
+   MODAL ANJUNGAN
+========================================================== */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:99999;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:600px;
+    max-width:95%;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    overflow:hidden;
+    animation:modalShow .2s ease;
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 22px;
+    background:#0b4d78;
+    color:#fff;
+}
+
+.modal-header h3{
+    margin:0;
+    font-size:20px;
+    font-weight:600;
+}
+
+.modal-header button{
+    width:34px;
+    height:34px;
+    border:none;
+    background:transparent;
+    color:#fff;
+    font-size:28px;
+    cursor:pointer;
+    border-radius:6px;
+    transition:.2s;
+}
+
+.modal-header button:hover{
+    background:rgba(255,255,255,.15);
+}
+
+/* ==========================================================
+   BODY
+========================================================== */
+
+#formAnjungan{
+    padding:22px;
+}
+
+#formAnjungan .form-row{
+    display:flex;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+#formAnjungan .form-row label:first-child{
+    width:150px;
+    font-weight:600;
+    color:#333;
+}
+
+#formAnjungan input[type="text"],
+#formAnjungan input[type="number"]{
+    flex:1;
+    height:38px;
+    border:1px solid #d0d7de;
+    border-radius:8px;
+    padding:0 12px;
+    font-size:14px;
+    transition:.2s;
+}
+
+#formAnjungan input[type="text"]:focus,
+#formAnjungan input[type="number"]:focus{
+    outline:none;
+    border-color:#1976d2;
+    box-shadow:0 0 0 3px rgba(25,118,210,.15);
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+#formAnjungan .action-row{
+    margin-top:25px;
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+@keyframes modalShow{
+
+    from{
+        opacity:0;
+        transform:translateY(-20px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:768px){
+
+    .modal-content{
+        width:95%;
+    }
+
+    #formAnjungan .form-row{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    #formAnjungan .form-row label:first-child{
+        width:100%;
+        margin-bottom:6px;
+    }
+
+    #formAnjungan input[type="text"],
+    #formAnjungan input[type="number"]{
+        width:100%;
+    }
+
+}
+
+
+/* ==========================================================
+   UPLOAD BARCODE MJKN
+========================================================== */
+
+.upload-row{
+    align-items:flex-start;
+}
+
+.upload-container{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.preview-image{
+    width:130px;
+    height:130px;
+    object-fit:contain;
+    border:1px solid #dcdcdc;
+    border-radius:10px;
+    background:#fff;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+.upload-container input[type="file"]{
+    width:220px;
+}

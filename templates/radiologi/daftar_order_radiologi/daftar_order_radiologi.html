@@ -1,0 +1,732 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/radiologi/daftar_order_radiologi.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Permintaan Radiologi</h2>
+
+<!-- ================= FILTER ================= -->
+<div class="top-controls">
+    <div class="filter-group">
+        <label for="filterStart">Tanggal Permintaan:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama Pasien...">
+
+    <select id="filterStatus" class="filter-select">
+        <option value="">Semua Status</option>
+        <option value="ANTRIAN">ANTRIAN</option>
+        <option value="PROSES">PROSES</option>
+        <option value="SELESAI">SELESAI</option>
+        <option value="BATAL">BATAL</option>
+    </select>
+</div>
+
+<!-- ================= TABLE LIST ORDER ================= -->
+<div class="table-container">
+    <div class="table-scroll">
+        <table class="eresep-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tgl Permintaan</th>
+                    <th>Ruangan Order</th>
+                    <th>No Kunjungan</th>
+                    <th>No Permintaan Radiologi</th>
+                    <th>No RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Dokter Pengirim</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyRadiologi">
+                <tr>
+                    <td colspan="10" style="text-align:center;">Memuat data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= PERMISSION & ICON ================= -->
+<script>
+    const ICON_DETAIL = "{{ url_for('static', filename='icons/view.png') }}";
+    const ICON_EDIT   = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add    | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit   | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/radiologi/daftar_order_radiologi/daftar_order_radiologi.js') }}?v=1.0.0"></script>
+
+<!-- ===================================================== -->
+<!-- ================= POPUP HASIL RADIOLOGI ============== -->
+<!-- ===================================================== -->
+<div id="popupRadiologi" class="popup-overlay hidden">
+    <div class="popup-content popup-radiologi">
+
+        <!-- HEADER KLINIK (PRINT ONLY) -->
+        <div class="print-klinik-header">
+            <div class="klinik-header-left">
+                <img src="{{ url_for('static', filename='images/logo-klinik.png') }}"
+                     alt="Logo Klinik" class="klinik-logo">
+            </div>
+            <div class="klinik-header-right">
+                <div class="klinik-title">PRAKTEK DOKTER MANDIRI</div>
+                <div class="klinik-dokter">dr. Priliese Indra Devi</div>
+                <div class="klinik-sip">No. SIP : 33016/53212/DU/02/499.1/00334/I/2023</div>
+                <div class="klinik-alamat">Jl. Sudirman RT 03 RW 08, Adipala, Cilacap</div>
+            </div>
+        </div>
+
+        <!-- HEADER HASIL PRINT -->
+        <div class="radiologi-print-header">
+            <div class="print-title">
+                <div class="print-subtitle">HASIL PEMERIKSAAN RADIOLOGI</div>
+            </div>
+
+            <div class="print-info">
+                <div class="print-col">
+                    <div class="print-row"><span class="label">No RM</span><span class="colon">:</span><span class="value" id="p_rad_no_rm"></span></div>
+                    <div class="print-row"><span class="label">Nama Pasien</span><span class="colon">:</span><span class="value" id="p_rad_nama"></span></div>
+                    <div class="print-row"><span class="label">Jenis Kelamin</span><span class="colon">:</span><span class="value" id="p_rad_jenis_kelamin"></span></div>
+                    <div class="print-row"><span class="label">Tgl Lahir</span><span class="colon">:</span><span class="value" id="p_rad_tgl_lahir"></span></div>
+                </div>
+
+                <div class="print-col">
+                    <div class="print-row"><span class="label">Umur</span><span class="colon">:</span><span class="value" id="p_rad_umur"></span></div>
+                    <div class="print-row"><span class="label">Tgl Kunjungan</span><span class="colon">:</span><span class="value" id="p_rad_tgl_kunjungan"></span></div>
+                    <div class="print-row"><span class="label">No Kunjungan</span><span class="colon">:</span><span class="value" id="p_rad_no_kunjungan"></span></div>
+                    <div class="print-row"><span class="label">Ruangan</span><span class="colon">:</span><span class="value" id="p_rad_ruangan"></span></div>
+                </div>
+
+                <div class="print-col">
+                    <div class="print-row"><span class="label">Dokter Pengirim</span><span class="colon">:</span><span class="value" id="p_rad_dokter"></span></div>
+                    <div class="print-row"><span class="label">No Permintaan</span><span class="colon">:</span><span class="value" id="p_rad_no_permintaan"></span></div>
+                    <div class="print-row"><span class="label">Tgl Permintaan</span><span class="colon">:</span><span class="value" id="p_rad_tgl_permintaan"></span></div>
+                    <div class="print-row"><span class="label">Tgl Pemeriksaan</span><span class="colon">:</span><span class="value" id="p_rad_tgl_pemeriksaan"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HEADER POPUP -->
+        <div class="popup-header">
+            <h3>Hasil Pemeriksaan Radiologi</h3>
+            <button class="close-btn" type="button" onclick="closePopupRadiologi()">×</button>
+        </div>
+
+        <!-- INFO PASIEN -->
+        <div class="info-grid">
+            <div class="info-col">
+                <div><b>No RM</b> : <span id="rad_no_rm">-</span></div>
+                <div><b>Nama</b> : <span id="rad_nama">-</span></div>
+                <div><b>Jenis Kelamin</b> : <span id="rad_jenis_kelamin">-</span></div>
+                <div><b>Tgl Lahir</b> : <span id="rad_tgl_lahir">-</span></div>
+            </div>
+            <div class="info-col">
+                <div><b>Umur</b> : <span id="rad_umur">-</span></div>
+                <div><b>Tgl Kunjungan</b> : <span id="rad_tgl_kunjungan">-</span></div>
+                <div><b>No. Kunjungan</b> : <span id="rad_no_kunjungan">-</span></div>
+            </div>
+            <div class="info-col">
+                <div><b>Dokter Pengirim</b> : <span id="rad_dokter">-</span></div>
+                <div><b>No. Permintaan</b> : <span id="rad_nomor">-</span></div>
+                <div><b>Ruangan</b> : <span id="rad_ruangan">-</span></div>
+            </div>
+        </div>
+
+        <input type="hidden" id="rad_ruangan_tujuan_id">
+
+        <!-- BODY HASIL -->
+        <div class="popup-body">
+            <div class="penjualan-header">
+                <div class="header-left">
+                    <div class="form-row form-row-inline">
+                        <label for="rad_tgl_permintaan">Tanggal Permintaan</label>
+                        <input type="text" id="rad_tgl_permintaan" readonly>
+                    </div>
+                    <div class="form-row form-row-inline hide-on-detail">
+                        <label>No. Pemeriksaan</label>
+                        <input type="text" value="- Otomatis -" readonly>
+                    </div>
+                    <div class="form-row form-row-inline">
+                        <label for="rad_keterangan">Keterangan</label>
+                        <textarea id="rad_keterangan" rows="2" readonly></textarea>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="form-row form-row-inline">
+                        <label for="rad_tgl_pemeriksaan">Tanggal Pemeriksaan</label>
+                        <input type="text" id="rad_tgl_pemeriksaan" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAFTAR TINDAKAN RADIOLOGI -->
+            <div class="table-wrapper">
+                <table class="table-obat">
+                    <thead>
+                        <tr>
+                            <th style="width:50px;">No</th>
+                            <th>Jenis Pemeriksaan</th>
+                            <th>Nama Pemeriksaan</th>
+                            <th style="width:180px;">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPemeriksaanRadiologi">
+                        <tr><td colspan="4" style="text-align:center;">Memuat...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- NARASI HASIL RADIOLOGI -->
+            <div class="hasil-radiologi-form">
+                <div class="form-row">
+                    <label for="rad_deskripsi">Hasil / Deskripsi Pemeriksaan</label>
+                    <textarea id="rad_deskripsi" rows="7" placeholder="Tuliskan hasil atau temuan pemeriksaan radiologi..."></textarea>
+                </div>
+                <div class="form-row">
+                    <label for="rad_kesan">Kesan / Kesimpulan</label>
+                    <textarea id="rad_kesan" rows="3" placeholder="Tuliskan kesan atau kesimpulan radiologi..."></textarea>
+                </div>
+                <div class="form-row">
+                    <label for="rad_saran">Saran</label>
+                    <textarea id="rad_saran" rows="2" placeholder="Saran pemeriksaan atau tindak lanjut (opsional)..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- TTD PRINT ONLY -->
+        <div class="print-ttd">
+            <div class="ttd-box">
+                <div class="ttd-kota">Cilacap, <span id="p_rad_ttd_tanggal"></span></div>
+                <div class="ttd-jabatan">Dokter Spesialis Radiologi,</div>
+                <div class="ttd-space"></div>
+                <div class="ttd-nama" id="p_rad_ttd_dokter"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="popup-footer">
+            <button id="btnSimpanHasilRadiologi" class="btn-primary" type="button" onclick="simpanHasilRadiologi()">Simpan Hasil</button>
+            <button class="btn-secondary" type="button" onclick="printHasilRadiologi()">Print</button>
+            <button class="btn-secondary" type="button" onclick="closePopupRadiologi()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- ============== MODAL VERIFIKASI RADIOLOGI ============= -->
+<!-- ===================================================== -->
+<div id="modalVerifikasiRadiologi" class="modal-overlay hidden">
+    <div class="modal-box modal-lg">
+        <div class="modal-header">
+            <span>Verifikasi Permintaan Radiologi</span>
+            <button class="modal-close" type="button" onclick="closeVerifikasiRadiologi()">×</button>
+        </div>
+
+        <div class="modal-body">
+            <!-- INFO ORDER -->
+            <div class="info-grid">
+                <div><b>No RM</b> : <span id="v_rad_no_rm"></span></div>
+                <div><b>Nama Pasien</b> : <span id="v_rad_nama_pasien"></span></div>
+                <div><b>Dokter Pengirim</b> : <span id="v_rad_dokter"></span></div>
+                <div><b>No Kunjungan</b> : <span id="v_rad_no_kunjungan"></span></div>
+                <div>
+                    <b>No Order Radiologi</b> :
+                    <span id="v_rad_no_order"></span>
+                    <span id="rad_order_separator" class="order-separator"> / </span>
+                    <span id="v_rad_tgl_permintaan"></span>
+                </div>
+                <div><b>Ruangan</b> : <span id="v_rad_ruangan"></span></div>
+            </div>
+
+            <!-- PENANGGUNG JAWAB -->
+            <div class="penanggung-jawab-row">
+                <div class="pj-item">
+                    <label for="dokter_radiologi">Dokter Radiologi</label>
+                    <select id="dokter_radiologi">
+                        <option value="">-- Pilih Dokter --</option>
+                    </select>
+                </div>
+                <div class="pj-item">
+                    <label for="radiografer">Radiografer</label>
+                    <select id="radiografer">
+                        <option value="">-- Pilih Radiografer --</option>
+                    </select>
+                </div>
+                <div class="pj-item">
+                    <label for="tgl_verifikasi_radiologi">Tgl Verifikasi</label>
+                    <input type="datetime-local" id="tgl_verifikasi_radiologi">
+                </div>
+            </div>
+
+            <!-- PEMERIKSAAN TERPILIH DAN TOTAL -->
+            <div class="grid-total-wrapper">
+                <div class="grid-area">
+                    <div class="table-container" id="selectedRadiologiContainer">
+                        <div class="table-scroll">
+                            <table class="eresep-table" id="selectedRadiologiTable">
+                                <colgroup>
+                                    <col style="width:50px;">
+                                    <col style="width:180px;">
+                                    <col style="width:420px;">
+                                    <col style="width:120px;">
+                                    <col style="width:80px;">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kelompok</th>
+                                        <th>Nama Pemeriksaan</th>
+                                        <th>Harga</th>
+                                        <th style="text-align:center;">Hapus</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="selectedRadiologiBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="total-area-outside">
+                    <div class="total-label">Total Biaya</div>
+                    <div class="total-value" id="totalBiayaRadiologi">Rp 0</div>
+                </div>
+            </div>
+
+            <!-- MASTER PEMERIKSAAN RADIOLOGI -->
+            <div id="radiologiGroupContainer">
+                <!-- Diisi melalui JavaScript -->
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" onclick="closeVerifikasiRadiologi()">Batal</button>
+            <button id="btnSimpanVerifikasiRadiologi" class="btn btn-primary" type="button" onclick="simpanVerifikasiRadiologi()">Simpan</button>
+            <span id="loadingVerifikasiRadiologi" style="display:none;margin-left:8px;font-size:13px;">⏳ Menyimpan...</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     POPUP HASIL RADIOLOGI
+========================================== -->
+
+<div id="popupHasilRadiologi" class="modal-radiologi-hasil">
+
+    <div class="modal-hasil-content">
+
+        <!-- ==================================
+             HEADER POPUP
+        =================================== -->
+        <div class="modal-hasil-header">
+
+            <div>
+                <h3>
+                    <i class="fas fa-x-ray"></i>
+                    Hasil Pemeriksaan Radiologi
+                </h3>
+
+                <p>Form pengisian dan pengelolaan hasil pemeriksaan</p>
+            </div>
+
+            <button
+                type="button"
+                class="btn-close-hasil"
+                onclick="closePopupHasilRadiologi()"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- ==================================
+             INFORMASI PASIEN DAN KUNJUNGAN
+        =================================== -->
+        <div class="rad-info-header">
+
+            <!-- IDENTITAS PASIEN -->
+            <div class="rad-info-column">
+
+                <div class="rad-info-title">
+                    <i class="fas fa-user"></i>
+                    Identitas Pasien
+                </div>
+
+                <div class="rad-info-item">
+                    <label>No. RM</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_no_rm"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Nama Pasien</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_nama"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Jenis Kelamin</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_jenis_kelamin"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Tanggal Lahir</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_tgl_lahir"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Umur</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_umur"
+                        readonly
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- INFORMASI KUNJUNGAN -->
+            <div class="rad-info-column">
+
+                <div class="rad-info-title">
+                    <i class="fas fa-hospital-user"></i>
+                    Informasi Kunjungan
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Tanggal Kunjungan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_tgl_kunjungan"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>No. Kunjungan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_no_kunjungan"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Ruangan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_ruangan"
+                        readonly
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- INFORMASI PERMINTAAN -->
+            <div class="rad-info-column">
+
+                <div class="rad-info-title">
+                    <i class="fas fa-file-medical"></i>
+                    Informasi Permintaan
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Dokter Pengirim</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_dokter"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>No. Permintaan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_nomor"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Tanggal Permintaan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_tgl_permintaan"
+                        readonly
+                    >
+                </div>
+
+                <div class="rad-info-item">
+                    <label>Tanggal Pemeriksaan</label>
+                    <input
+                        type="text"
+                        id="hasil_rad_tgl_pemeriksaan"
+                        readonly
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             BODY HASIL PEMERIKSAAN
+        =================================== -->
+        <div class="modal-hasil-body">
+
+            <div class="hasil-section">
+
+                <h4>
+                    <i class="fas fa-file-medical-alt"></i>
+                    Hasil Pemeriksaan Per Tindakan
+                </h4>
+
+                <!-- FORM SETIAP TINDAKAN
+                     DIBUAT OLEH JAVASCRIPT -->
+
+                <div id="containerHasilPerTindakan">
+
+                    <div style="
+                        text-align:center;
+                        padding:25px;
+                        color:#64748b;
+                    ">
+                        Belum ada data pemeriksaan Radiologi
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             FOOTER
+        =================================== -->
+        <div class="modal-hasil-footer">
+
+            <button
+                type="button"
+                class="btn-hasil-secondary"
+                onclick="closePopupHasilRadiologi()"
+            >
+                <i class="fas fa-times"></i>
+                Tutup
+            </button>
+
+            <button
+                type="button"
+                class="btn-hasil-primary"
+                id="btnSimpanHasilRadiologi"
+                onclick="simpanHasilRadiologi()"
+            >
+                <i class="fas fa-save"></i>
+                Simpan Hasil
+            </button>
+
+            <button
+                type="button"
+                class="btn-hasil-print"
+                onclick="printHasilRadiologi()"
+            >
+                <i class="fas fa-print"></i>
+                Cetak
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- =====================================================
+     TEMPLATE CETAK HASIL RADIOLOGI
+     KHUSUS PRINT - TERPISAH DARI POPUP EXISTING
+===================================================== -->
+
+<div id="printRadiologiContainer" class="print-radiologi-container">
+
+    <!-- =================================================
+         HEADER FASILITAS KESEHATAN
+    ================================================== -->
+    <div class="print-rad-header">
+
+        <div class="print-rad-logo">
+            <img
+                id="printRadLogoRS"
+                src=""
+                alt="Logo Fasilitas Kesehatan"
+            >
+        </div>
+
+        <div class="print-rad-identitas">
+            <h2 id="printRadNamaFaskes">
+                NAMA FASILITAS KESEHATAN
+            </h2>
+
+            <div id="printRadAlamat"></div>
+            <div id="printRadKontak"></div>
+        </div>
+
+    </div>
+
+    <div class="print-rad-garis"></div>
+
+
+    <!-- =================================================
+         JUDUL LAPORAN
+    ================================================== -->
+    <div class="print-rad-judul">
+
+        <h2>HASIL PEMERIKSAAN RADIOLOGI</h2>
+
+        <div id="printRadNomor"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         INFORMASI PASIEN, KUNJUNGAN DAN PERMINTAAN
+         LAYOUT 3 KOLOM KHUSUS PRINT
+    ================================================== -->
+    <div class="print-rad-info-grid">
+
+        <!-- IDENTITAS PASIEN -->
+        <div class="print-rad-info-card">
+
+            <h3>IDENTITAS PASIEN</h3>
+
+            <div id="printRadIdentitasPasien"></div>
+
+        </div>
+
+
+        <!-- INFORMASI KUNJUNGAN -->
+        <div class="print-rad-info-card">
+
+            <h3>INFORMASI KUNJUNGAN</h3>
+
+            <div id="printRadInformasiKunjungan"></div>
+
+        </div>
+
+
+        <!-- INFORMASI PERMINTAAN -->
+        <div class="print-rad-info-card">
+
+            <h3>INFORMASI PERMINTAAN</h3>
+
+            <div id="printRadInformasiPermintaan"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         HASIL PEMERIKSAAN RADIOLOGI
+    ================================================== -->
+    <div class="print-rad-section">
+
+        <h3>HASIL PEMERIKSAAN</h3>
+
+        <div id="printRadHasilTindakan"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         TANDA TANGAN DOKTER RADIOLOGI
+    ================================================== -->
+    <div class="print-rad-ttd">
+
+        <div class="print-rad-ttd-content">
+
+            <div id="printRadTanggalTtd"></div>
+
+            <div class="print-rad-ttd-label">
+                Dokter Spesialis Radiologi,
+            </div>
+
+
+            <!-- GAMBAR TANDA TANGAN MASTER -->
+            <div class="print-rad-ttd-box">
+
+                <img
+                    id="printRadTtdImage"
+                    src=""
+                    alt="Tanda Tangan Dokter Radiologi"
+                    style="display:none;"
+                >
+
+
+                <!-- CANVAS TANDA TANGAN -->
+                <div id="printRadTtdCanvasWrapper">
+
+                    <div id="printRadTtdPlaceholder">
+
+                        <strong>Belum ada Tanda Tangan</strong>
+
+                        <span>
+                            Silakan tanda tangan di sini
+                        </span>
+
+                    </div>
+
+                    <canvas id="printRadTtdCanvas"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAMA DOKTER RADIOLOGI -->
+            <div
+                class="print-rad-ttd-nama"
+                id="printRadDokter"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

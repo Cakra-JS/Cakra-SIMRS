@@ -1,0 +1,545 @@
+/* ==========================================================
+   DISPLAY ANTRIAN PENDAFTARAN — Smart Health Digital
+   Tema: Navy (#182848 / #101b33) + Orange (#e88b4f)
+   v2.0.0
+   ========================================================== */
+
+:root {
+    --navy:        #182848;
+    --navy-deep:   #101b33;
+    --navy-card:   #1e3060;
+    --navy-light:  #243b69;
+    --orange:      #e88b4f;
+    --orange-h:    #e05400;
+    --white:       #ffffff;
+    --white-dim:   rgba(255,255,255,0.75);
+    --white-faint: rgba(255,255,255,0.12);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-light) 100%);
+    color: var(--white);
+}
+
+/* ==========================================================
+   WRAPPER GLOBAL
+   ========================================================== */
+.display-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.header-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 32px;
+    background: rgba(10, 17, 34, 0.55);
+    border-bottom: 2px solid var(--orange);
+    min-height: 64px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+
+/* Logo box — sama persis dengan halaman login */
+.brand-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(232, 139, 79, 0.65);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+
+.brand-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.4);
+    display: block;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.judul-display {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.nama-rs {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.header-right {
+    text-align: right;
+}
+
+.jam-display {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   CONTENT DISPLAY
+   ========================================================== */
+.content-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 24px 8px;
+    gap: 10px;
+    overflow: hidden;
+}
+
+/* ==========================================================
+   TWO-COLUMN LAYOUT
+   ========================================================== */
+.da-layout {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ---- PANEL KIRI ---- */
+.da-left {
+    flex: 1.6;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 12px;
+    backdrop-filter: blur(4px);
+}
+
+/* Calling header */
+.da-calling-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(232, 139, 79,0.15);
+    border: 1px solid var(--orange);
+    border-radius: 10px;
+    padding: 10px 16px;
+}
+
+.da-icon-bell {
+    font-size: 22px;
+}
+
+.da-calling-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 2px;
+}
+
+.da-calling-sub {
+    font-size: 11px;
+    color: var(--white-dim);
+}
+
+.da-btn-recall {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.da-btn-recall:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: var(--orange);
+}
+
+/* Number → Loket display */
+.da-call-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex: 1;
+}
+
+.da-number-box,
+.da-loket-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.da-number-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--white-dim);
+    font-weight: 600;
+}
+
+.da-number-val {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.20);
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: clamp(60px, 10vw, 120px);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 6px;
+    font-variant-numeric: tabular-nums;
+    min-width: 240px;
+    text-align: center;
+}
+
+.da-arrow {
+    font-size: 48px;
+    color: var(--orange);
+    font-weight: 900;
+}
+
+.da-loket-box {
+    background: rgba(232, 139, 79,0.15);
+    border: 2px solid var(--orange);
+    border-radius: 12px;
+    padding: 20px 36px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.da-loket-val {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+}
+
+/* Info row bawah panel kiri */
+.da-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px;
+    padding: 10px 16px;
+    gap: 12px;
+}
+
+.da-info-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.da-loket-badge {
+    background: var(--orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 8px;
+    letter-spacing: 1px;
+}
+
+.da-loket-nama {
+    font-size: 15px;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.da-info-right {
+    font-size: 13px;
+    color: var(--white-dim);
+}
+
+/* ---- PANEL KANAN ---- */
+.da-right {
+    flex: 0.9;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.da-next-header {
+    background: rgba(232, 139, 79,0.15);
+    border-bottom: 1px solid var(--orange);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--orange);
+}
+
+.da-next-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.da-next-empty {
+    text-align: center;
+    color: var(--white-dim);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.da-next-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: background 0.2s;
+}
+
+.da-next-item:hover {
+    background: rgba(255,255,255,0.14);
+}
+
+.da-next-nomor {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.da-next-status {
+    font-size: 12px;
+    background: rgba(255,255,255,0.12);
+    color: var(--white-dim);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* ==========================================================
+   BARIS LOKET BAWAH
+   ========================================================== */
+.da-lokets {
+    display: flex;
+    gap: 10px;
+    padding: 0 24px 8px;
+    overflow-x: auto;
+}
+
+.da-loket-card {
+    flex: 1;
+    min-width: 150px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s;
+}
+
+.da-loket-card.aktif {
+    border-color: var(--orange);
+    background: rgba(232, 139, 79,0.12);
+}
+
+.da-loket-card-name {
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.da-loket-card-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+}
+
+.da-loket-card.aktif .da-loket-card-num {
+    color: var(--orange);
+}
+
+.da-loket-card-label {
+    font-size: 11px;
+    color: var(--white-dim);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.da-loket-badge-aktif {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 6px;
+    letter-spacing: 1px;
+}
+
+.da-loket-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    justify-content: center;
+}
+
+.da-loket-btn {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.da-loket-btn.call {
+    background: var(--orange);
+    color: #fff;
+}
+
+.da-loket-btn.waiting {
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.20);
+}
+
+.da-loket-btn:hover { opacity: 0.85; }
+
+.da-loket-status {
+    font-size: 11px;
+    color: var(--white-dim);
+    margin-top: 4px;
+}
+
+/* ==========================================================
+   FOOTER RUNNING TEXT
+   ========================================================== */
+.footer-display {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: rgba(232, 139, 79,0.90);
+    display: flex;
+    align-items: center;
+    padding: 0;
+    z-index: 999;
+}
+
+.footer-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy-deep);
+    height: 100%;
+    padding: 0 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: var(--orange);
+}
+
+.running-text {
+    flex: 1;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.running-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: runningText 28s linear infinite;
+}
+
+.running-message {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    padding-left: 60px;
+    letter-spacing: 0.5px;
+}
+
+@keyframes runningText {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ==========================================================
+   SCROLLBAR STYLE
+   ========================================================== */
+.da-next-list::-webkit-scrollbar { width: 4px; }
+.da-next-list::-webkit-scrollbar-track { background: transparent; }
+.da-next-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+.da-lokets::-webkit-scrollbar { height: 4px; }
+.da-lokets::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+/* ==========================================================
+   ANIMASI NOMOR BERGANTI
+   ========================================================== */
+@keyframes fadeFlip {
+    0%   { opacity: 0; transform: translateY(-12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.da-number-val.flash,
+.da-loket-val.flash {
+    animation: fadeFlip 0.4s ease;
+}

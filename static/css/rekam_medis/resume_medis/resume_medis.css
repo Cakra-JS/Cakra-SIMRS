@@ -1,0 +1,807 @@
+/* ======================================================
+   TITLE
+====================================================== */
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #084772;
+}
+
+/* ======================================================
+   TOP SEARCH BAR
+====================================================== */
+.rm-top-bar {
+    margin-bottom: 20px;
+}
+
+#searchPasienRM {
+    width: 320px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #d6d6d6;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+#searchPasienRM:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* ======================================================
+   LIST PASIEN
+====================================================== */
+.rm-pasien-list {
+    background: #fff;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.rm-pasien-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eaeaea;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rm-pasien-item:hover {
+    background: #f3f9ff;
+}
+
+/* ======================================================
+   DETAIL PASIEN HEADER
+====================================================== */
+.rm-detail {
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+.rm-header {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+}
+
+.rm-header h3 {
+    margin: 0 0 10px;
+    color: #084772;
+}
+
+.rm-meta {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+/* ======================================================
+   FILTER TANGGAL
+====================================================== */
+.rm-filter {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rm-filter input[type="date"] {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* ======================================================
+   LIST KUNJUNGAN
+====================================================== */
+.rm-kunjungan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ======================================================
+   CARD KUNJUNGAN
+====================================================== */
+.rm-kunjungan-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    border-left: 5px solid #084772;
+}
+
+.rm-kunjungan-header {
+    display: grid;
+    grid-template-columns: auto 150px auto;
+    align-items: center;
+}
+
+
+/* ======================================================
+   SOAP CONTAINER
+====================================================== */
+.rm-soap-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ======================================================
+   SOAP CARD
+====================================================== */
+.rm-soap-card {
+    background: #f8fbff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2edf8;
+}
+
+.rm-soap-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: #084772;
+    margin-bottom: 8px;
+}
+
+.rm-soap-section {
+    margin-bottom: 8px;
+}
+
+.rm-soap-section b {
+    display: inline;      /* ganti dari block ke inline */
+    font-size: 13px;
+    margin-bottom: 0;     /* hilangkan jarak bawah */
+    color: #0d3b66;
+}
+
+.rm-soap-section p {
+    margin: 2px 0 0 0; 
+    font-size: 13px;
+    color: #333;
+    white-space: pre-line;
+}
+
+.rm-soap-section ul {
+    margin: 4px 0 0 16px; /* kecilkan jarak atas */
+    padding: 0;
+}
+
+.rm-soap-section li {
+    margin-bottom: 2px;
+}
+
+/* ======================================================
+   EMPTY STATE
+====================================================== */
+.rm-empty {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    font-style: italic;
+}
+
+/* ======================================================
+   HIDDEN UTILITY
+====================================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ======================================================
+   ANIMATION
+====================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rm-pasien-list {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.rm-empty {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.rm-kunjungan-header div:first-child {
+    line-height: 1.4;
+}
+.rm-kunjungan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rm-kunjungan-right {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* ini yang bikin icon geser kiri */
+}
+
+.rm-resume-icon {
+    font-size: 15px;
+    cursor: pointer;
+    background: #084772; /* lebih biru */
+    color: #dbeafe; /* biru utama */
+    
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 2px 6px rgba(8,71,114,0.15);
+    transition: all 0.2s ease;
+}
+
+.rm-resume-icon:hover {
+    background: #bfdbfe;
+    color: #084772;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(8,71,114,0.25);
+}
+
+
+
+.rm-kunjungan-middle {
+    margin-left: -600px; /* geser ke kiri */
+    text-align: left;
+}
+
+/* ================= MODAL OVERLAY ================= */
+
+.rm-modal {
+    position: fixed;
+    inset: 0; /* top:0; left:0; right:0; bottom:0 */
+    background: rgba(0,0,0,0.45); /* overlay gelap */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* HARUS tinggi */
+}
+
+
+
+.rm-modal-content {
+    background: #ffffff;
+    width: 90%;
+    max-width: 1100px;
+    max-height: 90vh;   /* ini penting */
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.rm-modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rm-modal-header h3 {
+    margin: 0;
+    color: #084772;
+}
+
+.rm-modal-header button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+.rm-modal-body {
+    padding: 20px;
+    overflow-y: auto;   /* WAJIB */
+    max-height: 75vh;   /* supaya bisa scroll */
+    background: #f3f4f6;
+}
+
+/* ================= PAPER ================= */
+
+.resume-paper {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: auto;
+    padding: 25px 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #000;
+}
+
+/* ================= HEADER ================= */
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    border: 2px solid #000;
+    border-bottom: none;
+}
+
+.resume-klinik {
+    width: 60%;
+    padding: 12px;
+    border-right: 2px solid #000;
+}
+
+.resume-identitas {
+    width: 40%;
+    padding: 12px;
+}
+
+.resume-identitas table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+}
+
+.resume-identitas td {
+    padding: 3px 4px;
+}
+
+/* ================= TITLE ================= */
+
+.resume-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 8px 0;
+    border: 2px solid #000;
+    border-top: none;
+}
+
+/* ================= TABLE ================= */
+
+.resume-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.resume-table td,
+.resume-table th {
+    border: 2px solid #000;
+    padding: 8px 8px;   /* kiri jangan 1px */
+    vertical-align: top;
+    font-size: 13px;    /* samakan dengan isi SOAP */
+    line-height: 1.6;
+}
+
+.resume-table th {
+    background: #e5e7eb;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ================= FOOTER ================= */
+
+.resume-footer {
+    margin-top: 50px;
+    text-align: right;
+    font-size: 12px;
+}
+
+.resume-main-title th {
+    background: #e6e6e6;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14px;
+    padding: 8px 0;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+
+.resume-paper {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: auto;
+    padding: 25px 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #000;
+    position: relative; /* WAJIB supaya absolute bekerja */
+}
+
+/* KODE FORM DI LUAR KOTAK */
+.resume-kode-form {
+    position: absolute;
+    top: 5px;
+    right: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ================= KLINIK HEADER ================= */
+
+.klinik-title {
+    font-size: 18px;       /* perbesar */
+    font-weight: bold;     /* bold */
+    color: #000;           /* hitam */
+    text-transform: none; /* opsional biar kaya contoh */
+    margin-bottom: 4px;
+}
+
+.klinik-alamat {
+    font-size: 13px;
+    color: #000;
+}
+
+.resume-klinik {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.resume-logo-wrapper {
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.resume-logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.resume-klinik-text {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.rm-header-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 60px;
+}
+
+
+.rm-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.badge-farmasi {
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #0a8f3c;
+
+    margin-left: 6px;
+
+    position: relative;
+    top: -2px;   /* ini yang bikin naik sedikit */
+}
+
+.lab-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-weight: 600;
+    color: #0d3b66; /* sama seperti judul anamnesa */
+    font-size: 14px;
+}
+
+.lab-detail {
+    margin-left: 0;
+}
+.resep-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ================= POPUP ANAMNESA ================= */
+
+.resume-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.resume-popup {
+    background: #fff;
+
+    width: 800px;          /* dari 500 → 800 */
+    max-width: 95vw;       /* biar responsif */
+
+    max-height: 85vh;      /* sedikit lebih tinggi */
+    overflow-y: auto;
+
+    border-radius: 20px;
+    padding: 28px;
+
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+
+.resume-popup h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.resume-popup-item {
+    display: block;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.resume-popup-item:hover {
+    background: #f3f9ff;
+}
+
+.resume-popup-footer {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.resume-popup-footer button {
+    padding: 6px 12px;
+    margin-left: 6px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+/* Center kolom KODE ICD */
+.resume-table td:nth-child(2),
+.resume-table th:nth-child(2) {
+    text-align: center;
+    vertical-align: middle;
+}
+.resume-table td {
+    min-height: 28px;       /* tinggi minimum */
+}
+
+/* ================= TERAPI RESUME ================= */
+
+/* ================= FIX TEXT TERAPI ================= */
+
+#rmTerapi {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #000;
+    padding: 8px 6px !important;   /* samakan jarak dalam */
+}
+
+#rmTerapi div {
+    margin-bottom: 3px;
+}
+
+.rm-terapi-detail {
+    margin-left: 18px;
+    margin-top: 2px;
+}
+
+/* DETAIL RACIKAN RESUME */
+.rm-terapi-detail {
+    margin-left: 20px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+.rm-terapi-detail div {
+    margin-bottom: 2px;
+}
+
+.resume-table td {
+    line-height: 1.6;
+}
+
+.klinik-kelurahan {
+    font-size: 13px;
+}
+
+/* ================= TANDA TANGAN RESUME ================= */
+
+.resume-ttd-section {
+    margin-top: 60px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.resume-ttd-right {
+    width: 300px;
+    text-align: center;
+}
+
+.resume-ttd-date {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.resume-ttd-label {
+    margin-bottom: 20px; /* jarak ruang tanda tangan */
+    font-size: 13px;
+}
+
+.resume-ttd-box {
+    width: 100%;
+    height: 100px;
+    border: 1px solid #000;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+.resume-ttd-name {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+#ttdCanvas {
+    touch-action: none;
+}
+
+.ttd-wrapper {
+    position: relative;
+    width: 350px;   /* ukuran merah */
+    margin-left: auto;
+    margin-right: 0;
+    text-align: center;
+}
+
+.ttd-header {
+    padding-top: 15px;   /* ⬅ kasih jarak dari atas box */
+}
+
+.ttd-box {
+    position: absolute;
+    top: -10px;              /* naik turun posisi tanda tangan */
+    left: 0;
+    width: 100%;
+    height: 188px;          /* tinggi besar */
+    z-index: 2;
+}
+
+.ttd-nama {
+    margin-top: 90px;      /* supaya nama tetap di bawah */
+    font-weight: bold;
+    text-decoration: underline;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================
+   RESUME ACTION BUTTON
+================================ */
+
+.resume-action {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-resume-save {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #084772;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-resume-save:hover {
+    background-color: #0b5e98;
+}
+
+.btn-resume-save:active {
+    transform: scale(0.97);
+}
+
+.btn-resume-save:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+.swal2-container {
+    z-index: 999999 !important;
+}
+.btn-update-mode {
+    background-color: #f39c12;
+}
+
+.btn-print-mode {
+    background: #2196F3 !important;
+}
+
+.btn-print-mode:hover {
+    background: #1976D2 !important;
+}
+
+/* ================= PRINT MODE RESUME CLEAN FINAL ================= */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .rm-modal,
+    .rm-modal * {
+        visibility: visible;
+    }
+
+    .rm-modal {
+        position: absolute !important;
+        inset: 0;
+        background: none !important;
+    }
+
+    .rm-modal-content {
+        box-shadow: none !important;
+        max-height: none !important;
+        height: auto !important;
+    }
+
+    .rm-modal-body {
+        overflow: visible !important;
+        max-height: none !important;
+        background: #fff !important;
+    }
+
+    .resume-action {
+        display: none !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 15mm 10mm 15mm 10mm; /* atas kanan bawah kiri */
+    }
+
+    table {
+        page-break-inside: avoid;
+    }
+    .rm-modal {
+        padding-top: 130mm !important; /* dorong sedikit turun */
+    }
+}
+
+.lab-row {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-bottom: 3px;
+    font-size: 13px;
+}
+
+.lab-high {
+    background-color: #ffe5e5;
+}
+
+.lab-low {
+    background-color: #e6f0ff;
+}
+
+.lab-normal {
+    background-color: #e6f9ed;
+}

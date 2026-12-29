@@ -1,0 +1,1355 @@
+
+/* ============================================================
+   DSMartHealth
+   VERIFIKASI RENCANA OPERASI BEDAH CENTRAL
+============================================================ */
+
+:root {
+    --okv-primary: #084772;
+    --okv-primary-light: #0ea5e9;
+    --okv-bg: #f4f7fb;
+    --okv-border: #e2e8f0;
+    --okv-text: #334155;
+    --okv-muted: #64748b;
+    --okv-radius: 12px;
+}
+
+/* ============================================================
+   MODAL OVERLAY
+============================================================ */
+
+.ok-verifikasi-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: okvFadeIn .2s ease;
+}
+
+@keyframes okvFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================================
+   MODAL CONTAINER
+============================================================ */
+
+.ok-verifikasi-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1250px;
+    max-height: 92vh;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+    animation: okvModalIn .25s ease;
+}
+
+@keyframes okvModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.ok-verifikasi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    color: #fff;
+    background: linear-gradient(
+        120deg,
+        #084772 0%,
+        #0b669d 60%,
+        #0ea5e9 100%
+    );
+    flex-shrink: 0;
+}
+
+.ok-verifikasi-header-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ok-verifikasi-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .18);
+    font-size: 23px;
+}
+
+.ok-verifikasi-header-title h3 {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.ok-verifikasi-header-title span {
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+}
+
+.ok-verifikasi-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 9px;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ok-verifikasi-close:hover {
+    background: rgba(255, 255, 255, .25);
+    transform: rotate(90deg);
+}
+
+/* ============================================================
+   BODY
+============================================================ */
+
+.ok-verifikasi-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 24px;
+    background: var(--okv-bg);
+}
+
+.ok-verifikasi-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ok-verifikasi-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ok-verifikasi-body::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #cbd5e1;
+}
+
+.ok-verifikasi-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ============================================================
+   SECTION
+============================================================ */
+
+.ok-verifikasi-section {
+    margin-bottom: 18px;
+    padding: 19px;
+    border: 1px solid var(--okv-border);
+    border-radius: var(--okv-radius);
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, .035);
+}
+
+.ok-verifikasi-section:last-child {
+    margin-bottom: 0;
+}
+
+.ok-verifikasi-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf1f5;
+    color: var(--okv-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ok-verifikasi-section-header i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    color: #0875b3;
+    background: #e7f4fc;
+    font-size: 15px;
+}
+
+
+/* ============================================================
+   PERSIAPAN OPERASI - PETUGAS DINAMIS
+============================================================ */
+
+.ok-verifikasi-petugas-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.ok-verifikasi-petugas-form .ok-verifikasi-form-group {
+    min-width: 0;
+}
+
+.ok-verifikasi-petugas-action {
+    display: flex;
+    align-items: end;
+}
+
+.ok-verifikasi-btn-tambah-petugas {
+    height: 40px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 7px;
+    background: var(--okv-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ok-verifikasi-btn-tambah-petugas:hover {
+    filter: brightness(.92);
+}
+
+.ok-verifikasi-petugas-list-wrapper {
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--okv-border);
+    border-radius: 9px;
+}
+
+.ok-verifikasi-petugas-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f4f8fc;
+    border-bottom: 1px solid var(--okv-border);
+    color: var(--okv-primary);
+    font-size: 13px;
+}
+
+#okVerifikasiJumlahPetugas {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ok-verifikasi-petugas-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ok-verifikasi-petugas-table th {
+    padding: 11px 12px;
+    background: #f8fafc;
+    color: #475569;
+    text-align: left;
+    border-bottom: 1px solid var(--okv-border);
+}
+
+.ok-verifikasi-petugas-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+
+.ok-verifikasi-petugas-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ok-verifikasi-petugas-table .text-center {
+    padding: 20px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.ok-verifikasi-keterangan {
+    margin-top: 5px;
+}
+
+.ok-verifikasi-btn-hapus-petugas {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.ok-verifikasi-btn-hapus-petugas:hover {
+    background: #fee2e2;
+}
+
+@media (max-width: 768px) {
+    .ok-verifikasi-petugas-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-verifikasi-petugas-action {
+        width: 100%;
+    }
+
+    .ok-verifikasi-btn-tambah-petugas {
+        width: 100%;
+    }
+
+    .ok-verifikasi-petugas-list-wrapper {
+        overflow-x: auto;
+    }
+
+    .ok-verifikasi-petugas-table {
+        min-width: 550px;
+    }
+}
+
+
+/* ============================================================
+   IDENTITAS PASIEN
+============================================================ */
+
+.ok-verifikasi-identitas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ok-verifikasi-identitas-grid > div,
+.ok-verifikasi-identitas-item {
+    padding: 13px 15px;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.ok-verifikasi-identitas-grid span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--okv-muted);
+    font-size: 11px;
+}
+
+.ok-verifikasi-identitas-grid strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* DATA RENCANA OPERASI */
+.ok-verifikasi-data-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2px 16px;
+    width: 100%;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.ok-verifikasi-data-item {
+    display: grid !important;
+    grid-template-columns: 110px minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 30px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    border: none !important;
+    background: transparent;
+}
+
+.ok-verifikasi-data-item span {
+    display: block;
+    white-space: nowrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-verifikasi-data-item strong {
+    display: block;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .ok-verifikasi-data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .ok-verifikasi-data-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+
+/* ============================================================
+   SEARCH TINDAKAN
+============================================================ */
+
+.ok-verifikasi-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ok-verifikasi-search-input {
+    position: relative;
+    flex: 1;
+}
+
+.ok-verifikasi-search-input > i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    color: #94a3b8;
+    transform: translateY(-50%);
+}
+
+.ok-verifikasi-search-input input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 40px;
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    outline: none;
+    color: #334155;
+    background: #fff;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: .2s;
+}
+
+.ok-verifikasi-search-input input:focus {
+    border-color: var(--okv-primary-light);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .1);
+}
+
+.ok-verifikasi-btn-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    color: var(--okv-primary);
+    background: #f0f8fd;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ok-verifikasi-btn-refresh:hover {
+    color: #fff;
+    background: var(--okv-primary);
+}
+
+/* ============================================================
+   MASTER TINDAKAN
+============================================================ */
+
+.ok-verifikasi-master-container {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.ok-verifikasi-kelompok {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.ok-verifikasi-kelompok-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    color: var(--okv-primary);
+    background: #edf6fc;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ok-verifikasi-tindakan-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ok-verifikasi-tindakan-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 15px;
+    border-top: 1px solid #edf1f5;
+    transition: .2s;
+}
+
+.ok-verifikasi-tindakan-item:hover {
+    background: #f8fbfe;
+}
+
+.ok-verifikasi-tindakan-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ok-verifikasi-tindakan-info strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.ok-verifikasi-tindakan-info span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ok-verifikasi-tindakan-tarif {
+    flex-shrink: 0;
+    color: #087b51;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   TABEL DETAIL TINDAKAN
+============================================================ */
+
+.ok-verifikasi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ok-verifikasi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.ok-verifikasi-table thead th {
+    padding: 12px 13px;
+    border-bottom: 1px solid #dce5ed;
+    color: #475569;
+    background: #f1f6fa;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.ok-verifikasi-table tbody td {
+    padding: 13px;
+    border-bottom: 1px solid #edf1f5;
+    color: #475569;
+    vertical-align: middle;
+}
+
+.ok-verifikasi-table tbody tr:hover {
+    background: #f8fbfe;
+}
+
+.ok-verifikasi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ok-verifikasi-table .text-center {
+    padding: 25px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* ============================================================
+   KOMPONEN TARIF DAN PETUGAS
+============================================================ */
+
+.ok-verifikasi-info {
+    margin-bottom: 15px;
+    padding: 11px 14px;
+    border: 1px solid #cfe8f8;
+    border-radius: 8px;
+    color: #17618a;
+    background: #eff8fe;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ok-verifikasi-komponen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ok-verifikasi-komponen-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    transition: .2s;
+}
+
+.ok-verifikasi-komponen-card:hover {
+    border-color: #b9d9ed;
+    box-shadow: 0 3px 10px rgba(8, 71, 114, .06);
+}
+
+.ok-verifikasi-komponen-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color: #0875b3;
+    background: #e7f4fc;
+    font-size: 17px;
+}
+
+.ok-verifikasi-komponen-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ok-verifikasi-komponen-content strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.ok-verifikasi-komponen-content > span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ok-verifikasi-komponen-content label {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ok-verifikasi-petugas-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+    outline: none;
+    color: #334155;
+    background: #fff;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.ok-verifikasi-petugas-input:focus {
+    border-color: var(--okv-primary-light);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .1);
+}
+
+/* ============================================================
+   LOADING DAN EMPTY STATE
+============================================================ */
+
+.ok-verifikasi-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 250px;
+    color: var(--okv-primary);
+    font-size: 13px;
+}
+
+.ok-verifikasi-loading > i {
+    font-size: 32px;
+}
+
+.ok-verifikasi-loading button {
+    margin-top: 8px;
+    padding: 9px 17px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    background: var(--okv-primary);
+    cursor: pointer;
+}
+
+.ok-verifikasi-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 100px;
+    padding: 20px;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+}
+
+.ok-verifikasi-empty > i {
+    color: #94a3b8;
+    font-size: 23px;
+}
+
+.ok-verifikasi-error {
+    color: #dc2626;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.ok-verifikasi-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.ok-verifikasi-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ok-verifikasi-footer-info i {
+    color: #0ea5e9;
+}
+
+.ok-verifikasi-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ok-verifikasi-btn-secondary {
+    min-width: 90px;
+    height: 38px;
+    padding: 0 17px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    color: #475569;
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ok-verifikasi-btn-secondary:hover {
+    border-color: #94a3b8;
+    background: #edf2f7;
+}
+
+/* ============================================================
+   TOMBOL IKON VERIFIKASI PADA CARD PASIEN
+============================================================ */
+
+.btn-ok-verifikasi-rencana {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 11px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    color: #075985;
+    background: #eff8ff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-ok-verifikasi-rencana:hover {
+    border-color: #0ea5e9;
+    color: #fff;
+    background: #0875b3;
+    box-shadow: 0 3px 9px rgba(8, 117, 179, .18);
+}
+
+.ok-verifikasi-button-icon {
+    font-size: 15px;
+}
+
+.ok-verifikasi-button-text {
+    white-space: nowrap;
+}
+
+/* ============================================================
+   RESPONSIVE TABLET
+============================================================ */
+
+@media (max-width: 992px) {
+    .ok-verifikasi-modal {
+        max-width: 95%;
+    }
+
+    .ok-verifikasi-identitas-grid,
+    .ok-verifikasi-data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-verifikasi-komponen-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .ok-verifikasi-modal-overlay {
+        padding: 8px;
+    }
+
+    .ok-verifikasi-modal {
+        max-height: 96vh;
+        border-radius: 12px;
+    }
+
+    .ok-verifikasi-header {
+        padding: 14px;
+    }
+
+    .ok-verifikasi-header-title h3 {
+        font-size: 15px;
+    }
+
+    .ok-verifikasi-header-title span {
+        font-size: 10px;
+    }
+
+    .ok-verifikasi-header-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .ok-verifikasi-body {
+        padding: 12px;
+    }
+
+    .ok-verifikasi-section {
+        padding: 13px;
+        margin-bottom: 12px;
+    }
+
+    .ok-verifikasi-section-header {
+        font-size: 13px;
+    }
+
+    .ok-verifikasi-identitas-grid,
+    .ok-verifikasi-data-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .ok-verifikasi-footer {
+        padding: 12px;
+    }
+
+    .ok-verifikasi-footer-info {
+        font-size: 10px;
+    }
+
+    .ok-verifikasi-btn-secondary {
+        min-width: 75px;
+    }
+
+    .ok-verifikasi-tindakan-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+
+/* ============================================================
+   PERBAIKAN SCROLL POPUP DAN CHECKBOX TINDAKAN
+   ============================================================ */
+
+/* Modal harus membatasi tinggi dan menyediakan ruang untuk body */
+.ok-verifikasi-modal {
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+/* Di HTML saat ini, okVerifikasiContent adalah body popup.
+   Jadikan area ini scrollable tanpa perlu mengubah struktur HTML. */
+#okVerifikasiContent {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 24px;
+    background: var(--okv-bg);
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+#okVerifikasiContent::-webkit-scrollbar {
+    width: 7px;
+}
+
+#okVerifikasiContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#okVerifikasiContent::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #cbd5e1;
+}
+
+#okVerifikasiContent::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Pastikan header dan footer tidak ikut mengecil saat body di-scroll */
+.ok-verifikasi-header,
+.ok-verifikasi-footer {
+    flex: 0 0 auto;
+}
+
+/* Rapikan baris tindakan: checkbox di kiri, nama di tengah,
+   tarif tetap berada di sisi kanan */
+.ok-verifikasi-tindakan-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.ok-verifikasi-tindakan-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ok-verifikasi-tindakan-info > input.ok-verifikasi-checkbox-tindakan {
+    display: inline-block;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin: 0;
+    padding: 0;
+    accent-color: #0875b3;
+    cursor: pointer;
+}
+
+.ok-verifikasi-tindakan-info > div {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ok-verifikasi-tindakan-info strong {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ok-verifikasi-tindakan-info span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.ok-verifikasi-tindakan-tarif {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* Tata letak pada layar kecil tetap menjaga checkbox di samping nama */
+@media (max-width: 600px) {
+    #okVerifikasiContent {
+        padding: 12px;
+    }
+
+    .ok-verifikasi-tindakan-item {
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .ok-verifikasi-tindakan-info {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .ok-verifikasi-tindakan-tarif {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+}
+
+
+/* ============================================================
+   PERSIAPAN OPERASI
+   Mengikuti struktur HTML renderPopupVerifikasiRencanaOperasiOk()
+   ============================================================ */
+
+.ok-verifikasi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    width: 100%;
+    align-items: start;
+}
+
+.ok-verifikasi-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    width: 100%;
+}
+
+.ok-verifikasi-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.ok-verifikasi-form-group label {
+    display: block;
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ok-verifikasi-form-group input,
+.ok-verifikasi-form-group select,
+.ok-verifikasi-form-group textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #d5dee8;
+    border-radius: 8px;
+    outline: none;
+    color: #334155;
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.ok-verifikasi-form-group input,
+.ok-verifikasi-form-group select {
+    height: 40px;
+}
+
+.ok-verifikasi-form-group textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.ok-verifikasi-form-group input::placeholder,
+.ok-verifikasi-form-group textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+.ok-verifikasi-form-group input:focus,
+.ok-verifikasi-form-group select:focus,
+.ok-verifikasi-form-group textarea:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .12);
+}
+
+.ok-verifikasi-form-group input:disabled,
+.ok-verifikasi-form-group select:disabled,
+.ok-verifikasi-form-group textarea:disabled {
+    color: #64748b;
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+/* Tata letak tablet dan ponsel */
+@media (max-width: 700px) {
+    .ok-verifikasi-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .ok-verifikasi-form-group.full-width {
+        grid-column: auto;
+    }
+}
+
+.ok-verifikasi-rupiah {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.ok-verifikasi-rupiah .rupiah-prefix {
+    flex: 0 0 auto;
+    text-align: left;
+}
+
+.ok-verifikasi-rupiah .rupiah-value {
+    flex: 1;
+    text-align: right;
+    font-weight: 700;
+}
+
+/* Wrapper autocomplete dokter */
+.ok-verifikasi-dokter-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Dropdown dokter */
+.ok-verifikasi-dokter-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #dbe4ec;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 99999;
+    padding: 5px 0;
+}
+
+/* Item dokter */
+.ok-verifikasi-dokter-option {
+    padding: 9px 12px;
+    margin: 2px 5px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #263746;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.ok-verifikasi-dokter-option:hover,
+.ok-verifikasi-dokter-option.active {
+    background: #eaf5fc;
+    color: #075985;
+}
+
+/* Dokter tidak ditemukan */
+.ok-verifikasi-dokter-empty {
+    padding: 10px 12px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* AUTOCOMPLETE PEGAWAI */
+.ok-verifikasi-pegawai-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.ok-verifikasi-pegawai-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 10050;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dbe3eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .14);
+}
+
+.ok-verifikasi-pegawai-option {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ok-verifikasi-pegawai-option:last-child {
+    border-bottom: none;
+}
+
+.ok-verifikasi-pegawai-option:hover,
+.ok-verifikasi-pegawai-option.active {
+    background: #eaf5fc;
+    color: #075985;
+}
+
+.ok-verifikasi-pegawai-empty {
+    padding: 12px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.ok-verifikasi-btn-hapus-petugas {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+
+.ok-verifikasi-btn-hapus-petugas:hover {
+    background: #fecaca;
+}
+
+.ok-verifikasi-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ok-verifikasi-btn-simpan {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #0d9488;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.ok-verifikasi-btn-simpan:hover {
+    background: #0f766e;
+}
+/* SweetAlert2 di atas popup Bedah Central */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+.swal2-popup {
+    z-index: 1000000 !important;
+}
+
+/* =========================================================
+   FOOTER VERIFIKASI SUDAH OPERASI
+========================================================= */
+
+#modalVerifikasiRencanaOperasiOk .ok-verifikasi-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+#modalVerifikasiRencanaOperasiOk .ok-verifikasi-footer-locked-message {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: #b45309;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#modalVerifikasiRencanaOperasiOk .ok-verifikasi-footer-locked-message i {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+#modalVerifikasiRencanaOperasiOk .ok-verifikasi-form-locked {
+    cursor: default;
+}

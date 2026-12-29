@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+database/backups/
+
+static/audio/generated/
+Thumbs.db
+
+# Configuration / Secret
+config.py

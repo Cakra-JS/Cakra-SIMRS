@@ -1,0 +1,74 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rekam_medis/resume_medis/resume_medis.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Rekam Medis Pasien</h2>
+
+<!-- ================= SEARCH BAR ================= -->
+<div class="rm-top-bar">
+    <input type="text" id="searchPasienRM" placeholder="Cari No RM / Nama Pasien...">
+</div>
+
+<!-- ================= LIST PASIEN ================= -->
+<div class="rm-pasien-list" id="rmPasienList">
+    <div class="rm-empty">
+        Silakan cari pasien untuk melihat rekam medis.
+    </div>
+</div>
+
+
+<!-- ================= DETAIL PASIEN ================= -->
+<div class="rm-detail hidden" id="rmDetail">
+
+    <!-- HEADER IDENTITAS -->
+    <div class="rm-header">
+        <h3 id="rmNamaPasien">Nama Pasien</h3>
+        <div class="rm-meta">
+            <span>No RM: <b id="rmNoRM">-</b></span>
+            <span>Tanggal Lahir: <b id="rmTglLahir">-</b></span>
+            <span>Jenis Kelamin: <b id="rmJK">-</b></span>
+        </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="rm-filter">
+        <label>Filter Tanggal:</label>
+        <input type="date" id="rmStart">
+        <span>s/d</span>
+        <input type="date" id="rmEnd">
+    </div>
+
+    <!-- ================= RIWAYAT KUNJUNGAN ================= -->
+    <div class="rm-kunjungan-list" id="rmKunjunganList">
+        <!-- Card Kunjungan -->
+        <!-- Diisi via JS -->
+    </div>
+
+</div>
+<!-- ================= MODAL RESUME ================= -->
+
+<div id="rmResumeModal" class="rm-modal hidden">
+    <div class="rm-modal-body" id="rmModalBody">
+
+        <div class="rm-modal-header">
+            <h3>Resume Medis</h3>
+            <button id="rmCloseModal">&times;</button>
+        </div>
+
+        <div class="rm-modal-body">
+            <p>Konten resume medis akan tampil di sini...</p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rekam_medis/resume_medis/resume_medis.js') }}?v=1.0.0"></script>
+
+{% endblock %}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Rujukan Balik — {{ rb.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000; background: #f1f5f9; padding: 16px; line-height: 1.5; }
+        .no-print { max-width: 210mm; margin: 0 auto 12px auto; display: flex; justify-content: flex-end; gap: 8px; }
+        .btn-action { padding: 7px 16px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+        .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 14mm 16mm; box-shadow: 0 2px 12px rgba(0,0,0,0.12); display: flex; flex-direction: column; }
+
+        .kop-wrap { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #000; }
+        .kop-wrap img { width: 54px; height: 54px; object-fit: contain; }
+        .kop-text { flex: 1; text-align: center; }
+        .kop-title { font-size: 16px; font-weight: 700; }
+        .kop-addr { font-size: 10px; color: #222; }
+
+        .doc-title { text-align: center; margin-top: 10px; }
+        .doc-title h2 { font-size: 14px; font-weight: 700; text-decoration: underline; letter-spacing: 0.5px; }
+        .doc-nomor { font-size: 12px; margin-top: 2px; }
+
+        .yth-box { margin: 16px 0 14px 0; min-height: 48px; white-space: pre-line; }
+        .intro { margin-bottom: 10px; }
+
+        .info-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+        .info-tbl td { padding: 3px 4px; vertical-align: top; }
+        .info-tbl td.lbl { width: 145px; }
+        .info-tbl td.col { width: 14px; text-align: center; }
+        .dotted-line { border-bottom: 1px dotted #000; }
+
+        .sec-block { margin-bottom: 12px; }
+        .sec-block-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+        .sec-block-lbl { width: 250px; flex-shrink: 0; }
+        .sec-block-val { flex: 1; border-bottom: 1px dotted #000; min-height: 42px; white-space: pre-line; padding-bottom: 4px; }
+
+        .tl-list { margin: 8px 0 16px 0; list-style: none; }
+        .tl-list li { margin-bottom: 5px; display: flex; align-items: flex-start; gap: 8px; }
+        .tl-box { font-size: 13px; line-height: 1.2; }
+
+        .sig-section { margin-top: 24px; display: flex; justify-content: flex-end; }
+        .sig-box { width: 260px; text-align: center; }
+        .sig-space { height: 70px; display: flex; align-items: center; justify-content: center; margin: 6px 0; }
+        .sig-img { max-height: 64px; max-width: 170px; }
+        .sig-name { border-bottom: 1px dotted #000; display: inline-block; min-width: 200px; padding: 0 8px; font-weight: 700; }
+        .footer-tagline { margin-top: auto; text-align: right; color: #0284c7; font-style: italic; font-family: Georgia, serif; font-size: 11.5px; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 12mm 14mm; width: auto; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    <div class="page">
+        <div class="kop-wrap">
+            <img src="{{ logo_url }}" alt="Logo">
+            <div class="kop-text">
+                <div class="kop-title">{{ nama_instansi }}</div>
+                <div class="kop-addr">
+                    {% if alamat_instansi %}{{ alamat_instansi }}{% endif %}
+                    {% if telp_instansi %} Telp. {{ telp_instansi }}{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="doc-title">
+            <h2>SURAT RUJUKAN BALIK</h2>
+            <div class="doc-nomor">Nomor : {{ rb.nomor_surat or '................................................' }}</div>
+        </div>
+
+        <div class="yth-box">Yth. {{ rb.tujuan_yth or '................................................\n................................................' }}</div>
+
+        <div class="intro">Dengan hormat, bersama dengan surat ini kami mohon pelayanan dan tindak lanjutnya atas pasien :</div>
+
+        <table class="info-tbl">
+            <tr><td class="lbl">Nama</td><td class="col">:</td><td class="dotted-line">{{ rb.nama_lengkap }}</td></tr>
+            <tr><td class="lbl">Tanggal Lahir</td><td class="col">:</td><td class="dotted-line">{{ rb.tanggal_lahir }}</td></tr>
+            <tr><td class="lbl">Jenis Kelamin</td><td class="col">:</td><td class="dotted-line">{{ rb.jenis_kelamin_label }}</td></tr>
+            <tr><td class="lbl">Alamat</td><td class="col">:</td><td class="dotted-line">{{ rb.alamat }}</td></tr>
+            <tr><td class="lbl">No. RM</td><td class="col">:</td><td class="dotted-line">{{ rb.no_rm }}</td></tr>
+        </table>
+
+        <div class="sec-block-row">
+            <div class="sec-block-lbl">Yang telah saudara kirim dengan diagnosis :</div>
+            <div class="sec-block-val">{{ rb.diagnosis or '-' }}</div>
+        </div>
+
+        <div class="sec-block-row">
+            <div class="sec-block-lbl">Terapi dan tindakan yang telah diberikan &nbsp;:</div>
+            <div class="sec-block-val">{{ rb.terapi_tindakan or '-' }}</div>
+        </div>
+
+        <div class="sec-block" style="margin-top:14px;">
+            <div>Tindak lanjut yang dianjurkan :</div>
+            <ul class="tl-list">
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_kontrol else '☐' }}</span>
+                    <span>Kontrol kembali ke Rumah Sakit pada tanggal : {{ rb.tl_kontrol_tanggal or '................................................' }}</span>
+                </li>
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_rujukan_tidak_stabil else '☐' }}</span>
+                    <span>Membuat rujukan baru di PPK 1/FKTP dikarenakan kondisi belum stabil</span>
+                </li>
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_rujukan_kondisi_lain else '☐' }}</span>
+                    <span>Membuat rujukan baru di PPK 1/FKTP dikarenakan ada kondisi lain, ke poliklinik : {{ rb.tl_rujukan_poliklinik or '................................................' }}</span>
+                </li>
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_prb else '☐' }}</span>
+                    <span>Dikelola sebagai pasien rujukan balik dan melanjutkan pengobatan di PPK 1/FKTP</span>
+                </li>
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_selesai else '☐' }}</span>
+                    <span>Pengobatan/perawatan selesai</span>
+                </li>
+                <li>
+                    <span class="tl-box">{{ '☑' if rb.tl_lain_lain else '☐' }}</span>
+                    <span>Lain-lain : {{ rb.tl_lain_lain_ket or '................................................' }}</span>
+                </li>
+            </ul>
+        </div>
+
+        <div>Atas kerjasamanya, kami ucapkan terima kasih. Salam sejawat.</div>
+
+        <div class="sig-section">
+            <div class="sig-box">
+                <div>{{ rb.kota_surat or 'Cilacap' }}, {{ rb.tanggal_surat or '...... - ................ - ..........' }}</div>
+                <div>Dokter Pemeriksa/DPJP</div>
+                <div class="sig-space">
+                    {% if rb.ttd_dokter %}
+                    <img src="{{ rb.ttd_dokter }}" class="sig-img" alt="TTD Dokter">
+                    {% endif %}
+                </div>
+                <div>(<span class="sig-name">{{ rb.dokter_nama or '' }}</span>)</div>
+                <div style="font-size:10.5px; margin-top:2px;">Tanda tangan, nama terang dan gelar</div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

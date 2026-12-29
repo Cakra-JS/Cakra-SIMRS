@@ -1,0 +1,785 @@
+/* =========================================================
+   TRANSAKSI ASUHAN PERAWAT — EMERALD HEALTHCARE THEME
+   ========================================================= */
+.tax-page {
+    padding: 16px 20px 30px;
+    color: #13352f;
+}
+
+.tax-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.tax-breadcrumb strong {
+    color: #0e5a51;
+}
+
+.tax-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.tax-title {
+    margin: 0 0 3px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0e5a51;
+}
+
+.tax-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #56736d;
+}
+
+.tax-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #e3f4ee;
+    border: 1px solid #b5e0d4;
+    color: #0e5a51;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.tax-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+}
+
+/* =========================================================
+   CARDS & ACCORDION HEADERS
+   ========================================================= */
+.tax-card {
+    background: #ffffff;
+    border: 1px solid #cce3dc;
+    border-radius: 9px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    overflow: visible;
+}
+
+.tax-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    background: #d9f1e8;
+    color: #0e5a51;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-bottom: 1px solid #bfe2d6;
+    border-radius: 8px 8px 0 0;
+}
+
+.tax-card-header.is-dark-bar {
+    background: #0e5a51;
+    color: #ffffff;
+    border-bottom-color: #0a463f;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tax-acc-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tax-acc-chk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 11px;
+}
+
+.tax-acc-arrow {
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.tax-card.is-collapsed .tax-acc-arrow {
+    transform: rotate(-90deg);
+}
+
+.tax-card.is-collapsed .tax-card-body {
+    display: none;
+}
+
+.tax-card-body {
+    padding: 14px 16px;
+}
+
+.tax-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 19px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #ffffff;
+    color: #0e5a51;
+}
+
+/* =========================================================
+   2-COLUMN FORM GRID
+   ========================================================= */
+.tax-form-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+}
+
+.tax-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tax-field-row {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.tax-field-row label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.tax-req {
+    color: #dc2626;
+}
+
+.tax-field-row input,
+.tax-field-row select,
+.tax-field-row textarea {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #bfd8d0;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.tax-field-row input.tax-ro,
+.tax-field-row textarea.tax-ro {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.tax-input-lookup {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.tax-input-lookup input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.tax-lookup-btn {
+    border: 1px solid #bfd8d0;
+    border-left: none;
+    background: #e3f4ee;
+    color: #0e5a51;
+    padding: 0 10px;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.tax-lookup-btn:hover {
+    background: #cbeadd;
+}
+
+.tax-autocomplete-list {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #147a6e;
+    border-radius: 7px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 9500;
+}
+
+.tax-autocomplete-list.hidden {
+    display: none;
+}
+
+.tax-ac-item {
+    padding: 8px 11px;
+    font-size: 12.5px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+}
+
+.tax-ac-item:hover {
+    background: #eef8f5;
+}
+
+/* =========================================================
+   TABLES (ANAMNESA, FISIK, PENUNJANG, RIWAYAT)
+   ========================================================= */
+.tax-table-wrap {
+    overflow-x: auto;
+    padding: 10px 12px;
+}
+
+.tax-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.tax-table thead th {
+    background: #f3faf7;
+    color: #0e5a51;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 9px;
+    border-bottom: 2px solid #cbe4dc;
+    white-space: nowrap;
+}
+
+.tax-table tbody td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #e6efec;
+    vertical-align: top;
+    color: #1e293b;
+}
+
+.tax-table tbody tr:hover {
+    background: #f6fcfa;
+}
+
+.tax-table tbody tr.is-selected-ref {
+    background: #e6f7f1;
+}
+
+.tax-empty-cell {
+    text-align: center;
+    color: #64748b !important;
+    padding: 16px !important;
+    font-style: italic;
+}
+
+.tax-src-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    margin-bottom: 2px;
+}
+
+.tax-src-pill.is-soap {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* =========================================================
+   MASTER ASKEP CASCADE PANEL
+   ========================================================= */
+.tax-master-box {
+    background: #f7fcfa;
+    border: 1px solid #c5e6dc;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.tax-master-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tax-master-head strong {
+    font-size: 13.5px;
+    color: #0e5a51;
+}
+
+.tax-master-head p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #56736d;
+}
+
+.tax-diag-picker-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.tax-diag-picker-row label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0e5a51;
+}
+
+.tax-diag-picker-row select {
+    height: 38px;
+    padding: 6px 10px;
+    border: 1.5px solid #147a6e;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0e5a51;
+    background: #ffffff;
+}
+
+.tax-cascade-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tax-cascade-grid.hidden {
+    display: none;
+}
+
+.tax-check-card {
+    background: #ffffff;
+    border: 1px solid #d4e8e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.tax-check-card.tax-span-2 {
+    grid-column: span 2;
+}
+
+.tax-check-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e5a51;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e6f1ed;
+}
+
+.tax-sub-select-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.tax-sub-select-row label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.tax-sub-select-row select {
+    height: 34px;
+    padding: 4px 9px;
+    border: 1px solid #bfd8d0;
+    border-radius: 6px;
+    font-size: 12.5px;
+}
+
+.tax-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 185px;
+    overflow-y: auto;
+}
+
+.tax-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #1e293b;
+    padding: 4px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tax-check-item:hover {
+    background: #f0faf6;
+}
+
+.tax-check-item small {
+    display: block;
+    color: #64748b;
+    font-size: 11.5px;
+}
+
+.tax-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tax-notes-grid label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0e5a51;
+    margin-bottom: 4px;
+}
+
+.tax-notes-grid textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bfd8d0;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* =========================================================
+   BUTTONS, PILLS & MODAL
+   ========================================================= */
+.tax-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.tax-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 37px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tax-btn-emerald {
+    background: #147a6e;
+    color: #ffffff;
+}
+
+.tax-btn-dark {
+    background: #475569;
+    color: #ffffff;
+}
+
+.tax-btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.tax-btn-xs {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tax-btn-outline-light {
+    background: #ffffff;
+    color: #0e5a51;
+    border: 1px solid #9fd4c5;
+}
+
+.tax-btn-emerald-outline {
+    background: #ffffff;
+    color: #0e5a51;
+    border: 1px solid #147a6e;
+}
+
+.tax-edit-tag {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+}
+
+.tax-edit-tag.hidden {
+    display: none;
+}
+
+.tax-status-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tax-status-pill.is-aktif {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tax-status-pill.is-sebagian {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tax-status-pill.is-teratasi {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.tax-verif-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.tax-verif-draft {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.tax-verif-wait {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.tax-verif-done {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.tax-verif-meta {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.tax-btn-verif {
+    background: #0d9488;
+    color: #ffffff;
+    border: none;
+}
+
+.tax-btn-warn {
+    background: #f59e0b;
+    color: #ffffff;
+    border: none;
+}
+
+.tax-btn-xs:disabled,
+.tax-btn-locked {
+    opacity: 0.42;
+    cursor: not-allowed !important;
+    pointer-events: auto;
+}
+
+.tax-lock-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tax-modal-dialog.tax-modal-sm {
+    max-width: 500px;
+}
+
+.tax-verif-context {
+    background: #f0fdf9;
+    border: 1px solid #bae6d7;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: #0e5a51;
+    margin-bottom: 12px;
+}
+
+.tax-verif-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tax-form-item label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0e5a51;
+    margin-bottom: 4px;
+}
+
+.tax-form-item input,
+.tax-form-item select,
+.tax-form-item textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #bfd8d0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.tax-form-item input.tax-ro {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+}
+
+.tax-verif-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2efeb;
+}
+
+.tax-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9600;
+}
+
+.tax-modal.hidden {
+    display: none;
+}
+
+.tax-modal-dialog {
+    width: 100%;
+    max-width: 860px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
+}
+
+.tax-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: #0e5a51;
+    color: #ffffff;
+}
+
+.tax-modal-header h3 {
+    margin: 0;
+    font-size: 15.5px;
+}
+
+.tax-modal-close {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tax-modal-body {
+    padding: 16px;
+}
+
+.tax-lookup-searchbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tax-lookup-searchbar input {
+    flex: 1;
+    height: 37px;
+    padding: 6px 11px;
+    border: 1px solid #bfd8d0;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .tax-form-2col,
+    .tax-cascade-grid,
+    .tax-notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tax-check-card.tax-span-2 {
+        grid-column: span 1;
+    }
+
+    .tax-field-row,
+    .tax-diag-picker-row,
+    .tax-sub-select-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+@media print {
+    .sidebar,
+    .topbar,
+    .tax-action-bar,
+    .tax-lookup-btn,
+    #btnTaxOpenLookup {
+        display: none !important;
+    }
+}

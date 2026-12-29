@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Medis — {{ resume.nama_lengkap }}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #111;
+            background: #fff;
+            padding: 15mm 15mm 10mm 15mm;
+        }
+
+        /* ---- HEADER ---- */
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .header-logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .header-rs h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #182848;
+        }
+
+        .header-rs p {
+            font-size: 10px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .header-divider {
+            border: none;
+            border-top: 2.5px solid #182848;
+            margin: 6px 0 2px 0;
+        }
+
+        .header-divider-thin {
+            border: none;
+            border-top: 1px solid #182848;
+            margin: 2px 0 8px 0;
+        }
+
+        .doc-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .doc-title-row .rm-box {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .rm-box span {
+            font-size: 10px;
+        }
+
+        .rm-cell {
+            border: 1px solid #111;
+            min-width: 18px;
+            height: 18px;
+            text-align: center;
+            padding: 1px 3px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .doc-title-box {
+            border: 2px solid #111;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* ---- MAIN TABLE ---- */
+        table.form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+        }
+
+        table.form-table td {
+            border: 1px solid #111;
+            padding: 4px 6px;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+
+        td.label-col {
+            font-weight: 600;
+            white-space: nowrap;
+            width: 120px;
+        }
+
+        td.value-col {}
+
+        td.center {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
+        .text-pre {
+            white-space: pre-line;
+        }
+
+        /* Multi-row diagnosa */
+        .diagnosa-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .diagnosa-no {
+            min-width: 14px;
+            font-weight: 700;
+        }
+
+        .diagnosa-nama {
+            flex: 1;
+        }
+
+        .diagnosa-kode {
+            min-width: 60px;
+            text-align: right;
+            color: #333;
+        }
+
+        /* Penunjang 3-col */
+        table.penunjang-tbl {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.penunjang-tbl td {
+            border: 1px solid #111;
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+
+        table.penunjang-tbl .pen-label {
+            font-weight: 700;
+            border-bottom: 1px solid #111;
+        }
+
+        /* Cara/Keadaan keluar */
+        .pilihan-list {
+            margin: 4px 0 0 0;
+            list-style: none;
+        }
+
+        .pilihan-list li {
+            margin: 1px 0;
+        }
+
+        .pilihan-list li.terpilih::before {
+            content: "☑ ";
+            font-weight: 700;
+        }
+
+        .pilihan-list li:not(.terpilih)::before {
+            content: "☐ ";
+        }
+
+        /* Footer TTD */
+        .ttd-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 20px;
+        }
+
+        .ttd-box {
+            text-align: center;
+            flex: 1;
+        }
+
+        .ttd-box .ttd-title {
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .ttd-box .ttd-line {
+            border-bottom: 1px solid #111;
+            min-height: 55px;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .ttd-box .ttd-line img {
+            max-height: 55px;
+            max-width: 120px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .ttd-box .ttd-nama {
+            font-size: 10.5px;
+            font-weight: 700;
+            border-top: none;
+        }
+
+        .note-var {
+            font-size: 9px;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            @page {
+                margin: 12mm 10mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+    {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+    {% set logo_url = logo_raw %}
+    {% else %}
+    {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+    {% endif %}
+    {% else %}
+    {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+    {% set email_instansi = (profil.email or profil.email_rs) if profil else '' %}
+    {% set web_instansi = (profil.website or profil.website_rs) if profil else '' %}
+
+    <!-- HEADER RS -->
+    <div class="header-logo">
+        <img src="{{ logo_url }}" alt="Logo">
+        <div class="header-rs">
+            <h1>{{ nama_instansi }}</h1>
+            {% if alamat_instansi %}
+            <p>{{ alamat_instansi }}</p>
+            {% endif %}
+            <p>
+                {% if telp_instansi %}Telepon : {{ telp_instansi }}{% endif %}
+                {% if telp_instansi and email_instansi %} &nbsp;|&nbsp; {% endif %}
+                {% if email_instansi %}Email : {{ email_instansi }}{% endif %}
+                {% if (telp_instansi or email_instansi) and web_instansi %} &nbsp;|&nbsp; {% endif %}
+                {% if web_instansi %}Website : {{ web_instansi }}{% endif %}
+            </p>
+        </div>
+    </div>
+    <hr class="header-divider">
+    <hr class="header-divider-thin">
+
+    <!-- TITLE ROW -->
+    <div class="doc-title-row">
+        <div class="rm-box">
+            <span>No. Rekam Medis</span>
+            {% set rm_chars = (resume.no_rm or '').ljust(10) %}
+            {% for c in rm_chars %}
+            <div class="rm-cell">{{ c if c != ' ' else '&nbsp;' }}</div>
+            {% endfor %}
+        </div>
+        <div class="doc-title-box">RESUME MEDIS</div>
+    </div>
+
+    <!-- IDENTITAS PASIEN -->
+    <table class="form-table">
+        <tr>
+            <td colspan="2" style="border-right:2px solid #111;">
+                <span class="bold">Nama Lengkap : </span>{{ resume.nama_lengkap }}
+            </td>
+            <td colspan="2">
+                <span class="bold">*Jenis Kelamin : </span>
+                Laki-Laki / Perempuan
+                <br><small style="color:#555;">(Lingkari: {{ resume.jenis_kelamin or '-' }})</small>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border-right:2px solid #111;">
+                <span class="bold">Tempat, Tanggal Lahir : </span>
+                {{ resume.tanggal_lahir.strftime('%d %B %Y') if resume.tanggal_lahir else '-' }}
+            </td>
+            <td colspan="2">
+                <span class="bold">Ruang Rawat : </span>{{ resume.poli_nama or '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <span class="bold">Alamat : </span>{{ resume.alamat_lengkap or '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td style="border-right:2px solid #111;" colspan="2">
+                <table style="width:100%;border:none;">
+                    <tr>
+                        <td style="border:none;font-weight:700;">Tanggal Masuk</td>
+                        <td style="border:none;">Tanggal</td>
+                        <td style="border:none;">Bulan</td>
+                        <td style="border:none;">Tahun</td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;"></td>
+                        <td style="border:none;">{{ resume.tanggal_masuk.strftime('%d') if resume.tanggal_masuk else ''
+                            }}</td>
+                        <td style="border:none;">{{ resume.tanggal_masuk.strftime('%m') if resume.tanggal_masuk else ''
+                            }}</td>
+                        <td style="border:none;">{{ resume.tanggal_masuk.strftime('%Y') if resume.tanggal_masuk else ''
+                            }}</td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;"></td>
+                        <td colspan="3" style="border:none;">Jam : {{ resume.tanggal_masuk.strftime('%H:%M') if
+                            resume.tanggal_masuk else '' }}</td>
+                    </tr>
+                </table>
+            </td>
+            <td colspan="2">
+                <table style="width:100%;border:none;">
+                    <tr>
+                        <td style="border:none;font-weight:700;">Tanggal Pulang</td>
+                        <td style="border:none;">Tanggal</td>
+                        <td style="border:none;">Bulan</td>
+                        <td style="border:none;">Tahun</td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;"></td>
+                        <td style="border:none;">{{ resume.tanggal_pulang.strftime('%d') if resume.tanggal_pulang else
+                            '' }}</td>
+                        <td style="border:none;">{{ resume.tanggal_pulang.strftime('%m') if resume.tanggal_pulang else
+                            '' }}</td>
+                        <td style="border:none;">{{ resume.tanggal_pulang.strftime('%Y') if resume.tanggal_pulang else
+                            '' }}</td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;"></td>
+                        <td colspan="3" style="border:none;">Jam : {{ resume.tanggal_pulang.strftime('%H:%M') if
+                            resume.tanggal_pulang else '' }}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- DIAGNOSA UTAMA -->
+    {% set diagnosa_utama = diagnosa | selectattr('jenis', 'in', ['utama', '', None]) | list %}
+    {% set diagnosa_sekunder_list = diagnosa | selectattr('jenis', 'equalto', 'sekunder') | list %}
+
+    <table class="form-table">
+        <tr>
+            <td class="label-col">Diagnosa Utama / Akhir :</td>
+            <td class="value-col">
+                {% if diagnosa_utama %}{{ diagnosa_utama[0].nama_diagnosa }}{% elif resume.icd10_utama %}{{
+                resume.icd10_utama }}{% else %}-{% endif %}
+            </td>
+            <td style="width:60px;font-weight:700;text-align:center;">No.Kode</td>
+            <td style="width:80px;">{{ diagnosa_utama[0].kode_icd10 if diagnosa_utama else resume.icd10_utama or '' }}
+            </td>
+        </tr>
+
+        <!-- Diagnosa Sekunder -->
+        <tr>
+            <td class="label-col" rowspan="3">Diagnosa Sekunder<br>(Komplikasi/Penyerta)<br><i>(Tulis Huruf Kapital)</i>
+            </td>
+            <td>{% if diagnosa_sekunder_list | length > 0 %}{{ diagnosa_sekunder_list[0].nama_diagnosa }}{% elif
+                resume.diagnosa_sekunder %}{{ resume.diagnosa_sekunder.split('\n')[0] if resume.diagnosa_sekunder else
+                '' }}{% endif %}</td>
+            <td style="font-weight:700;text-align:center;" rowspan="3">No.Kode</td>
+            <td>{{ diagnosa_sekunder_list[0].kode_icd10 if diagnosa_sekunder_list | length > 0 else '' }}</td>
+        </tr>
+        <tr>
+            <td>{{ diagnosa_sekunder_list[1].nama_diagnosa if diagnosa_sekunder_list | length > 1 else '' }}</td>
+            <td>{{ diagnosa_sekunder_list[1].kode_icd10 if diagnosa_sekunder_list | length > 1 else '' }}</td>
+        </tr>
+        <tr>
+            <td>{{ diagnosa_sekunder_list[2].nama_diagnosa if diagnosa_sekunder_list | length > 2 else '' }}</td>
+            <td>{{ diagnosa_sekunder_list[2].kode_icd10 if diagnosa_sekunder_list | length > 2 else '' }}</td>
+        </tr>
+
+        <!-- Nama Operasi / Tindakan -->
+        {% set tindakan_list = resume.nama_operasi.split('\n') if resume.nama_operasi else [] %}
+        <tr>
+            <td class="label-col" rowspan="3">Nama Operasi/Tindakan</td>
+            <td>{{ tindakan_list[0] if tindakan_list | length > 0 else '' }}</td>
+            <td style="font-weight:700;text-align:center;" rowspan="3">No.Kode</td>
+            <td>{{ tindakan[0].kode_icd9 if tindakan | length > 0 else '' }}</td>
+        </tr>
+        <tr>
+            <td>{{ tindakan_list[1] if tindakan_list | length > 1 else '' }}</td>
+            <td>{{ tindakan[1].kode_icd9 if tindakan | length > 1 else '' }}</td>
+        </tr>
+        <tr>
+            <td>{{ tindakan_list[2] if tindakan_list | length > 2 else '' }}</td>
+            <td>{{ tindakan[2].kode_icd9 if tindakan | length > 2 else '' }}</td>
+        </tr>
+    </table>
+
+    <!-- RIWAYAT ALERGI -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col" style="width:120px;">Riwayat Alergi:</td>
+            <td class="text-pre" style="min-height:28px;">{{ resume.riwayat_alergi or '-' }}</td>
+        </tr>
+    </table>
+
+    <!-- KELUHAN MASUK -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col">Keluhan Saat Masuk:</td>
+            <td class="text-pre" style="min-height:40px;">{{ resume.anamnesis | replace('<br>', '\n') | striptags if
+                resume.anamnesis else '-' }}</td>
+        </tr>
+    </table>
+
+    <!-- PEMERIKSAAN FISIK -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col">Pemeriksaan Fisik:</td>
+            <td class="text-pre" style="min-height:48px;">{{ resume.pemeriksaan_fisik or '-' }}</td>
+        </tr>
+    </table>
+
+    <!-- HASIL PEMERIKSAAN PENUNJANG -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col" rowspan="1" style="vertical-align:middle;">Hasil<br>Pemeriksaan<br>Penunjang</td>
+            <td style="width:30%;vertical-align:top;">
+                <div class="bold" style="border-bottom:1px solid #111;margin-bottom:4px;">Laboratorium :</div>
+                <div class="text-pre" style="min-height:40px;">{{ resume.laboratorium or '' }}</div>
+            </td>
+            <td style="width:30%;vertical-align:top;">
+                <div class="bold" style="border-bottom:1px solid #111;margin-bottom:4px;">Radiologi :</div>
+                <div class="text-pre" style="min-height:40px;">{{ resume.radiologi or '' }}</div>
+            </td>
+            <td style="width:30%;vertical-align:top;">
+                <div class="bold" style="border-bottom:1px solid #111;margin-bottom:4px;">Penunjang Lain :</div>
+                <div style="min-height:40px;"></div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- TERAPI -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col">Terapi/Obat yang Diberikan:</td>
+            <td class="text-pre" style="min-height:40px;">{{ resume.terapi or '-' }}</td>
+        </tr>
+    </table>
+
+    <!-- TINDAK LANJUT -->
+    <table class="form-table">
+        <tr>
+            <td class="label-col">Instruksi untuk Tindak Lanjut:</td>
+            <td class="text-pre" style="min-height:28px;">{{ resume.tindak_lanjut or '-' }}</td>
+        </tr>
+    </table>
+
+    <!-- CARA KELUAR -->
+    <table class="form-table">
+        <tr>
+            <td colspan="2" style="font-size:10px;">
+                *Cara Keluar :
+                &nbsp; 1.Diijinkan Pulang
+                &nbsp; 2.Melarikan Diri
+                &nbsp; 3.Pindah Rumah Sakit
+                &nbsp; 4.Pulang Atas Permintaan Sendiri
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="font-size:10px;">
+                5.Dirujuk Ke.....................
+                {% if resume.cara_keluar == 5 %}{{ resume.dirujuk_ke or '' }}{% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <!-- KEADAAN KELUAR + TTD -->
+    <table class="form-table">
+        <tr>
+            <td style="width:50%;vertical-align:top;">
+                *Keadaan Keluar :
+                <ul class="pilihan-list">
+                    <li class="{{ 'terpilih' if resume.keadaan_keluar == 1 else '' }}">Sembuh</li>
+                    <li class="{{ 'terpilih' if resume.keadaan_keluar == 2 else '' }}">Membaik</li>
+                    <li class="{{ 'terpilih' if resume.keadaan_keluar == 3 else '' }}">Belum Sembuh</li>
+                    <li class="{{ 'terpilih' if resume.keadaan_keluar == 4 else '' }}">Meninggal &lt; 48 Jam</li>
+                </ul>
+            </td>
+            <td style="vertical-align:top;">
+                {% set kota = profil.kota_rs if profil and profil.kota_rs else 'Cilacap' %}
+                {{ kota }}, ................ 20......
+                <br><br>
+                Nama dan Tanda Tangan DPJP
+                <br><br>
+                {% if resume.ttd_path %}
+                <img src="{{ resume.ttd_path }}" alt="TTD Dokter" style="max-height:55px;max-width:120px;">
+                {% else %}
+                <div style="min-height:55px;border-bottom:1px solid #111;"></div>
+                {% endif %}
+                <br>
+                <strong>{{ resume.dokter_nama or '_________________________' }}</strong>
+                {% if resume.verifikasi_dokter %}
+                <br><small style="color:#15803d;font-size:9px;">✔ Terverifikasi: {{ resume.verifikasi_dokter_nama }} ({{
+                    resume.verifikasi_dokter_at.strftime('%d/%m/%Y') if resume.verifikasi_dokter_at else '' }})</small>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <p class="note-var">Lingkari yang dipilih pada Variabel Bertanda *</p>
+
+    <script>
+        window.onload = function () { window.print(); };
+    </script>
+</body>
+
+</html>
+```[cite: 13]
+
+### Hal yang Disesuaikan
+* **Sumber logo & data header:** Mengambil `logo_icon` atau `logo_full` yang berformat `/static/images/profil_rs/...`,
+serta memetakan `nama_rs`, `alamat`, `no_telp`, dan `email` dari `profil_rs` (dengan fallback ke nama kolom lama jika
+ada)[cite: 13].
+* **Pilihan logo:** Jika ingin memprioritaskan logo memanjang (`Logo Lengkap`), tukar urutan menjadi `(profil.logo_full
+or profil.logo_icon)` pada baris `set logo_raw`.
+* **Perbaikan CSS reset:** Mengganti `- { ... }` menjadi `* { ... }` agar margin dan padding bawaan browser ter-reset
+dengan benar.
+
+Silakan simpan file `templates/klinik/print_resume_medis.html` dan uji klik **Cetak PDF** kembali[cite: 2, 11]. Jika ada
+bagian yang masih terlihat kurang pas, beri tahu detailnya.

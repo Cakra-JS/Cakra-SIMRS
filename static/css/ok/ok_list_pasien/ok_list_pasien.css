@@ -1,0 +1,1541 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   KAMAR OPERASI - DAFTAR PASIEN
+   DESIGN REFERENCE: CASEMIX
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL
+========================================================= */
+
+.ok-page {
+    width: 100%;
+    padding: 5px 2px 25px;
+    color: #334155;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.ok-page *,
+.ok-page *::before,
+.ok-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. PAGE HEADER
+========================================================= */
+
+.ok-page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ok-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    color: #ffffff;
+    background: #08749f;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.ok-header-info h2 {
+    margin: 0;
+    color: #084772;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ok-header-info p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   3. SUMMARY CARD
+========================================================= */
+
+.ok-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ok-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    min-height: 76px;
+    padding: 13px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .025);
+    transition: all .2s ease;
+}
+
+.ok-summary-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .06);
+}
+
+.ok-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.ok-icon-blue {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.ok-icon-orange {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+.ok-icon-green {
+    color: #059669;
+    background: #d1fae5;
+}
+
+.ok-icon-purple {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.ok-summary-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.ok-summary-info span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.ok-summary-info strong {
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ok-summary-info small {
+    color: #94a3b8;
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   4. FILTER PANEL
+========================================================= */
+
+.ok-filter-card {
+    margin-bottom: 14px;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .025);
+}
+
+.ok-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ok-filter-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ok-filter-title i {
+    color: #08749f;
+}
+
+.ok-filter-description {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ok-filter-body {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.1fr) minmax(280px, 1.6fr) minmax(160px, .8fr);
+    gap: 13px;
+    padding: 14px 15px;
+}
+
+.ok-filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ok-filter-item label {
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ok-filter-item input,
+.ok-filter-item select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ok-filter-item input::placeholder {
+    color: #a0aec0;
+}
+
+.ok-filter-item input:focus,
+.ok-filter-item select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, .10);
+}
+
+.ok-date-range {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.ok-date-range input {
+    min-width: 0;
+    flex: 1;
+}
+
+.ok-date-range span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ok-search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.ok-search-wrapper i {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.ok-search-wrapper input {
+    padding-left: 32px;
+}
+
+.ok-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    padding: 0 15px 14px;
+}
+
+
+/* =========================================================
+   5. BUTTON
+========================================================= */
+
+.ok-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 13px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ok-btn-primary {
+    color: #ffffff;
+    background: #084772;
+    border-color: #084772;
+}
+
+.ok-btn-primary:hover {
+    background: #063653;
+    border-color: #063653;
+}
+
+.ok-btn-light {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.ok-btn-light:hover {
+    background: #e2e8f0;
+}
+
+.ok-btn-refresh {
+    color: #334155;
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+.ok-btn-refresh:hover {
+    color: #084772;
+    background: #f0f9ff;
+    border-color: #084772;
+}
+
+.ok-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   6. PATIENT LIST PANEL
+========================================================= */
+
+.ok-patient-list-panel {
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .025);
+}
+
+
+/* =========================================================
+   7. LIST HEADER
+========================================================= */
+
+.ok-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ok-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ok-list-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.ok-list-heading h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ok-list-heading p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.ok-list-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================================
+   8. LIST INFORMATION
+========================================================= */
+
+.ok-list-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 39px;
+    padding: 9px 15px;
+    background: #fbfdff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ok-list-total,
+.ok-list-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.ok-list-total i,
+.ok-list-note i {
+    color: #0ea5e9;
+}
+
+.ok-list-total strong {
+    color: #334155;
+}
+
+
+/* =========================================================
+   9. PATIENT LIST CONTAINER
+========================================================= */
+
+.ok-patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+}
+
+
+/* =========================================================
+   10. PATIENT CARD
+========================================================= */
+
+.ok-patient-card {
+    width: 100%;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ok-patient-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .045);
+}
+
+
+/* =========================================================
+   11. PATIENT HEADER
+========================================================= */
+
+.ok-patient-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.ok-patient-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+}
+
+.ok-patient-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.ok-patient-main {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 5px;
+    min-width: 0;
+}
+
+.ok-patient-main h4 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ok-patient-number {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-patient-detail {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-patient-detail span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ok-patient-number {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-patient-number strong {
+    color: #334155;
+    font-weight: 700;
+}
+
+
+
+.ok-patient-detail i {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ok-separator {
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   12. PATIENT STATUS
+========================================================= */
+
+.ok-patient-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.ok-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.ok-status-rencana {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.ok-status-proses {
+    color: #1d4ed8;
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+.ok-status-selesai {
+    color: #047857;
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+}
+
+.ok-status-batal {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.ok-status-default {
+    color: #64748b;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   13. PATIENT INFO DIVIDER
+========================================================= */
+
+.ok-patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+    width: 100%;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ok-patient-info-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 3px 2px;
+}
+
+.ok-info-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 105px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ok-info-label i {
+    color: #0ea5e9;
+    font-size: 11px;
+}
+
+.ok-patient-info-item strong {
+    flex: 1;
+    min-width: 0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ok-info-operation {
+    grid-column: span 3;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+    .ok-patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-info-operation {
+        grid-column: span 2;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .ok-patient-info-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-top: 11px;
+        padding-top: 10px;
+    }
+
+    .ok-patient-info-item {
+        gap: 8px;
+    }
+
+    .ok-info-label {
+        flex-basis: 105px;
+    }
+
+    .ok-info-operation {
+        grid-column: span 1;
+    }
+}
+
+
+/* =========================================================
+   14. PATIENT FOOTER
+========================================================= */
+
+.ok-patient-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ok-patient-index {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ok-index-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   15. ACTION BUTTONS
+========================================================= */
+
+.ok-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.ok-btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 5px;
+    background: #ffffff;
+    border: 1px solid #dbe3eb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ok-btn-action img {
+    display: block;
+    width: 17px !important;
+    height: 17px !important;
+    max-width: 17px !important;
+    max-height: 17px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.ok-btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .10);
+}
+
+.ok-btn-view:hover {
+    background: #eaf4ff;
+    border-color: #0d6efd;
+}
+
+.ok-btn-edit:hover {
+    background: #fff8e6;
+    border-color: #f0ad00;
+}
+
+.ok-btn-delete:hover {
+    background: #fff0f0;
+    border-color: #dc3545;
+}
+
+
+/* =========================================================
+   16. EMPTY STATE
+========================================================= */
+
+.ok-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    min-height: 190px;
+    padding: 35px 15px;
+    text-align: center;
+    color: #64748b;
+}
+
+.ok-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    margin-bottom: 10px;
+    color: #8aacc3;
+    background: #edf5fa;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.ok-empty-state strong {
+    display: block;
+    margin: 0 0 6px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.ok-empty-state span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ok-error-state .ok-empty-icon {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+
+/* =========================================================
+   17. LOADING STATE
+========================================================= */
+
+.ok-loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 180px;
+    padding: 30px 15px;
+    color: #64748b;
+    text-align: center;
+}
+
+.ok-loading-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin-bottom: 10px;
+    color: #08749f;
+    background: #e0f2fe;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.ok-loading-state strong {
+    margin-bottom: 5px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.ok-loading-state span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   18. LIST FOOTER / PAGINATION
+========================================================= */
+
+.ok-list-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 15px;
+    background: #fbfdff;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ok-list-showing {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ok-list-showing strong {
+    color: #475569;
+    font-weight: 700;
+}
+
+.ok-pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ok-page-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ok-page-btn:hover:not(:disabled) {
+    color: #084772;
+    background: #f0f9ff;
+    border-color: #93c5fd;
+}
+
+.ok-page-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.ok-page-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 7px;
+    color: #ffffff;
+    background: #084772;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   19. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .ok-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-filter-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-filter-search {
+        grid-column: span 2;
+    }
+
+    .ok-patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-info-operation {
+        grid-column: span 2;
+    }
+
+}
+
+
+/* =========================================================
+   20. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .ok-page-header {
+        align-items: flex-start;
+    }
+
+    .ok-header-info h2 {
+        font-size: 18px;
+    }
+
+    .ok-header-info p {
+        font-size: 10px;
+    }
+
+    .ok-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .ok-summary-card {
+        min-height: 70px;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .ok-summary-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 15px;
+    }
+
+    .ok-summary-info span {
+        font-size: 10px;
+    }
+
+    .ok-summary-info strong {
+        font-size: 18px;
+    }
+
+    .ok-summary-info small {
+        font-size: 9px;
+    }
+
+    .ok-filter-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ok-filter-body {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .ok-filter-search {
+        grid-column: span 1;
+    }
+
+    .ok-filter-actions {
+        justify-content: stretch;
+        padding: 0 12px 12px;
+    }
+
+    .ok-filter-actions .ok-btn {
+        flex: 1;
+    }
+
+    .ok-list-header {
+        align-items: flex-start;
+    }
+
+    .ok-list-heading {
+        align-items: flex-start;
+    }
+
+    .ok-list-header-actions .ok-btn {
+        min-height: 32px;
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .ok-list-information {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .ok-patient-list {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .ok-patient-card {
+        padding: 12px;
+    }
+
+    .ok-patient-header {
+        gap: 8px;
+    }
+
+    .ok-patient-identity {
+        gap: 8px;
+    }
+
+    .ok-patient-avatar {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        font-size: 15px;
+    }
+
+    .ok-patient-main h4 {
+        font-size: 13px;
+    }
+
+    .ok-patient-number,
+    .ok-patient-detail {
+        font-size: 10px;
+    }
+
+    .ok-patient-status {
+        gap: 5px;
+    }
+
+    .ok-status {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .ok-patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 11px;
+        padding-top: 10px;
+    }
+
+    .ok-info-operation {
+        grid-column: span 2;
+    }
+
+    .ok-info-label {
+        font-size: 9px;
+    }
+
+    .ok-patient-info-item strong {
+        font-size: 10px;
+    }
+
+    .ok-patient-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ok-action-group {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .ok-list-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ok-pagination {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+}
+
+
+/* =========================================================
+   21. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .ok-summary-card {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .ok-summary-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 13px;
+    }
+
+    .ok-summary-info span {
+        font-size: 9px;
+    }
+
+    .ok-summary-info strong {
+        font-size: 16px;
+    }
+
+    .ok-patient-header {
+        flex-direction: column;
+    }
+
+    .ok-patient-status {
+        align-items: flex-start;
+        padding-left: 41px;
+    }
+
+}
+
+
+/* =========================================================
+   22. PRINT
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    .ok-filter-card,
+    .ok-list-header-actions,
+    .ok-list-footer,
+    .ok-action-group {
+        display: none !important;
+    }
+
+    .ok-page {
+        padding: 0;
+    }
+
+    .ok-patient-list-panel,
+    .ok-patient-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .ok-patient-card {
+        margin-bottom: 10px;
+        border: 1px solid #cbd5e1;
+    }
+
+}
+
+
+/* =====================================================
+   AKSES PELAYANAN KAMAR OPERASI
+   MENGIKUTI GRID CASEMIX
+===================================================== */
+
+.ok-access-section {
+    width: 100%;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ok-access-title {
+    margin-bottom: 12px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ok-access-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 13px;
+    width: 100%;
+}
+
+.ok-access-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 65px;
+    padding: 6px 3px;
+    color: #64748b;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-align: center;
+    transition: all .18s ease;
+}
+
+.ok-access-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.ok-access-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    font-size: 20px;
+    line-height: 1;
+    border-radius: 6px;
+}
+
+.ok-access-icon.status-lengkap {
+    color: #059669;
+}
+
+.ok-access-icon.status-perhatian {
+    color: #d97706;
+}
+
+.ok-access-icon.status-kosong {
+    color: #94a3b8;
+}
+
+.ok-access-icon.status-masalah {
+    color: #dc2626;
+}
+
+.ok-access-label {
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 992px) {
+    .ok-access-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .ok-access-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+/* HEADER KANAN: AKSI DAN STATUS */
+.ok-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.ok-header-right .ok-action-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ok-header-right .ok-patient-status {
+    display: flex;
+    align-items: center;
+}
+
+/* HEADER CARD */
+.ok-patient-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+@media (max-width: 576px) {
+    .ok-patient-header {
+        flex-wrap: wrap;
+    }
+
+    .ok-header-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+
+/* =====================================================
+   IKON AKSES PELAYANAN KAMAR OPERASI
+   STYLE CARD SEPERTI CASEMIX
+===================================================== */
+
+.ok-operation-access {
+    flex: 1;
+    min-width: 0;
+}
+
+.ok-operation-access .ok-access-section {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.ok-operation-access .ok-access-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px 8px;
+    width: 100%;
+}
+
+.ok-operation-access .ok-access-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    min-height: 85px;
+    padding: 8px 4px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: center;
+    transition: all .2s ease;
+}
+
+.ok-operation-access .ok-access-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.ok-access-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 22px;
+    transition: transform .2s ease;
+}
+
+.ok-access-item:hover .ok-access-icon-box {
+    transform: translateY(-3px);
+}
+
+.icon-blue {
+    color: #0284c7;
+    background: #e0f2fe;
+}
+
+.icon-green {
+    color: #059669;
+    background: #d1fae5;
+}
+
+.icon-orange {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+.icon-purple {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.icon-red {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.ok-operation-access .ok-access-label {
+    display: block;
+    max-width: 125px;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+    .ok-operation-access .ok-access-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .ok-operation-access .ok-access-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ok-access-icon-box {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+}
+
+
+
+/* =====================================================
+   SEMUA MENU OPERASI MENGIKUTI STYLE VERIFIKASI
+===================================================== */
+
+.ok-operation-access .ok-access-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+}
+
+.ok-operation-access .ok-access-item:hover {
+    background: #f8fafc;
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.ok-operation-access .ok-access-icon-box {
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 10px;
+}
+
+.ok-operation-access .ok-access-label {
+    color: #475569;
+    font-weight: 500;
+}

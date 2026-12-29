@@ -1,0 +1,916 @@
+
+/* =========================================================
+   LAPORAN ARUS KAS - DSMARTHEALTH
+   Mengikuti desain halaman Neraca
+========================================================= */
+
+
+/* =========================================================
+   1. PAGE
+========================================================= */
+
+.arus-kas-page {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.arus-kas-page *,
+.arus-kas-page *::before,
+.arus-kas-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. HEADER
+========================================================= */
+
+.arus-kas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d8e6f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.arus-kas-header h2 {
+    margin: 0 0 7px;
+    color: #084772;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.arus-kas-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   3. FILTER CARD
+========================================================= */
+
+.arus-kas-filter-card {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    width: 100%;
+    padding: 18px 15px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 9px rgba(15, 40, 65, 0.04);
+}
+
+.arus-kas-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.arus-kas-filter-group label {
+    color: #084772;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.arus-kas-filter-group .form-control {
+    width: 100%;
+    height: 41px;
+    padding: 8px 12px;
+    color: #34495e;
+    background: #ffffff;
+    border: 1px solid #cbddec;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.arus-kas-filter-group .form-control:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+}
+
+.arus-kas-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   4. BUTTON
+========================================================= */
+
+.btn-arus-kas-primary,
+.btn-arus-kas-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 85px;
+    height: 41px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-arus-kas-primary {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.btn-arus-kas-primary:hover {
+    color: #ffffff;
+    background: #063957;
+    border-color: #063957;
+}
+
+.btn-arus-kas-secondary {
+    color: #34495e;
+    background: #eaf0f6;
+    border: 1px solid #eaf0f6;
+}
+
+.btn-arus-kas-secondary:hover {
+    color: #084772;
+    background: #dceaf5;
+    border-color: #dceaf5;
+}
+
+.btn-arus-kas-primary:disabled,
+.btn-arus-kas-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   5. INFORMATION CARD
+========================================================= */
+
+.arus-kas-info-card {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 20px;
+    background: #eff7fd;
+    border: 1px solid #cfe4f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.arus-kas-info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 72px;
+    padding: 13px 16px;
+    border-right: 1px solid #d7e7f4;
+}
+
+.arus-kas-info-item:last-child {
+    border-right: none;
+}
+
+.arus-kas-info-item span {
+    color: #66819b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.arus-kas-info-item strong {
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   6. LOADING
+========================================================= */
+
+.arus-kas-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    color: #084772;
+    text-align: center;
+}
+
+.arus-kas-loading p {
+    margin: 13px 0 0;
+    color: #66819b;
+    font-size: 13px;
+}
+
+.arus-kas-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #dceef8;
+    border-top-color: #0ea5e9;
+    border-radius: 50%;
+    animation: arusKasSpin 0.8s linear infinite;
+}
+
+@keyframes arusKasSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   7. EMPTY STATE
+========================================================= */
+
+.arus-kas-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    text-align: center;
+}
+
+.arus-kas-empty i {
+    display: none;
+}
+
+.arus-kas-empty p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   8. REPORT CARD
+========================================================= */
+
+.arus-kas-report-card {
+    width: 100%;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.arus-kas-report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.arus-kas-report-header h3 {
+    margin: 0 0 7px;
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.arus-kas-report-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+.arus-kas-report-header p strong {
+    color: #084772;
+}
+
+.arus-kas-report-status span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    color: #084772;
+    background: #eff7fd;
+    border: 1px solid #d4e4f2;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   9. SECTION TITLE
+========================================================= */
+
+.arus-kas-section {
+    margin-bottom: 25px;
+}
+
+.arus-kas-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    background: #eff7fd;
+    border-left: 4px solid #0ea5e9;
+    border-radius: 6px;
+}
+
+.arus-kas-section-title .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: #ffffff;
+    background: #084772;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.arus-kas-section-title h4 {
+    margin: 0;
+    color: #084772;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   10. TABLE
+========================================================= */
+
+.arus-kas-page .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.arus-kas-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.arus-kas-table thead th {
+    padding: 11px 13px;
+    color: #084772;
+    background: #f2f7fb;
+    border-bottom: 1px solid #dce7f0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.arus-kas-table tbody td {
+    padding: 10px 13px;
+    color: #34495e;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+
+.arus-kas-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.arus-kas-table th.text-end,
+.arus-kas-table td.text-end {
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.arus-kas-table tfoot td {
+    padding: 12px 13px;
+    color: #084772;
+    background: #eff7fd;
+    border-top: 2px solid #cbddec;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.arus-kas-table .arus-kas-total-row td {
+    background: #eff7fd;
+}
+
+
+/* =========================================================
+   11. SUMMARY
+========================================================= */
+
+.arus-kas-summary-card {
+    width: 100%;
+    margin-top: 25px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.arus-kas-summary-header {
+    padding: 17px 20px;
+    color: #ffffff;
+    background: #084772;
+}
+
+.arus-kas-summary-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.arus-kas-summary-header h3 i {
+    color: #ffffff;
+}
+
+.arus-kas-summary-body {
+    padding: 18px;
+}
+
+.arus-kas-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.arus-kas-summary-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 110px;
+    padding: 16px;
+    background: #f2f7fb;
+    border: 1px solid #d9e7f2;
+    border-radius: 9px;
+}
+
+.arus-kas-summary-item span {
+    margin-bottom: 9px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.arus-kas-summary-item strong {
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.arus-kas-summary-item small {
+    margin-top: 7px;
+    color: #8295a8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.arus-kas-summary-highlight {
+    background: #eaf5fc;
+    border-color: #c5e0f2;
+}
+
+.arus-kas-summary-highlight strong {
+    color: #084772;
+}
+
+
+/* =========================================================
+   12. FINAL TOTAL
+========================================================= */
+
+.arus-kas-final-total {
+    width: 100%;
+    padding: 17px 18px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 9px;
+}
+
+.arus-kas-final-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 5px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.arus-kas-final-row:last-child {
+    border-bottom: none;
+}
+
+.arus-kas-final-row span {
+    color: #536477;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.arus-kas-final-row strong {
+    color: #084772;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.arus-kas-grand-total {
+    padding: 16px 12px;
+    margin-top: 8px;
+    background: #eaf5fc;
+    border: 1px solid #c5e0f2;
+    border-radius: 7px;
+}
+
+.arus-kas-grand-total span,
+.arus-kas-grand-total strong {
+    color: #084772;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   13. NOTE
+========================================================= */
+
+.arus-kas-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 13px 15px;
+    margin-top: 20px;
+    color: #286080;
+    background: #f0f9ff;
+    border: 1px solid #cfe8f8;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.arus-kas-note i {
+    margin-top: 2px;
+    color: #0ea5e9;
+}
+
+
+/* =========================================================
+   14. FOOTER
+========================================================= */
+
+.arus-kas-footer-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 40, 65, 0.04);
+}
+
+.arus-kas-footer-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.arus-kas-footer-info strong {
+    color: #084772;
+    font-weight: 700;
+}
+
+.arus-kas-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =========================================================
+   15. TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .arus-kas-filter-card {
+        flex-wrap: wrap;
+    }
+
+    .arus-kas-info-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arus-kas-info-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .arus-kas-info-item:nth-child(1),
+    .arus-kas-info-item:nth-child(2) {
+        border-bottom: 1px solid #d7e7f4;
+    }
+
+    .arus-kas-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   16. MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .arus-kas-header {
+        padding: 16px;
+    }
+
+    .arus-kas-header h2 {
+        font-size: 19px;
+    }
+
+    .arus-kas-header p {
+        font-size: 11px;
+    }
+
+    .arus-kas-filter-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .arus-kas-filter-group {
+        width: 100%;
+    }
+
+    .arus-kas-filter-actions {
+        width: 100%;
+    }
+
+    .arus-kas-filter-actions button {
+        flex: 1;
+    }
+
+    .arus-kas-info-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arus-kas-info-item {
+        padding: 12px;
+    }
+
+    .arus-kas-info-item strong {
+        font-size: 13px;
+    }
+
+    .arus-kas-report-card {
+        padding: 13px;
+    }
+
+    .arus-kas-report-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .arus-kas-section-title h4 {
+        font-size: 10px;
+    }
+
+    .arus-kas-table {
+        min-width: 450px;
+    }
+
+    .arus-kas-summary-body {
+        padding: 12px;
+    }
+
+    .arus-kas-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .arus-kas-summary-item {
+        min-height: 100px;
+        padding: 12px;
+    }
+
+    .arus-kas-summary-item strong {
+        font-size: 15px;
+    }
+
+    .arus-kas-final-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .arus-kas-footer-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .arus-kas-footer-actions {
+        width: 100%;
+    }
+
+    .arus-kas-footer-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   17. PRINT
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9pt !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #listArusKas,
+    #listArusKas * {
+        visibility: visible;
+    }
+
+    #listArusKas {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .arus-kas-report-header {
+        border-bottom: 2px solid #000000 !important;
+    }
+
+    .arus-kas-report-header h3,
+    .arus-kas-report-header p,
+    .arus-kas-report-header p strong {
+        color: #000000 !important;
+    }
+
+    .arus-kas-report-status {
+        display: none !important;
+    }
+
+    .arus-kas-section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .arus-kas-section-title {
+        background: #eeeeee !important;
+        border-left-color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .arus-kas-section-title h4 {
+        color: #000000 !important;
+    }
+
+    .arus-kas-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 8.5pt !important;
+    }
+
+    .arus-kas-table th,
+    .arus-kas-table td {
+        padding: 6px 8px !important;
+        color: #000000 !important;
+        border-color: #999999 !important;
+    }
+
+    .arus-kas-table thead th,
+    .arus-kas-table tfoot td {
+        background: #eeeeee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .arus-kas-summary-card,
+    .arus-kas-final-total {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    .arus-kas-summary-header {
+        background: #eeeeee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .arus-kas-summary-header h3,
+    .arus-kas-summary-item span,
+    .arus-kas-summary-item strong,
+    .arus-kas-summary-item small {
+        color: #000000 !important;
+    }
+
+    .arus-kas-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .arus-kas-summary-item {
+        min-height: auto;
+        border: 1px solid #999999 !important;
+    }
+
+    .arus-kas-grand-total {
+        background: #eeeeee !important;
+        border: 1px solid #777777 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .arus-kas-grand-total span,
+    .arus-kas-grand-total strong {
+        color: #000000 !important;
+    }
+
+    .arus-kas-note {
+        background: #ffffff !important;
+        border: 1px solid #999999 !important;
+        color: #000000 !important;
+    }
+
+    .arus-kas-page .table-responsive {
+        overflow: visible !important;
+    }
+
+}

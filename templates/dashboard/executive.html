@@ -1,0 +1,391 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard/executive.css') }}?v=1.2.0">
+{% endblock %}
+
+{% block content %}
+<div id="exec-dashboard" class="exec-dashboard">
+
+    <!-- =====================================================
+         1. EXECUTIVE HEADER & FILTER BAR
+    ====================================================== -->
+    <section class="exec-hero">
+        <div class="exec-hero-info">
+            <div class="exec-eyebrow">
+                <span class="exec-pulse-dot" aria-hidden="true"></span>
+                <span>EXECUTIVE COMMAND CENTER</span>
+                <span class="exec-sep">•</span>
+                <span id="execHospitalCode">Kode Faskes: -</span>
+            </div>
+            <h1 id="execHospitalName">DSmartHealth</h1>
+            <p class="exec-subtitle">
+                Selamat datang, <strong id="execUserName">{{ display_name }}</strong>
+                <span class="exec-role-badge" id="execUserRole">Eksekutif</span>
+                <span class="exec-sep">•</span>
+                <span id="execLiveClock">-</span>
+            </p>
+        </div>
+
+        <div class="exec-controls">
+            <div class="exec-period-pills" role="group" aria-label="Pilih Periode">
+                <button type="button" class="exec-pill" data-period="today">Hari Ini</button>
+                <button type="button" class="exec-pill" data-period="7d">7 Hari</button>
+                <button type="button" class="exec-pill" data-period="30d">30 Hari</button>
+                <button type="button" class="exec-pill" data-period="month">Bulan Ini</button>
+                <button type="button" class="exec-pill active" data-period="year">Tahun Ini</button>
+            </div>
+
+            <div class="exec-date-range">
+                <input type="date" id="execStartDate" aria-label="Tanggal Mulai">
+                <span class="exec-date-sep">s/d</span>
+                <input type="date" id="execEndDate" aria-label="Tanggal Selesai">
+                <button type="button" id="execApplyCustom" class="exec-btn-primary">Terapkan</button>
+                <button type="button" id="execRefreshBtn" class="exec-btn-secondary" title="Muat Ulang Data">
+                    ↻ Refresh
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ERROR / STATUS BANNER -->
+    <div id="execAlert" class="exec-alert" hidden role="alert"></div>
+
+    <!-- =====================================================
+         2. KONDISI OPERASIONAL SAAT INI (REAL-TIME STRIP)
+    ====================================================== -->
+    <section class="exec-section">
+        <div class="exec-section-head">
+            <h2>Operasional Saat Ini <span class="exec-badge-live">LIVE</span></h2>
+            <span class="exec-section-note">Pemantauan kapasitas tempat tidur, antrian unit, dan peringatan farmasi real-time</span>
+        </div>
+
+        <div class="exec-live-grid">
+            <div class="exec-live-card">
+                <div class="exec-live-label">Okupansi Tempat Tidur (BOR)</div>
+                <div class="exec-live-row">
+                    <strong id="liveBorPct">0%</strong>
+                    <span class="exec-live-sub" id="liveBedCount">0 / 0 Bed Terisi</span>
+                </div>
+                <div class="exec-progress-track">
+                    <div class="exec-progress-fill" id="liveBorBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="exec-live-card">
+                <div class="exec-live-label">Pasien Rawat Inap Aktif</div>
+                <div class="exec-live-row">
+                    <strong id="liveInapAktif">0</strong>
+                    <span class="exec-live-sub" id="liveBedTersedia">0 Bed Tersedia</span>
+                </div>
+            </div>
+
+            <div class="exec-live-card">
+                <div class="exec-live-label">Kunjungan &amp; Antrian</div>
+                <div class="exec-live-row">
+                    <strong id="liveKunjunganToday">0</strong>
+                    <span class="exec-live-sub" id="liveAntrianPoli">0 Antrian Aktif</span>
+                </div>
+            </div>
+
+            <div class="exec-live-card">
+                <div class="exec-live-label">Antrian E-Resep Farmasi</div>
+                <div class="exec-live-row">
+                    <strong id="liveEresepAntrian">0</strong>
+                    <span class="exec-live-sub" id="liveEresepProses">0 Sedang Diproses</span>
+                </div>
+            </div>
+
+            <div class="exec-live-card">
+                <div class="exec-live-label">Order Penunjang Menunggu</div>
+                <div class="exec-live-row">
+                    <strong id="livePenunjangWait">0</strong>
+                    <span class="exec-live-sub" id="livePenunjangDetail">Lab: 0 • Rad: 0</span>
+                </div>
+            </div>
+
+            <div class="exec-live-card exec-live-warn">
+                <div class="exec-live-label">Peringatan Obat ED (&le; 90 Hari)</div>
+                <div class="exec-live-row">
+                    <strong id="liveObatExpiring">0</strong>
+                    <span class="exec-live-sub" id="liveObatExpired">0 Batch Kedaluwarsa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         3. RINGKASAN KINERJA EKSEKUTIF (KPI UTAMA)
+    ====================================================== -->
+    <section class="exec-section">
+        <div class="exec-section-head">
+            <h2>Ringkasan Kinerja <span class="exec-period-chip" id="execPeriodLabel">Tahun Ini</span></h2>
+            <span class="exec-section-note">Perbandingan otomatis terhadap periode sebelumnya dengan rentang hari yang sama</span>
+        </div>
+
+        <div class="exec-kpi-grid">
+            <!-- KPI 1: KUNJUNGAN -->
+            <article class="exec-kpi-card exec-kpi-blue">
+                <div class="exec-kpi-top">
+                    <span class="exec-kpi-title">Total Kunjungan Pasien</span>
+                    <span class="exec-kpi-delta" id="kpiKunjunganDelta">0%</span>
+                </div>
+                <div class="exec-kpi-value" id="kpiTotalKunjungan">0</div>
+                <div class="exec-kpi-meta">
+                    <span>Baru: <strong id="kpiPasienBaru">0</strong></span>
+                    <span>•</span>
+                    <span>Lama: <strong id="kpiPasienLama">0</strong></span>
+                </div>
+            </article>
+
+            <!-- KPI 2: PENDAPATAN -->
+            <article class="exec-kpi-card exec-kpi-teal">
+                <div class="exec-kpi-top">
+                    <span class="exec-kpi-title">Total Pendapatan Kasir</span>
+                    <span class="exec-kpi-delta" id="kpiPendapatanDelta">0%</span>
+                </div>
+                <div class="exec-kpi-value" id="kpiTotalPendapatan">Rp 0</div>
+                <div class="exec-kpi-meta">
+                    <span>Tindakan: <strong id="kpiRevTindakan">Rp 0</strong></span>
+                    <span>•</span>
+                    <span>Obat: <strong id="kpiRevObat">Rp 0</strong></span>
+                </div>
+            </article>
+
+            <!-- KPI 3: RATA-RATA TRANSAKSI & KLAIM -->
+            <article class="exec-kpi-card exec-kpi-indigo">
+                <div class="exec-kpi-top">
+                    <span class="exec-kpi-title">Rata-rata Nilai Transaksi</span>
+                    <span class="exec-kpi-pill" id="kpiTotalTrx">0 Transaksi</span>
+                </div>
+                <div class="exec-kpi-value" id="kpiAvgTrx">Rp 0</div>
+                <div class="exec-kpi-meta">
+                    <span>BPJS: <strong id="kpiKlaimBpjs">Rp 0</strong></span>
+                    <span>•</span>
+                    <span>Asuransi: <strong id="kpiKlaimAsuransi">Rp 0</strong></span>
+                </div>
+            </article>
+
+            <!-- KPI 4: LAYANAN PENUNJANG & SDM -->
+            <article class="exec-kpi-card exec-kpi-amber">
+                <div class="exec-kpi-top">
+                    <span class="exec-kpi-title">Order Farmasi &amp; Penunjang</span>
+                    <span class="exec-kpi-pill" id="kpiMasterSdm">0 Dokter • 0 Pegawai</span>
+                </div>
+                <div class="exec-kpi-value" id="kpiTotalPenunjang">0</div>
+                <div class="exec-kpi-meta">
+                    <span>E-Resep: <strong id="kpiTotalResep">0</strong></span>
+                    <span>•</span>
+                    <span>Lab: <strong id="kpiTotalLab">0</strong></span>
+                    <span>•</span>
+                    <span>Rad: <strong id="kpiTotalRad">0</strong></span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         4. GRAFIK TREN & DISTRIBUSI LAYANAN
+    ====================================================== -->
+    <section class="exec-charts-row-main">
+        <div class="exec-card exec-chart-wide">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Tren Kunjungan &amp; Pendapatan</h3>
+                    <p id="chartTrendSubtitle">Pergerakan volume kunjungan dan realisasi pendapatan kasir</p>
+                </div>
+            </div>
+            <div class="exec-chart-box exec-chart-tall">
+                <canvas id="execChartTrend"></canvas>
+            </div>
+        </div>
+
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Distribusi per Instalasi</h3>
+                    <p>Proporsi kunjungan berdasarkan unit layanan</p>
+                </div>
+            </div>
+            <div class="exec-chart-box exec-chart-tall">
+                <canvas id="execChartInstalasi"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="exec-charts-row-sub">
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Komposisi Penjamin / Cara Bayar</h3>
+                    <p>Segmentasi pasien berdasarkan metode penjaminan</p>
+                </div>
+            </div>
+            <div class="exec-chart-box">
+                <canvas id="execChartCaraBayar"></canvas>
+            </div>
+        </div>
+
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Metode Pembayaran &amp; Klaim</h3>
+                    <p>Rekap nominal pembayaran Tunai, Transfer, QRIS &amp; Klaim</p>
+                </div>
+            </div>
+            <div class="exec-chart-box">
+                <canvas id="execChartMetodeBayar"></canvas>
+            </div>
+        </div>
+
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Top Diagnosa ICD-10</h3>
+                    <p>Kasus penyakit terbanyak pada periode terpilih</p>
+                </div>
+            </div>
+            <div class="exec-chart-box">
+                <canvas id="execChartDiagnosa"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         5. TABEL ANALITIK EKSEKUTIF (2x2 GRID)
+    ====================================================== -->
+    <section class="exec-tables-grid">
+        <!-- KINERJA RUANGAN -->
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Kinerja Unit / Ruangan Pelayanan</h3>
+                    <p>Volume kunjungan dan kontribusi pendapatan per ruangan</p>
+                </div>
+            </div>
+            <div class="exec-table-wrap">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Ruangan</th>
+                            <th>Instalasi</th>
+                            <th class="num">Kunjungan</th>
+                            <th class="num">Pendapatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblTopRuangan">
+                        <tr><td colspan="4" class="exec-empty">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- KINERJA DOKTER -->
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Produktivitas Dokter</h3>
+                    <p>Jumlah pasien ditangani dan kontribusi pendapatan dokter</p>
+                </div>
+            </div>
+            <div class="exec-table-wrap">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Dokter</th>
+                            <th class="num">Kunjungan</th>
+                            <th class="num">Pendapatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblTopDokter">
+                        <tr><td colspan="3" class="exec-empty">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- OKUPANSI KAMAR RAWAT INAP -->
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Kapasitas Kamar &amp; Bed Rawat Inap</h3>
+                    <p>Status tempat tidur aktif saat ini per ruangan dan kamar</p>
+                </div>
+            </div>
+            <div class="exec-table-wrap">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Ruangan</th>
+                            <th>Kamar</th>
+                            <th class="num">Terisi / Total</th>
+                            <th>Okupansi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblBedRooms">
+                        <tr><td colspan="4" class="exec-empty">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PERINGATAN OBAT KEDALUWARSA -->
+        <div class="exec-card">
+            <div class="exec-card-header">
+                <div>
+                    <h3>Peringatan Stok Obat Mendekati Kedaluwarsa</h3>
+                    <p>Batch aktif dengan sisa stok &gt; 0 dan masa berlaku &le; 90 hari</p>
+                </div>
+            </div>
+            <div class="exec-table-wrap">
+                <table class="exec-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Obat</th>
+                            <th>Batch / Unit</th>
+                            <th class="num">Sisa</th>
+                            <th>Kedaluwarsa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblExpiringObat">
+                        <tr><td colspan="4" class="exec-empty">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         6. AKSES CEPAT MODUL
+    ====================================================== -->
+    {% if modul_user is defined and modul_user %}
+    <section class="exec-card exec-quick-modules">
+        <div class="exec-card-header">
+            <div>
+                <h3>Akses Cepat Modul</h3>
+                <p>Klik modul untuk membuka daftar menu di sidebar kiri</p>
+            </div>
+            <span class="exec-pill-count" id="execPatientSummary">Pasien Terdaftar: -</span>
+        </div>
+
+        <div class="exec-module-chips">
+            {% for modul in modul_user %}
+            <button type="button"
+                    class="exec-module-chip"
+                    data-quick-module-id="{{ modul.modul_id }}">
+                {% if modul.icon %}
+                <img src="{{ url_for('static', filename='icons/' ~ modul.icon) }}" alt="{{ modul.modul_nama }}">
+                {% endif %}
+                <span>{{ modul.modul_nama }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard/executive.js') }}?v=1.2.0"></script>
+{% endblock %}

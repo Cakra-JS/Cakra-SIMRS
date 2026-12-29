@@ -1,0 +1,96 @@
+{% extends "layouts/base_ambil_antrian.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/antrian/ambil_antrian.css') }}?v=2.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="kios-wrapper">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="kios-header">
+        <div class="kios-brand">
+            <div class="kios-logo-box">
+                <img src="{{ url_for('static', filename='images/shd.png') }}" alt="Logo">
+            </div>
+            <div class="kios-brand-text">
+                <div class="kios-brand-label">SISTEM ANTRIAN</div>
+                <div class="kios-brand-name" id="nama_rs">D - SMART HEALTH</div>
+            </div>
+        </div>
+        <div class="kios-jam" id="jam_rs">00:00:00</div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="kios-main">
+
+        <!-- Kiri: info & nomor terakhir -->
+        <div class="kios-info">
+            <div class="kios-info-label">Nomor Antrian Berikutnya</div>
+            <div class="kios-antrian-num" id="last_antrian">P-001</div>
+            <div class="kios-info-sub">Silakan tekan tombol untuk mengambil nomor antrian Anda</div>
+
+            <div class="kios-stats">
+                <div class="kios-stat-item">
+                    <div class="kios-stat-icon">🕐</div>
+                    <div>
+                        <div class="kios-stat-val" id="kios-total">0</div>
+                        <div class="kios-stat-label">Total Hari Ini</div>
+                    </div>
+                </div>
+                <div class="kios-stat-item">
+                    <div class="kios-stat-icon">⏳</div>
+                    <div>
+                        <div class="kios-stat-val" id="kios-menunggu">0</div>
+                        <div class="kios-stat-label">Sedang Menunggu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanan: big CTA button -->
+        <div class="kios-cta">
+            <div class="kios-cta-card">
+                <div class="kios-cta-icon">🎫</div>
+                <div class="kios-cta-title">Ambil Nomor Antrian</div>
+                <div class="kios-cta-desc">Sentuh tombol di bawah untuk mendapatkan nomor antrian Anda</div>
+                <button id="btnAmbilAntrian" class="kios-btn-ambil">
+                    <span class="kios-btn-text">Ambil Antrian</span>
+                    <span class="kios-btn-arrow">→</span>
+                </button>
+                <div class="kios-cta-hint">Layanan Pendaftaran Pasien</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="kios-footer">
+        <div class="kios-footer-label">📢</div>
+        <div class="kios-running-wrap">
+            <div class="kios-running-track">
+                <span class="kios-running-text" id="footer_rs">
+                    SELAMAT DATANG — Silakan ambil nomor antrian dan tunggu giliran dipanggil • Terima kasih telah menggunakan layanan kami
+                </span>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- ===================== MODAL SUKSES ===================== -->
+<div class="kios-modal-overlay" id="modalOverlay">
+    <div class="kios-modal">
+        <div class="kios-modal-icon">✅</div>
+        <div class="kios-modal-title">Nomor Antrian Anda</div>
+        <div class="kios-modal-num" id="modalNum">P-001</div>
+        <div class="kios-modal-info">Silakan menunggu hingga nomor Anda dipanggil</div>
+        <button class="kios-modal-close" id="btnModalClose">Tutup</button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pendaftaran/antrian/ambil_antrian.js') }}?v=2.0.0"></script>
+{% endblock %}

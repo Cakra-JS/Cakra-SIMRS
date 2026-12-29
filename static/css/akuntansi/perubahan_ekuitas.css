@@ -1,0 +1,932 @@
+
+/* =========================================================
+   LAPORAN PERUBAHAN EKUITAS - DSMARTHEALTH
+   Mengikuti desain arus_kas.css
+========================================================= */
+
+
+/* =========================================================
+   1. PAGE
+========================================================= */
+
+.perubahan-ekuitas-page {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.perubahan-ekuitas-page *,
+.perubahan-ekuitas-page *::before,
+.perubahan-ekuitas-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. HEADER
+========================================================= */
+
+.perubahan-ekuitas-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d8e6f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.perubahan-ekuitas-page .page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   3. FILTER CARD
+========================================================= */
+
+.perubahan-ekuitas-filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 18px 15px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 12px;
+    box-shadow: 0 3px 9px rgba(15, 40, 65, 0.04);
+}
+
+.perubahan-ekuitas-filter .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.perubahan-ekuitas-filter .filter-group label {
+    color: #084772;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.perubahan-ekuitas-filter .filter-group input {
+    width: 100%;
+    height: 41px;
+    padding: 8px 12px;
+    color: #34495e;
+    background: #ffffff;
+    border: 1px solid #cbddec;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: none;
+    outline: none;
+}
+
+.perubahan-ekuitas-filter .filter-group input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+}
+
+.perubahan-ekuitas-filter .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   4. BUTTON
+========================================================= */
+
+.perubahan-ekuitas-filter .filter-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 85px;
+    height: 41px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.perubahan-ekuitas-filter .btn-filter {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.perubahan-ekuitas-filter .btn-filter:hover {
+    color: #ffffff;
+    background: #063957;
+    border-color: #063957;
+}
+
+.perubahan-ekuitas-filter .btn-reset {
+    color: #34495e;
+    background: #eaf0f6;
+    border: 1px solid #eaf0f6;
+}
+
+.perubahan-ekuitas-filter .btn-reset:hover {
+    color: #084772;
+    background: #dceaf5;
+    border-color: #dceaf5;
+}
+
+.perubahan-ekuitas-filter .filter-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   5. INFORMATION CARD
+========================================================= */
+
+.perubahan-ekuitas-info {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 20px;
+    background: #eff7fd;
+    border: 1px solid #cfe4f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.perubahan-ekuitas-info .info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 72px;
+    padding: 13px 16px;
+    border-right: 1px solid #d7e7f4;
+}
+
+.perubahan-ekuitas-info .info-item:last-child {
+    border-right: none;
+}
+
+.perubahan-ekuitas-info .info-label {
+    color: #66819b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.perubahan-ekuitas-info .info-item strong {
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   6. REPORT CONTAINER
+========================================================= */
+
+.perubahan-ekuitas-container {
+    width: 100%;
+    min-height: 180px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(15, 40, 65, 0.04);
+}
+
+.perubahan-ekuitas-list {
+    width: 100%;
+}
+
+
+/* =========================================================
+   7. LOADING
+========================================================= */
+
+.perubahan-ekuitas-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    color: #084772;
+    text-align: center;
+}
+
+.perubahan-ekuitas-loading span {
+    margin-top: 13px;
+    color: #66819b;
+    font-size: 13px;
+}
+
+.perubahan-ekuitas-loading .loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #dceef8;
+    border-top-color: #0ea5e9;
+    border-radius: 50%;
+    animation: perubahanEkuitasSpin 0.8s linear infinite;
+}
+
+@keyframes perubahanEkuitasSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   8. EMPTY STATE
+========================================================= */
+
+.perubahan-ekuitas-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 11px;
+    text-align: center;
+}
+
+.perubahan-ekuitas-empty .empty-icon {
+    display: none;
+}
+
+.perubahan-ekuitas-empty h3 {
+    margin: 0 0 8px;
+    color: #084772;
+    font-size: 15px;
+}
+
+.perubahan-ekuitas-empty p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. TABLE WRAPPER
+========================================================= */
+
+.perubahan-ekuitas-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d4e4f2;
+    border-radius: 9px;
+}
+
+.perubahan-ekuitas-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.perubahan-ekuitas-table thead th {
+    padding: 13px 16px;
+    color: #084772;
+    background: #f2f7fb;
+    border-bottom: 1px solid #dce7f0;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.perubahan-ekuitas-table thead th:last-child {
+    width: 230px;
+}
+
+.perubahan-ekuitas-table tbody td {
+    padding: 12px 16px;
+    color: #34495e;
+    border-bottom: 1px solid #edf1f5;
+    vertical-align: middle;
+}
+
+.perubahan-ekuitas-table tbody tr:hover:not(.section-row):not(.subtotal-row):not(.grand-total-row) {
+    background: #f8fbfd;
+}
+
+.perubahan-ekuitas-table th.text-right,
+.perubahan-ekuitas-table td.text-right {
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   10. SECTION ROW
+========================================================= */
+
+.perubahan-ekuitas-table .section-row td {
+    padding: 12px 16px;
+    color: #084772;
+    background: #eff7fd;
+    border-top: 1px solid #d7e7f4;
+    border-bottom: 1px solid #d7e7f4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   11. SUBTOTAL ROW
+========================================================= */
+
+.perubahan-ekuitas-table .subtotal-row td {
+    padding: 12px 16px;
+    color: #084772;
+    background: #f2f7fb;
+    border-top: 1px solid #dce7f0;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   12. GRAND TOTAL ROW
+========================================================= */
+
+.perubahan-ekuitas-table .grand-total-row td {
+    padding: 16px;
+    color: #084772;
+    background: #eaf5fc;
+    border-top: 2px solid #0ea5e9;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.perubahan-ekuitas-table .grand-total-row td:first-child {
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   13. SUMMARY CARD
+========================================================= */
+
+.perubahan-ekuitas-grand-total {
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-header {
+    padding: 17px 20px;
+    color: #ffffff;
+    background: #084772;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100px;
+    padding: 16px;
+    background: #f2f7fb;
+    border: 1px solid #d9e7f2;
+    border-radius: 9px;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-item span {
+    margin-bottom: 9px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-item strong {
+    color: #084772;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-highlight {
+    background: #eaf5fc;
+    border-color: #c5e0f2;
+}
+
+.perubahan-ekuitas-grand-total .grand-total-highlight strong {
+    color: #084772;
+}
+
+
+/* =========================================================
+   14. FOOTER
+========================================================= */
+
+.perubahan-ekuitas-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d4e4f2;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 40, 65, 0.04);
+}
+
+.perubahan-ekuitas-footer > span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.perubahan-ekuitas-footer .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.perubahan-ekuitas-footer .footer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 100px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.perubahan-ekuitas-footer .btn-cetak {
+    color: #ffffff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.perubahan-ekuitas-footer .btn-cetak:hover {
+    color: #ffffff;
+    background: #063957;
+    border-color: #063957;
+}
+
+.perubahan-ekuitas-footer .btn-export {
+    color: #34495e;
+    background: #eaf0f6;
+    border: 1px solid #eaf0f6;
+}
+
+.perubahan-ekuitas-footer .btn-export:hover {
+    color: #084772;
+    background: #dceaf5;
+    border-color: #dceaf5;
+}
+
+
+/* =========================================================
+   15. TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .perubahan-ekuitas-filter {
+        flex-wrap: wrap;
+    }
+
+    .perubahan-ekuitas-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .perubahan-ekuitas-info .info-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .perubahan-ekuitas-info .info-item:nth-child(1),
+    .perubahan-ekuitas-info .info-item:nth-child(2) {
+        border-bottom: 1px solid #d7e7f4;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   16. MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .perubahan-ekuitas-page .page-header {
+        padding: 16px;
+    }
+
+    .perubahan-ekuitas-page .page-title {
+        font-size: 19px;
+    }
+
+    .perubahan-ekuitas-filter {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .perubahan-ekuitas-filter .filter-group {
+        width: 100%;
+    }
+
+    .perubahan-ekuitas-filter .filter-actions {
+        width: 100%;
+    }
+
+    .perubahan-ekuitas-filter .filter-actions button {
+        flex: 1;
+    }
+
+    .perubahan-ekuitas-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .perubahan-ekuitas-info .info-item {
+        padding: 12px;
+    }
+
+    .perubahan-ekuitas-info .info-item strong {
+        font-size: 13px;
+    }
+
+    .perubahan-ekuitas-container {
+        padding: 13px;
+    }
+
+    .perubahan-ekuitas-table {
+        min-width: 450px;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-item {
+        min-height: 100px;
+        padding: 12px;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-item strong {
+        font-size: 15px;
+    }
+
+    .perubahan-ekuitas-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .perubahan-ekuitas-footer .footer-actions {
+        width: 100%;
+    }
+
+    .perubahan-ekuitas-footer .footer-actions button {
+        flex: 1;
+    }
+}
+
+
+/* =========================================================
+   17. PRINT - LAPORAN RESMI
+   Menyesuaikan pola cetak arus_kas.css, tetapi memakai
+   struktur HTML Perubahan Ekuitas yang sudah ada.
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Sembunyikan elemen aplikasi, tampilkan seluruh halaman laporan */
+    body * {
+        visibility: hidden;
+    }
+
+    .perubahan-ekuitas-page,
+    .perubahan-ekuitas-page * {
+        visibility: visible;
+    }
+
+    .perubahan-ekuitas-page {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    /* Filter dan tombol tidak ikut dicetak */
+    .perubahan-ekuitas-filter,
+    .perubahan-ekuitas-loading,
+    .perubahan-ekuitas-empty,
+    .perubahan-ekuitas-footer .footer-actions {
+        display: none !important;
+    }
+
+    /* Judul laporan */
+    .perubahan-ekuitas-page .page-header {
+        display: block !important;
+        padding: 0 0 10px !important;
+        margin: 0 0 10px !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 2px solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .perubahan-ekuitas-page .page-title {
+        margin: 0 !important;
+        color: #000000 !important;
+        font-size: 16pt !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        letter-spacing: 0.3px;
+    }
+
+    /* Periode laporan tetap tampil di bawah judul */
+    .perubahan-ekuitas-info {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 0 14px !important;
+        padding: 7px 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 1px solid #777777 !important;
+        border-radius: 0 !important;
+    }
+
+    .perubahan-ekuitas-info .info-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: baseline !important;
+        gap: 8px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+
+    .perubahan-ekuitas-info .info-label {
+        color: #000000 !important;
+        font-size: 9pt !important;
+        font-weight: 700 !important;
+    }
+
+    .perubahan-ekuitas-info .info-item strong {
+        color: #000000 !important;
+        font-size: 9pt !important;
+        font-weight: 400 !important;
+    }
+
+    /* Area tabel */
+    #containerPerubahanEkuitas {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 0 14px !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .perubahan-ekuitas-list {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .perubahan-ekuitas-table-wrapper {
+        width: 100% !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    .perubahan-ekuitas-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        background: #ffffff !important;
+        font-size: 9pt !important;
+    }
+
+    .perubahan-ekuitas-table thead {
+        display: table-header-group;
+    }
+
+    .perubahan-ekuitas-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .perubahan-ekuitas-table thead th,
+    .perubahan-ekuitas-table tbody td {
+        padding: 8px 9px !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        border: 1px solid #777777 !important;
+        font-size: 9pt !important;
+    }
+
+    .perubahan-ekuitas-table thead th {
+        background: #eeeeee !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+    }
+
+    .perubahan-ekuitas-table thead th:last-child {
+        width: 32% !important;
+        text-align: right !important;
+    }
+
+    .perubahan-ekuitas-table th.text-right,
+    .perubahan-ekuitas-table td.text-right {
+        text-align: right !important;
+        white-space: nowrap !important;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .perubahan-ekuitas-table .section-row td,
+    .perubahan-ekuitas-table .subtotal-row td,
+    .perubahan-ekuitas-table .grand-total-row td {
+        color: #000000 !important;
+        background: #eeeeee !important;
+        font-weight: 700 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .perubahan-ekuitas-table .grand-total-row td {
+        border-top: 2px solid #000000 !important;
+        font-size: 10pt !important;
+    }
+
+    /* Ringkasan ikut dicetak sebagai bagian laporan */
+    .perubahan-ekuitas-grand-total {
+        display: block !important;
+        width: 100% !important;
+        margin: 12px 0 0 !important;
+        background: #ffffff !important;
+        border: 1px solid #777777 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-header {
+        padding: 8px 10px !important;
+        color: #000000 !important;
+        background: #eeeeee !important;
+        border-bottom: 1px solid #777777 !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-header h3 {
+        color: #000000 !important;
+        font-size: 10pt !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-content {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+        padding: 0 !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-item {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        min-height: 55px !important;
+        padding: 8px 10px !important;
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        border-radius: 0 !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-item span {
+        margin: 0 0 5px !important;
+        color: #000000 !important;
+        font-size: 8pt !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-item strong {
+        color: #000000 !important;
+        font-size: 10pt !important;
+        font-weight: 700 !important;
+    }
+
+    .perubahan-ekuitas-grand-total .grand-total-highlight {
+        background: #eeeeee !important;
+        border-color: #777777 !important;
+    }
+
+    /* Footer hanya menampilkan keterangan periode, bukan tombol */
+    .perubahan-ekuitas-footer {
+        display: block !important;
+        width: 100% !important;
+        padding: 8px 0 0 !important;
+        margin: 12px 0 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-top: 1px solid #777777 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+    }
+
+    .perubahan-ekuitas-footer > span {
+        color: #000000 !important;
+        font-size: 8pt !important;
+    }
+
+}

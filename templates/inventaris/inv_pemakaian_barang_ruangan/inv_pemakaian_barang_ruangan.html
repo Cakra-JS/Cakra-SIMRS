@@ -1,0 +1,252 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_pemakaian_barang_ruangan/inv_pemakaian_barang_ruangan.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header pemakaian-page-header">
+    <div>
+        <h2 class="page-title">Pemakaian Barang Ruangan</h2>
+        <p class="page-subtitle">Pencatatan penggunaan barang inventaris pada masing-masing ruangan</p>
+    </div>
+    <button type="button" id="invPemakaian_btnBukaModal" class="btn-primary">
+        <span class="btn-icon">＋</span> Tambah Pemakaian
+    </button>
+</div>
+
+<!-- FILTER DAN LIST PEMAKAIAN -->
+<section class="panel pemakaian-list-panel">
+    <div class="top-controls">
+        <div class="filter-group">
+            <label for="invPemakaian_filterTanggalMulai">Dari Tanggal</label>
+            <input type="date" id="invPemakaian_filterTanggalMulai">
+        </div>
+
+        <div class="filter-group">
+            <label for="invPemakaian_filterTanggalSelesai">Sampai Tanggal</label>
+            <input type="date" id="invPemakaian_filterTanggalSelesai">
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="invPemakaian_filterPencarian">Pencarian</label>
+            <input type="text"
+                   id="invPemakaian_filterPencarian"
+                   placeholder="Cari nomor pemakaian / ruangan / user">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="list-table pemakaian-list-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>No. Pemakaian</th>
+                    <th>Tanggal Pemakaian</th>
+                    <th>Ruangan</th>
+                    <th>Jumlah Jenis Barang</th>
+                    <th>User</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="invPemakaian_tabelDaftar">
+                <!-- Data pemakaian dari API -->
+            </tbody>
+        </table>
+
+        <div id="invPemakaian_kondisiKosong" class="empty-state" style="display:none;">
+            <div class="empty-icon">📦</div>
+            <strong>Belum ada pemakaian barang</strong>
+            <span>Data pemakaian barang ruangan akan tampil di bagian ini.</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL PEMAKAIAN BARANG -->
+<div id="invPemakaian_modalForm" class="modal-overlay pemakaian-modal" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3>Tambah Pemakaian Barang</h3>
+                <p>Lengkapi informasi pemakaian dan barang yang digunakan oleh ruangan.</p>
+            </div>
+            <button type="button"
+                    class="modal-close"
+                    id="invPemakaian_btnTutupModal"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- DATA HEADER PEMAKAIAN -->
+            <form id="invPemakaian_formHeader" class="section-box" novalidate>
+                <div class="section-heading">
+                    <div>
+                        <h3>Data Pemakaian</h3>
+                        <p>Informasi dokumen dan ruangan yang menggunakan barang.</p>
+                    </div>
+                    <span class="section-step">01</span>
+                </div>
+
+                <div class="pemakaian-form-grid">
+                    <div class="form-row">
+                        <label for="invPemakaian_nomorDokumen">No. Pemakaian</label>
+                        <input type="text"
+                               id="invPemakaian_nomorDokumen"
+                               readonly
+                               placeholder="Otomatis saat disimpan">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="invPemakaian_tanggalTransaksi">Tanggal Pemakaian <span class="required">*</span></label>
+                        <input type="datetime-local"
+                               id="invPemakaian_tanggalTransaksi"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="invPemakaian_ruangan">Ruangan <span class="required">*</span></label>
+                        <select id="invPemakaian_ruangan" required>
+                            <option value="">Pilih ruangan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row pemakaian-form-full">
+                        <label for="invPemakaian_keterangan">Keterangan</label>
+                        <textarea id="invPemakaian_keterangan"
+                                  rows="2"
+                                  placeholder="Catatan tambahan pemakaian (opsional)"></textarea>
+                    </div>
+                </div>
+            </form>
+
+            <!-- DETAIL BARANG -->
+            <section class="section-box">
+                <div class="section-heading">
+                    <div>
+                        <h3>Detail Barang</h3>
+                        <p>Pilih barang dari stok ruangan, kemudian tentukan jumlah yang digunakan.</p>
+                    </div>
+                    <span class="section-step">02</span>
+                </div>
+
+                <div class="detail-note">
+                    <span class="note-icon">ⓘ</span>
+                    <span>Stok pemakaian akan dikurangi berdasarkan FIFO dari batch ruangan. Riwayat batch dan harga perolehan tetap dicatat untuk keperluan penelusuran.</span>
+                </div>
+
+                <form id="invPemakaian_formDetail">
+                    <div class="table-wrapper">
+                        <table class="table-detail pemakaian-detail-table" id="invPemakaian_tabelDetail">
+                            <colgroup>
+                                <col style="width:48px">
+                                <col style="width:125px">
+                                <col style="width:260px">
+                                <col style="width:130px">
+                                <col style="width:145px">
+                                <col style="width:135px">
+                                <col style="width:130px">
+                                <col style="width:75px">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Kode Barang</th>
+                                    <th>Nama Barang</th>
+                                    <th>Satuan</th>
+                                    <th>Stok Tersedia</th>
+                                    <th>Qty Pemakaian</th>
+                                    <th>Satuan Pemakaian</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invPemakaian_tabelDetailBody">
+                                <!-- Baris detail dibuat oleh JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="label-total">TOTAL QTY PEMAKAIAN</td>
+                                    <td>
+                                        <input type="text"
+                                               id="invPemakaian_totalStokTersedia"
+                                               class="readonly"
+                                               readonly
+                                               placeholder="0">
+                                    </td>
+                                    <td>
+                                        <input type="text"
+                                               id="invPemakaian_totalQtyPemakaian"
+                                               class="readonly uang"
+                                               readonly
+                                               placeholder="0">
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button type="button"
+                                id="invPemakaian_btnTambahBarang"
+                                class="btn-outline">
+                            ＋ Tambah Barang
+                        </button>
+                        <span class="table-helper">Geser tabel ke samping untuk melihat seluruh kolom.</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RINGKASAN PEMAKAIAN -->
+            <section class="summary-panel">
+                <div class="summary-title">
+                    <h3>Ringkasan Pemakaian</h3>
+                    <span>Informasi jumlah barang yang digunakan</span>
+                </div>
+                <div class="summary-grid pemakaian-summary-grid">
+                    <div class="summary-item">
+                        <span>Ruangan</span>
+                        <strong id="invPemakaian_ringkasanRuangan">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Jenis Barang</span>
+                        <strong id="invPemakaian_ringkasanJumlahJenis">0</strong>
+                    </div>
+                    <div class="summary-item summary-grand-total">
+                        <span>Total Qty Pemakaian</span>
+                        <strong id="invPemakaian_ringkasanTotalQty">0</strong>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="invPemakaian_btnBatal" class="btn-secondary">Batal</button>
+            <button type="button" id="invPemakaian_btnSimpan" class="btn-primary">💾 Simpan Pemakaian</button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PERMISSIONS_PEMAKAIAN_BARANG = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/inventaris/inv_pemakaian_barang_ruangan/inv_pemakaian_barang_ruangan.js'
+) }}?v=1.0.1"></script>
+{% endblock %}

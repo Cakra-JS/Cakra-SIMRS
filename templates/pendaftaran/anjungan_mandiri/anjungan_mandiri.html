@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anjungan Mandiri - SmartHealth</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/pendaftaran/anjungan_mandiri/anjungan_mandiri.css') }}?v=1.1.1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<div class="container">
+
+    <!-- TOP KIOSK UTILITY BAR -->
+    <div class="kiosk-topbar">
+        <button type="button" id="btnKioskHome" class="kiosk-home-btn hidden">
+            <i class="fa fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <div class="kiosk-status-pills">
+            <span id="kioskBridgingPill" class="kiosk-pill pill-ok">● Bridging Normal</span>
+            <span id="kioskIdlePill" class="kiosk-pill pill-idle hidden">Reset otomatis: <b id="kioskIdleSec">60</b>d</span>
+        </div>
+    </div>
+
+    <!-- =======================================================
+         HEADER
+    ======================================================== -->
+
+    <div class="header">
+
+        <img
+            id="logoRS"
+            src=""
+            class="logo-rs"
+            alt="Logo Rumah Sakit">
+
+        <h1 id="namaRS"></h1>
+
+        <h2>ANJUNGAN PENDAFTARAN MANDIRI</h2>
+
+    </div>
+
+
+    <!-- =======================================================
+         BERANDA KIOSK (PILIH ALUR)
+    ======================================================== -->
+    <div id="kioskHomeSection" class="kiosk-home-grid">
+        <button type="button" class="kiosk-flow-card flow-mjkn" id="btnFlowMJKN">
+            <div class="flow-icon"><i class="fa fa-mobile-screen-button"></i></div>
+            <div class="flow-title">Check-in Mobile JKN</div>
+            <div class="flow-desc">Pasien yang sudah reservasi via aplikasi Mobile JKN (Kode Booking / NIK / No. RM)</div>
+            <span class="flow-cta">Mulai Check-in →</span>
+        </button>
+
+        <button type="button" class="kiosk-flow-card flow-kontrol" id="btnFlowKontrol">
+            <div class="flow-icon"><i class="fa fa-calendar-check"></i></div>
+            <div class="flow-title">Cari Jadwal Kontrol / Rujukan</div>
+            <div class="flow-desc">Pencarian jadwal kontrol menggunakan Nomor Rencana Kontrol, NIK, atau No. RM</div>
+            <span class="flow-cta">Cari Jadwal →</span>
+        </button>
+
+        <a href="/pendaftaran/ambil_antrian" class="kiosk-flow-card flow-antrean">
+            <div class="flow-icon"><i class="fa fa-ticket"></i></div>
+            <div class="flow-title">Pendaftaran / Antrean Mandiri</div>
+            <div class="flow-desc">Ambil nomor antrean pendaftaran langsung untuk pasien baru atau kunjungan hari ini</div>
+            <span class="flow-cta">Ambil Antrean →</span>
+        </a>
+    </div>
+
+
+    <!-- =======================================================
+         ALUR CHECK-IN MOBILE JKN (3 LANGKAH)
+    ======================================================== -->
+    <div id="mjknSection" class="card mjkn-card hidden">
+        <div class="mjkn-steps-bar">
+            <span class="mjkn-step active" data-step="1">1. Input Kode Booking</span>
+            <span class="mjkn-step" data-step="2">2. Konfirmasi Jadwal</span>
+            <span class="mjkn-step" data-step="3">3. Bukti Antrean</span>
+        </div>
+
+        <!-- LANGKAH 1 -->
+        <div id="mjknStep1" class="mjkn-step-pane">
+            <div class="card-title"><i class="fa fa-mobile-screen-button"></i> Check-in Mobile JKN</div>
+
+            <div class="mjkn-qr-banner">
+                <div class="mjkn-qr-box">
+                    <img id="mjknKioskQrImg" src="{{ url_for('static', filename='images/bpjs/qr.jpg') }}" alt="QR Check-in Mobile JKN">
+                </div>
+                <div class="mjkn-qr-info">
+                    <div class="mjkn-qr-title"><i class="fa fa-qrcode"></i> Scan QR Check-in Mobile JKN</div>
+                    <p>Buka aplikasi <strong>Mobile JKN</strong> di HP Anda → pilih menu <strong>Check-in</strong> → arahkan kamera ke QR Code di samping, atau ketik / scan Kode Booking Anda di bawah ini.</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="mjknKeyword" autocomplete="off" placeholder="Kode Booking / NIK / No. RM...">
+            </div>
+
+            <div id="mjknKeypad" class="mjkn-alpha-pad"></div>
+
+            <div class="button-area">
+                <button type="button" class="btn-primary" id="btnCariMJKN">
+                    <i class="fa fa-search"></i> Cari Reservasi Mobile JKN
+                </button>
+            </div>
+        </div>
+
+        <!-- LANGKAH 2: KONFIRMASI -->
+        <div id="mjknStep2" class="mjkn-step-pane hidden">
+            <div class="card-title"><i class="fa fa-clipboard-check"></i> Konfirmasi Data &amp; Jadwal</div>
+            <div class="mjkn-confirm-grid">
+                <div><small>Kode Booking</small><strong id="mjknConfKode">-</strong></div>
+                <div><small>Status Reservasi</small><strong id="mjknConfStatus" style="color:#16A34A;">-</strong></div>
+                <div><small>Nama Pasien</small><strong id="mjknConfNama">-</strong></div>
+                <div><small>No. RM</small><strong id="mjknConfRM">-</strong></div>
+                <div><small>Poli / Klinik Tujuan</small><strong id="mjknConfPoli">-</strong></div>
+                <div><small>Dokter Pemeriksa</small><strong id="mjknConfDokter">-</strong></div>
+                <div><small>Tanggal / Jam Praktek</small><strong id="mjknConfJadwal">-</strong></div>
+                <div><small>Penjamin</small><strong id="mjknConfPenjamin">-</strong></div>
+            </div>
+            <div class="mjkn-confirm-actions">
+                <button type="button" id="btnMjknBack1" class="kiosk-btn-secondary">← Ubah Kode</button>
+                <button type="button" id="btnMjknConfirm" class="btn-primary" style="flex:1;">✅ Konfirmasi Check-in</button>
+            </div>
+        </div>
+
+        <!-- LANGKAH 3: BUKTI ANTREAN -->
+        <div id="mjknStep3" class="mjkn-step-pane hidden">
+            <div class="mjkn-ticket-box">
+                <div class="mjkn-ticket-badge">CHECK-IN BERHASIL</div>
+                <div class="mjkn-ticket-label">Nomor Antrean Poli</div>
+                <div id="mjknDoneAntrian" class="mjkn-ticket-num">-</div>
+                <div class="mjkn-ticket-meta">
+                    <div><strong id="mjknDonePoli">-</strong> • <span id="mjknDoneDokter">-</span></div>
+                    <div>Pasien: <b id="mjknDoneNama">-</b> (RM: <span id="mjknDoneRM">-</span>)</div>
+                    <div>No. Kunjungan: <span id="mjknDoneKunjungan">-</span></div>
+                </div>
+            </div>
+            <div class="mjkn-confirm-actions" style="margin-top:16px;">
+                <button type="button" id="btnMjknPrint" class="btn-primary" style="flex:1;">🖨️ Cetak Struk Antrean</button>
+                <button type="button" id="btnMjknFinish" class="kiosk-btn-secondary">✔ Selesai</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =======================================================
+         CARD PENCARIAN JADWAL KONTROL
+    ======================================================== -->
+
+    <div class="card search-card hidden" id="searchCard">
+
+        <div class="card-title">
+
+            <i class="fa fa-magnifying-glass"></i>
+
+            Cari Jadwal Kontrol
+
+        </div>
+
+        <div class="kiosk-mode-chips" id="kontrolModeChips">
+            <button type="button" class="kiosk-chip active" data-mode="RK" data-placeholder="Masukkan Nomor Rencana Kontrol (mis: RK-...)">Rencana Kontrol</button>
+            <button type="button" class="kiosk-chip" data-mode="NIK" data-placeholder="Masukkan 16 digit NIK KTP...">NIK</button>
+            <button type="button" class="kiosk-chip" data-mode="RM" data-placeholder="Masukkan Nomor Rekam Medis (No. RM)...">No. RM</button>
+        </div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="keyword"
+                autocomplete="off"
+                placeholder="Masukkan Nomor Rencana Kontrol (mis: RK-...)">
+
+        </div>
+
+        <div id="virtualKeyboard" class="virtual-keyboard">
+
+            <button class="vk-key">R</button>
+            <button class="vk-key">K</button>
+            <button class="vk-key">-</button>
+            <button class="vk-key vk-back">⌫</button>
+            <button class="vk-key vk-clear">C</button>
+
+            <button class="vk-key">1</button>
+            <button class="vk-key">2</button>
+            <button class="vk-key">3</button>
+            <button class="vk-key">4</button>
+            <button class="vk-key">5</button>
+
+            <button class="vk-key">6</button>
+            <button class="vk-key">7</button>
+            <button class="vk-key">8</button>
+            <button class="vk-key">9</button>
+            <button class="vk-key">0</button>
+
+        </div>
+
+        <div class="button-area">
+
+            <button
+                class="btn-primary"
+                id="btnCari">
+
+                <i class="fa fa-search"></i>
+
+                Cari Data
+
+            </button>
+
+        </div>
+
+        <div class="search-info">
+
+            <div>
+                <i class="fa fa-file-medical"></i>
+
+                Nomor Rencana Kontrol
+            </div>
+
+            <div>
+                <i class="fa fa-id-card"></i>
+
+                NIK
+            </div>
+
+            <div>
+                <i class="fa fa-hospital-user"></i>
+
+                Nomor Rekam Medis
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         HASIL PENCARIAN
+    ======================================================== -->
+
+    <div
+    class="card result-card"
+    id="resultCard"
+    style="display:none;">
+
+    <div class="card-title">
+        <i class="fa fa-user"></i>
+        Informasi Jadwal Kontrol
+    </div>
+
+    <!-- Nomor Rencana Kontrol -->
+    <div class="rk-box">
+        <label>Nomor Rencana Kontrol</label>
+        <span id="nomor_rencana_kontrol">-</span>
+    </div>
+
+    <!-- Baris 1 -->
+    <div class="info-grid">
+
+        <div class="info-item">
+            <label>Nama Pasien</label>
+            <span id="nama_pasien">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>No. RM</label>
+            <span id="no_rm">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>Penjamin</label>
+            <span id="penjamin">-</span>
+        </div>
+
+        <!-- Baris 2 -->
+
+        <div class="info-item">
+            <label>NIK</label>
+            <span id="nik">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>Poli</label>
+            <span id="poli">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>Dokter</label>
+            <span id="dokter">-</span>
+        </div>
+
+        <!-- Baris 3 -->
+
+        <div class="info-item">
+            <label>Tanggal Kontrol</label>
+            <span id="tgl_kontrol">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>Nomor Antrean</label>
+            <span id="nomor_antrian">-</span>
+        </div>
+
+        <div class="info-item">
+            <label>Status</label>
+            <span id="status_kontrol">Menunggu Check-In</span>
+        </div>
+
+    </div>
+
+    <div class="button-area">
+
+        <button
+            id="btnLanjut"
+            class="btn-primary">
+        
+            Check-In
+        
+        </button>
+    
+    </div>
+
+</div>
+
+
+    <!-- =======================================================
+     PANEL VERIFIKASI BPJS
+======================================================== -->
+
+<div
+    class="card bpjs-card"
+    id="bpjsCard"
+    style="display:none;">
+
+    <div class="card-title">
+
+        <i class="fa fa-shield-heart"></i>
+
+        Verifikasi BPJS
+
+    </div>
+
+    <!-- ==================================================
+         FACE & FINGER
+    =================================================== -->
+
+    <div class="bpjs-layout">
+
+        <!-- FACE -->
+
+        <div class="bpjs-item">
+
+            <i class="fa-solid fa-camera fa-4x"></i>
+
+            <h3>Verifikasi Wajah</h3>
+
+            <p id="faceStatus">
+                Belum dilakukan
+            </p>
+
+            <button
+                id="btnFace"
+                class="btn-primary">
+
+                Mulai Verifikasi Wajah
+
+            </button>
+
+        </div>
+
+        <!-- FINGER -->
+
+        <div class="bpjs-item">
+
+            <i class="fa-solid fa-fingerprint fa-4x"></i>
+
+            <h3>Verifikasi Sidik Jari</h3>
+
+            <p id="fingerStatus">
+                Belum dilakukan
+            </p>
+
+            <button
+                id="btnFinger"
+                class="btn-primary">
+
+                Mulai Verifikasi Sidik Jari
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==================================================
+         MOBILE JKN
+    =================================================== -->
+
+    <div class="bpjs-qr">
+
+        <h3>Check-In Mobile JKN</h3>
+
+        <img
+            id="imgBarcodeMJKN"
+            src=""
+            alt="QR Mobile JKN">
+
+        <p>
+            Scan QR Code menggunakan aplikasi Mobile JKN
+        </p>
+
+    </div>
+
+    <!-- ==================================================
+         STATUS
+    =================================================== -->
+
+    <div class="status-box">
+
+        Status :
+
+        <span id="bpjsStatus">
+
+            Menunggu Verifikasi...
+
+        </span>
+
+    </div>
+
+    <!-- ==================================================
+         BUTTON
+    =================================================== -->
+
+    <div class="button-area">
+
+        <button
+            class="btn-primary"
+            id="btnCetakBpjs">
+
+            <i class="fa fa-print"></i>
+
+            Cetak Bukti Check-In
+
+        </button>
+
+    </div>
+
+</div>
+    <!-- =======================================================
+         PANEL BERHASIL
+    ======================================================== -->
+    
+    <div
+        class="card success-card"
+        id="successCard"
+        style="display:none;">
+    
+        <div class="success-icon">
+        
+            <i class="fa fa-circle-check"></i>
+        
+        </div>
+    
+        <h2>
+        
+            CHECK-IN BERHASIL
+        
+        </h2>
+    
+        <p>
+        
+            Silakan menuju ruang tunggu poli.
+        
+        </p>
+    
+        <button
+            class="btn-primary"
+            id="btnCetak">
+    
+            <i class="fa fa-print"></i>
+    
+            Cetak Bukti Check-In
+    
+        </button>
+    
+    </div>
+    
+    <!-- =======================================================
+     PRINT AREA (HIDDEN)
+======================================================== -->
+
+<div
+    id="printArea"
+    style="display:none;">
+
+    <div class="print-header">
+
+        <h2 id="printNamaRS"></h2>
+
+        <p>BUKTI CHECK-IN</p>
+
+    </div>
+
+    <hr>
+
+    <table class="print-table">
+
+        <tr>
+            <td>Nama</td>
+            <td>: <span id="printNama"></span></td>
+        </tr>
+
+        <tr>
+            <td>No. RM</td>
+            <td>: <span id="printRM"></span></td>
+        </tr>
+
+        <tr>
+            <td>Poli</td>
+            <td>: <span id="printPoli"></span></td>
+        </tr>
+
+        <tr>
+            <td>Dokter</td>
+            <td>: <span id="printDokter"></span></td>
+        </tr>
+
+        <tr>
+            <td>No. Antrian</td>
+            <td>: <span id="printAntrian"></span></td>
+        </tr>
+
+        <tr>
+            <td>No. Kunjungan</td>
+            <td>: <span id="printKunjungan"></span></td>
+        </tr>
+
+        <tr>
+            <td>Tanggal</td>
+            <td>: <span id="printTanggal"></span></td>
+        </tr>
+
+        <tr>
+            <td>Penjamin</td>
+            <td>: <span id="printPenjamin"></span></td>
+        </tr>
+
+    </table>
+
+    <div
+        id="printBarcode"
+        class="print-barcode">
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<script src="{{ url_for('static',
+filename='js/pendaftaran/anjungan_mandiri/anjungan_mandiri.js') }}?v=1.1.1"></script>
+
+</body>
+
+</html>

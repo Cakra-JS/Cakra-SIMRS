@@ -1,0 +1,18 @@
+{% extends "layouts/base_modul.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static',filename='css/gudang_umum.css') }}?v=1.0.0">{% endblock %}
+{% block content %}
+<div id="gu-app" data-page="{{ page }}" data-csrf="{{ csrf }}" data-permissions='{{ permissions|tojson }}'>
+  <header class="gu-header"><div><span class="gu-eyebrow">LOGISTIK / GUDANG UMUM</span><h1>{{ title }}</h1><p id="gu-description">Kelola persediaan barang dan distribusi antarunit.</p></div>
+    <label>Ruangan aktif<select id="gu-room" aria-label="Ruangan aktif"></select></label></header>
+  <div id="gu-message" role="status" aria-live="polite" hidden></div>
+  <div class="gu-toolbar"><div id="gu-filters"><label>Dari<input type="date" id="gu-start"></label><label>Sampai<input type="date" id="gu-end"></label></div>
+    <div class="gu-actions"><button type="button" id="gu-refresh" class="gu-secondary">Muat ulang</button><button type="button" id="gu-export" class="gu-secondary" hidden>Unduh CSV</button><button type="button" id="gu-new" hidden>Tambah</button></div></div>
+  <section id="gu-workspace" aria-live="polite"></section>
+  <dialog id="gu-dialog"><form id="gu-form"><header class="gu-dialog-header"><h2 id="gu-form-title"></h2><button type="button" class="gu-close gu-secondary" aria-label="Tutup">×</button></header>
+    <div id="gu-form-fields"></div><div id="gu-form-error" role="alert" hidden></div>
+    <footer><button type="button" class="gu-close gu-secondary">Tutup</button><button type="submit" id="gu-save">Simpan</button></footer></form></dialog>
+</div>
+<script id="gu-transactions" type="application/json">{{ transactions|tojson }}</script>
+<script id="gu-references" type="application/json">{{ references|tojson }}</script>
+<script src="{{ url_for('static',filename='js/gudang_umum.js') }}?v=1.0.0" defer></script>
+{% endblock %}

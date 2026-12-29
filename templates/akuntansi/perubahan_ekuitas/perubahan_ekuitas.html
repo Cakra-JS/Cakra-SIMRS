@@ -1,0 +1,271 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/akuntansi/perubahan_ekuitas.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="perubahan-ekuitas-page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Laporan Perubahan Ekuitas</h2>
+        </div>
+    </div>
+
+
+    <!-- FILTER LAPORAN -->
+    <div class="perubahan-ekuitas-filter">
+
+        <div class="filter-group">
+            <label for="filterTanggalAwal">Tanggal Awal</label>
+            <input type="date" id="filterTanggalAwal">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterTanggalAkhir">Tanggal Akhir</label>
+            <input type="date" id="filterTanggalAkhir">
+        </div>
+
+        <div class="filter-actions">
+
+            <button
+                type="button"
+                id="btnFilterPerubahanEkuitas"
+                class="btn-filter">
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetPerubahanEkuitas"
+                class="btn-reset">
+                <i class="fas fa-undo"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI PERIODE -->
+    <div class="perubahan-ekuitas-info">
+
+        <div class="info-item">
+            <span class="info-label">Periode Laporan</span>
+            <strong id="infoPeriodeEkuitas">-</strong>
+        </div>
+
+    </div>
+
+
+    <!-- CONTAINER LAPORAN -->
+    <div id="containerPerubahanEkuitas"
+         class="perubahan-ekuitas-container">
+
+
+        <!-- LOADING -->
+        <div class="perubahan-ekuitas-loading"
+             id="loadingPerubahanEkuitas"
+             style="display:none;">
+
+            <div class="loading-spinner"></div>
+
+            <span>Memuat laporan perubahan ekuitas...</span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="perubahan-ekuitas-empty"
+             id="emptyPerubahanEkuitas"
+             style="display:none;">
+
+            <div class="empty-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <h3>Data Perubahan Ekuitas Tidak Ditemukan</h3>
+
+            <p>
+                Tidak terdapat transaksi ekuitas pada periode yang dipilih.
+            </p>
+
+        </div>
+
+
+        <!-- LAPORAN PERUBAHAN EKUITAS -->
+        <div id="listPerubahanEkuitas"
+             class="perubahan-ekuitas-list">
+
+            <!--
+                TABEL LAPORAN DIBENTUK MELALUI JAVASCRIPT.
+
+                KOMPONEN LAPORAN:
+
+                1. Saldo Ekuitas Awal
+                2. Penambahan Modal
+                3. Laba Bersih Periode Berjalan
+                4. Pengurangan Modal
+                5. Saldo Ekuitas Akhir
+            -->
+
+            <div class="perubahan-ekuitas-table-wrapper">
+
+                <table class="perubahan-ekuitas-table">
+
+                    <thead>
+                        <tr>
+                            <th>Uraian</th>
+                            <th class="text-right">Jumlah (Rp)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbodyPerubahanEkuitas">
+
+                        <tr>
+                            <td>Saldo Ekuitas Awal</td>
+                            <td class="text-right" id="nilaiEkuitasAwal">0,00</td>
+                        </tr>
+
+                        <tr class="section-row">
+                            <td colspan="2">PENAMBAHAN EKUITAS</td>
+                        </tr>
+
+                        <tr>
+                            <td>Penambahan Modal</td>
+                            <td class="text-right" id="nilaiPenambahanModal">0,00</td>
+                        </tr>
+
+                        <tr>
+                            <td>Laba Bersih Periode Berjalan</td>
+                            <td class="text-right" id="nilaiLabaBersih">0,00</td>
+                        </tr>
+
+                        <tr class="subtotal-row">
+                            <td>Total Penambahan Ekuitas</td>
+                            <td class="text-right" id="totalPenambahanEkuitas">0,00</td>
+                        </tr>
+
+                        <tr class="section-row">
+                            <td colspan="2">PENGURANGAN EKUITAS</td>
+                        </tr>
+
+                        <tr>
+                            <td>Pengurangan Modal / Prive / Dividen</td>
+                            <td class="text-right" id="nilaiPenguranganModal">0,00</td>
+                        </tr>
+
+                        <tr class="subtotal-row">
+                            <td>Total Pengurangan Ekuitas</td>
+                            <td class="text-right" id="totalPenguranganEkuitas">0,00</td>
+                        </tr>
+
+                        <tr class="grand-total-row">
+                            <td>SALDO EKUITAS AKHIR</td>
+                            <td class="text-right" id="nilaiEkuitasAkhir">0,00</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RINGKASAN PERUBAHAN EKUITAS -->
+    <div class="perubahan-ekuitas-grand-total"
+         id="grandTotalPerubahanEkuitas">
+
+        <div class="grand-total-header">
+            <h3>Ringkasan Perubahan Ekuitas</h3>
+        </div>
+
+        <div class="grand-total-content">
+
+            <div class="grand-total-item">
+                <span>Ekuitas Awal</span>
+                <strong id="summaryEkuitasAwal">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Penambahan Ekuitas</span>
+                <strong id="summaryPenambahanEkuitas">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Total Pengurangan Ekuitas</span>
+                <strong id="summaryPenguranganEkuitas">0,00</strong>
+            </div>
+
+            <div class="grand-total-item">
+                <span>Laba Bersih Periode Berjalan</span>
+                <strong id="summaryLabaBersih">0,00</strong>
+            </div>
+
+            <div class="grand-total-item grand-total-highlight">
+                <span>Ekuitas Akhir</span>
+                <strong id="summaryEkuitasAkhir">0,00</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="perubahan-ekuitas-footer">
+
+        <span id="footerPeriodeEkuitas">
+            Laporan Perubahan Ekuitas
+        </span>
+
+        <div class="footer-actions">
+
+            <button
+                type="button"
+                id="btnCetakPerubahanEkuitas"
+                class="btn-cetak">
+                <i class="fas fa-file-pdf"></i>
+                Cetak PDF
+            </button>
+
+            <button
+                type="button"
+                id="btnExportPerubahanEkuitas"
+                class="btn-export">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KONFIGURASI PERMISSION -->
+<script>
+    const CAN_VIEW_PERUBAHAN_EKUITAS =
+        {{ permissions.can_view | default(false) | tojson }};
+</script>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/perubahan_ekuitas/perubahan_ekuitas.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

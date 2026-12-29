@@ -1,0 +1,223 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/apotek/penjualan_resep_bebas/penjualan_resep_bebas.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Penjualan Resep Bebas</h2>
+
+<div class="top-controls">
+
+
+<input type="text" id="filterSearch"
+placeholder="Cari No Penjualan / Nama Pasien">
+
+
+<button class="btn-primary" onclick="openPopupPenjualan()">
++ Penjualan Baru
+</button>
+
+</div>
+
+
+
+
+<div class="table-container">
+
+<table class="eresep-table">
+
+<thead>
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>No Penjualan</th>
+<th>Pasien</th>
+<th>Total</th>
+<th>User</th>
+<th style="width:120px;">Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tbodyPenjualanBebas">
+
+<tr>
+<td colspan="7" style="text-align:center">
+Memuat data...
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<script>
+const ICON_EDIT  = "{{ url_for('static', filename='icons/pencil.png') }}";
+const ICON_PRINT = "{{ url_for('static', filename='icons/print.png') }}";
+const ICON_DELETE = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+const CAN_ADD    = {{ permissions.can_add   | default(false) | tojson }};
+const CAN_EDIT   = {{ permissions.can_edit  | default(false) | tojson }};
+const CAN_DELETE = {{ permissions.can_delete| default(false) | tojson }};
+</script>
+
+
+
+
+
+<!-- ================= POPUP PENJUALAN ================= -->
+
+<div id="popupPenjualan" class="popup-overlay hidden">
+
+<div class="popup-content popup-penjualan">
+
+<div class="popup-header">
+<h3>Penjualan Resep Bebas</h3>
+<button class="close-btn">×</button>
+</div>
+
+
+
+<div class="info-grid">
+
+<div>
+<b>No Penjualan</b> :
+<span id="pj_no_penjualan">-</span>
+</div>
+
+<div>
+<b>Nama Pasien</b> :
+<input type="text" id="pj_pasien_nama" oninput="this.value = this.value.toUpperCase()">
+</div>
+
+</div>
+
+
+
+<div class="popup-body">
+
+
+<div class="penjualan-header">
+
+<div class="header-left">
+
+<div class="form-row">
+<label>Tanggal Penjualan</label>
+<input type="datetime-local" id="tglPenjualan">
+</div>
+
+<div class="form-row">
+<label>Keterangan</label>
+<textarea id="pj_keterangan" rows="2"></textarea>
+</div>
+
+</div>
+
+
+<div class="header-right">
+
+<div class="tambah-baris-wrapper kanan">
+
+<button
+type="button"
+class="btn-tambah-baris"
+onclick="tambahBarisKosong()">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="table-wrapper">
+
+<table class="table-obat">
+
+<thead>
+
+<tr>
+<th>Obat</th>
+<th>Qty</th>
+<th>Sisa Stok</th>
+<th>Harga Satuan</th>
+<th>Harga</th>
+<th>Diskon (%)</th>
+<th>Diskon (Rp)</th>
+<th>PPN (%)</th>
+<th>PPN (Rp)</th>
+<th class="col-subtotal">Subtotal</th>
+<th style="width:40px">Hapus</th>
+</tr>
+
+</thead>
+
+<tbody id="tbodyPenjualan"></tbody>
+
+</table>
+
+</div>
+
+
+
+<div class="total-wrapper">
+
+<div class="total-box">
+
+<div class="row">
+<span>Total Subtotal</span>
+<span class="value" id="totalSubtotal">0</span>
+</div>
+
+<div class="row">
+<span>Total Diskon</span>
+<span class="value" id="totalDiskon">0</span>
+</div>
+
+<div class="row">
+<span>Total PPN</span>
+<span class="value" id="totalPPN">0</span>
+</div>
+
+<div class="row grand-total">
+<span>GRAND TOTAL</span>
+<span class="value" id="grandTotal">0</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="popup-footer">
+
+<button class="btn-primary" onclick="handleSimpan()">
+Simpan
+</button>
+
+<button class="btn-secondary">
+Batal
+</button>
+
+</div>
+
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/apotek/penjualan_resep_bebas/penjualan_resep_bebas.js') }}?v=1.0.0"></script>
+
+
+
+
+{% endblock %}

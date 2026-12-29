@@ -1,0 +1,340 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/asuhan_keperawatan/asuhan_keperawatan.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="askep-page">
+    <div class="askep-header-row">
+        <div>
+            <h2 class="askep-title">
+                <span class="askep-title-muted">Pengaturan</span>
+                <span class="askep-title-highlight">Asuhan Keperawatan</span>
+            </h2>
+            <p class="askep-subtitle">
+                Master referensi Diagnosa Keperawatan (SDKI/NANDA), Tujuan &amp; Kriteria Hasil (SLKI/NOC), serta Intervensi &amp; Implementasi (SIKI/NIC) Rawat Inap.
+            </p>
+        </div>
+    </div>
+
+    <!-- 9 TAB MASTER ASUHAN KEPERAWATAN -->
+    <div class="askep-tabs-wrap" id="askepTabsBar" role="tablist">
+        <button type="button" class="askep-tab active" data-tab="diagnosa">
+            <span>Diagnosa Keperawatan</span>
+            <span class="askep-tab-badge" id="badge-tab-diagnosa">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="batas_karakteristik">
+            <span>Batas Karakteristik</span>
+            <span class="askep-tab-badge" id="badge-tab-batas_karakteristik">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="faktor_risiko">
+            <span>Faktor Risiko</span>
+            <span class="askep-tab-badge" id="badge-tab-faktor_risiko">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="faktor_berhubungan">
+            <span>Faktor yang Berhubungan</span>
+            <span class="askep-tab-badge" id="badge-tab-faktor_berhubungan">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="tujuan">
+            <span>Tujuan</span>
+            <span class="askep-tab-badge" id="badge-tab-tujuan">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="kriteria_hasil">
+            <span>Kriteria Dan Hasil</span>
+            <span class="askep-tab-badge" id="badge-tab-kriteria_hasil">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="tanda_gejala">
+            <span>Tanda Gejala</span>
+            <span class="askep-tab-badge" id="badge-tab-tanda_gejala">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="intervensi">
+            <span>Intervensi</span>
+            <span class="askep-tab-badge" id="badge-tab-intervensi">0</span>
+        </button>
+        <button type="button" class="askep-tab" data-tab="implementasi">
+            <span>Implementasi Keperawatan</span>
+            <span class="askep-tab-badge" id="badge-tab-implementasi">0</span>
+        </button>
+    </div>
+
+    <!-- PANEL KONTEN TAB -->
+    <div class="askep-card">
+        <div class="askep-toolbar-top">
+            <button type="button" id="btnAskepAdvancedToggle" class="askep-btn askep-btn-info">
+                <span>⬇ Pencarian Lanjut</span>
+            </button>
+        </div>
+
+        <!-- PANEL PENCARIAN LANJUT (COLLAPSIBLE) -->
+        <div id="askepAdvancedBox" class="askep-advanced-box hidden">
+            <div class="askep-adv-grid">
+                <div class="askep-adv-field">
+                    <label for="askepAdvKeyword">Kata Kunci Bebas</label>
+                    <input type="text" id="askepAdvKeyword" placeholder="Cari kode, nama, atau deskripsi...">
+                </div>
+                <div class="askep-adv-field" id="askepAdvDiagWrap">
+                    <label for="askepAdvDiagnosa">Filter Diagnosa Keperawatan</label>
+                    <select id="askepAdvDiagnosa">
+                        <option value="">-- Semua Diagnosa --</option>
+                    </select>
+                </div>
+                <div class="askep-adv-field">
+                    <label for="askepAdvSort">Urutan Data</label>
+                    <select id="askepAdvSort">
+                        <option value="asc">Urutan Naik (Kode / ID ↑)</option>
+                        <option value="desc">Terbaru / ID ↓</option>
+                    </select>
+                </div>
+                <div class="askep-adv-actions">
+                    <button type="button" id="btnAskepAdvApply" class="askep-btn askep-btn-primary">Terapkan</button>
+                    <button type="button" id="btnAskepAdvReset" class="askep-btn askep-btn-outline">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- META & PAGE SIZE -->
+        <div class="askep-meta-bar">
+            <div class="askep-meta-text">
+                Menampilkan <strong id="askepRangeInfo">0-0</strong> dari <strong id="askepTotalInfo">0</strong> hasil.
+                <select id="askepPerPage" class="askep-perpage-select">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                baris per halaman.
+            </div>
+        </div>
+
+        <!-- TABEL DATA -->
+        <div class="askep-table-wrap">
+            <table class="askep-table" id="askepTable">
+                <thead>
+                    <tr class="askep-thead-titles">
+                        <th id="thCol1" style="width: 18%;">Kode Diagnosa</th>
+                        <th id="thCol2" style="width: 26%;">Diagnosa Keperawatan</th>
+                        <th id="thCol3" style="width: 34%;">Deskripsi</th>
+                        <th style="width: 10%;">Aktif</th>
+                        <th class="askep-th-center" style="width: 4%;">Lihat</th>
+                        <th class="askep-th-center" style="width: 4%;">Ubah</th>
+                        <th class="askep-th-center" style="width: 6%;">Hapus</th>
+                    </tr>
+                    <tr class="askep-thead-filters">
+                        <th>
+                            <input type="text" id="filterCol1" class="askep-col-filter" placeholder="Cari...">
+                        </th>
+                        <th>
+                            <input type="text" id="filterCol2" class="askep-col-filter" placeholder="Cari...">
+                        </th>
+                        <th>
+                            <input type="text" id="filterCol3" class="askep-col-filter" placeholder="Cari...">
+                        </th>
+                        <th>
+                            <select id="filterAktif" class="askep-col-filter">
+                                <option value="">--Pilih--</option>
+                                <option value="1">Aktif</option>
+                                <option value="0">Tidak Aktif</option>
+                            </select>
+                        </th>
+                        <th colspan="3"></th>
+                    </tr>
+                </thead>
+                <tbody id="askepTableBody">
+                    <tr>
+                        <td colspan="7" class="askep-empty-row">Memuat data Asuhan Keperawatan...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="askep-pagination-wrap">
+            <div id="askepPagination" class="askep-pagination"></div>
+        </div>
+
+        <!-- BOTTOM ACTION BAR -->
+        <div class="askep-bottom-actions">
+            {% if permissions.can_add or session.get('role_id') == 1 %}
+            <button type="button" id="btnAskepAdd" class="askep-btn askep-btn-emerald">
+                + Tambah Diagnosa Keperawatan
+            </button>
+            <button type="button" id="btnAskepImport" class="askep-btn askep-btn-import">
+                📥 Import Excel
+            </button>
+            {% endif %}
+            <button type="button" id="btnAskepPdf" class="askep-btn askep-btn-dark">
+                📄 PDF
+            </button>
+            <button type="button" id="btnAskepExcel" class="askep-btn askep-btn-dark">
+                📊 Excel
+            </button>
+            <button type="button" id="btnAskepPrint" class="askep-btn askep-btn-dark">
+                🖨️ Print
+            </button>
+            <button type="button" id="btnAskepGuide" class="askep-btn askep-btn-info">
+                ℹ️ Petunjuk
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH / UBAH DATA ASKEP -->
+<div id="modalAskepForm" class="askep-modal hidden">
+    <div class="askep-modal-dialog">
+        <div class="askep-modal-header">
+            <h3 id="modalAskepFormTitle">Tambah Diagnosa Keperawatan</h3>
+            <button type="button" class="askep-modal-close" data-close-modal="modalAskepForm">✖</button>
+        </div>
+        <form id="askepFormEl" class="askep-modal-body">
+            <input type="hidden" id="askepFieldId" value="">
+
+            <div class="askep-form-group hidden" id="grpAskepDiagnosa">
+                <label for="askepFieldDiagnosa">Diagnosa Keperawatan Terkait</label>
+                <select id="askepFieldDiagnosa">
+                    <option value="">-- Pilih Diagnosa Keperawatan --</option>
+                </select>
+            </div>
+
+            <div class="askep-form-group hidden" id="grpAskepParent">
+                <label for="askepFieldParent" id="lblAskepParent">Tujuan / Intervensi Terkait</label>
+                <select id="askepFieldParent">
+                    <option value="">-- Opsional --</option>
+                </select>
+            </div>
+
+            <div class="askep-form-group hidden" id="grpAskepKategori">
+                <label for="askepFieldKategori">Kategori Tanda &amp; Gejala</label>
+                <select id="askepFieldKategori">
+                    <option value="Mayor - Subjektif">Mayor - Subjektif</option>
+                    <option value="Mayor - Objektif">Mayor - Objektif</option>
+                    <option value="Minor - Subjektif">Minor - Subjektif</option>
+                    <option value="Minor - Objektif">Minor - Objektif</option>
+                </select>
+            </div>
+
+            <div class="askep-form-group" id="grpAskepKode">
+                <label for="askepFieldKode" id="lblAskepKode">Kode Diagnosa <span class="askep-req" id="reqAskepKode">*</span></label>
+                <input type="text" id="askepFieldKode" placeholder="Contoh: 00105 atau L.04033">
+            </div>
+
+            <div class="askep-form-group">
+                <label for="askepFieldNama" id="lblAskepNama">Nama Diagnosa Keperawatan <span class="askep-req">*</span></label>
+                <input type="text" id="askepFieldNama" required placeholder="Masukkan nama item...">
+            </div>
+
+            <div class="askep-form-group">
+                <label for="askepFieldDeskripsi" id="lblAskepDeskripsi">Deskripsi / Keterangan</label>
+                <textarea id="askepFieldDeskripsi" rows="4" placeholder="Tulis deskripsi klinis atau rincian..."></textarea>
+            </div>
+
+            <div class="askep-form-group askep-check-row">
+                <label class="askep-checkbox-label">
+                    <input type="checkbox" id="askepFieldAktif" checked>
+                    <span>Status Aktif</span>
+                </label>
+            </div>
+
+            <div class="askep-modal-footer">
+                <button type="button" class="askep-btn askep-btn-outline" data-close-modal="modalAskepForm">Batal</button>
+                <button type="submit" id="btnAskepSubmit" class="askep-btn askep-btn-emerald">💾 Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL DETAIL (LIHAT) -->
+<div id="modalAskepView" class="askep-modal hidden">
+    <div class="askep-modal-dialog">
+        <div class="askep-modal-header">
+            <h3 id="modalAskepViewTitle">Detail Data Asuhan Keperawatan</h3>
+            <button type="button" class="askep-modal-close" data-close-modal="modalAskepView">✖</button>
+        </div>
+        <div id="modalAskepViewBody" class="askep-modal-body"></div>
+        <div class="askep-modal-footer">
+            <button type="button" class="askep-btn askep-btn-primary" data-close-modal="modalAskepView">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL IMPORT EXCEL -->
+<div id="modalAskepImport" class="askep-modal hidden">
+    <div class="askep-modal-dialog">
+        <div class="askep-modal-header">
+            <h3 id="modalAskepImportTitle">📥 Import Excel — Diagnosa Keperawatan</h3>
+            <button type="button" class="askep-modal-close" data-close-modal="modalAskepImport">✖</button>
+        </div>
+        <form id="askepImportForm" class="askep-modal-body">
+            <div class="askep-import-banner">
+                <div>
+                    <strong>Langkah 1: Unduh Template (Opsional)</strong>
+                    <p>Gunakan template Excel yang sesuai untuk tab ini, atau edit langsung file hasil tombol <b>Excel</b>.</p>
+                </div>
+                <button type="button" id="btnAskepDownloadTemplate" class="askep-btn askep-btn-outline">
+                    📄 Unduh Template
+                </button>
+            </div>
+
+            <div class="askep-form-group">
+                <label for="askepImportFile">Langkah 2: Pilih File Excel (<code>.xlsx</code>) <span class="askep-req">*</span></label>
+                <input type="file" id="askepImportFile" accept=".xlsx" required class="askep-file-input">
+            </div>
+
+            <div class="askep-form-group">
+                <label for="askepImportMode">Penanganan Data yang Sudah Ada</label>
+                <select id="askepImportMode">
+                    <option value="skip" selected>Lewati jika kode / nama sudah terdaftar (Aman)</option>
+                    <option value="upsert">Perbarui data jika kode / nama sudah ada (Update)</option>
+                </select>
+            </div>
+
+            <div id="askepImportResult" class="askep-import-result hidden"></div>
+
+            <div class="askep-modal-footer">
+                <button type="button" class="askep-btn askep-btn-outline" data-close-modal="modalAskepImport">Tutup</button>
+                <button type="submit" id="btnAskepImportSubmit" class="askep-btn askep-btn-emerald">🚀 Mulai Import</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL PETUNJUK -->
+<div id="modalAskepGuide" class="askep-modal hidden">
+    <div class="askep-modal-dialog">
+        <div class="askep-modal-header">
+            <h3>ℹ️ Petunjuk Pengaturan Master Asuhan Keperawatan</h3>
+            <button type="button" class="askep-modal-close" data-close-modal="modalAskepGuide">✖</button>
+        </div>
+        <div class="askep-modal-body askep-guide-body">
+            <p>Halaman ini digunakan untuk mengelola standar terminologi Asuhan Keperawatan pada modul <strong>Rawat Inap</strong>:</p>
+            <ol>
+                <li><strong>Diagnosa Keperawatan</strong>: Daftar diagnosa utama (kode SDKI/NANDA, nama, dan definisi klinis).</li>
+                <li><strong>Batas Karakteristik, Faktor Risiko, Faktor yang Berhubungan &amp; Tanda Gejala</strong>: Komponen pengkajian penyebab serta tanda mayor/minor yang terhubung ke Diagnosa Keperawatan.</li>
+                <li><strong>Tujuan &amp; Kriteria Dan Hasil</strong>: Luaran keperawatan (SLKI/NOC) dan indikator capaian evaluasi.</li>
+                <li><strong>Intervensi &amp; Implementasi Keperawatan</strong>: Rencana tindakan (SIKI/NIC: Observasi, Terapeutik, Edukasi, Kolaborasi) dan panduan implementasi harian perawat.</li>
+            </ol>
+            <p><strong>Aksi Baris &amp; Filter:</strong></p>
+            <ul>
+                <li>Gunakan kotak pencarian langsung di bawah judul kolom atau klik <strong>Pencarian Lanjut</strong> untuk menyaring data per Diagnosa.</li>
+                <li>Ikon <strong>👁️</strong> untuk melihat detail, <strong>✏️</strong> untuk mengubah, <strong>✖/✔</strong> (oranye) untuk mengaktifkan/menonaktifkan tanpa menghapus data, dan <strong>🗑️</strong> (merah) untuk menghapus permanen.</li>
+                <li>Gunakan tombol <strong>PDF</strong>, <strong>Excel</strong>, atau <strong>Print</strong> untuk mengekspor data sesuai hasil filter yang sedang tampil.</li>
+            </ul>
+        </div>
+        <div class="askep-modal-footer">
+            <button type="button" class="askep-btn askep-btn-primary" data-close-modal="modalAskepGuide">Mengerti</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ASKEP_PERMISSIONS = {
+        can_add: {{ (permissions.can_add or session.get('role_id') == 1) | tojson }},
+        can_edit: {{ (permissions.can_edit or session.get('role_id') == 1) | tojson }},
+        can_delete: {{ (permissions.can_delete or session.get('role_id') == 1) | tojson }}
+    };
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/asuhan_keperawatan/asuhan_keperawatan.js') }}?v=1.0.1"></script>
+{% endblock %}

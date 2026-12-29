@@ -1,0 +1,136 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rekam_medis/master_diagnosa/master_diagnosa.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="md-page-header">
+    <div>
+        <h2 class="md-title">Master Diagnosa (ICD-10 &amp; ICD-9)</h2>
+        <p class="md-subtitle">Kelola kode diagnosa penyakit (ICD-10) dan prosedur tindakan (ICD-9) dengan pencarian &amp; pagination server-side</p>
+    </div>
+    <button type="button" id="btnTambahDiagnosa" class="md-btn-primary">
+        <span>+</span> Tambah Diagnosa
+    </button>
+</div>
+
+<!-- KPI SUMMARY -->
+<div class="md-kpi-grid">
+    <div class="md-kpi-card">
+        <span class="md-kpi-label" id="kpiTotalLabel">Total ICD-10</span>
+        <strong class="md-kpi-val" id="kpiTotalAll">-</strong>
+    </div>
+    <div class="md-kpi-card kpi-ok">
+        <span class="md-kpi-label">Status Aktif</span>
+        <strong class="md-kpi-val" id="kpiTotalAktif">-</strong>
+    </div>
+    <div class="md-kpi-card kpi-off">
+        <span class="md-kpi-label">Status Nonaktif</span>
+        <strong class="md-kpi-val" id="kpiTotalNonaktif">-</strong>
+    </div>
+</div>
+
+<!-- TAB JENIS KODE -->
+<div class="md-tabs-bar">
+    <button type="button" class="md-tab-btn active" data-jenis="icd10">
+        🩺 ICD-10 (Penyakit)
+    </button>
+    <button type="button" class="md-tab-btn" data-jenis="icd9">
+        🔧 ICD-9 (Tindakan / Prosedur)
+    </button>
+</div>
+
+<!-- FILTER BAR -->
+<div class="md-card">
+    <div class="md-filter-bar">
+        <div class="md-search-wrap">
+            <input type="text" id="mdSearchInput" placeholder="Cari kode (mis: A82, B45.0) atau nama diagnosa (mis: Rabies)...">
+        </div>
+        <select id="mdFilterPrefix" class="md-select" title="Filter huruf/angka awal kode">
+            <option value="">Semua Blok (A–Z)</option>
+        </select>
+        <select id="mdFilterStatus" class="md-select">
+            <option value="all">Semua Status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+        </select>
+        <select id="mdPageSize" class="md-select" style="min-width:110px;">
+            <option value="10">10 / hal</option>
+            <option value="25" selected>25 / hal</option>
+            <option value="50">50 / hal</option>
+            <option value="100">100 / hal</option>
+        </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="md-table-wrap">
+        <table class="md-table">
+            <thead>
+                <tr>
+                    <th style="width:64px;">No</th>
+                    <th style="width:140px;">Kode</th>
+                    <th>Nama Diagnosa / Prosedur</th>
+                    <th style="width:120px;">Status</th>
+                    <th style="width:180px; text-align:center;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="mdTableBody">
+                <tr>
+                    <td colspan="5" class="md-empty">Memuat data diagnosa...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="md-pagination-bar">
+        <span id="mdCountInfo" class="md-count-info">Menampilkan 0 hasil.</span>
+        <div id="mdPagination" class="md-pagination"></div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH / EDIT DIAGNOSA -->
+<div id="modalMasterDiagnosa" class="md-modal-overlay hidden">
+    <div class="md-modal-box">
+        <div class="md-modal-header">
+            <div>
+                <h3 id="mdModalTitle" style="margin:0;">Tambah Diagnosa</h3>
+                <small id="mdModalSub" style="opacity:0.85;">ICD-10 (Penyakit)</small>
+            </div>
+            <button type="button" id="btnCloseMdModal" class="md-close-btn">✖</button>
+        </div>
+
+        <div class="md-modal-body">
+            <input type="hidden" id="md_id">
+            <input type="hidden" id="md_jenis" value="icd10">
+
+            <div class="md-form-group">
+                <label>Kode Diagnosa <span style="color:#dc2626;">*</span></label>
+                <input type="text" id="md_kode" placeholder="Contoh: A09 atau B45.0" style="text-transform:uppercase;">
+                <small style="color:#64748b; font-size:11.5px;">Format otomatis huruf kapital &amp; spasi dirapikan.</small>
+            </div>
+
+            <div class="md-form-group">
+                <label>Nama Diagnosa / Prosedur <span style="color:#dc2626;">*</span></label>
+                <textarea id="md_nama" rows="3" placeholder="Tuliskan nama diagnosa lengkap..."></textarea>
+            </div>
+
+            <div class="md-form-group">
+                <label>Status</label>
+                <select id="md_status">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="md-modal-footer">
+            <button type="button" id="btnCancelMdModal" class="md-btn-outline">Batal</button>
+            <button type="button" id="btnSimpanDiagnosa" class="md-btn-primary">💾 Simpan</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/rekam_medis/master_diagnosa/master_diagnosa.js') }}?v=1.0.0"></script>
+{% endblock %}

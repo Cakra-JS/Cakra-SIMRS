@@ -1,0 +1,60 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/rencana_kontrol/rencana_kontrol.css') }}?v=1.0.0">
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Informasi Rencana Kontrol Pasien</h2>
+
+<div class="top-controls">
+
+    <div class="filter-group">
+        <label>Periode:</label>
+        <input type="date" id="filterStart">
+        <span>s/d</span>
+        <input type="date" id="filterEnd">
+    </div>
+
+    <input type="text" id="filterSearch" placeholder="Cari No RM / Nama Pasien...">
+
+</div>
+
+<!-- TABLE -->
+<div class="table-container">
+    <table class="kunjungan-table">
+        <thead>
+            <tr>
+                <th style="width:50px;">No</th>
+                <th>No Kontrol</th>
+                <th>No RM</th>
+                <th>Nama Pasien</th>
+                <th>Tanggal Kontrol</th>
+                <th>Cara Bayar</th>
+                <th>Penjamin</th>
+                <th>Kunjungan Dari</th>
+                <th>No Rujukan</th>
+                <th>Kunjungan Sekarang</th>
+                <th>Tujuan Dokter</th>
+                <th>Tujuan Ruangan</th>
+                <th style="width:50px;" >Antrian</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableKontrolBody">
+            <tr>
+                <td colspan="13" style="text-align:center; color:#888;">
+                    Belum ada data
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+<script src="{{ url_for('static', filename='js/pendaftaran/rencana_kontrol/rencana_kontrol.js') }}?v=1.0.0"></script>
+{% endblock %}

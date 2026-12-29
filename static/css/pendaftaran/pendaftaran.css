@@ -1,0 +1,859 @@
+/* =========================================================
+   MODUL PENDAFTARAN — DASHBOARD TERPADU
+   Tema selaras hd. Smarthealth-Digital (#182848 + #e88b4f)
+   ========================================================= */
+
+#main:has(#pendaftaran-dashboard) {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#main:has(#pendaftaran-dashboard) .content {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-width: 0;
+}
+
+.pd-dash {
+    --pd-navy: #182848;
+    --pd-navy-deep: #101b33;
+    --pd-orange: #e88b4f;
+    --pd-orange-hover: #e05400;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--pd-navy);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pd-dash * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HERO HEADER
+   ========================================================= */
+
+.pd-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #101b33 0%, #182848 60%, #243b69 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    border-bottom: 3px solid var(--pd-orange);
+    box-shadow: 0 8px 24px rgba(16, 27, 51, 0.20);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.pd-hero::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 139, 79, 0.25) 0%, rgba(232, 139, 79, 0) 70%);
+    pointer-events: none;
+}
+
+.pd-hero-left,
+.pd-controls {
+    position: relative;
+    z-index: 1;
+}
+
+.pd-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #fdba74;
+    margin-bottom: 6px;
+}
+
+.pd-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pd-orange);
+    box-shadow: 0 0 0 4px rgba(232, 139, 79, 0.28);
+}
+
+.pd-sep {
+    opacity: 0.55;
+}
+
+.pd-hero h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pd-subtitle {
+    margin: 6px 0 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.pd-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pd-qlink {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--pd-orange);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.pd-qlink:hover {
+    background: var(--pd-orange-hover);
+    transform: translateY(-1px);
+}
+
+.pd-qlink-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pd-qlink-ghost:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.pd-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.pd-period-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: rgba(10, 17, 34, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.pd-pill {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.pd-pill:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.pd-pill.active {
+    background: var(--pd-orange);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(232, 139, 79, 0.35);
+}
+
+.pd-date-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.pd-date-range input[type="date"] {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+    color: var(--pd-navy);
+}
+
+.pd-btn-orange,
+.pd-btn-ghost {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pd-btn-orange {
+    background: var(--pd-orange);
+    color: #ffffff;
+}
+
+.pd-btn-orange:hover {
+    background: var(--pd-orange-hover);
+}
+
+.pd-btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.pd-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+/* =========================================================
+   KPI CARDS (PASIEN BARU VS LAMA)
+   ========================================================= */
+
+.pd-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pd-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--pd-navy);
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 4px 12px rgba(24, 40, 72, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pd-kpi-navy { border-top-color: #182848; }
+.pd-kpi-orange { border-top-color: #e88b4f; }
+.pd-kpi-slate { border-top-color: #334e86; }
+.pd-kpi-teal { border-top-color: #0d9488; }
+
+.pd-kpi-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.pd-kpi-val {
+    font-size: 28px;
+    font-weight: 800;
+    color: #182848;
+    line-height: 1.2;
+}
+
+.pd-kpi-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pd-pct-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.pd-pct-orange {
+    background: #fff2e8;
+    color: #c2410c;
+}
+
+.pd-pct-navy {
+    background: #e8edf7;
+    color: #182848;
+}
+
+/* =========================================================
+   3 KARTU LAYANAN (RJ, RD, RI)
+   ========================================================= */
+
+.pd-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pd-service-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #182848;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(24, 40, 72, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pd-srv-rj { border-left-color: #182848; }
+.pd-srv-rd { border-left-color: #e88b4f; }
+.pd-srv-ri { border-left-color: #0d9488; }
+
+.pd-srv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.pd-srv-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #64748b;
+    margin-bottom: 3px;
+}
+
+.pd-srv-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #182848;
+}
+
+.pd-srv-total {
+    font-size: 28px;
+    font-weight: 800;
+    color: #182848;
+    line-height: 1;
+}
+
+.pd-srv-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pd-split-box {
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.pd-split-box strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.pd-box-baru {
+    background: #fff4ec;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+}
+
+.pd-box-lama {
+    background: #eef2f9;
+    color: #182848;
+    border: 1px solid #cbd5e1;
+}
+
+.pd-ratio-bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: #182848;
+    overflow: hidden;
+}
+
+.pd-ratio-baru {
+    height: 100%;
+    background: #e88b4f;
+    transition: width 0.4s ease;
+}
+
+.pd-srv-foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+    padding-top: 4px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.pd-srv-foot strong {
+    color: #182848;
+}
+
+/* =========================================================
+   CHARTS & CARDS
+   ========================================================= */
+
+.pd-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(24, 40, 72, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pd-card-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #182848;
+}
+
+.pd-card-head p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pd-charts-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+.pd-charts-sub {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pd-chart-box {
+    position: relative;
+    width: 100%;
+    height: 240px;
+}
+
+.pd-chart-box.pd-chart-tall {
+    height: 280px;
+}
+
+/* =========================================================
+   TABEL PASIEN
+   ========================================================= */
+
+.pd-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.pd-table-toolbar h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #182848;
+}
+
+.pd-table-toolbar p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pd-table-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.pd-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 4px;
+}
+
+.pd-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+.pd-tab.active {
+    background: #182848;
+    color: #ffffff;
+}
+
+.pd-table-filters select,
+.pd-table-filters input[type="search"] {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #182848;
+    background: #ffffff;
+}
+
+.pd-table-filters input[type="search"] {
+    min-width: 220px;
+}
+
+.pd-btn-submit-list {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--pd-orange);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.pd-btn-submit-list:hover {
+    background: var(--pd-orange-hover);
+}
+
+.pd-btn-submit-list:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.pd-btn-reset-list {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #f8fafc;
+    color: #475569;
+    cursor: pointer;
+}
+
+.pd-btn-reset-list:hover {
+    background: #e2e8f0;
+    color: #182848;
+}
+
+.pd-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.pd-table th {
+    text-align: left;
+    padding: 10px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1.5px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.pd-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.pd-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.pd-empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 24px 10px !important;
+}
+
+.pd-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pd-badge-rj { background: #e8edf7; color: #182848; }
+.pd-badge-rd { background: #fff2e8; color: #c2410c; border: 1px solid #fed7aa; }
+.pd-badge-ri { background: #ccfbf1; color: #0f766e; }
+
+.pd-badge-baru { background: #e88b4f; color: #ffffff; }
+.pd-badge-lama { background: #182848; color: #ffffff; }
+
+.pd-badge-status { background: #f1f5f9; color: #334155; }
+
+/* =========================================================
+   DARK MODE OVERRIDES
+   ========================================================= */
+
+body.dark-mode #main:has(#pendaftaran-dashboard) .content {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard {
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-kpi-card,
+body.dark-mode #pendaftaran-dashboard .pd-service-card,
+body.dark-mode #pendaftaran-dashboard .pd-card {
+    background: #182235 !important;
+    border-color: #27354f !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-kpi-val,
+body.dark-mode #pendaftaran-dashboard .pd-srv-head h3,
+body.dark-mode #pendaftaran-dashboard .pd-srv-total,
+body.dark-mode #pendaftaran-dashboard .pd-card-head h3,
+body.dark-mode #pendaftaran-dashboard .pd-table-toolbar h3,
+body.dark-mode #pendaftaran-dashboard .pd-srv-foot strong {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-kpi-label,
+body.dark-mode #pendaftaran-dashboard .pd-kpi-sub,
+body.dark-mode #pendaftaran-dashboard .pd-srv-tag,
+body.dark-mode #pendaftaran-dashboard .pd-srv-foot,
+body.dark-mode #pendaftaran-dashboard .pd-card-head p,
+body.dark-mode #pendaftaran-dashboard .pd-table-toolbar p {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-box-baru {
+    background: rgba(232, 139, 79, 0.16);
+    border-color: rgba(232, 139, 79, 0.40);
+    color: #fdba74;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-box-lama {
+    background: rgba(51, 78, 134, 0.25);
+    border-color: #334e86;
+    color: #cbd5e1;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-table th {
+    background: #11192a !important;
+    color: #cbd5e1 !important;
+    border-bottom-color: #27354f !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-table td {
+    color: #e2e8f0 !important;
+    border-bottom-color: #24314a !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-table tbody tr:hover {
+    background: #1e2a42 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-tabs {
+    background: #11192a !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-tab {
+    color: #94a3b8;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-tab.active {
+    background: #e88b4f;
+    color: #ffffff;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-table-filters select,
+body.dark-mode #pendaftaran-dashboard .pd-table-filters input[type="search"],
+body.dark-mode #pendaftaran-dashboard .pd-date-range input[type="date"] {
+    background: #11192a !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-btn-reset-list {
+    background: #11192a;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+body.dark-mode #pendaftaran-dashboard .pd-btn-reset-list:hover {
+    background: #1e2a42;
+    color: #ffffff;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .pd-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pd-services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .pd-charts-main,
+    .pd-charts-sub {
+        grid-template-columns: 1fr;
+    }
+    .pd-controls {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .pd-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    .pd-table-filters input[type="search"] {
+        min-width: 100%;
+    }
+}
+
+/* -------------------------------------------------
+   Queue Card – Smart Health Digital (Navy / Orange)
+   ------------------------------------------------- */
+.pd-queue-card {
+    margin-top: 16px;
+}
+
+/* Card container */
+.queue-card {
+    background: var(--pd-navy);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 20px rgba(24,40,72,0.25);
+    text-align: center;
+    position: relative;
+}
+
+/* Status badge */
+.queue-badge {
+    background: var(--pd-orange);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* Loket label */
+.queue-loket {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 8px;
+}
+
+/* Queue number – highlighted in orange */
+.queue-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 12px 0;
+    letter-spacing: -2px;
+    color: var(--pd-orange);
+}
+
+/* Helper text */
+.queue-info {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    opacity: 0.9;
+}
+
+/* Button container */
+.queue-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Primary orange button */
+.pd-btn-orange {
+    background: var(--pd-orange);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s;
+}
+.pd-btn-orange:hover {
+    background: var(--pd-orange-hover);
+    transform: translateY(-2px);
+}
+
+/* Ghost button (white outline) */
+.pd-btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s;
+}
+.pd-btn-ghost:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: var(--pd-orange);
+}

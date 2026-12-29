@@ -1,0 +1,447 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_kondisi_aset/inv_kondisi_aset.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container inv-kondisi-aset">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h2>Status / Kondisi Aset</h2>
+            <p>Mengelola perubahan kondisi dan riwayat aset.</p>
+        </div>
+
+        {% if permissions.can_add %}
+        <button type="button"
+                class="btn-primary"
+                id="invKondisi_btnTambah">
+            <i class="fas fa-plus"></i>
+            Tambah
+        </button>
+        {% endif %}
+    </div>
+
+
+    <!-- FILTER -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Filter Data</h3>
+        </div>
+
+        <div class="panel-body">
+            <div class="filter-grid">
+
+                <div class="form-group">
+                    <label for="invKondisi_tanggalAwal">
+                        Tanggal Awal
+                    </label>
+                    <input type="date"
+                           id="invKondisi_tanggalAwal"
+                           class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="invKondisi_tanggalAkhir">
+                        Tanggal Akhir
+                    </label>
+                    <input type="date"
+                           id="invKondisi_tanggalAkhir"
+                           class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="invKondisi_filterStatus">
+                        Status Kondisi
+                    </label>
+                    <select id="invKondisi_filterStatus"
+                            class="form-control">
+                        <option value="">Semua Status</option>
+                        <option value="RUSAK_RINGAN">Rusak Ringan</option>
+                        <option value="RUSAK_BERAT">Rusak Berat</option>
+                        <option value="DIHAPUSKAN">Dihapuskan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="invKondisi_pencarian">
+                        Pencarian
+                    </label>
+                    <input type="text"
+                           id="invKondisi_pencarian"
+                           class="form-control"
+                           placeholder="Cari kode atau nama aset...">
+                </div>
+
+                <div class="filter-actions">
+                    <button type="button"
+                            class="btn-primary"
+                            id="invKondisi_btnCari">
+                        <i class="fas fa-search"></i>
+                        Cari
+                    </button>
+
+                    <button type="button"
+                            class="btn-secondary"
+                            id="invKondisi_btnReset">
+                        <i class="fas fa-sync-alt"></i>
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- DAFTAR KONDISI ASET -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <h3>
+                <i class="fas fa-list"></i>
+                Daftar Riwayat Kondisi Aset
+            </h3>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th width="50">No</th>
+                            <th>Kode Aset</th>
+                            <th>Nama Aset</th>
+                            <th>Kategori</th>
+                            <th>Tanggal Status</th>
+                            <th>Status Kondisi</th>
+                            <th>Alasan</th>
+                            <th width="130">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="invKondisi_tbody">
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                Memuat data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination-container">
+
+                <div id="invKondisi_infoPagination">
+                    Menampilkan 0 data
+                </div>
+
+                <div class="pagination-controls">
+
+                    <button type="button"
+                            id="invKondisi_btnPrev"
+                            class="btn-pagination">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <span id="invKondisi_labelHalaman">
+                        Halaman 1
+                    </span>
+
+                    <button type="button"
+                            id="invKondisi_btnNext"
+                            class="btn-pagination">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL TAMBAH / EDIT KONDISI ASET
+===================================================== -->
+
+<div class="modal-overlay" id="invKondisi_modal">
+
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="invKondisi_modalTitle">
+                    Tambah Kondisi Aset
+                </h3>
+                <p>Catat perubahan kondisi aset.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="invKondisi_btnTutup">
+                &times;
+            </button>
+        </div>
+
+        <form id="invKondisi_form">
+
+            <div class="modal-body">
+
+                <input type="hidden"
+                       id="invKondisi_trxId">
+
+                
+        <!-- BARIS INPUT: ASET, TANGGAL, STATUS -->
+        <div class="kondisi-form-grid">
+        
+            
+            <!-- PILIH ASET -->
+            <div class="form-group kondisi-field-aset">
+                <label for="kondisi_aset_input">
+                    Pilih Aset <span class="required">*</span>
+                </label>
+            
+                <input type="hidden" id="kondisi_aset_id">
+            
+                <input type="text"
+                       id="kondisi_aset_input"
+                       class="form-control"
+                       placeholder="Cari nomor atau nama aset..."
+                       autocomplete="off"
+                       required>
+            
+                <div id="kondisi_aset_suggestions"
+                     class="kondisi-autocomplete-list"></div>
+            
+                <small>
+                    Cari berdasarkan nomor aset atau nama barang.
+                </small>
+            </div>
+        
+            <!-- STATUS KONDISI DARI DATABASE -->
+            <div class="form-group">
+                <label for="invKondisi_status">
+                    Status Kondisi <span class="required">*</span>
+                </label>
+            
+                <select id="invKondisi_status"
+                        class="form-control"
+                        required>
+                    <option value="">Memuat Status...</option>
+                </select>
+            </div>
+
+            <!-- TANGGAL STATUS -->
+            <div class="form-group">
+                <label for="invKondisi_tanggalStatus">
+                    Tanggal Status <span class="required">*</span>
+                </label>
+            
+                <input type="date"
+                       id="invKondisi_tanggalStatus"
+                       class="form-control"
+                       required>
+            </div>
+        
+        </div>
+
+                <!-- KETERANGAN -->
+                <div class="form-group kondisi-field-keterangan">
+                    <label for="invKondisi_keterangan">
+                        Keterangan
+                    </label>
+                
+                    <textarea id="invKondisi_keterangan"
+                              class="form-control"
+                              rows="6"
+                              placeholder="Jelaskan kondisi aset secara lengkap..."></textarea>
+                </div>
+                
+                <!-- DOKUMEN PENDUKUNG -->
+                <div class="form-group kondisi-dokumen-group">
+                
+                    <label>
+                        Dokumen Pendukung
+                    </label>
+                
+                    <div id="invKondisi_dropzone"
+                         class="kondisi-dropzone"
+                         tabindex="0">
+                
+                        <div class="kondisi-dropzone-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                    
+                        <strong>Pilih atau Tempel Gambar / Dokumen</strong>
+                    
+                        <span>
+                            Klik untuk memilih file, atau tekan Ctrl + V untuk paste gambar
+                        </span>
+                    
+                        <small>
+                            Mendukung JPG, JPEG, PNG, dan PDF. Bisa memilih beberapa file.
+                        </small>
+                    
+                        <button type="button"
+                                id="invKondisi_btnPilihFile"
+                                class="btn-secondary">
+                            <i class="fas fa-folder-open"></i>
+                            Pilih File
+                        </button>
+                    
+                        <input type="file"
+                               id="invKondisi_dokumen"
+                               accept=".pdf,.jpg,.jpeg,.png"
+                               multiple
+                               hidden>
+                    </div>
+                
+                    <!-- PREVIEW FILE -->
+                    <div id="invKondisi_previewDokumen"
+                         class="kondisi-preview-dokumen">
+                    </div>
+                
+                </div>
+
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    Setiap perubahan kondisi akan disimpan sebagai
+                    riwayat baru. Riwayat sebelumnya tidak dihapus.
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn-secondary"
+                        id="invKondisi_btnBatal">
+                    Batal
+                </button>
+
+                {% if permissions.can_add %}
+                <button type="submit"
+                        class="btn-primary"
+                        id="invKondisi_btnSimpan">
+                    <i class="fas fa-save"></i>
+                    Simpan
+                </button>
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL DETAIL RIWAYAT KONDISI ASET
+===================================================== -->
+
+<div class="modal-overlay"
+     id="invKondisi_modalDetail">
+
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3>Riwayat Kondisi Aset</h3>
+                <p>Informasi dan perjalanan kondisi aset.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="invKondisi_btnTutupDetail">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- IDENTITAS ASET -->
+            <div class="detail-aset-box">
+
+                <div class="detail-item">
+                    <label>Kode Aset</label>
+                    <strong id="invKondisi_detailKode">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <label>Nama Aset</label>
+                    <strong id="invKondisi_detailNama">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <label>Kategori</label>
+                    <strong id="invKondisi_detailKategori">-</strong>
+                </div>
+
+            </div>
+
+            <!-- KONDISI TERAKHIR -->
+            <div class="detail-status-box">
+                <label>Kondisi Terakhir</label>
+                <div id="invKondisi_detailStatus">-</div>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="detail-riwayat-section">
+
+                <h4>
+                    <i class="fas fa-history"></i>
+                    Timeline Riwayat
+                </h4>
+
+                <div id="invKondisi_timeline">
+                    <div class="empty-state">
+                        Belum ada riwayat kondisi aset.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button"
+                    class="btn-secondary"
+                    id="invKondisi_btnTutupDetailFooter">
+                Tutup
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+    window.INV_KONDISI_ASET = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<script src="{{ url_for('static', filename='js/inventaris/inv_kondisi_aset/inv_kondisi_aset.js') }}"></script>
+
+{% endblock %}

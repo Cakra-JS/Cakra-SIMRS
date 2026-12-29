@@ -1,0 +1,2019 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   BEDAH CENTRAL
+   ASESMEN PRA ANESTESI / PRA SEDASI
+   RM 035 - PRISCILLA MEDICAL CENTER
+
+   File: ok_asesmen_pra_anestesi.css
+   Sesuai dengan HTML pada ok_asesmen_pra_anestesi.js
+========================================================= */
+
+
+/* =========================================================
+   ROOT VARIABLE
+========================================================= */
+
+:root {
+    --anestesi-primary: #084772;
+    --anestesi-secondary: #0EA5E9;
+    --anestesi-gradient: linear-gradient(
+        135deg,
+        #084772 0%,
+        #0EA5E9 100%
+    );
+
+    --anestesi-bg: #f4f8fc;
+    --anestesi-card: #ffffff;
+    --anestesi-border: #dce6ef;
+
+    --anestesi-text: #243447;
+    --anestesi-muted: #64748b;
+
+    --anestesi-success: #16a34a;
+    --anestesi-danger: #dc2626;
+    --anestesi-warning: #d97706;
+
+    --anestesi-radius: 12px;
+    --anestesi-shadow: 0 15px 45px rgba(15, 23, 42, 0.22);
+}
+
+
+/* =========================================================
+   MODAL OVERLAY
+========================================================= */
+
+.ok-asesmen-anestesi-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    box-sizing: border-box;
+}
+
+.ok-asesmen-anestesi-overlay.active {
+    display: flex;
+}
+
+
+/* =========================================================
+   MODAL CONTAINER
+========================================================= */
+
+.ok-asesmen-anestesi-modal {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 1250px;
+
+    height: auto;
+    max-height: 94vh;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: var(--anestesi-bg);
+    border-radius: 16px;
+
+    box-shadow: var(--anestesi-shadow);
+
+    animation: anestesiModalIn 0.22s ease-out;
+    box-sizing: border-box;
+}
+
+@keyframes anestesiModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.ok-asesmen-anestesi-header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    flex-shrink: 0;
+
+    padding: 17px 24px;
+
+    color: #ffffff;
+    background: var(--anestesi-gradient);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ok-asesmen-anestesi-header-title {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.ok-asesmen-anestesi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    color: #ffffff;
+    font-size: 21px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+}
+
+.ok-asesmen-anestesi-header-title h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    letter-spacing: 0.2px;
+}
+
+.ok-asesmen-anestesi-header-title span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   BUTTON CLOSE
+========================================================= */
+
+.ok-asesmen-anestesi-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    color: #ffffff;
+    font-size: 19px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.ok-asesmen-anestesi-close:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.3);
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   MODAL BODY
+========================================================= */
+
+.ok-asesmen-anestesi-body {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 22px 24px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 transparent;
+
+    box-sizing: border-box;
+}
+
+.ok-asesmen-anestesi-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ok-asesmen-anestesi-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ok-asesmen-anestesi-body::-webkit-scrollbar-thumb {
+    background: #a8b7c8;
+    border-radius: 10px;
+}
+
+.ok-asesmen-anestesi-body::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#formAsesmenPraAnestesi {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   IDENTITAS PASIEN - 3 KOLOM
+========================================================= */
+
+.ok-anestesi-patient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px 18px;
+    width: 100%;
+}
+
+/* Label dan input sejajar */
+.ok-anestesi-patient-grid .ok-anestesi-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Label di sebelah kiri */
+.ok-anestesi-patient-grid .ok-anestesi-field label {
+    flex: 0 0 105px;
+    width: 105px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--anestesi-text);
+}
+
+/* Input di sebelah kanan */
+.ok-anestesi-patient-grid .ok-anestesi-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 8px 10px;
+
+    border: 1px solid var(--anestesi-border);
+    border-radius: 7px;
+
+    background: #f5f8fb;
+    color: #344054;
+
+    font-family: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.ok-anestesi-patient-grid .ok-anestesi-field input[readonly] {
+    cursor: default;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+    .ok-anestesi-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ok-anestesi-patient-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-patient-grid .ok-anestesi-field label {
+        flex-basis: 100px;
+        width: 100px;
+    }
+}
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.ok-anestesi-section-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+
+    color: var(--anestesi-primary);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    border-bottom: 1px solid #e8eef5;
+}
+
+.ok-anestesi-section-title i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    flex-shrink: 0;
+
+    color: #ffffff;
+    font-size: 13px;
+
+    background: var(--anestesi-gradient);
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.ok-anestesi-subtitle {
+    display: flex;
+    align-items: center;
+
+    margin-top: 20px;
+    margin-bottom: 13px;
+    padding-left: 10px;
+
+    color: var(--anestesi-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    border-left: 3px solid var(--anestesi-secondary);
+}
+
+
+/* =========================================================
+   PATIENT IDENTITY
+========================================================= */
+
+.ok-anestesi-patient-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px 18px;
+
+    width: 100%;
+}
+
+.ok-anestesi-patient-grid .ok-anestesi-field {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   GENERAL GRID
+========================================================= */
+
+.ok-anestesi-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px 18px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   VITAL SIGN GRID
+========================================================= */
+
+.ok-anestesi-vital-grid {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   FIELD
+========================================================= */
+
+.ok-anestesi-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+    width: 100%;
+}
+
+.ok-anestesi-field label {
+    display: block;
+
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   INPUT / TEXTAREA / SELECT
+========================================================= */
+
+#modalAsesmenPraAnestesi input[type="text"],
+#modalAsesmenPraAnestesi input[type="number"],
+#modalAsesmenPraAnestesi input[type="time"],
+#modalAsesmenPraAnestesi input[type="date"],
+#modalAsesmenPraAnestesi select,
+#modalAsesmenPraAnestesi textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: 40px;
+
+    margin: 0;
+    padding: 9px 12px;
+
+    color: var(--anestesi-text);
+
+    background: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    outline: none;
+
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#modalAsesmenPraAnestesi textarea {
+    min-height: 85px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+#modalAsesmenPraAnestesi input:focus,
+#modalAsesmenPraAnestesi select:focus,
+#modalAsesmenPraAnestesi textarea:focus {
+    border-color: var(--anestesi-secondary);
+
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+
+    background: #ffffff;
+}
+
+#modalAsesmenPraAnestesi input::placeholder,
+#modalAsesmenPraAnestesi textarea::placeholder {
+    color: #94a3b8;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+#modalAsesmenPraAnestesi input[readonly] {
+    color: #475569;
+
+    background: #f1f5f9;
+
+    border-color: #e2e8f0;
+
+    cursor: default;
+}
+
+#modalAsesmenPraAnestesi input:disabled,
+#modalAsesmenPraAnestesi select:disabled,
+#modalAsesmenPraAnestesi textarea:disabled {
+    color: #64748b;
+
+    background: #f1f5f9;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RADIO BUTTON ROW
+========================================================= */
+
+.ok-anestesi-radio-row {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.ok-anestesi-radio-row label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 39px;
+
+    margin: 0;
+    padding: 8px 15px;
+
+    color: #334155;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe4ed;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.ok-anestesi-radio-row label:hover {
+    color: var(--anestesi-primary);
+
+    background: #f0f9ff;
+
+    border-color: var(--anestesi-secondary);
+}
+
+.ok-anestesi-radio-row label:has(input:checked) {
+    color: var(--anestesi-primary);
+
+    background: #e0f2fe;
+
+    border-color: var(--anestesi-secondary);
+}
+
+.ok-anestesi-radio-row input[type="radio"] {
+    width: 16px;
+    height: 16px;
+
+    min-height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    accent-color: var(--anestesi-secondary);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   CHECKBOX GRID - RENCANA ANESTESI
+========================================================= */
+
+.ok-anestesi-checkbox-grid {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+.ok-anestesi-checkbox-grid label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 43px;
+
+    margin: 0;
+    padding: 9px 12px;
+
+    color: #334155;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe4ed;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.ok-anestesi-checkbox-grid label:hover {
+    color: var(--anestesi-primary);
+
+    background: #f0f9ff;
+
+    border-color: var(--anestesi-secondary);
+}
+
+.ok-anestesi-checkbox-grid label:has(input:checked) {
+    color: var(--anestesi-primary);
+
+    background: #e0f2fe;
+
+    border-color: var(--anestesi-secondary);
+}
+
+.ok-anestesi-checkbox-grid input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+
+    min-height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    accent-color: var(--anestesi-secondary);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   ASA SELECT
+========================================================= */
+
+#anestesi_klasifikasi_asa {
+    font-weight: 700;
+    color: var(--anestesi-primary);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.ok-asesmen-anestesi-footer {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    padding: 15px 24px;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--anestesi-border);
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.ok-anestesi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 125px;
+    min-height: 41px;
+
+    padding: 10px 17px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.ok-anestesi-btn i {
+    font-size: 12px;
+}
+
+.ok-anestesi-btn.primary {
+    color: #ffffff;
+
+    background: var(--anestesi-gradient);
+
+    box-shadow: 0 3px 8px rgba(8, 71, 114, 0.15);
+}
+
+.ok-anestesi-btn.primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(8, 71, 114, 0.2);
+}
+
+.ok-anestesi-btn.secondary {
+    color: #334155;
+
+    background: #e2e8f0;
+}
+
+.ok-anestesi-btn.secondary:hover:not(:disabled) {
+    color: #1e293b;
+
+    background: #cbd5e1;
+}
+
+.ok-anestesi-btn:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   INVALID FIELD
+========================================================= */
+
+#modalAsesmenPraAnestesi .is-invalid {
+    border-color: var(--anestesi-danger) !important;
+
+    background: #fff7f7 !important;
+
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08) !important;
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+#modalAsesmenPraAnestesi ::selection {
+    color: #ffffff;
+
+    background: var(--anestesi-primary);
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .ok-asesmen-anestesi-modal {
+        max-width: 95%;
+    }
+
+    .ok-anestesi-patient-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ok-anestesi-checkbox-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE SMALL TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .ok-asesmen-anestesi-overlay {
+        padding: 10px;
+    }
+
+    .ok-asesmen-anestesi-modal {
+        max-width: 100%;
+        max-height: 96vh;
+
+        border-radius: 13px;
+    }
+
+    .ok-asesmen-anestesi-header {
+        padding: 14px 17px;
+    }
+
+    .ok-asesmen-anestesi-header-title h3 {
+        font-size: 16px;
+    }
+
+    .ok-asesmen-anestesi-body {
+        padding: 15px;
+    }
+
+    .ok-anestesi-section {
+        padding: 15px;
+        margin-bottom: 13px;
+    }
+
+    .ok-anestesi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-anestesi-checkbox-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-asesmen-anestesi-footer {
+        padding: 12px 15px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .ok-asesmen-anestesi-overlay {
+        align-items: stretch;
+
+        padding: 0;
+    }
+
+    .ok-asesmen-anestesi-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        max-width: 100%;
+
+        border-radius: 0;
+    }
+
+    .ok-asesmen-anestesi-header {
+        padding: 12px 14px;
+    }
+
+    .ok-asesmen-anestesi-icon {
+        width: 39px;
+        height: 39px;
+
+        font-size: 18px;
+    }
+
+    .ok-asesmen-anestesi-header-title h3 {
+        font-size: 14px;
+    }
+
+    .ok-asesmen-anestesi-header-title span {
+        font-size: 10px;
+    }
+
+    .ok-asesmen-anestesi-close {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ok-asesmen-anestesi-body {
+        padding: 12px;
+    }
+
+    .ok-anestesi-section {
+        padding: 13px;
+
+        margin-bottom: 12px;
+
+        border-radius: 10px;
+    }
+
+    .ok-anestesi-section-title {
+        font-size: 13px;
+
+        margin-bottom: 14px;
+    }
+
+    .ok-anestesi-patient-grid,
+    .ok-anestesi-grid {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .ok-anestesi-checkbox-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .ok-anestesi-checkbox-grid label {
+        justify-content: flex-start;
+
+        padding: 9px 10px;
+
+        font-size: 11px;
+    }
+
+    .ok-anestesi-radio-row {
+        gap: 8px;
+    }
+
+    .ok-anestesi-radio-row label {
+        flex: 1;
+
+        min-width: 90px;
+
+        padding: 8px 10px;
+
+        font-size: 11px;
+    }
+
+    #modalAsesmenPraAnestesi input[type="text"],
+    #modalAsesmenPraAnestesi input[type="number"],
+    #modalAsesmenPraAnestesi input[type="time"],
+    #modalAsesmenPraAnestesi select,
+    #modalAsesmenPraAnestesi textarea {
+        font-size: 13px;
+    }
+
+    .ok-asesmen-anestesi-footer {
+        display: flex;
+        flex-direction: column-reverse;
+
+        gap: 8px;
+
+        padding: 11px 12px;
+    }
+
+    .ok-anestesi-btn {
+        width: 100%;
+
+        min-height: 42px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-radio-row label {
+        min-width: 75px;
+    }
+
+}
+
+
+/* =========================================================
+   BODY SCROLL LOCK SUPPORT
+========================================================= */
+
+body:has(#modalAsesmenPraAnestesi.active) {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FONT AWESOME ICON ALIGNMENT
+========================================================= */
+
+.ok-asesmen-anestesi-header i,
+.ok-anestesi-section-title i,
+.ok-anestesi-btn i {
+    line-height: 1;
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    .ok-asesmen-anestesi-overlay {
+        position: static;
+
+        display: block;
+
+        padding: 0;
+
+        background: #ffffff;
+    }
+
+    .ok-asesmen-anestesi-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+
+        overflow: visible;
+
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .ok-asesmen-anestesi-body {
+        overflow: visible;
+    }
+
+    .ok-asesmen-anestesi-close,
+    .ok-asesmen-anestesi-footer {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   RIWAYAT MEDIS - FIELD INLINE YA/TIDAK
+========================================================= */
+.ok-anestesi-riwayat-card { padding:16px 18px; }
+.ok-anestesi-subsection { width:100%; min-width:0; padding:12px 0; border-bottom:1px solid var(--anestesi-border); box-sizing:border-box; }
+.ok-anestesi-subsection:first-child { padding-top:0; }
+.ok-anestesi-subsection:last-child { padding-bottom:0; border-bottom:0; }
+.ok-anestesi-subsection > .ok-anestesi-section-title { margin-bottom:14px; }
+.ok-anestesi-inline-field { display:flex; align-items:center; gap:16px; min-height:38px; margin-bottom:10px; }
+.ok-anestesi-inline-field > label { flex:0 0 155px; width:155px; margin:0; color:#334155; font-size:12px; font-weight:700; line-height:1.5; }
+.ok-anestesi-inline-field .ok-anestesi-radio-row { display:flex; flex-direction:row; align-items:center; flex-wrap:nowrap; gap:6px; margin:0; }
+.ok-anestesi-inline-field .ok-anestesi-radio-row label { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; margin:0; padding:6px 11px; border:1px solid #dbe4ed; border-radius:7px; background:#f8fafc; font-size:11px; font-weight:600; white-space:nowrap; cursor:pointer; }
+.ok-anestesi-inline-field .ok-anestesi-radio-row input[type="radio"] { width:14px; height:14px; min-height:14px; margin:0; padding:0; }
+.ok-anestesi-inline-field .ok-anestesi-radio-row label:has(input:checked) { color:var(--anestesi-primary); background:#e0f2fe; border-color:var(--anestesi-secondary); }
+.ok-anestesi-subsection > .ok-anestesi-field { margin:0; }
+.ok-anestesi-subsection > .ok-anestesi-grid { display:grid; grid-template-columns:minmax(180px,0.42fr) minmax(0,1fr); gap:14px; align-items:end; margin-top:8px; }
+@media (max-width:650px) { .ok-anestesi-inline-field { flex-wrap:wrap; gap:7px; } .ok-anestesi-inline-field > label { flex:0 0 100%; width:100%; } .ok-anestesi-subsection > .ok-anestesi-grid { grid-template-columns:1fr; gap:10px; } }
+
+
+/* =========================================================
+   REDESIGN ASESMEN PRA ANESTESI
+   LAYOUT BARU SESUAI MOCKUP
+========================================================= */
+
+/* MODAL */
+.ok-asesmen-anestesi-modal {
+    max-width: 1500px;
+    width: 96%;
+    max-height: 96vh;
+    border-radius: 14px;
+}
+
+/* BODY */
+.ok-asesmen-anestesi-body {
+    padding: 16px 22px;
+    background: #f4f8fd;
+}
+
+/* FORM */
+#formAsesmenPraAnestesi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* SEMUA PANEL */
+#modalAsesmenPraAnestesi .ok-anestesi-section {
+    min-width: 0;
+    padding: 16px 18px;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 13px;
+    box-shadow: 0 2px 5px rgba(15, 50, 90, 0.04);
+    box-sizing: border-box;
+}
+
+/* HEADER PANEL */
+#modalAsesmenPraAnestesi .ok-anestesi-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -16px -18px 16px;
+    padding: 10px 15px;
+    color: #084772;
+    background: #e4f0fd;
+    border: none;
+    border-radius: 12px 12px 0 0;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#modalAsesmenPraAnestesi .ok-anestesi-section-title i {
+    width: 27px;
+    height: 27px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #084772, #0ea5e9);
+    border-radius: 7px;
+}
+
+/* IDENTITAS DAN RENCANA OPERASI */
+.ok-anestesi-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* IDENTITAS PASIEN */
+.ok-anestesi-identity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+}
+
+.ok-anestesi-identity-grid .ok-anestesi-field {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.ok-anestesi-identity-grid .ok-anestesi-field label {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-anestesi-identity-grid .ok-anestesi-field input {
+    height: 30px;
+    min-height: 30px;
+    padding: 4px 6px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ok-anestesi-identity-grid .ok-anestesi-full {
+    grid-column: 1 / -1;
+}
+
+/* GRID UTAMA */
+.ok-anestesi-main-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.ok-anestesi-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* FIELD UMUM */
+#modalAsesmenPraAnestesi .ok-anestesi-field {
+    gap: 5px;
+}
+
+#modalAsesmenPraAnestesi .ok-anestesi-field label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#modalAsesmenPraAnestesi input[type="text"],
+#modalAsesmenPraAnestesi input[type="number"],
+#modalAsesmenPraAnestesi input[type="time"],
+#modalAsesmenPraAnestesi select,
+#modalAsesmenPraAnestesi textarea {
+    min-height: 36px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#modalAsesmenPraAnestesi textarea {
+    min-height: 54px;
+}
+
+/* JARAK RIWAYAT */
+.ok-anestesi-main-grid > .ok-anestesi-section > .ok-anestesi-field {
+    margin-bottom: 11px;
+}
+
+/* BARIS PILIHAN YA / TIDAK */
+.ok-anestesi-choice-row {
+    display: grid;
+    grid-template-columns: 130px 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #e8eef5;
+}
+
+.ok-anestesi-choice-label {
+    color: #243447;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ok-anestesi-choice-row .ok-anestesi-radio-row {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+}
+
+.ok-anestesi-choice-row .ok-anestesi-radio-row label {
+    min-height: 36px;
+    min-width: 70px;
+    padding: 7px 10px;
+    background: #ffffff;
+    border: 1px solid #dbe4ed;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.ok-anestesi-choice-row .ok-anestesi-field {
+    margin: 0;
+}
+
+/* MAKAN TERAKHIR */
+.ok-anestesi-inline-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* PEMERIKSAAN FISIK */
+.ok-anestesi-right-column .ok-anestesi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+}
+
+
+/* TANDA VITAL */
+.ok-anestesi-vital-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    align-items: center;
+}
+
+.ok-anestesi-vital-grid .ok-anestesi-field {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+}
+
+.ok-anestesi-vital-grid .ok-anestesi-field label {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.ok-anestesi-vital-grid .ok-anestesi-field input {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+}
+
+/* TEKANAN DARAH */
+.ok-anestesi-td-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ok-anestesi-td-wrapper input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    text-align: center;
+}
+
+.ok-anestesi-td-separator {
+    flex: 0 0 auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .ok-anestesi-vital-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PENUNJANG */
+#formAsesmenPraAnestesi > .ok-anestesi-section
+.ok-anestesi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* BAGIAN BAWAH */
+.ok-anestesi-bottom-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* CHECKBOX RENCANA ANESTESI */
+.ok-anestesi-checkbox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ok-anestesi-checkbox-grid label {
+    justify-content: flex-start;
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 11px;
+}
+
+/* LAIN-LAIN */
+.ok-anestesi-bottom-grid .ok-anestesi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* FOOTER */
+.ok-asesmen-anestesi-footer {
+    padding: 12px 22px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+    .ok-anestesi-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+    .ok-anestesi-identity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-choice-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .ok-anestesi-inline-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-vital-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-anestesi-right-column .ok-anestesi-grid,
+    .ok-anestesi-bottom-grid .ok-anestesi-grid,
+    #formAsesmenPraAnestesi > .ok-anestesi-section
+    .ok-anestesi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-anestesi-checkbox-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   PEMERIKSAAN PENUNJANG - ASESMEN PRA ANESTESI
+========================================================= */
+
+.ok-anestesi-hasil-penunjang {
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #334155;
+}
+
+/* HEADER DAN NOMOR ORDER */
+
+.ok-anestesi-hasil-item {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.ok-anestesi-hasil-item > strong {
+    display: block;
+    color: #075985;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dbeafe;
+}
+
+/* =========================================================
+   LABORATORIUM
+========================================================= */
+
+.ok-anestesi-lab-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.ok-anestesi-lab-header {
+    display: grid;
+    grid-template-columns: minmax(130px, 1.5fr) minmax(75px, 0.8fr) minmax(100px, 1fr) 45px;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid #dbeafe;
+    min-width: 430px;
+}
+
+.ok-anestesi-lab-group {
+    padding: 10px 12px 5px;
+    background: #f1f5f9;
+    color: #075985;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ok-anestesi-lab-pemeriksaan {
+    padding: 8px 12px 5px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ok-anestesi-lab-row {
+    display: grid;
+    grid-template-columns: minmax(130px, 1.5fr) minmax(75px, 0.8fr) minmax(100px, 1fr) 45px;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 12px;
+    min-width: 430px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 11px;
+    transition: background 0.2s ease;
+}
+
+.ok-anestesi-lab-row:last-child {
+    border-bottom: none;
+}
+
+.ok-anestesi-lab-row:hover {
+    background: #f8fafc;
+}
+
+.ok-anestesi-lab-nama {
+    font-weight: 500;
+    color: #334155;
+}
+
+.ok-anestesi-lab-nilai {
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.ok-anestesi-lab-nilai strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ok-anestesi-lab-normal {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ok-anestesi-lab-flag {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* FLAG HASIL LAB */
+
+.ok-anestesi-lab-row.lab-high {
+    background: #fef2f2;
+}
+
+.ok-anestesi-lab-row.lab-high .ok-anestesi-lab-nilai,
+.ok-anestesi-lab-row.lab-high .ok-anestesi-lab-flag {
+    color: #dc2626;
+}
+
+.ok-anestesi-lab-row.lab-low {
+    background: #fffbeb;
+}
+
+.ok-anestesi-lab-row.lab-low .ok-anestesi-lab-nilai,
+.ok-anestesi-lab-row.lab-low .ok-anestesi-lab-flag {
+    color: #b45309;
+}
+
+.ok-anestesi-lab-row.lab-normal {
+    background: #f0fdf4;
+}
+
+.ok-anestesi-lab-row.lab-normal .ok-anestesi-lab-nilai,
+.ok-anestesi-lab-row.lab-normal .ok-anestesi-lab-flag {
+    color: #15803d;
+}
+
+/* =========================================================
+   RADIOLOGI
+========================================================= */
+
+.ok-anestesi-rad-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.ok-anestesi-rad-card {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.ok-anestesi-rad-title {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #075985;
+    font-size: 12px;
+}
+
+.ok-anestesi-rad-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ok-anestesi-rad-line {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ok-anestesi-rad-line strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #0f172a;
+    font-size: 11px;
+}
+
+/* FOTO RADIOLOGI */
+
+.ok-anestesi-rad-foto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ok-anestesi-rad-foto {
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #f8fafc;
+}
+
+.ok-anestesi-rad-foto img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #e2e8f0;
+    cursor: zoom-in;
+}
+
+.ok-anestesi-rad-foto small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   STATUS LOADING, ERROR DAN KOSONG
+========================================================= */
+
+.ok-penerimaan-hasil-loading {
+    padding: 12px;
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
+}
+
+.ok-penerimaan-hasil-error {
+    padding: 10px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 11px;
+}
+
+.ok-anestesi-hasil-kosong {
+    padding: 12px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+}
+
+.ok-anestesi-hasil-penunjang .text-muted {
+    padding: 8px 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .ok-anestesi-lab-header,
+    .ok-anestesi-lab-row {
+        grid-template-columns: minmax(110px, 1.3fr) 80px 100px 35px;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .ok-anestesi-rad-foto-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   DOKTER ANESTESI
+===================================================== */
+
+.ok-anestesi-dokter-row {
+    display: grid;
+    grid-template-columns: 130px 280px;
+    align-items: center;
+    gap: 10px;
+}
+
+.ok-anestesi-dokter-row > label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-anestesi-dokter-picker {
+    position: relative;
+    width: 280px;
+    z-index: 10020;
+}
+
+.ok-anestesi-dokter-picker input {
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+}
+
+/* DROPDOWN MUNCUL DI ATAS INPUT */
+.ok-anestesi-dokter-suggestions {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 5px);
+    top: auto;
+    left: 0;
+    right: 0;
+    z-index: 10021;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-shadow: 0 -5px 20px rgba(15, 23, 42, .15);
+}
+
+.ok-anestesi-dokter-suggestions.active {
+    display: block;
+}
+
+.ok-anestesi-dokter-option {
+    padding: 9px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ok-anestesi-dokter-option:hover {
+    background: #eff6ff;
+    color: #075985;
+}
+
+.ok-anestesi-dokter-empty {
+    padding: 10px 12px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.ok-anestesi-dokter-option.active {
+    background: #e0f2fe;
+    color: #075985;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .ok-anestesi-dokter-row {
+        grid-template-columns: 110px minmax(0, 280px);
+    }
+
+    .ok-anestesi-dokter-picker {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   FIX LAYOUT PEMERIKSAAN PENUNJANG
+   LAB | EKG
+   RAD | LAIN-LAIN
+========================================================= */
+
+/* Grid utama penunjang */
+#modalAsesmenPraAnestesi
+.ok-anestesi-section:has(#anestesi_hasil_laboratorium)
+.ok-anestesi-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 18px;
+    row-gap: 20px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Setiap kolom */
+#modalAsesmenPraAnestesi
+.ok-anestesi-section:has(#anestesi_hasil_laboratorium)
+.ok-anestesi-grid > .ok-anestesi-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Container hasil LAB dan Radiologi */
+#modalAsesmenPraAnestesi .ok-anestesi-hasil-penunjang {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Wrapper hasil LAB */
+#modalAsesmenPraAnestesi .ok-anestesi-lab-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+/* Kartu hasil Radiologi */
+#modalAsesmenPraAnestesi .ok-anestesi-rad-wrapper,
+#modalAsesmenPraAnestesi .ok-anestesi-rad-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Foto Radiologi */
+#modalAsesmenPraAnestesi .ok-anestesi-rad-foto-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 110px));
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    #modalAsesmenPraAnestesi
+    .ok-anestesi-section:has(#anestesi_hasil_laboratorium)
+    .ok-anestesi-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+
+
+/* =========================================================
+   PERBESAR AREA JENIS ALERGI & KETERANGAN MEROKOK
+========================================================= */
+
+/* Perbesar tinggi keseluruhan baris */
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_alergi"]),
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_merokok"]) {
+    grid-template-columns: 110px 105px minmax(0, 1fr) !important;
+    gap: 12px;
+    min-height: 105px;
+    padding: 18px 0 !important;
+    align-items: center;
+}
+
+/* Area field keterangan */
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_alergi"])
+.ok-anestesi-field,
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_merokok"])
+.ok-anestesi-field {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    justify-content: center;
+}
+
+/* Input dibuat lebih tinggi */
+#modalAsesmenPraAnestesi #anestesi_jenis_alergi,
+#modalAsesmenPraAnestesi #anestesi_jumlah_merokok {
+    width: 100% !important;
+    height: 65px !important;
+    min-height: 65px !important;
+    padding: 14px !important;
+    font-size: 13px !important;
+    box-sizing: border-box;
+}
+
+/* Label tetap di atas input */
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_alergi"])
+.ok-anestesi-field label,
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_merokok"])
+.ok-anestesi-field label {
+    margin-bottom: 5px;
+}
+
+/* Radio tetap rapi */
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_alergi"])
+.ok-anestesi-radio-row,
+#modalAsesmenPraAnestesi
+.ok-anestesi-choice-row:has(input[name="anestesi_merokok"])
+.ok-anestesi-radio-row {
+    align-self: center;
+}

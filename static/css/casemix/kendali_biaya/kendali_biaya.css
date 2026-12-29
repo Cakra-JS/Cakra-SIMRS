@@ -1,0 +1,357 @@
+/* =====================================================================
+   KENDALI BIAYA (BILLING BERJALAN VS TARIF INA-CBGS) — SHARED & DASHBOARD
+   ===================================================================== */
+.kb-strip {
+    margin: 10px 14px 4px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cce3dc;
+    background: #f4fbf8;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.kb-strip.tone-good {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.kb-strip.tone-warn {
+    background: #fffbeb;
+    border-color: #fcd34d;
+}
+
+.kb-strip.tone-danger {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.kb-strip.tone-muted {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.kb-strip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.kb-strip-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.kb-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.kb-pill.tone-good { background: #dcfce7; color: #166534; }
+.kb-pill.tone-warn { background: #fef3c7; color: #92400e; }
+.kb-pill.tone-danger { background: #fee2e2; color: #b91c1c; }
+.kb-pill.tone-muted { background: #e2e8f0; color: #475569; }
+
+.kb-strip-nums {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #334155;
+}
+
+.kb-progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+}
+
+.kb-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.28s ease;
+}
+
+.kb-progress-fill.tone-good { background: #10b981; }
+.kb-progress-fill.tone-warn { background: #f59e0b; }
+.kb-progress-fill.tone-danger { background: #ef4444; }
+.kb-progress-fill.tone-muted { background: #94a3b8; }
+
+.kb-strip-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: #475569;
+}
+
+.kb-btn-xs {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #0e5a51;
+    background: #ffffff;
+    color: #0e5a51;
+    white-space: nowrap;
+}
+
+.kb-btn-xs:hover {
+    background: #0e5a51;
+    color: #ffffff;
+}
+
+/* Casemix card compact widget */
+.kb-card-box {
+    margin: 10px 0 6px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.kb-card-box.tone-good { background: #f0fdf4; border-color: #bbf7d0; }
+.kb-card-box.tone-warn { background: #fffbeb; border-color: #fde68a; }
+.kb-card-box.tone-danger { background: #fef2f2; border-color: #fecaca; }
+
+/* ---------------- DASHBOARD PAGE (/casemix/kendali_biaya) ---------------- */
+.kbd-page {
+    padding: 14px 18px 28px;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.kbd-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.kbd-breadcrumb strong { color: #0e5a51; }
+
+.kbd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.kbd-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b463f;
+}
+
+.kbd-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #5b6b68;
+}
+
+.kbd-kpi-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.kbd-kpi-card {
+    background: #ffffff;
+    border: 1px solid #d4e8e1;
+    border-radius: 12px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: 0 2px 8px rgba(14, 90, 81, 0.04);
+}
+
+.kbd-kpi-card.is-active {
+    border-color: #0e5a51;
+    box-shadow: 0 0 0 2px rgba(14, 90, 81, 0.16);
+}
+
+.kbd-kpi-lbl { font-size: 11.5px; font-weight: 600; color: #64748b; }
+.kbd-kpi-val { font-size: 21px; font-weight: 800; color: #0f172a; }
+.kbd-kpi-hint { font-size: 11px; color: #64748b; }
+
+.kbd-card {
+    background: #ffffff;
+    border: 1px solid #d4e8e1;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(14, 90, 81, 0.04);
+}
+
+.kbd-filter-bar {
+    padding: 13px 15px;
+    display: grid;
+    grid-template-columns: 165px 190px 180px 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+
+.kbd-fg { display: flex; flex-direction: column; gap: 4px; }
+.kbd-fg label { font-size: 11.5px; font-weight: 600; color: #0e5a51; }
+
+.kbd-control {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #c6ddd6;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.kbd-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.kbd-btn-primary { background: #0e5a51; color: #ffffff; }
+.kbd-btn-outline { background: #ffffff; color: #0e5a51; border-color: #8fd1bf; }
+
+.kbd-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, #0e5a51 0%, #147a6e 100%);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.kbd-table-wrap { overflow-x: auto; }
+.kbd-table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+.kbd-table thead th {
+    background: #eef7f4;
+    color: #0b463f;
+    font-weight: 700;
+    padding: 10px 11px;
+    text-align: left;
+    border-bottom: 1px solid #cce3dc;
+    white-space: nowrap;
+}
+.kbd-table thead th.num, .kbd-table tbody td.num { text-align: right; }
+.kbd-table tbody td { padding: 10px 11px; border-bottom: 1px solid #edf4f1; vertical-align: middle; }
+.kbd-table tbody tr:hover { background: #f8fcfb; }
+
+/* ---------------- MODAL RINCIAN KENDALI BIAYA ---------------- */
+.kb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    z-index: 99995;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.kb-modal {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.kb-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: #0e5a51;
+    color: #ffffff;
+}
+
+.kb-modal-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.kb-modal-close { background: transparent; border: none; color: #ffffff; font-size: 22px; cursor: pointer; }
+.kb-modal-body { padding: 16px 18px; overflow-y: auto; font-size: 12.5px; }
+.kb-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.kb-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.kb-box {
+    border: 1px solid #dcece6;
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #fcfefd;
+}
+
+.kb-box h4 {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e5a51;
+    border-bottom: 1px dashed #cbe3db;
+    padding-bottom: 5px;
+}
+
+.kb-pos-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #eef3f1;
+}
+
+.kb-pos-row:last-child { border-bottom: none; }
+
+@media (max-width: 1020px) {
+    .kbd-kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kbd-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+    .kbd-kpi-4, .kbd-filter-bar, .kb-grid-2 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,361 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_laporan_persediaan/inv_laporan_persediaan.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header laporan-persediaan-page-header">
+    <div>
+        <h2 class="page-title">Laporan Persediaan Barang</h2>
+        <p class="page-subtitle">
+            Informasi posisi stok dan nilai persediaan barang inventaris berdasarkan ruangan.
+        </p>
+    </div>
+
+    <div class="laporan-persediaan-header-actions">
+        <button type="button"
+                id="invLaporanPersediaan_btnRefresh"
+                class="btn-outline">
+            ↻ Refresh
+        </button>
+
+        <button type="button"
+                id="invLaporanPersediaan_btnCetak"
+                class="btn-primary">
+            <span class="btn-icon">🖨</span> Cetak Laporan
+        </button>
+    </div>
+</div>
+
+<!-- =====================================================
+     RINGKASAN PERSEDIAAN
+===================================================== -->
+
+<section class="laporan-persediaan-summary">
+
+    <div class="laporan-persediaan-summary-card">
+        <div class="summary-card-icon icon-barang">
+            📦
+        </div>
+        <div class="summary-card-info">
+            <span>Total Jenis Barang</span>
+            <strong id="invLaporanPersediaan_totalBarang">0</strong>
+            <small>Barang dengan stok tersedia</small>
+        </div>
+    </div>
+
+    <div class="laporan-persediaan-summary-card">
+        <div class="summary-card-icon icon-batch">
+            🗂️
+        </div>
+        <div class="summary-card-info">
+            <span>Total Batch</span>
+            <strong id="invLaporanPersediaan_totalBatch">0</strong>
+            <small>Batch stok aktif</small>
+        </div>
+    </div>
+
+    <div class="laporan-persediaan-summary-card summary-card-value">
+        <div class="summary-card-icon icon-nilai">
+            💰
+        </div>
+        <div class="summary-card-info">
+            <span>Total Nilai Persediaan</span>
+            <strong id="invLaporanPersediaan_totalNilai">Rp 0</strong>
+            <small>Nilai berdasarkan harga perolehan batch</small>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FILTER LAPORAN
+===================================================== -->
+
+
+<!-- =====================================================
+     FILTER LAPORAN PERSEDIAAN
+===================================================== -->
+
+<section class="panel laporan-persediaan-filter-panel">
+
+    <div class="laporan-persediaan-section-heading">
+        <div>
+            <h3>Filter Laporan Persediaan</h3>
+            <p>
+                Tentukan periode laporan dan filter barang yang ingin ditampilkan.
+            </p>
+        </div>
+    </div>
+
+    <div class="laporan-persediaan-filter-grid">
+
+        <!-- PERIODE LAPORAN -->
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_tanggalMulai">
+                Tanggal Mulai
+            </label>
+            <input
+                type="date"
+                id="invLaporanPersediaan_tanggalMulai">
+        </div>
+
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_tanggalAkhir">
+                Tanggal Akhir
+            </label>
+            <input
+                type="date"
+                id="invLaporanPersediaan_tanggalAkhir">
+        </div>
+
+        <!-- FILTER RUANGAN -->
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_filterRuangan">
+                Ruangan
+            </label>
+            <select id="invLaporanPersediaan_filterRuangan">
+                <option value="">Semua Ruangan</option>
+            </select>
+        </div>
+
+        <!-- FILTER JENIS -->
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_filterJenis">
+                Jenis Barang
+            </label>
+            <select id="invLaporanPersediaan_filterJenis">
+                <option value="">Semua Jenis</option>
+            </select>
+        </div>
+
+        <!-- FILTER KATEGORI -->
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_filterKategori">
+                Kategori Barang
+            </label>
+            <select id="invLaporanPersediaan_filterKategori">
+                <option value="">Semua Kategori</option>
+            </select>
+        </div>
+
+        <!-- FILTER TIPE -->
+        <div class="filter-group">
+            <label for="invLaporanPersediaan_filterTipe">
+                Tipe Barang
+            </label>
+            <select id="invLaporanPersediaan_filterTipe">
+                <option value="">Semua Tipe</option>
+            </select>
+        </div>
+
+        <!-- PENCARIAN -->
+        <div class="filter-group filter-search">
+            <label for="invLaporanPersediaan_filterPencarian">
+                Pencarian Barang
+            </label>
+            <input
+                type="text"
+                id="invLaporanPersediaan_filterPencarian"
+                placeholder="Cari kode / nama barang...">
+        </div>
+
+        <!-- ACTION -->
+        <div class="laporan-persediaan-filter-actions">
+
+            <button
+                type="button"
+                id="invLaporanPersediaan_btnReset"
+                class="btn-secondary">
+                Reset Filter
+            </button>
+
+            <button
+                type="button"
+                id="invLaporanPersediaan_btnCari"
+                class="btn-primary">
+                🔍 Tampilkan
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TABEL LAPORAN PERSEDIAAN
+===================================================== -->
+
+<section class="panel laporan-persediaan-table-panel">
+
+    <div class="laporan-persediaan-table-heading">
+        <div>
+            <h3>Daftar Persediaan Barang</h3>
+            <p>
+                Posisi stok barang berdasarkan batch dan lokasi ruangan.
+            </p>
+        </div>
+
+        <div class="laporan-persediaan-table-info">
+            <span id="invLaporanPersediaan_labelJumlahData">
+                0 data
+            </span>
+        </div>
+    </div>
+
+    
+    <div class="table-container">
+    
+        <table class="list-table laporan-persediaan-table">
+        
+            <thead>
+                <!-- HEADER GROUP -->
+                <tr>
+                    <th rowspan="2">No.</th>
+                    <th rowspan="2">Kode Barang</th>
+                    <th rowspan="2">Nama Barang</th>
+                    <th rowspan="2">Jenis</th>
+                    <th rowspan="2">Kategori</th>
+                    <th rowspan="2">Tipe</th>
+                    <th rowspan="2">Ruangan</th>
+                
+                    <th colspan="8" class="text-center group-satuan-besar">
+                        SATUAN BESAR
+                    </th>
+                
+                    <th colspan="8" class="text-center group-satuan-kecil">
+                        SATUAN KECIL
+                    </th>
+                </tr>
+            
+                <!-- SUB HEADER -->
+                <tr>
+                    <!-- SATUAN BESAR -->
+                    <th class="text-right">Saldo Awal</th>
+                    <th class="text-right">Persediaan Awal (Rp)</th>
+                    <th class="text-right">Qty Masuk</th>
+                    <th class="text-right">Persediaan Masuk (Rp)</th>
+                    <th class="text-right">Qty Keluar</th>
+                    <th class="text-right">Persediaan Keluar (Rp)</th>
+                    <th class="text-right">Saldo Akhir</th>
+                    <th class="text-right">Persediaan Akhir (Rp)</th>
+                
+                    <!-- SATUAN KECIL -->
+                    <th class="text-right">Saldo Awal</th>
+                    <th class="text-right">Persediaan Awal (Rp)</th>
+                    <th class="text-right">Qty Masuk</th>
+                    <th class="text-right">Persediaan Masuk (Rp)</th>
+                    <th class="text-right">Qty Keluar</th>
+                    <th class="text-right">Persediaan Keluar (Rp)</th>
+                    <th class="text-right">Saldo Akhir</th>
+                    <th class="text-right">Persediaan Akhir (Rp)</th>
+                </tr>
+            </thead>
+        
+            <tbody id="invLaporanPersediaan_tabelBody">
+                <tr>
+                    <td colspan="23" class="text-center">
+                        Memuat data persediaan...
+                    </td>
+                </tr>
+            </tbody>
+        
+            <tfoot id="invLaporanPersediaan_tabelFooter">
+                <tr>
+                    <th colspan="7" class="text-right">
+                        TOTAL PERSEDIAAN
+                    </th>
+                
+                    <!-- TOTAL SATUAN BESAR -->
+                    <th id="invLaporanPersediaan_besarSaldoAwal"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_besarNilaiAwal"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_besarQtyMasuk"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_besarNilaiMasuk"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_besarQtyKeluar"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_besarNilaiKeluar"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_besarSaldoAkhir"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_besarNilaiAkhir"
+                        class="text-right">Rp 0</th>
+                
+                    <!-- TOTAL SATUAN KECIL -->
+                    <th id="invLaporanPersediaan_kecilSaldoAwal"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_kecilNilaiAwal"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_kecilQtyMasuk"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_kecilNilaiMasuk"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_kecilQtyKeluar"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_kecilNilaiKeluar"
+                        class="text-right">Rp 0</th>
+                
+                    <th id="invLaporanPersediaan_kecilSaldoAkhir"
+                        class="text-right">0</th>
+                
+                    <th id="invLaporanPersediaan_kecilNilaiAkhir"
+                        class="text-right">Rp 0</th>
+                </tr>
+            </tfoot>
+        
+        </table>
+    
+        <!-- EMPTY STATE -->
+        <div id="invLaporanPersediaan_kondisiKosong"
+             class="empty-state"
+             style="display:none;">
+    
+            <div class="empty-icon">📦</div>
+    
+            <strong>Data persediaan tidak ditemukan</strong>
+    
+            <span>
+                Belum ada stok tersedia sesuai filter yang dipilih.
+            </span>
+        
+        </div>
+    
+    </div>
+
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for(
+    'static',
+    filename='js/inventaris/inv_laporan_persediaan/inv_laporan_persediaan.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

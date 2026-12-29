@@ -1,0 +1,345 @@
+.page-title{
+font-size:22px;
+font-weight:bold;
+margin-bottom:18px;
+}
+
+.top-controls{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:18px;
+}
+
+.btn-primary{
+background:#1f77ff;
+color:white;
+padding:8px 14px;
+border-radius:10px;
+border:none;
+cursor:pointer;
+}
+
+.btn-secondary{
+background:#e3e3e3;
+padding:8px 14px;
+border-radius:10px;
+border:none;
+cursor:pointer;
+}
+
+.table-container{
+background:#fff;
+padding:16px 18px;
+border-radius:20px;
+box-shadow:0 6px 20px rgba(0,0,0,0.06);
+}
+
+.list-table{
+width:100%;
+border-collapse:separate;
+border-spacing:0;
+font-size:13px;
+}
+
+.list-table thead th{
+padding:10px 12px;
+background:#084772;
+color:#fff;
+font-weight:600;
+}
+
+.list-table tbody td{
+padding:9px 10px;
+border-bottom:1px solid #e8e8e8;
+}
+
+.modal-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:2000; /* paling depan */
+}
+
+.modal-overlay.show{
+display:flex;
+}
+
+.modal-box{
+width:1400px;
+max-width:95vw;
+
+background:#fff;
+border-radius:14px;
+box-shadow:0 15px 40px rgba(0,0,0,0.18);
+}
+.modal-header{
+background:#184a78;
+color:#fff;
+padding:14px 20px;
+display:flex;
+justify-content:space-between;
+}
+
+.modal-body{
+padding:20px;
+}
+
+.modal-footer{
+padding:12px 20px;
+border-top:1px solid #ddd;
+display:flex;
+justify-content:flex-end;
+gap:10px;
+}
+
+.section-box{
+background:#fff;
+border-radius:14px;
+border:1px solid #e0e0e0;
+padding:20px;
+margin-bottom:22px;
+}
+
+.table-detail{
+width:100%;
+table-layout:fixed;
+}
+
+.table-detail input{
+width:100%;
+height:32px;
+}
+
+/* ===== FORM GRID (SAMA DENGAN PEMAKAIAN) ===== */
+
+.penerimaan-grid{
+display:grid;
+grid-template-columns:300px 300px auto;
+column-gap:24px;
+row-gap:14px;
+}
+
+.form-row{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.form-row label{
+width:110px;
+font-weight:600;
+font-size:13px;
+}
+
+
+/* ===== INPUT STYLE ===== */
+
+input,
+select{
+border-radius:8px;
+border:1px solid #cfd8dc;
+padding:6px 10px;
+font-size:13px;
+background:#ffffff;
+transition:0.2s;
+}
+
+input:focus,
+select:focus{
+border-color:#1976d2;
+box-shadow:0 0 4px rgba(25,118,210,0.25);
+}
+
+
+/* ===== DETAIL TABLE ===== */
+
+.table-detail{
+width:100%;
+table-layout:fixed;
+border-collapse:collapse;
+}
+
+.table-detail thead th{
+padding:8px;
+background:#f5faff;
+font-weight:600;
+}
+
+.table-detail tbody td{
+padding:6px 8px;
+}
+
+.table-detail input{
+width:100%;
+height:32px;
+box-sizing:border-box;
+}
+
+
+/* ===== COLUMN WIDTH ===== */
+
+.table-detail th:nth-child(1),
+.table-detail td:nth-child(1){
+width:150px;
+}
+
+.table-detail th:nth-child(2),
+.table-detail td:nth-child(2){
+width:60%;
+}
+
+.table-detail th:nth-child(3),
+.table-detail td:nth-child(3){
+width:120px;
+text-align:center;
+}
+
+.table-detail th:nth-child(4),
+.table-detail td:nth-child(4){
+width:120px;
+text-align:center;
+}
+
+.table-detail th:nth-child(5),
+.table-detail td:nth-child(5){
+width:60px;
+text-align:center;
+}
+
+/* Rounded header table seperti pemakaian */
+
+.list-table thead th:first-child{
+border-top-left-radius:8px;
+border-bottom-left-radius:8px;
+}
+
+.list-table thead th:last-child{
+border-top-right-radius:8px;
+border-bottom-right-radius:8px;
+}
+
+.modal-header{
+background:#184a78;
+color:#fff;
+padding:14px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+border-top-left-radius:14px;
+border-top-right-radius:14px;
+}
+
+.modal-close{
+background:transparent;
+border:none;
+font-size:18px;
+color:#fff;
+cursor:pointer;
+
+width:28px;
+height:28px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.modal-close:hover{
+color:#ffdede;
+}
+
+.table-detail th:nth-child(3),
+.table-detail td:nth-child(3){
+width:150px;
+}
+
+.table-detail th:nth-child(4),
+.table-detail td:nth-child(4){
+width:140px;
+}
+
+/* ===== AUTOCOMPLETE ===== */
+
+.autocomplete-list{
+position:absolute;
+top:100%;
+left:0;
+right:0;
+
+background:#ffffff;
+border:1px solid #dcdcdc;
+border-top:none;
+
+max-height:220px;
+overflow-y:auto;
+
+box-shadow:0 6px 16px rgba(0,0,0,0.12);
+z-index:9999;
+
+border-bottom-left-radius:8px;
+border-bottom-right-radius:8px;
+}
+
+.autocomplete-item{
+padding:8px 10px;
+font-size:13px;
+cursor:pointer;
+border-bottom:1px solid #f0f0f0;
+}
+
+.autocomplete-item:last-child{
+border-bottom:none;
+}
+
+.autocomplete-item:hover{
+background:#f2f8ff;
+}
+
+.table-detail{
+overflow:visible;
+}
+.autocomplete-item.active{
+    background:#e8f2ff;
+}
+
+.swal-top{
+    z-index: 999999 !important;
+}
+.swal2-container{
+    z-index: 999999 !important;
+}
+
+.row-highlight{
+background:#01fc2b !important;
+box-shadow:0 0 0 2px #01fc2b inset;
+}
+
+.header-pemusnahan{
+display:flex;
+align-items:center;
+gap:40px;
+margin-bottom:14px;
+}
+
+.header-form{
+display:flex;
+gap:20px;
+}
+
+#alasanPemusnahan{
+width:50%;
+min-height:70px;
+padding:10px 12px;
+
+border:1px solid #cfd8dc;
+border-radius:10px;
+
+font-size:13px;
+resize:vertical;
+}

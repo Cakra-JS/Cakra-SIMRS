@@ -1,0 +1,488 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block title %}Manajemen API Client{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin/api_client/api_client.css') }}?v=1.0.0">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="api-client-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+    <div class="api-page-header">
+
+        <div class="api-header-info">
+            <div class="api-header-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+
+            <div>
+                <h2>Manajemen API Client</h2>
+                <p>
+                    Kelola akses server eksternal yang terhubung
+                    dengan sistem DSmartHealth.
+                </p>
+            </div>
+        </div>
+
+        <button type="button"
+                class="api-btn api-btn-primary"
+                onclick="openModalApiClient()">
+
+            <i class="fas fa-plus"></i>
+            Tambah Server
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATISTIK
+    ====================================================== -->
+    <div class="api-stat-grid">
+
+        <div class="api-stat-card">
+            <div class="api-stat-icon blue">
+                <i class="fas fa-server"></i>
+            </div>
+
+            <div>
+                <span>Total Server</span>
+                <h3 id="statTotalClient">0</h3>
+            </div>
+        </div>
+
+
+        <div class="api-stat-card">
+            <div class="api-stat-icon green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+            <div>
+                <span>Server Aktif</span>
+                <h3 id="statActiveClient">0</h3>
+            </div>
+        </div>
+
+
+        <div class="api-stat-card">
+            <div class="api-stat-icon red">
+                <i class="fas fa-ban"></i>
+            </div>
+
+            <div>
+                <span>Server Nonaktif</span>
+                <h3 id="statInactiveClient">0</h3>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TABEL API CLIENT
+    ====================================================== -->
+    <div class="api-content-card">
+
+        <div class="api-card-header">
+
+            <div>
+                <h3>Daftar Server Eksternal</h3>
+                <p>
+                    Daftar server yang memiliki kredensial
+                    untuk mengakses API DSmartHealth.
+                </p>
+            </div>
+
+            <button type="button"
+                    class="api-btn api-btn-outline"
+                    onclick="loadApiClient()">
+
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+            </button>
+
+        </div>
+
+
+        <div class="api-table-toolbar">
+
+            <div class="api-search-box">
+                <i class="fas fa-search"></i>
+
+                <input type="text"
+                       id="searchApiClient"
+                       placeholder="Cari nama server atau API Key..."
+                       oninput="renderApiClient()">
+            </div>
+
+            <div class="api-table-info">
+                <span id="totalApiClient">0 server</span>
+            </div>
+
+        </div>
+
+
+        <div class="api-table-wrapper">
+
+            <table class="api-table">
+
+                <thead>
+                    <tr>
+                        <th width="60">No</th>
+                        <th>Nama Server</th>
+                        <th>API Key</th>
+                        <th>Status</th>
+                        <th>Tanggal Dibuat</th>
+                        <th width="190">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbodyApiClient">
+
+                    <tr>
+                        <td colspan="6" class="api-empty">
+                            Memuat data server...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INFORMASI KEAMANAN
+    ====================================================== -->
+    <div class="api-security-info">
+
+        <div class="api-security-icon">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <div>
+            <h4>Informasi Keamanan API</h4>
+
+            <p>
+                Setiap server eksternal memiliki API Key dan
+                API Secret masing-masing. Server yang dinonaktifkan
+                tidak dapat melakukan autentikasi ke API
+                DSmartHealth.
+            </p>
+
+            <ul>
+                <li>Gunakan HTTPS untuk seluruh komunikasi API.</li>
+                <li>Jangan membagikan API Secret kepada pihak lain.</li>
+                <li>Lakukan regenerasi credential jika terjadi kebocoran.</li>
+                <li>Simpan credential pada konfigurasi server, bukan browser.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL TAMBAH API CLIENT
+========================================================== -->
+<div class="api-modal-overlay"
+     id="modalApiClient"
+     style="display:none;">
+
+    <div class="api-modal">
+
+        <div class="api-modal-header">
+
+            <div>
+                <h3>Tambah Server Eksternal</h3>
+                <p>Daftarkan server yang akan terhubung ke DSmartHealth.</p>
+            </div>
+
+            <button type="button"
+                    class="api-modal-close"
+                    onclick="closeModalApiClient()">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="formApiClient"
+              onsubmit="saveApiClient(event)">
+
+            <div class="api-modal-body">
+
+                <div class="api-form-group">
+
+                    <label for="clientName">
+                        Nama Server <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="clientName"
+                           name="client_name"
+                           maxlength="150"
+                           placeholder="Contoh: SERVER_INTEGRASI_PMC"
+                           required>
+
+                    <small>
+                        Gunakan nama yang mudah dikenali.
+                    </small>
+
+                </div>
+
+                <div class="api-warning-box">
+                    <i class="fas fa-info-circle"></i>
+
+                    <span>
+                        API Key dan API Secret akan dibuat
+                        secara otomatis setelah server didaftarkan.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="api-modal-footer">
+
+                <button type="button"
+                        class="api-btn api-btn-outline"
+                        onclick="closeModalApiClient()">
+                    Batal
+                </button>
+
+                <button type="submit"
+                        class="api-btn api-btn-primary"
+                        id="btnSaveApiClient">
+
+                    <i class="fas fa-save"></i>
+                    Simpan Server
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL CREDENTIAL
+========================================================== -->
+<div class="api-modal-overlay"
+     id="modalApiCredential"
+     style="display:none;">
+
+    <div class="api-modal api-modal-credential">
+
+        <div class="api-modal-header">
+
+            <div>
+                <h3>Credential API Client</h3>
+                <p>Simpan credential berikut dengan aman.</p>
+            </div>
+
+            <button type="button"
+                    class="api-modal-close"
+                    onclick="closeCredentialModal()">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="api-modal-body">
+
+            <div class="api-success-banner">
+                <i class="fas fa-check-circle"></i>
+
+                <div>
+                    <strong>Credential berhasil dibuat</strong>
+                    <p>Secret hanya ditampilkan pada kesempatan ini.</p>
+                </div>
+            </div>
+
+
+            <div class="api-form-group">
+
+                <label>Nama Server</label>
+
+                <div class="api-copy-field">
+                    <input type="text"
+                           id="credentialClientName"
+                           readonly>
+
+                </div>
+
+            </div>
+
+
+            <div class="api-form-group">
+
+                <label>API Key</label>
+
+                <div class="api-copy-field">
+
+                    <input type="text"
+                           id="credentialApiKey"
+                           readonly>
+
+                    <button type="button"
+                            onclick="copyCredential('credentialApiKey')"
+                            title="Salin API Key">
+                        <i class="fas fa-copy"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="api-form-group">
+
+                <label>API Secret</label>
+
+                <div class="api-copy-field">
+
+                    <input type="password"
+                           id="credentialApiSecret"
+                           readonly>
+
+                    <button type="button"
+                            onclick="toggleCredentialSecret()"
+                            title="Tampilkan Secret">
+                        <i class="fas fa-eye"
+                           id="secretEyeIcon"></i>
+                    </button>
+
+                    <button type="button"
+                            onclick="copyCredential('credentialApiSecret')"
+                            title="Salin API Secret">
+                        <i class="fas fa-copy"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="api-danger-info">
+
+                <i class="fas fa-exclamation-triangle"></i>
+
+                <span>
+                    Jangan tutup popup sebelum API Secret disimpan.
+                    Secret hanya ditampilkan saat credential dibuat
+                    dan tidak dapat dilihat kembali melalui halaman ini.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="api-modal-footer">
+
+            <button type="button"
+                    class="api-btn api-btn-primary"
+                    onclick="closeCredentialModal()">
+
+                <i class="fas fa-check"></i>
+                Saya Sudah Menyimpan Credential
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL KONFIRMASI REGENERATE
+========================================================== -->
+<div class="api-modal-overlay"
+     id="modalRegenerateApi"
+     style="display:none;">
+
+    <div class="api-modal api-modal-small">
+
+        <div class="api-modal-header">
+
+            <div>
+                <h3>Regenerasi Credential</h3>
+                <p>Konfirmasi perubahan credential server.</p>
+            </div>
+
+            <button type="button"
+                    class="api-modal-close"
+                    onclick="closeRegenerateModal()">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="api-modal-body">
+
+            <div class="api-danger-info">
+                <i class="fas fa-exclamation-triangle"></i>
+
+                <span>
+                    API Key dan API Secret lama akan langsung
+                    tidak berlaku. Server eksternal harus
+                    diperbarui menggunakan credential baru.
+                </span>
+            </div>
+
+            <input type="hidden"
+                   id="regenerateClientId">
+
+        </div>
+
+
+        <div class="api-modal-footer">
+
+            <button type="button"
+                    class="api-btn api-btn-outline"
+                    onclick="closeRegenerateModal()">
+                Batal
+            </button>
+
+            <button type="button"
+                    class="api-btn api-btn-danger"
+                    onclick="confirmRegenerateApi()">
+
+                <i class="fas fa-sync-alt"></i>
+                Regenerasi
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin/api_client/api_client.js') }}?v=1.0.0"></script>
+{% endblock %}

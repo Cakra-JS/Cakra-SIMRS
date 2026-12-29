@@ -1,0 +1,427 @@
+
+/* =========================================================
+   DSMARTHEALTH
+   ASESMEN PRA BEDAH
+========================================================= */
+
+.ok-asesmen-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ok-asesmen-modal.active {
+    display: flex;
+}
+
+.ok-asesmen-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 31, 52, .72);
+    backdrop-filter: blur(4px);
+}
+
+.ok-asesmen-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, 100%);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    animation: okAsesmenShow .2s ease;
+}
+
+@keyframes okAsesmenShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.ok-asesmen-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: linear-gradient(
+        110deg,
+        #084772,
+        #0e6594
+    );
+    color: #fff;
+}
+
+.ok-asesmen-header-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.ok-asesmen-header-title {
+    flex: 1;
+}
+
+.ok-asesmen-header-title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ok-asesmen-header-title span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: .8;
+}
+
+.ok-asesmen-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,.14);
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.ok-asesmen-close:hover {
+    background: rgba(255,255,255,.28);
+}
+
+/* BODY */
+
+.ok-asesmen-body {
+    padding: 22px 25px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f7f9fc;
+}
+
+.ok-asesmen-section {
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #fff;
+    border: 1px solid #e3eaf0;
+    border-radius: 11px;
+}
+
+.ok-asesmen-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e9eef3;
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ok-asesmen-section-title i {
+    width: 31px;
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f4fc;
+    color: #0878aa;
+    border-radius: 8px;
+}
+
+/* GRID */
+
+/* GRID UMUM */
+.ok-asesmen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+/* =========================================================
+   INFORMASI ASESMEN - LABEL DAN INPUT SEJAJAR
+========================================================= */
+
+.ok-asesmen-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ok-asesmen-info-grid .ok-asesmen-field {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ok-asesmen-info-grid .ok-asesmen-field label {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.ok-asesmen-info-grid .ok-asesmen-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+/* IDENTITAS PASIEN - 3 KOLOM */
+.ok-asesmen-identity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 17px;
+}
+
+/* LABEL DAN INPUT SEJAJAR */
+.ok-asesmen-identity-grid .ok-asesmen-field {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.ok-asesmen-identity-grid .ok-asesmen-field label {
+    margin: 0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ok-asesmen-identity-grid .ok-asesmen-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+/* INPUT */
+
+.ok-asesmen-field input,
+.ok-asesmen-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #d5dee7;
+    border-radius: 7px;
+    background: #fff;
+    color: #263746;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: .2s;
+}
+
+.ok-asesmen-field input {
+    min-height: 40px;
+}
+
+.ok-asesmen-field textarea {
+    min-height: 85px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ok-asesmen-field input:focus,
+.ok-asesmen-field textarea:focus {
+    border-color: #0e88bd;
+    box-shadow: 0 0 0 3px rgba(14,136,189,.10);
+}
+
+.ok-asesmen-field input[readonly] {
+    background: #f0f4f8;
+    color: #526477;
+    cursor: default;
+}
+
+/* SIGNATURE */
+
+.ok-asesmen-signature {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.ok-asesmen-signature-box {
+    width: 280px;
+    text-align: center;
+    color: #34495e;
+    font-size: 12px;
+}
+
+.ok-asesmen-signature-box > span,
+.ok-asesmen-signature-box > strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.ok-asesmen-signature-space {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a1aebc;
+    font-style: italic;
+}
+
+.ok-asesmen-signature-name {
+    padding-top: 7px;
+    border-top: 1px solid #7c8996;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.ok-asesmen-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 24px;
+    border-top: 1px solid #e3eaf0;
+    background: #fff;
+}
+
+.ok-asesmen-footer-info {
+    color: #718096;
+    font-size: 11px;
+}
+
+.ok-asesmen-footer-info i {
+    color: #0b82b5;
+    margin-right: 5px;
+}
+
+.ok-asesmen-footer-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.ok-asesmen-btn {
+    min-height: 39px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: .2s;
+}
+
+.ok-asesmen-btn.secondary {
+    background: #edf1f5;
+    color: #526477;
+}
+
+.ok-asesmen-btn.secondary:hover {
+    background: #dce4ec;
+}
+
+.ok-asesmen-btn.primary {
+    background: #084772;
+    color: #fff;
+}
+
+.ok-asesmen-btn.primary:hover {
+    background: #0b6396;
+}
+
+/* BODY SCROLL */
+
+body.ok-asesmen-open {
+    overflow: hidden;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .ok-asesmen-modal {
+        padding: 8px;
+    }
+
+    .ok-asesmen-dialog {
+        max-height: 98vh;
+    }
+
+    .ok-asesmen-body {
+        padding: 12px;
+    }
+
+    .ok-asesmen-section {
+        padding: 14px;
+    }
+
+    .ok-asesmen-grid,
+    .ok-asesmen-clinical-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-asesmen-identity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-asesmen-field.full {
+        grid-column: auto;
+    }
+    .ok-asesmen-identity-grid .ok-asesmen-field.full {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 75px minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .ok-asesmen-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ok-asesmen-footer-actions {
+        justify-content: flex-end;
+    }
+}
+
+/* FIELD FULL WIDTH */
+.ok-asesmen-field.full {
+    grid-column: 1 / -1;
+}
+
+/* KHUSUS ALAMAT IDENTITAS */
+.ok-asesmen-identity-grid .ok-asesmen-field.full {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.ok-asesmen-identity-grid .ok-asesmen-field.full input {
+    width: 100%;
+    min-width: 0;
+}
+

@@ -1,0 +1,512 @@
+/* ============================================================
+   PAGE TITLE
+============================================================ */
+.page-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #084772;
+}
+
+/* ============================================================
+   FILTER BAR
+============================================================ */
+.top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.top-controls input[type="date"],
+.filter-select {
+    min-width: 180px;
+    padding: 8px 12px;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+    transition: .2s;
+}
+
+.top-controls input[type="date"]:focus,
+.filter-select:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14,165,233,.20);
+}
+
+.btn-primary,
+.btn-secondary{
+    border:none;
+    padding:9px 18px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:#0EA5E9;
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#0284c7;
+}
+
+.btn-secondary{
+    background:#E5E7EB;
+    color:#333;
+}
+
+.btn-secondary:hover{
+    background:#D1D5DB;
+}
+
+/* ============================================================
+   SUMMARY
+============================================================ */
+
+.summary-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+    margin-bottom:22px;
+
+}
+
+.summary-card{
+
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 6px 18px rgba(0,0,0,.05);
+    border-left:5px solid #0EA5E9;
+    transition:.25s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(0,0,0,.10);
+
+}
+
+.summary-title{
+
+    font-size:13px;
+    color:#6b7280;
+    margin-bottom:10px;
+
+}
+
+.summary-value{
+
+    font-size:30px;
+    font-weight:700;
+    color:#084772;
+
+}
+
+/* ============================================================
+   CHART
+============================================================ */
+
+.chart-grid{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:20px;
+
+}
+
+.chart-card{
+
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 6px 18px rgba(0,0,0,.05);
+
+}
+
+.chart-card:hover{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+}
+
+.chart-title{
+
+    font-size:15px;
+    font-weight:700;
+    color:#084772;
+    margin-bottom:15px;
+
+}
+
+.full-width{
+
+    grid-column:1/-1;
+
+}
+
+#chartDokter,
+#chartPoli,
+#chartTrend{
+
+    width:100%;
+    min-height:350px;
+
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.table-container{
+
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 6px 18px rgba(0,0,0,.05);
+    overflow:auto;
+
+}
+
+.laporan-table{
+
+    width:100%;
+    min-width:1100px;
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:13px;
+
+}
+
+.laporan-table thead th{
+
+    background:#084772;
+    color:#fff;
+    padding:12px;
+    text-align:left;
+    font-weight:600;
+
+}
+
+.laporan-table thead th:first-child{
+
+    border-top-left-radius:12px;
+
+}
+
+.laporan-table thead th:last-child{
+
+    border-top-right-radius:12px;
+
+}
+
+.laporan-table tbody td{
+
+    padding:10px 12px;
+    border-bottom:1px solid #ECECEC;
+
+}
+
+.laporan-table tbody tr:hover{
+
+    background:#F5FAFF;
+
+}
+
+/* ============================================================
+   BUTTON TABLE
+============================================================ */
+
+.btn-detail{
+
+    background:#0EA5E9;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:6px 12px;
+    cursor:pointer;
+    font-size:12px;
+    transition:.2s;
+
+}
+
+.btn-detail:hover{
+
+    background:#0284c7;
+
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+
+.popup{
+
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding-top:60px;
+
+    z-index:9999;
+
+}
+
+.popup.hidden{
+
+    display:none;
+
+}
+
+.popup-content{
+
+    background:#fff;
+    border-radius:18px;
+    width:1100px;
+    max-width:95%;
+
+    max-height:85vh;
+
+    padding:24px;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.20);
+
+    animation:fadeScale .2s ease;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.popup-content .table-container{
+
+    height:auto;
+
+    overflow:visible;
+
+    padding:0;
+
+    box-shadow:none;
+
+    border-radius:0;
+
+}
+.detail-table-wrapper thead th{
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.detail-table-wrapper{
+
+    height:420px;      /* atau 450px */
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:12px;
+
+}
+
+.modal-lg{
+
+    width:1200px;
+
+}
+
+.popup-content h3{
+
+    margin-bottom:20px;
+    color:#084772;
+
+}
+
+/* ============================================================
+   DETAIL SUMMARY
+============================================================ */
+
+.detail-summary{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+
+}
+
+.mini-card{
+
+    background:#F8FBFD;
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+    border:1px solid #E5E7EB;
+
+}
+
+.mini-card span{
+
+    display:block;
+    color:#6B7280;
+    font-size:12px;
+    margin-bottom:8px;
+
+}
+
+.mini-card h2{
+
+    color:#084772;
+    font-size:28px;
+    margin:0;
+
+}
+
+/* ============================================================
+   MODAL ACTION
+============================================================ */
+
+.modal-actions{
+
+    display:flex;
+    justify-content:flex-end;
+    margin-top:20px;
+
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+::-webkit-scrollbar{
+
+    width:8px;
+    height:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#C7D2FE;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#93C5FD;
+
+}
+
+/* ============================================================
+   SWEET ALERT
+============================================================ */
+
+.swal-zindex{
+
+    z-index:999999!important;
+
+}
+
+.swal2-container{
+
+    z-index:2147483647!important;
+
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes fadeScale{
+
+    from{
+
+        opacity:0;
+        transform:scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media(max-width:1100px){
+
+    .chart-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary-grid{
+
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    }
+
+    .popup-content{
+
+        width:95%;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .top-controls{
+
+        flex-direction:column;
+        align-items:stretch;
+
+    }
+
+    .top-controls input,
+    .filter-select,
+    .btn-primary,
+    .btn-secondary{
+
+        width:100%;
+
+    }
+
+    .summary-value{
+
+        font-size:24px;
+
+    }
+
+    .chart-card{
+
+        padding:15px;
+
+    }
+
+}

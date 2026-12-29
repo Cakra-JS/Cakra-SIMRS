@@ -1,0 +1,117 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/dokter/master_dokter.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Master Dokter</h2>
+
+<!-- ================= BUTTON TAMBAH ================= -->
+<div style="margin-bottom:12px;">
+    <button id="btnOpenDokter" class="btn-simpan">
+        ➕ Tambah Dokter
+    </button>
+</div>
+
+<!-- ================= TABLE DOKTER ================= -->
+<div class="table-container">
+    <table class="kunjungan-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Dokter</th>
+                <th>NIK</th>
+                <th>Gelar</th>
+                <th>SatuSehat</th>
+                <th>Status</th>
+                <th>Tanda Tangan</th>
+                <th style="width:110px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="dokterTableBody">
+            <tr>
+                <td colspan="8" style="text-align:center;">
+                    Belum ada data dokter
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ================= POPUP DOKTER ================= -->
+<div id="popupDokter" class="popup hidden">
+
+    <div class="popup-content popup-large">
+
+        <div class="popup-header">
+            <h3>Input Data Dokter</h3>
+            <button id="btnCloseDokter" class="popup-close">✖</button>
+        </div>
+
+        <div class="form-content">
+
+            <div class="tindakan-row-inline">
+                <label>Nama Dokter</label>
+                <input type="text" id="inputNamaDokter">
+            </div>
+
+            <div class="tindakan-row-inline">
+                <label>NIK</label>
+                <input type="text" id="inputNIK">
+            </div>
+
+            <div class="tindakan-row-inline">
+                <label>Gelar</label>
+                <input type="text" id="inputGelarDepan" placeholder="Depan">
+                <input type="text" id="inputGelarBelakang" placeholder="Belakang">
+            </div>
+
+            <div class="tindakan-row-inline">
+                <label>SatuSehat ID</label>
+                <input type="text" id="inputSatuSehat">
+            </div>
+
+            <div class="tindakan-row-inline">
+                <label>Status</label>
+                <select id="inputStatus">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="tindakan-row-inline">
+                <label>Tanda Tangan</label>
+                <input type="file" id="inputTandaTangan">
+            </div>
+
+            <div class="ruangan-section">
+                <label>Ruangan</label>
+                        
+                <div id="ruanganContainer" class="ruangan-container">
+                    <div style="font-size:12px;color:#999;">Loading...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="popup-footer">
+            <button id="btnSimpanDokter" class="btn-simpan">💾 Simpan</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= GLOBAL SCRIPT ================= -->
+<script>
+    const CAN_ADD = true;
+    const CAN_EDIT = true;
+    const CAN_DELETE = true;
+</script>
+
+<script src="{{ url_for('static', filename='js/admin/dokter/master_dokter.js') }}?v=1.0.0"></script>
+
+
+{% endblock %}

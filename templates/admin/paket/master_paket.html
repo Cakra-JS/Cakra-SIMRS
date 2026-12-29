@@ -1,0 +1,209 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/paket/master_paket.css') }}?v=1.0.1">
+{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Master Paket Pemeriksaan</h2>
+
+<div class="paket-top-controls">
+    <div class="paket-top-left">
+        <button type="button" class="btn-paket-add" id="btnTambahPaket">+ Tambah Paket</button>
+        <button type="button" class="btn-paket-refresh" id="btnRefreshPaket">🔄 Refresh</button>
+    </div>
+    <div class="paket-top-right">
+        <select id="filterPaketRuangan" class="paket-filter-select">
+            <option value="">Semua Ruangan</option>
+        </select>
+        <input type="text" id="searchPaketInput" class="paket-search-input" placeholder="Cari kode atau nama paket...">
+    </div>
+</div>
+
+<div class="paket-table-card">
+    <table class="paket-table">
+        <thead>
+            <tr>
+                <th style="width:45px;">No</th>
+                <th>Kode</th>
+                <th>Nama Paket</th>
+                <th>Ruangan</th>
+                <th>Cara Bayar / Kelas</th>
+                <th>Mode Harga</th>
+                <th>Harga Paket</th>
+                <th>Rincian Mapping</th>
+                <th>Status</th>
+                <th style="width:120px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyMasterPaket"></tbody>
+    </table>
+</div>
+
+<!-- MODAL TAMBAH / EDIT PAKET PEMERIKSAAN -->
+<div id="modalMasterPaket" class="paket-modal-overlay hidden">
+    <div class="paket-modal-box">
+        <div class="paket-modal-header">
+            <h3 id="modalPaketTitle">+ Tambah Paket Pemeriksaan</h3>
+            <button type="button" id="btnCloseModalPaket" class="paket-modal-close">✕</button>
+        </div>
+
+        <div class="paket-modal-body">
+            <input type="hidden" id="paket_id">
+
+            <!-- BAGIAN ATAS: IDENTITAS & HARGA PAKET -->
+            <div class="paket-form-grid">
+                <div class="paket-field">
+                    <label>Kode Paket <span class="req">*</span></label>
+                    <input type="text" id="paket_kode" placeholder="Mis: PKT-GIGI-01">
+                </div>
+                <div class="paket-field">
+                    <label>Nama Paket <span class="req">*</span></label>
+                    <input type="text" id="paket_nama" placeholder="Mis: Paket Cabut Gigi Sulung">
+                </div>
+                <div class="paket-field">
+                    <label>Ruangan / Poli (Opsional)</label>
+                    <select id="paket_ruangan"></select>
+                </div>
+                <div class="paket-field">
+                    <label>Cara Bayar</label>
+                    <select id="paket_carabayar"></select>
+                </div>
+                <div class="paket-field">
+                    <label>Kelas Pelayanan</label>
+                    <select id="paket_kelas"></select>
+                </div>
+                <div class="paket-field">
+                    <label>Mode Harga Paket</label>
+                    <select id="paket_mode_harga">
+                        <option value="OTOMATIS_SUM">Hitung Otomatis dari Rincian</option>
+                        <option value="HARGA_PAKET">Harga Paket Tetap (Flat)</option>
+                    </select>
+                </div>
+                <div class="paket-field">
+                    <label>Harga Paket (Rp)</label>
+                    <input type="number" id="paket_harga" min="0" value="0">
+                </div>
+                <div class="paket-field" style="justify-content:flex-end;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="paket_status" checked style="width:16px; height:16px;">
+                        <span>Paket Aktif</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- BAGIAN TENGAH: 3 TAB RINCIAN -->
+            <div class="paket-tabs">
+                <button type="button" class="paket-tab-btn active" data-ptab="ptabTindakan">🩺 Daftar Tindakan (<span id="cntPaketTindakan">0</span>)</button>
+                <button type="button" class="paket-tab-btn" data-ptab="ptabBmhp">📦 Daftar BMHP Ruangan (<span id="cntPaketBmhp">0</span>)</button>
+                <button type="button" class="paket-tab-btn" data-ptab="ptabObat">💊 Daftar Obat (<span id="cntPaketObat">0</span>)</button>
+            </div>
+
+            <!-- TAB 1: TINDAKAN -->
+            <div id="ptabTindakan" class="paket-tab-panel active">
+                <div class="paket-add-row">
+                    <div class="paket-pick-wrap" style="flex:2;">
+                        <input type="text" id="addPaketTindakanNama" readonly placeholder="Klik 🔍 untuk pilih tindakan..." style="flex:1; background:#F8FAFC;">
+                        <input type="hidden" id="addPaketTindakanId">
+                        <input type="hidden" id="addPaketTindakanTarifRef">
+                        <button type="button" class="btn-paket-lookup" onclick="openPaketPicker('TINDAKAN')">🔍 Pilih Tindakan</button>
+                    </div>
+                    <input type="number" id="addPaketTindakanQty" min="1" value="1" placeholder="Qty" style="width:75px;">
+                    <input type="number" id="addPaketTindakanHarga" min="0" placeholder="Harga paket (opsional)" style="width:165px;">
+                    <button type="button" id="btnAddPaketTindakan" class="btn-paket-subadd">+ Tambah Tindakan</button>
+                </div>
+                <table class="paket-sub-table">
+                    <thead>
+                        <tr><th>Nama Tindakan</th><th style="width:70px;">Qty</th><th style="width:130px;">Harga Satuan</th><th style="width:130px;">Subtotal</th><th style="width:60px;">Aksi</th></tr>
+                    </thead>
+                    <tbody id="tbodyPaketTindakan"></tbody>
+                </table>
+            </div>
+
+            <!-- TAB 2: BMHP -->
+            <div id="ptabBmhp" class="paket-tab-panel">
+                <div class="paket-add-row">
+                    <div class="paket-pick-wrap" style="flex:2;">
+                        <input type="text" id="addPaketBmhpNama" readonly placeholder="Klik 🔍 untuk pilih BMHP..." style="flex:1; background:#F8FAFC;">
+                        <input type="hidden" id="addPaketBmhpId">
+                        <input type="hidden" id="addPaketBmhpSatuan">
+                        <button type="button" class="btn-paket-lookup" onclick="openPaketPicker('BMHP')">🔍 Pilih BMHP</button>
+                    </div>
+                    <input type="number" id="addPaketBmhpQty" min="1" value="1" placeholder="Qty" style="width:75px;">
+                    <select id="addPaketBmhpTagih" style="width:185px;">
+                        <option value="1">Tagih Terpisah</option>
+                        <option value="0">Include dalam Tarif Paket</option>
+                    </select>
+                    <button type="button" id="btnAddPaketBmhp" class="btn-paket-subadd">+ Tambah BMHP</button>
+                </div>
+                <table class="paket-sub-table">
+                    <thead>
+                        <tr><th>Nama BMHP</th><th style="width:70px;">Qty</th><th style="width:90px;">Satuan</th><th style="width:170px;">Penanda Tagihan</th><th style="width:60px;">Aksi</th></tr>
+                    </thead>
+                    <tbody id="tbodyPaketBmhp"></tbody>
+                </table>
+            </div>
+
+            <!-- TAB 3: OBAT -->
+            <div id="ptabObat" class="paket-tab-panel">
+                <div class="paket-add-row">
+                    <div class="paket-pick-wrap" style="flex:2;">
+                        <input type="text" id="addPaketObatNama" readonly placeholder="Klik 🔍 untuk pilih obat..." style="flex:1; background:#F8FAFC;">
+                        <input type="hidden" id="addPaketObatId">
+                        <input type="hidden" id="addPaketObatSatuan">
+                        <button type="button" class="btn-paket-lookup" onclick="openPaketPicker('OBAT')">🔍 Pilih Obat</button>
+                    </div>
+                    <input type="number" id="addPaketObatQty" min="1" value="1" placeholder="Qty" style="width:75px;">
+                    <input type="text" id="addPaketObatSigna" placeholder="Signa (mis: 3x1 sesudah makan)" style="flex:1;">
+                    <button type="button" id="btnAddPaketObat" class="btn-paket-subadd">+ Tambah Obat</button>
+                </div>
+                <table class="paket-sub-table">
+                    <thead>
+                        <tr><th>Nama Obat</th><th style="width:70px;">Qty</th><th style="width:90px;">Satuan</th><th>Signa</th><th style="width:60px;">Aksi</th></tr>
+                    </thead>
+                    <tbody id="tbodyPaketObat"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="paket-modal-footer">
+            <button type="button" class="btn-paket-cancel" id="btnCancelModalPaket">Batal</button>
+            <button type="button" class="btn-paket-save" id="btnSimpanMasterPaket">💾 Simpan Paket</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PICKER TABEL (TINDAKAN / BMHP / OBAT) -->
+<div id="modalPaketItemPicker" class="paket-modal-overlay hidden" style="z-index:10050;">
+    <div class="paket-modal-box" style="max-width:860px;">
+        <div class="paket-modal-header">
+            <h3 id="paketPickerTitle">Pilih Item</h3>
+            <button type="button" id="btnClosePaketPicker" class="paket-modal-close">✕</button>
+        </div>
+
+        <div class="paket-modal-body">
+            <div class="paket-picker-toolbar">
+                <div class="paket-picker-info">
+                    <span id="paketPickerCountInfo">Menampilkan 0 hasil.</span>
+                    <select id="paketPickerPageSize" class="paket-page-size-sel">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                    <span>baris per halaman.</span>
+                </div>
+                <div class="paket-pagination" id="paketPickerPagination"></div>
+            </div>
+
+            <div class="paket-picker-table-wrap">
+                <table class="paket-picker-table">
+                    <thead id="paketPickerThead"></thead>
+                    <tbody id="paketPickerTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin/paket/master_paket.js') }}?v=1.0.1"></script>
+{% endblock %}

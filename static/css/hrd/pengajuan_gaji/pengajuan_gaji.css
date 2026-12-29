@@ -1,0 +1,3056 @@
+/* ==========================================================
+   PENGAJUAN GAJI PEGAWAI
+   DSmartHealth
+   Mengikuti tema Master Jadwal & Presensi
+========================================================== */
+
+:root {
+    --gaji-primary: #084772;
+    --gaji-primary-light: #0ea5e9;
+    --gaji-text: #1e293b;
+    --gaji-muted: #64748b;
+    --gaji-border: #e2e8f0;
+    --gaji-bg: #f8fafc;
+    --gaji-white: #ffffff;
+
+    --gaji-blue-soft: #e0f2fe;
+    --gaji-green-soft: #dcfce7;
+    --gaji-orange-soft: #fef3c7;
+    --gaji-red-soft: #fee2e2;
+    --gaji-purple-soft: #ede9fe;
+}
+
+/* SweetAlert berada di atas modal halaman */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.pengajuan-gaji-page-header,
+.gaji-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    margin: 0 0 6px;
+    color: var(--gaji-primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    margin: 0;
+    color: var(--gaji-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   FILTER / PERIODE GAJI
+========================================================== */
+
+.filter-card {
+    margin-bottom: 18px;
+    padding: 20px;
+    background: var(--gaji-white);
+    border: 1px solid #edf1f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.filter-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eaf5ff;
+    color: var(--gaji-primary);
+    font-size: 23px;
+}
+
+.filter-heading h3 {
+    margin: 0 0 4px;
+    color: var(--gaji-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.filter-heading p {
+    margin: 0;
+    color: var(--gaji-muted);
+    font-size: 12px;
+}
+
+.filter-form,
+.gaji-filter-form {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.2fr) minmax(150px, 1fr)
+                           minmax(150px, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.filter-field,
+.gaji-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-field label,
+.gaji-filter-field label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select,
+.gaji-filter-field input,
+.gaji-filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    box-sizing: border-box;
+    padding: 7px 10px;
+    border: 1px solid #d7e0e9;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--gaji-text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus,
+.gaji-filter-field input:focus,
+.gaji-filter-field select:focus {
+    outline: none;
+    border-color: var(--gaji-primary-light);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.filter-field input[readonly],
+.gaji-filter-field input[readonly] {
+    background: #f8fafc;
+    color: var(--gaji-muted);
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.btn-primary,
+.btn-gaji-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 9px;
+    background: #0d6efd;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover,
+.btn-gaji-primary:hover {
+    background: #0b5ed7;
+}
+
+.btn-primary:active,
+.btn-gaji-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-primary:disabled,
+.btn-gaji-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-cancel,
+.btn-gaji-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel:hover,
+.btn-gaji-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-success,
+.btn-gaji-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 9px;
+    background: #16a34a;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-success:hover,
+.btn-gaji-success:hover {
+    background: #15803d;
+}
+
+.btn-danger,
+.btn-gaji-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #b91c1c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-danger:hover,
+.btn-gaji-danger:hover {
+    background: #fee2e2;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+.btn-icon:hover {
+    background: #dbeafe;
+}
+
+.btn-icon.btn-icon-edit {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.btn-icon.btn-icon-delete {
+    border-color: #fecaca;
+    background: #fff1f2;
+    color: #b91c1c;
+}
+
+.btn-icon.btn-icon-delete:hover {
+    background: #fee2e2;
+}
+
+/* ==========================================================
+   SUMMARY CARD
+========================================================== */
+
+.gaji-summary,
+.pengajuan-gaji-summary,
+.presensi-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+}
+
+.summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.summary-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.summary-value {
+    margin-top: 10px;
+    color: var(--gaji-primary);
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.summary-description {
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.summary-blue {
+    border-top: 3px solid #0ea5e9;
+}
+
+.summary-blue .summary-icon {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.summary-green {
+    border-top: 3px solid #22c55e;
+}
+
+.summary-green .summary-icon {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.summary-purple {
+    border-top: 3px solid #8b5cf6;
+}
+
+.summary-purple .summary-icon {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.summary-orange {
+    border-top: 3px solid #f59e0b;
+}
+
+.summary-orange .summary-icon {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+/* ==========================================================
+   SECTION / TABLE PENGAJUAN GAJI
+========================================================== */
+
+.gaji-section,
+.pengajuan-gaji-section,
+.calendar-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.gaji-section-header,
+.pengajuan-gaji-section-header,
+.calendar-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.gaji-section-header h3,
+.pengajuan-gaji-section-header h3,
+.calendar-header h3 {
+    margin: 0 0 6px;
+    color: var(--gaji-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.gaji-section-header p,
+.pengajuan-gaji-section-header p,
+.calendar-header p {
+    margin: 0;
+    color: var(--gaji-muted);
+    font-size: 12px;
+}
+
+.gaji-table-wrapper,
+.pengajuan-gaji-table-wrapper,
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--gaji-border);
+    border-radius: 10px;
+}
+
+.gaji-table,
+.pengajuan-gaji-table,
+.table-gaji {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+}
+
+.gaji-table thead th,
+.pengajuan-gaji-table thead th,
+.table-gaji thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px 11px;
+    background: #f1f6fa;
+    border-bottom: 1px solid #dbe5ee;
+    color: var(--gaji-primary);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.gaji-table tbody td,
+.pengajuan-gaji-table tbody td,
+.table-gaji tbody td {
+    padding: 11px;
+    border-bottom: 1px solid #edf1f5;
+    color: #334155;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.gaji-table tbody tr:last-child td,
+.pengajuan-gaji-table tbody tr:last-child td,
+.table-gaji tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gaji-table tbody tr:hover,
+.pengajuan-gaji-table tbody tr:hover,
+.table-gaji tbody tr:hover {
+    background: #f8fbfe;
+}
+
+.gaji-table .text-center,
+.pengajuan-gaji-table .text-center,
+.table-gaji .text-center {
+    text-align: center;
+}
+
+.gaji-table .text-right,
+.pengajuan-gaji-table .text-right,
+.table-gaji .text-right {
+    text-align: right;
+}
+
+.gaji-table .nama-pegawai,
+.pengajuan-gaji-table .nama-pegawai {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.gaji-table .nip-pegawai,
+.pengajuan-gaji-table .nip-pegawai {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.gaji-table tfoot td,
+.pengajuan-gaji-table tfoot td,
+.table-gaji tfoot td {
+    padding: 12px 11px;
+    background: #f8fafc;
+    border-top: 1px solid #dbe5ee;
+    color: var(--gaji-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   STATUS BADGE
+========================================================== */
+
+.status-badge,
+.gaji-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-draft {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.status-belum,
+.status-belum-diajukan {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-diajukan,
+.status-menunggu {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.status-disetujui,
+.status-selesai {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-ditolak,
+.status-batal {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.gaji-empty,
+.pengajuan-gaji-empty,
+.calendar-empty {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #fbfdff;
+    text-align: center;
+}
+
+.gaji-empty-icon,
+.pengajuan-gaji-empty-icon,
+.calendar-empty-icon {
+    margin-bottom: 12px;
+    color: #94a3b8;
+    font-size: 35px;
+}
+
+.gaji-empty h4,
+.pengajuan-gaji-empty h4,
+.calendar-empty h4 {
+    margin: 0 0 7px;
+    color: #334155;
+    font-size: 15px;
+}
+
+.gaji-empty p,
+.pengajuan-gaji-empty p,
+.calendar-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   MODAL / POPUP
+========================================================== */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.50);
+    overflow-y: auto;
+    backdrop-filter: blur(2px);
+}
+
+.popup-overlay.hidden {
+    display: none;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    width: 700px;
+    max-width: 95vw;
+    max-height: 92vh;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.20);
+}
+
+.popup-gaji-content,
+.popup-pengajuan-gaji-content {
+    width: 96vw;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    background: var(--gaji-primary);
+    color: #fff;
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.popup-header p {
+    margin: 5px 0 0;
+    color: #dbeafe;
+    font-size: 11px;
+}
+
+.close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.popup-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+/* ==========================================================
+   INFORMASI PERIODE / PEGAWAI DI MODAL
+========================================================== */
+
+.modal-info-card,
+.gaji-info-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #f0f9ff;
+}
+
+.modal-info-card > div,
+.gaji-info-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.modal-info-card span,
+.gaji-info-card span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.modal-info-card strong,
+.gaji-info-card strong {
+    color: var(--gaji-primary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   FORM MODAL
+========================================================== */
+
+.form-grid,
+.gaji-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-row,
+.gaji-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.form-row label,
+.gaji-form-row label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea,
+.gaji-form-row input,
+.gaji-form-row select,
+.gaji-form-row textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #d7e0e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus,
+.gaji-form-row input:focus,
+.gaji-form-row select:focus,
+.gaji-form-row textarea:focus {
+    outline: none;
+    border-color: var(--gaji-primary-light);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.form-row input[readonly],
+.gaji-form-row input[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.form-row textarea,
+.gaji-form-row textarea {
+    resize: vertical;
+}
+
+/* ==========================================================
+   TABEL KOMPONEN GAJI DALAM MODAL
+========================================================== */
+
+.gaji-komponen-section {
+    margin-top: 20px;
+}
+
+.gaji-komponen-section h4 {
+    margin: 0 0 12px;
+    color: var(--gaji-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.gaji-komponen-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.gaji-komponen-table thead th {
+    padding: 10px;
+    background: #f1f6fa;
+    border-bottom: 1px solid #dbe5ee;
+    color: var(--gaji-primary);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.gaji-komponen-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #edf1f5;
+    color: #334155;
+    font-size: 12px;
+}
+
+.gaji-komponen-table input {
+    width: 100%;
+    min-width: 90px;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border: 1px solid #d7e0e9;
+    border-radius: 7px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.gaji-komponen-table input:focus {
+    outline: none;
+    border-color: var(--gaji-primary-light);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* ==========================================================
+   RINGKASAN TOTAL GAJI
+========================================================== */
+
+.gaji-total-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.gaji-total-item {
+    padding: 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.gaji-total-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.gaji-total-item strong {
+    color: var(--gaji-primary);
+    font-size: 15px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gaji-total-item.total-penerimaan {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+
+.gaji-total-item.total-penerimaan strong {
+    color: #166534;
+}
+
+.gaji-total-item.total-potongan {
+    border-color: #fecaca;
+    background: #fff1f2;
+}
+
+.gaji-total-item.total-potongan strong {
+    color: #b91c1c;
+}
+
+.gaji-total-item.total-bersih {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+}
+
+/* ==========================================================
+   CATATAN / INFO
+========================================================== */
+
+.gaji-info-note,
+.presensi-info-note {
+    margin-top: 18px;
+    padding: 11px 13px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.gaji-loading {
+    padding: 25px;
+    color: var(--gaji-muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ==========================================================
+   RESPONSIVE TABLET
+========================================================== */
+
+@media (max-width: 1100px) {
+    .gaji-summary,
+    .pengajuan-gaji-summary,
+    .presensi-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-form,
+    .gaji-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-form .btn-primary,
+    .gaji-filter-form .btn-primary,
+    .filter-form .btn-gaji-primary,
+    .gaji-filter-form .btn-gaji-primary {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 800px) {
+    .gaji-section,
+    .pengajuan-gaji-section {
+        padding: 14px;
+    }
+
+    .popup-gaji-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 96vh;
+    }
+
+    .gaji-total-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE MOBILE
+========================================================== */
+
+@media (max-width: 520px) {
+    .pengajuan-gaji-page-header,
+    .gaji-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-title {
+        font-size: 19px;
+    }
+
+    .filter-card {
+        padding: 14px;
+    }
+
+    .filter-form,
+    .gaji-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form .btn-primary,
+    .gaji-filter-form .btn-primary,
+    .filter-form .btn-gaji-primary,
+    .gaji-filter-form .btn-gaji-primary {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .gaji-summary,
+    .pengajuan-gaji-summary,
+    .presensi-summary {
+        gap: 9px;
+    }
+
+    .summary-card {
+        padding: 12px;
+    }
+
+    .summary-value {
+        font-size: 22px;
+    }
+
+    .summary-description {
+        line-height: 1.5;
+    }
+
+    .gaji-section-header,
+    .pengajuan-gaji-section-header {
+        flex-direction: column;
+    }
+
+    .popup-overlay {
+        padding: 8px;
+    }
+
+    .popup-content {
+        max-width: 100%;
+        max-height: 96vh;
+    }
+
+    .popup-header {
+        padding: 14px 16px;
+    }
+
+    .popup-body {
+        padding: 14px;
+    }
+
+    .popup-footer {
+        padding: 12px 14px;
+    }
+
+    .form-grid,
+    .gaji-form-grid,
+    .modal-info-card,
+    .gaji-info-card {
+        grid-template-columns: 1fr;
+    }
+
+    .popup-footer button {
+        flex: 1;
+    }
+}
+
+/* ==========================================================
+   FIX DAFTAR PEGAWAI - SESUAI CLASS HTML PENGAJUAN GAJI
+========================================================== */
+
+/* Card daftar pegawai */
+.calendar-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.calendar-header {
+    margin-bottom: 14px;
+}
+
+.calendar-header h3 {
+    color: #084772;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.calendar-header p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Toolbar dan pencarian */
+.jadwal-multi-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+
+.jadwal-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.jadwal-search label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.jadwal-search input {
+    width: 260px;
+    max-width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 8px 11px;
+    border: 1px solid #d7e0e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.jadwal-search input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* Wrapper tabel */
+.calendar-section .table-responsive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* PENTING: selector sesuai class tabel di HTML */
+.calendar-section .table-pengajuan-gaji {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    background: #fff;
+}
+
+/* Header tabel */
+.calendar-section .table-pengajuan-gaji thead th {
+    padding: 12px 10px;
+    background: #f1f6fa;
+    border-bottom: 1px solid #dbe5ee;
+    color: #084772;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Sel tabel */
+.calendar-section .table-pengajuan-gaji tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #edf1f5;
+    color: #334155;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.calendar-section .table-pengajuan-gaji tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.calendar-section .table-pengajuan-gaji tbody tr:hover {
+    background: #f8fbfe;
+}
+
+/* Kolom angka dan nominal */
+.calendar-section .table-pengajuan-gaji th:first-child,
+.calendar-section .table-pengajuan-gaji td:first-child {
+    text-align: center;
+}
+
+.calendar-section .table-pengajuan-gaji td:nth-child(n+4):nth-child(-n+10) {
+    white-space: nowrap;
+}
+
+/* Empty state: pusatkan pesan di area tabel */
+.calendar-section .table-pengajuan-gaji tbody td.table-empty {
+    padding: 0 !important;
+    border-bottom: none;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.calendar-section .table-pengajuan-gaji tbody td.table-empty .calendar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 170px;
+    margin: 0 auto;
+    padding: 28px 20px;
+
+    box-sizing: border-box;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #fbfdff;
+    text-align: center;
+}
+
+.calendar-section .table-pengajuan-gaji .calendar-empty-icon {
+    margin-bottom: 10px;
+    color: #94a3b8;
+    font-size: 30px;
+}
+
+.calendar-section .table-pengajuan-gaji .calendar-empty h4 {
+    margin: 0 0 6px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-section .table-pengajuan-gaji .calendar-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+/* Info pegawai di baris data */
+.calendar-section .employee-info {
+    min-width: 150px;
+}
+
+.calendar-section .employee-name {
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-section .employee-nip {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    .calendar-section {
+        padding: 14px;
+    }
+
+    .jadwal-multi-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .jadwal-search {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .jadwal-search input {
+        width: 100%;
+    }
+}
+
+/* Batasi gambar/icon yang muncul di tabel Pengajuan Gaji */
+#tbodyPengajuanGaji img {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+    object-fit: contain;
+}
+
+/* Jangan biarkan gambar membuat baris tabel menjadi tinggi */
+#tbodyPengajuanGaji tr {
+    height: auto;
+}
+
+#tbodyPengajuanGaji td {
+    vertical-align: middle;
+}
+
+/* Filter periode: tanggal lebih ringkas, tombol berdampingan */
+/* Filter periode: lebar kontrol sesuai kebutuhan, tombol tidak meregang */
+.filter-form {
+    grid-template-columns: 260px 145px 145px max-content max-content;
+    gap: 10px;
+    align-items: end;
+}
+
+/* Combo periode */
+#filterPeriodeGaji {
+    width: 260px;
+    max-width: 260px;
+}
+
+/* Input tanggal */
+#filterTanggalMulai,
+#filterTanggalSelesai {
+    width: 145px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Tombol dibuat selebar isi, bukan selebar kolom */
+#btnTampilkanPegawai,
+#btnBuatPengajuan {
+    width: max-content;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 10px 14px;
+    justify-self: start;
+}
+
+
+/* ==========================================================
+   MODAL PENGAJUAN GAJI - PENATAAN ISI
+   Tidak mengubah ID atau fungsi JavaScript
+========================================================== */
+
+/* Jarak antarbagian di dalam modal */
+#popupPengajuanGaji .popup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Pilih pegawai */
+#popupPengajuanGaji .form-row {
+    margin: 0;
+}
+
+#popupPengajuanGaji #pilihPegawaiPengajuan {
+    min-height: 40px;
+}
+
+/* Ringkasan presensi: Hadir, Alpa, Izin, Sakit */
+#popupPengajuanGaji .pengajuan-presensi-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#popupPengajuanGaji .presensi-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--gaji-border);
+    border-radius: 10px;
+    background: var(--gaji-bg);
+}
+
+#popupPengajuanGaji .presensi-summary-item span {
+    color: var(--gaji-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#popupPengajuanGaji .presensi-summary-item strong {
+    color: var(--gaji-primary);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+/* Bagian rincian komponen */
+#popupPengajuanGaji .pengajuan-komponen-section {
+    min-width: 0;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .calendar-header {
+    margin-bottom: 12px;
+}
+
+/* Tabel komponen di dalam modal */
+#popupPengajuanGaji .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji thead th {
+    padding: 11px 10px;
+    background: #f1f6fa;
+    border-bottom: 1px solid #dbe5ee;
+    color: var(--gaji-primary);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #edf1f5;
+    color: #334155;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+/* Ringkasan total gaji */
+#popupPengajuanGaji .pengajuan-total-card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#popupPengajuanGaji .pengajuan-total-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+    border: 1px solid var(--gaji-border);
+    border-radius: 10px;
+    background: var(--gaji-bg);
+}
+
+#popupPengajuanGaji .pengajuan-total-row span {
+    color: var(--gaji-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#popupPengajuanGaji .pengajuan-total-row strong {
+    color: var(--gaji-primary);
+    font-size: 15px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+#popupPengajuanGaji .pengajuan-total-bersih {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 700px) {
+    #popupPengajuanGaji .pengajuan-presensi-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #popupPengajuanGaji .pengajuan-total-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+   REDESIGN VISUAL POPUP PENGAJUAN GAJI
+   CSS tambahan - tidak mengubah HTML / ID / fungsi JS
+========================================================== */
+
+#popupPengajuanGaji {
+    --pg-ink: #18324b;
+    --pg-blue: #0b5f91;
+    --pg-line: #e4edf5;
+    --pg-soft: #f5f9fd;
+}
+
+/* Area isi popup */
+#popupPengajuanGaji .popup-body {
+    gap: 20px;
+    background: #fff;
+}
+
+/* Kartu ringkasan presensi */
+#popupPengajuanGaji .presensi-summary-item {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 17px;
+    border: 1px solid #e1eaf3;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #ffffff, #f6faff);
+    box-shadow: 0 3px 10px rgba(24, 50, 75, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#popupPengajuanGaji .presensi-summary-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(24, 50, 75, 0.08);
+}
+
+#popupPengajuanGaji .presensi-summary-item span {
+    color: #657b91;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+}
+
+#popupPengajuanGaji .presensi-summary-item strong {
+    color: var(--pg-ink);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+/* Heading rincian komponen */
+#popupPengajuanGaji .pengajuan-komponen-section .calendar-header {
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--pg-line);
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .calendar-header h3 {
+    font-size: 17px;
+    letter-spacing: -0.2px;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .calendar-header p {
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+/* Bungkus tabel */
+#popupPengajuanGaji .table-responsive {
+    border: 1px solid #dfe8f1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(24, 50, 75, 0.035);
+}
+
+/* Lebar kolom agar nominal dan estimasi tidak mendominasi */
+#popupPengajuanGaji .table-pengajuan-gaji {
+    min-width: 950px;
+    table-layout: fixed;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(1),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(1) {
+    width: 23%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(2),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(2) {
+    width: 12%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(3),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(3) {
+    width: 8%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(4),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(4) {
+    width: 17%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(5),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(5) {
+    width: 20%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(6),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(6) {
+    width: 20%;
+}
+
+/* Header tabel */
+#popupPengajuanGaji .table-pengajuan-gaji thead th {
+    padding: 13px 12px;
+    background: #edf5fb;
+    color: #285675;
+    border-bottom: 1px solid #d8e6f1;
+    font-size: 11px;
+    letter-spacing: 0.15px;
+}
+
+/* Baris komponen */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td {
+    padding: 10px 12px;
+    color: #344b60;
+    border-bottom: 1px solid #edf2f7;
+    line-height: 1.45;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji tbody tr {
+    transition: background 0.15s ease;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji tbody tr:hover {
+    background: #f5faff;
+}
+
+/* Input nilai komponen: lebih rapi, lebar penuh, angka rata kanan */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(4) input,
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(5) input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 7px 10px;
+    border: 1px solid #d5e1ec;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #18324b;
+    font: inherit;
+    font-size: 12px;
+    text-align: right;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease,
+                background 0.15s ease;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(4) input:focus,
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(5) input:focus {
+    outline: none;
+    border-color: #48a6d8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* Estimasi rupiah dibuat tenang dan rata kanan */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(6) {
+    color: #355b78;
+    font-weight: 650;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Kolom dasar perhitungan */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(5) {
+    color: #6a7f91;
+}
+
+/* Ringkasan penerimaan, potongan, dan gaji bersih */
+#popupPengajuanGaji .pengajuan-total-card {
+    gap: 14px;
+}
+
+#popupPengajuanGaji .pengajuan-total-row {
+    padding: 17px 18px;
+    border-radius: 13px;
+    box-shadow: 0 3px 10px rgba(24, 50, 75, 0.035);
+}
+
+#popupPengajuanGaji .pengajuan-total-row span {
+    font-size: 11px;
+    letter-spacing: 0.15px;
+}
+
+#popupPengajuanGaji .pengajuan-total-row strong {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+#popupPengajuanGaji .pengajuan-total-bersih {
+    background: linear-gradient(145deg, #effaff, #e8f5fd);
+    border-color: #b8def3;
+}
+
+/* Tombol footer */
+#popupPengajuanGaji .popup-footer button {
+    min-height: 39px;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-weight: 650;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#popupPengajuanGaji .popup-footer button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(24, 50, 75, 0.1);
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    #popupPengajuanGaji .presensi-summary-item {
+        padding: 12px;
+    }
+
+    #popupPengajuanGaji .pengajuan-total-row {
+        padding: 14px;
+    }
+}
+
+/* Input nominal: format angka rata kanan dengan ruang cukup */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(4) input,
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(5) input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #d5e1ec;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #18324b;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Estimasi rupiah */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td:nth-child(6) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   PERAPIAN TABEL RINCIAN GAJI
+   Tempel di paling bawah CSS pengajuan gaji
+========================================================== */
+
+#popupPengajuanGaji .table-pengajuan-gaji {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+/* Lebar kolom */
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(1),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(1) {
+    width: 23%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(2),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(2) {
+    width: 12%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(3),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(3) {
+    width: 8%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(4),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(4) {
+    width: 19%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(5),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(5) {
+    width: 20%;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji th:nth-child(6),
+#popupPengajuanGaji .table-pengajuan-gaji td:nth-child(6) {
+    width: 18%;
+}
+
+/* Header tabel */
+#popupPengajuanGaji .table-pengajuan-gaji thead th {
+    padding: 12px 14px;
+    background: #eef5fb;
+    color: #285675;
+    border-bottom: 1px solid #d9e6f1;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Isi tabel */
+#popupPengajuanGaji .table-pengajuan-gaji tbody td {
+    padding: 9px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eaf0f6;
+    color: #344b60;
+    background: #fff;
+}
+
+#popupPengajuanGaji .table-pengajuan-gaji tbody tr:hover td {
+    background: #f7fbff;
+}
+
+/* Input nominal: format visual seragam, angka rata kanan */
+#popupPengajuanGaji .input-nilai-komponen-modal {
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 7px 11px;
+    border: 1px solid #d5e2ef;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #18324b;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: right;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+#popupPengajuanGaji .input-nilai-komponen-modal:focus {
+    outline: none;
+    border-color: #3298d0;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(50, 152, 208, .13);
+}
+
+/* Kolom dasar: combo dan jumlah hari sejajar */
+#popupPengajuanGaji .kolom-dasar-perhitungan {
+    white-space: normal;
+}
+
+#popupPengajuanGaji .kolom-dasar-perhitungan .select-dasar-komponen-modal {
+    display: inline-block;
+    width: 100px;
+    max-width: 100%;
+    height: 34px;
+    box-sizing: border-box;
+    padding: 5px 9px;
+    border: 1px solid #d5e2ef;
+    border-radius: 8px;
+    background-color: #fbfdff;
+    color: #24445e;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#popupPengajuanGaji .kolom-dasar-perhitungan .input-hari-komponen-modal {
+    display: inline-block;
+    width: 90px;
+    height: 34px;
+    box-sizing: border-box;
+    margin-left: 6px;
+    padding: 6px 9px;
+    border: 1px solid #d5e2ef;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #18324b;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* Label nilai bulanan */
+#popupPengajuanGaji .label-dasar-bulanan {
+    display: inline-block;
+    margin-left: 6px;
+    color: #71859a;
+    font-size: 11px;
+}
+
+/* Estimasi: rata kanan dan tidak membungkus */
+#popupPengajuanGaji .kolom-estimasi-komponen {
+    text-align: right;
+    white-space: nowrap;
+    color: #244d6b;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Garis tepi dan sudut tabel */
+#popupPengajuanGaji .table-responsive {
+    overflow-x: auto;
+    border: 1px solid #dce7f1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+/* Lebih nyaman untuk layar kecil */
+@media (max-width: 760px) {
+    #popupPengajuanGaji .table-pengajuan-gaji {
+        min-width: 950px;
+    }
+
+    #popupPengajuanGaji .table-pengajuan-gaji tbody td {
+        padding: 8px;
+    }
+}
+
+#popupPengajuanGaji .row-header-grup-komponen td {
+    padding: 10px 12px;
+    background: #f1f5f9;
+    color: #174a70;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-top: 1px solid #dbe5ef;
+    border-bottom: 1px solid #dbe5ef;
+}
+
+/* Indent nama komponen pada baris detail */
+#popupPengajuanGaji .table-pengajuan-gaji tbody tr:not(.baris-grup-komponen) td:first-child {
+    padding-left: 28px;
+}
+
+/* Judul grup tetap rata kiri */
+#popupPengajuanGaji .table-pengajuan-gaji tbody tr.baris-grup-komponen td:first-child {
+    padding-left: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   FINAL FIX - RINCIAN KOMPONEN GAJI DALAM MODAL
+   Tempel di PALING BAWAH CSS pengajuan gaji
+   Tidak mengubah HTML / ID / fungsi JS
+========================================================== */
+
+/* Wrapper tabel rincian */
+#popupPengajuanGaji .pengajuan-komponen-section .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dce7f1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+/* Tabel enam kolom */
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+}
+
+/* Lebar tiap kolom */
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(1),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(1) {
+    width: 25%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(2),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(2) {
+    width: 13%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(3),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(3) {
+    width: 9%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(4),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(4) {
+    width: 17%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(5),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(5) {
+    width: 17%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(6),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(6) {
+    width: 19%;
+}
+
+/* Header kolom */
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji thead th {
+    padding: 12px 10px;
+    background: #edf5fb;
+    color: #285675;
+    border-bottom: 1px solid #d8e6f1;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Sel data */
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody td {
+    padding: 10px;
+    color: #344b60;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 12px;
+    line-height: 1.45;
+    vertical-align: middle;
+    background: #fff;
+}
+
+/* Hover baris komponen */
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody tr:not(.row-header-grup-komponen):hover td {
+    background: #f6faff;
+}
+
+/* Header grup PENERIMAAN / POTONGAN */
+#popupPengajuanGaji .pengajuan-komponen-section .row-header-grup-komponen td {
+    padding: 10px 12px;
+    background: #eaf3fa;
+    color: #174a70;
+    border-top: 1px solid #dbe5ef;
+    border-bottom: 1px solid #dbe5ef;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* Nama komponen sedikit menjorok */
+#popupPengajuanGaji .pengajuan-komponen-section .nama-komponen-menjorok {
+    padding-left: 25px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Input nilai komponen */
+#popupPengajuanGaji .pengajuan-komponen-section .input-nilai-komponen-modal,
+#popupPengajuanGaji .pengajuan-komponen-section .input-hari-komponen-modal {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border: 1px solid #d5e2ef;
+    border-radius: 8px;
+    background: #fbfdff;
+    color: #18324b;
+    font-family: inherit;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .input-nilai-komponen-modal:focus,
+#popupPengajuanGaji .pengajuan-komponen-section .input-hari-komponen-modal:focus {
+    outline: none;
+    border-color: #3298d0;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(50, 152, 208, 0.13);
+}
+
+/* Kolom dasar perhitungan */
+#popupPengajuanGaji .pengajuan-komponen-section tbody td:nth-child(5) {
+    color: #6a7f91;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section tbody td:nth-child(5) span {
+    display: inline-block;
+    color: #71859a;
+    font-size: 11px;
+}
+
+/* Estimasi nominal */
+#popupPengajuanGaji .pengajuan-komponen-section .kolom-estimasi-komponen {
+    color: #244d6b;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Baris pesan kosong */
+#popupPengajuanGaji .pengajuan-komponen-section td.table-empty {
+    padding: 24px 16px;
+    color: #64748b;
+    text-align: center;
+    background: #fbfdff;
+}
+
+/* Responsif */
+@media (max-width: 760px) {
+    #popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji {
+        min-width: 900px;
+    }
+
+    #popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody td {
+        padding: 8px;
+    }
+
+    #popupPengajuanGaji .pengajuan-komponen-section .nama-komponen-menjorok {
+        padding-left: 18px;
+    }
+}
+/* ==========================================================
+   RINCIAN KOMPONEN GAJI - PANEL PENERIMAAN & POTONGAN
+   Mendukung tbodyKomponenPenerimaan dan tbodyKomponenPotongan
+========================================================== */
+#popupPengajuanGaji .pengajuan-komponen-section {
+    min-width: 0;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .komponen-gaji-dua-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    width: 100%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .panel-komponen-gaji {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dce7f1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(24, 50, 75, 0.04);
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .judul-panel-komponen {
+    margin: 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid #dce7f1;
+    background: #edf5fb;
+    color: #285675;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .45px;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji thead th {
+    padding: 9px 8px;
+    background: #f7fafc;
+    color: #60758a;
+    border-bottom: 1px solid #e5edf4;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    white-space: normal;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(1),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(1) {
+    width: 39%;
+}
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(2),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(2) {
+    width: 21%;
+}
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(3),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-komponen-gaji td:nth-child(3),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(3) {
+    width: 14%;
+}
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th:nth-child(4),
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td:nth-child(4) {
+    width: 26%;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody td {
+    padding: 9px 8px;
+    color: #344b60;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 11px;
+    line-height: 1.4;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji tbody tr:hover td {
+    background: #f8fbfe;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section
+.nama-komponen-menjorong {
+    padding-left: 32px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .input-nilai-komponen-modal,
+#popupPengajuanGaji .pengajuan-komponen-section .input-hari-komponen-modal {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 5px 7px;
+    border: 1px solid #d5e1ec;
+    border-radius: 6px;
+    background: #fbfdff;
+    color: #18324b;
+    font: inherit;
+    font-size: 11px;
+    text-align: right;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .input-nilai-komponen-modal:focus,
+#popupPengajuanGaji .pengajuan-komponen-section .input-hari-komponen-modal:focus {
+    outline: none;
+    border-color: #48a6d8;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, .12);
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .kolom-estimasi-komponen {
+    color: #285675;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#popupPengajuanGaji .pengajuan-komponen-section .table-empty {
+    padding: 18px 10px !important;
+    color: #8798a8 !important;
+    font-size: 11px !important;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    #popupPengajuanGaji .pengajuan-komponen-section .komponen-gaji-dua-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    #popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji th,
+    #popupPengajuanGaji .pengajuan-komponen-section .table-pengajuan-gaji td {
+        padding-left: 6px;
+        padding-right: 6px;
+        font-size: 10px;
+    }
+}
+
+
+/* Tabel rincian komponen gaji: satu tabel Gaji dan Potongan */
+.tabel-komponen-modal {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabel-komponen-modal th,
+.tabel-komponen-modal td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5edf5;
+    font-size: 12px;
+}
+
+.tabel-komponen-modal thead th {
+    background: #f5f8fb;
+    color: #47627d;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* Lebar masing-masing kolom */
+.tabel-komponen-modal .kolom-deskripsi-komponen {
+    width: 30%;
+}
+
+.tabel-komponen-modal .kolom-qty-komponen {
+    width: 8%;
+    text-align: center;
+}
+
+.tabel-komponen-modal .kolom-satuan-komponen {
+    width: 12%;
+    text-align: center;
+}
+
+.tabel-komponen-modal .kolom-gaji-komponen,
+.tabel-komponen-modal .kolom-potongan-komponen {
+    width: 25%;
+}
+
+/* Input nominal */
+.tabel-komponen-modal .input-nilai-komponen-modal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 280px;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #d5e2ef;
+    border-radius: 7px;
+    background: #fbfdff;
+    color: #123b60;
+    text-align: right;
+    font-size: 12px;
+}
+
+.tabel-komponen-modal .input-nilai-komponen-modal:focus {
+    outline: none;
+    border-color: #1683e8;
+    box-shadow: 0 0 0 2px rgba(22, 131, 232, 0.12);
+}
+
+/* Estimasi nominal di bawah input */
+.tabel-komponen-modal .kolom-estimasi-komponen {
+    margin-top: 3px;
+    color: #315d87;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* Qty dan satuan */
+.tabel-komponen-modal td:nth-child(2),
+.tabel-komponen-modal td:nth-child(3) {
+    text-align: center;
+}
+
+/* Footer total */
+.tabel-komponen-modal tfoot td {
+    padding: 12px;
+    background: #f5f8fb;
+    font-weight: 700;
+    border-top: 1px solid #dce7f1;
+}
+
+.tabel-komponen-modal .label-total-komponen {
+    text-align: right;
+    color: #244b70;
+}
+
+.tabel-komponen-modal .nilai-total-gaji,
+.tabel-komponen-modal .nilai-total-potongan {
+    text-align: right;
+    white-space: nowrap;
+    color: #123b60;
+}
+
+/* Tampilan layar kecil: tabel bisa digeser horizontal */
+.tabel-komponen-modal {
+    white-space: nowrap;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* ============================================================
+   PENGAJUAN GAJI - PANEL IDENTITAS & DETAIL PRESENSI
+   ============================================================ */
+
+/* Layout dua panel */
+.pengajuan-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin: 16px 0;
+    align-items: stretch;
+}
+
+/* Panel kiri dan kanan */
+.pengajuan-panel {
+    min-width: 0;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #dbe5f0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.pengajuan-panel h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    color: #164e80;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 1px solid #dbe5f0;
+}
+
+/* ============================================================
+   IDENTITAS PEGAWAI
+   ============================================================ */
+
+.identitas-pegawai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+.identitas-item {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.identitas-item span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.identitas-item span::after {
+    content: ":";
+}
+
+.identitas-item strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .identitas-pegawai-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .identitas-item {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+}
+
+/* ============================================================
+   DETAIL PRESENSI
+   ============================================================ */
+
+.detail-presensi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.detail-presensi-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 9px 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.detail-presensi-item > span:first-child {
+    flex: 1 1 auto;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.detail-presensi-item strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Bagian keterlambatan */
+.presensi-keterlambatan {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 14px 0 0;
+    padding: 12px;
+    border: 1px solid #dbe5f0;
+    border-radius: 9px;
+}
+
+.presensi-keterlambatan legend {
+    padding: 0 6px;
+    color: #164e80;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.presensi-keterlambatan .detail-presensi-item {
+    justify-content: space-between;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .pengajuan-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .identitas-pegawai-grid,
+    .detail-presensi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pengajuan-panel {
+        padding: 12px;
+    }
+}
+
+
+.presensi-keterlambatan {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px 16px;
+    margin-top: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.presensi-keterlambatan legend {
+    padding: 0 8px;
+    color: #164e80;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.presensi-terlambat-row {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) 58px 32px 38px minmax(100px, 150px);
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 1px solid #dbe5f0;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.presensi-terlambat-label {
+    color: #475569;
+    font-size: 12px;
+}
+
+.presensi-terlambat-row strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.presensi-satuan,
+.presensi-rp {
+    color: #475569;
+    font-size: 12px;
+    text-align: left;
+}
+
+@media (max-width: 1100px) {
+    .presensi-terlambat-row {
+        grid-template-columns: minmax(150px, 1fr) 45px 28px 28px minmax(75px, 110px);
+        gap: 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    .presensi-terlambat-row {
+        grid-template-columns: minmax(0, 1fr) 45px 28px;
+    }
+
+    .presensi-terlambat-row .presensi-rp,
+    .presensi-terlambat-row strong:last-child {
+        grid-column: 2 / 4;
+    }
+
+    .presensi-terlambat-row .presensi-rp {
+        display: none;
+    }
+
+    .presensi-terlambat-row strong:last-child::before {
+        content: "Rp. ";
+        font-weight: 400;
+    }
+}
+
+.tarif-dan-bersih .kolom-estimasi-komponen {
+    text-align: right;
+    padding-right: 8px;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+#popupPengajuanGaji .row-header-grup-komponen td {
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #dbe5ef;
+    border-bottom: 1px solid #dbe5ef;
+}
+
+#popupPengajuanGaji .row-header-grup-komponen.grup-penerimaan td {
+    color: #166534;
+    background: #f0fdf4;
+}
+
+#popupPengajuanGaji .row-header-grup-komponen.grup-potongan td {
+    color: #9a3412;
+    background: #fff7ed;
+}
+
+#popupPengajuanGaji td.nama-komponen-menjorok {
+    padding-left: 48px !important;
+}
+
+/* Rapikan proporsi kolom tabel komponen gaji */
+#popupPengajuanGaji .tabel-komponen-modal {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+/* Deskripsi lebih luas, kolom angka lebih ringkas */
+#popupPengajuanGaji .tabel-komponen-modal th:nth-child(1),
+#popupPengajuanGaji .tabel-komponen-modal td:nth-child(1) {
+    width: 34%;
+}
+
+#popupPengajuanGaji .tabel-komponen-modal th:nth-child(2),
+#popupPengajuanGaji .tabel-komponen-modal td:nth-child(2) {
+    width: 12%;
+}
+
+#popupPengajuanGaji .tabel-komponen-modal th:nth-child(3),
+#popupPengajuanGaji .tabel-komponen-modal td:nth-child(3) {
+    width: 10%;
+}
+
+#popupPengajuanGaji .tabel-komponen-modal th:nth-child(4),
+#popupPengajuanGaji .tabel-komponen-modal td:nth-child(4) {
+    width: 22%;
+}
+
+#popupPengajuanGaji .tabel-komponen-modal th:nth-child(5),
+#popupPengajuanGaji .tabel-komponen-modal td:nth-child(5) {
+    width: 22%;
+}
+
+/* Input nominal tidak perlu melebar berlebihan */
+#popupPengajuanGaji .tabel-komponen-modal .input-nilai-komponen-modal {
+    width: 100%;
+    max-width: 220px;
+    box-sizing: border-box;
+}
+
+/* Input Qty juga dibatasi agar tidak memenuhi kolom */
+#popupPengajuanGaji .tabel-komponen-modal .input-hari-komponen-modal {
+    width: 100%;
+    max-width: 180px;
+    box-sizing: border-box;
+}
+/* Kolom Aksi - hanya untuk baris data, bukan empty state */
+.table-pengajuan-gaji th:last-child {
+    text-align: center;
+    white-space: nowrap;
+    width: 90px;
+}
+
+.table-pengajuan-gaji tbody td:last-child:not(.table-empty) {
+    text-align: center;
+    white-space: nowrap;
+    width: 90px;
+}
+
+/* Susunan tombol aksi hanya pada sel Aksi baris data */
+.table-pengajuan-gaji tbody td:last-child:not(.table-empty) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+/* Tombol slip dan hapus */
+.btn-detail-pengajuan,
+.btn-hapus-pengajuan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+/* Ikon slip */
+.btn-detail-pengajuan {
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.btn-detail-pengajuan:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+}
+
+/* Ikon hapus */
+.btn-hapus-pengajuan img {
+    display: block;
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+.btn-hapus-pengajuan:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    transform: translateY(-1px);
+}
+
+/* Fokus keyboard */
+.btn-detail-pengajuan:focus-visible,
+.btn-hapus-pengajuan:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+/* ============================================================
+   CSS SLIP GAJI
+   ============================================================ */
+
+/* Kotak identitas dan rekap presensi */
+.slip-gaji-identitas,
+.slip-presensi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+/* Label dan nilai sejajar kiri-kanan */
+.slip-gaji-identitas > div,
+.slip-presensi-grid > div,
+.slip-gaji-total > div {
+    display: grid;
+    grid-template-columns: minmax(115px, 40%) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
+    row-gap: 0;
+}
+
+.slip-gaji-identitas span,
+.slip-presensi-grid span,
+.slip-gaji-total span {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.slip-gaji-identitas strong,
+.slip-presensi-grid strong,
+.slip-gaji-total strong {
+    color: #084772;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+/* Judul bagian slip */
+.slip-gaji h4 {
+    margin: 16px 0 10px;
+    color: #084772;
+    font-size: 14px;
+}
+
+/* Kotak ringkasan penerimaan dan potongan */
+.slip-gaji-total {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+/* Baris gaji bersih */
+.slip-gaji-total .slip-gaji-bersih {
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+}
+
+.slip-gaji-total .slip-gaji-bersih strong {
+    font-size: 17px;
+}
+
+/* ============================================================
+   UKURAN POPUP SLIP GAJI
+   ============================================================ */
+
+#popupDetailPengajuanGaji .popup-detail-gaji-content {
+    width: min(970px, calc(100vw - 48px));
+    height: 88vh;
+    max-height: 88vh;
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Header dan footer tidak ikut mengecil */
+#popupDetailPengajuanGaji .popup-header,
+#popupDetailPengajuanGaji .popup-footer {
+    flex: 0 0 auto;
+}
+
+/* Isi popup mengisi ruang tersisa dan bisa di-scroll */
+#popupDetailPengajuanGaji .popup-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+/* Tabel komponen menggunakan lebar area popup */
+#popupDetailPengajuanGaji .popup-body table {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ============================================================
+   TABEL RINCIAN KOMPONEN GAJI
+   Deskripsi | Gaji | Potongan
+   ============================================================ */
+
+.slip-tabel-komponen-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.slip-tabel-komponen {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+    color: #334155;
+}
+
+.slip-tabel-komponen th,
+.slip-tabel-komponen td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.slip-tabel-komponen th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* Lebar kolom */
+.slip-tabel-komponen th:first-child,
+.slip-tabel-komponen td:first-child {
+    width: 44%;
+    text-align: left;
+}
+
+.slip-tabel-komponen th:nth-child(2),
+.slip-tabel-komponen td:nth-child(2),
+.slip-tabel-komponen th:nth-child(3),
+.slip-tabel-komponen td:nth-child(3) {
+    width: 28%;
+}
+
+/* Nominal rata kanan dan tidak terpotong */
+.slip-tabel-komponen .slip-nominal {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Baris total tabel */
+.slip-tabel-komponen .slip-tabel-total td {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    background: #eaf4fc;
+    color: #084772;
+    font-weight: 700;
+    border-bottom: none;
+}
+
+/* Nama komponen panjang tetap bisa membungkus */
+.slip-tabel-komponen td:first-child {
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+    #popupDetailPengajuanGaji .popup-detail-gaji-content {
+        width: calc(100vw - 24px);
+        height: 92vh;
+        max-height: 92vh;
+    }
+
+    .slip-gaji-identitas,
+    .slip-presensi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .slip-gaji-identitas > div,
+    .slip-presensi-grid > div,
+    .slip-gaji-total > div {
+        grid-template-columns: minmax(100px, 40%) minmax(0, 1fr);
+    }
+
+    .slip-tabel-komponen {
+        font-size: 11px;
+    }
+
+    .slip-tabel-komponen th,
+    .slip-tabel-komponen td {
+        padding: 7px 6px;
+    }
+}
+
+/* Ringkasan slip: dua grup kiri-kanan */
+.slip-gaji-ringkasan-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.slip-gaji-ringkasan-grup {
+    min-width: 0;
+}
+
+.slip-gaji-ringkasan-grup h4 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d8e2ee;
+    color: #164e7a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.slip-gaji-ringkasan-grup > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 7px 0;
+}
+
+.slip-gaji-ringkasan-grup span {
+    color: #526783;
+    font-size: 12px;
+}
+
+.slip-gaji-ringkasan-grup strong {
+    color: #164e7a;
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.slip-gaji-bersih {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #cbd8e6;
+}
+
+.slip-gaji-bersih span {
+    color: #526783;
+    font-size: 12px;
+}
+
+.slip-gaji-bersih strong {
+    color: #164e7a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Di layar sempit, tumpuk grup agar tidak sesak */
+@media (max-width: 600px) {
+    .slip-gaji-ringkasan-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+.slip-gaji-bersih {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #cbd8e6;
+}
+
+.slip-gaji-bersih span {
+    color: #526783;
+    font-size: 12px;
+}
+
+.slip-gaji-bersih strong {
+    color: #164e7a;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+}

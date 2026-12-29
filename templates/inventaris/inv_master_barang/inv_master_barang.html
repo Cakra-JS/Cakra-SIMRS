@@ -1,0 +1,346 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/inventaris/inv_master_barang/inv_master_barang.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Master Barang Inventaris</h2>
+        <p class="page-subtitle">Pengelolaan data barang aset dan persediaan inventaris</p>
+    </div>
+    <button type="button" id="inv_btnTambahBarang" class="btn-primary">
+        <span class="btn-icon">＋</span> Tambah Barang
+    </button>
+</div>
+
+<!-- FILTER DAN DAFTAR BARANG -->
+<section class="panel">
+    <div class="top-controls">
+        <div class="filter-group">
+            <label for="inv_filterJenis">Jenis Barang</label>
+            <select id="inv_filterJenis">
+                <option value="">Semua Jenis</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="inv_filterKategori">Kategori</label>
+            <select id="inv_filterKategori">
+                <option value="">Semua Kategori</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="inv_filterTipe">Tipe Barang</label>
+            <select id="inv_filterTipe">
+                <option value="">Semua Tipe</option>
+                <option value="1">ASET</option>
+                <option value="2">NON ASET</option>
+            </select>
+        </div>
+
+        <div class="filter-group filter-search">
+            <label for="inv_filterSearch">Pencarian</label>
+            <input type="text"
+                   id="inv_filterSearch"
+                   placeholder="Cari kode atau nama barang">
+        </div>
+
+        <div class="filter-group">
+            <label for="inv_filterStatus">Status</label>
+            <select id="inv_filterStatus">
+                <option value="">Semua Status</option>
+                <option value="true">Aktif</option>
+                <option value="false">Nonaktif</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Jenis</th>
+                    <th>Kategori</th>
+                    <th>Tipe</th>
+                    <th>Satuan Besar</th>
+                    <th>Satuan Kecil</th>
+                    <th>Konversi</th>
+                    <th>Penyusutan</th>
+                    <th>Umur Ekonomis</th>
+                    <th>Status</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="inv_listBarang">
+                <!-- Data dari API -->
+            </tbody>
+        </table>
+
+        <div id="inv_emptyState" class="empty-state" style="display:none;">
+            <div class="empty-icon">📦</div>
+            <strong>Belum ada data barang</strong>
+            <span>Data master barang akan tampil di bagian ini.</span>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL MASTER BARANG -->
+<div id="inv_modalBarang" class="modal-overlay" style="display:none;">
+    <div class="modal-box modal-wide">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="inv_modalTitle">Tambah Master Barang</h3>
+                <p>Lengkapi informasi master barang inventaris.</p>
+            </div>
+            <button type="button"
+                    class="modal-close"
+                    id="inv_btnCloseModal"
+                    aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <form id="inv_formBarang" novalidate>
+
+                <input type="hidden" id="inv_barang_id">
+
+                <!-- INFORMASI BARANG -->
+                <section class="section-box">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Informasi Barang</h3>
+                            <p>Identitas dan klasifikasi barang inventaris.</p>
+                        </div>
+                        <span class="section-step">01</span>
+                    </div>
+
+                    <div class="penerimaan-grid">
+
+                        <div class="form-row">
+                            <label for="inv_barang_kode">
+                                Kode Barang <span class="required">*</span>
+                            </label>
+                            <input type="text"
+                                   id="inv_barang_kode"
+                                   maxlength="30"
+                                   placeholder="Masukkan kode barang"
+                                   required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_nama">
+                                Nama Barang <span class="required">*</span>
+                            </label>
+                            <input type="text"
+                                   id="inv_barang_nama"
+                                   maxlength="200"
+                                   placeholder="Masukkan nama barang"
+                                   required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_jenis_id">
+                                Jenis Barang <span class="required">*</span>
+                            </label>
+                            <select id="inv_barang_jenis_id" required>
+                                <option value="">Pilih Jenis Barang</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_kategori_id">
+                                Kategori Barang <span class="required">*</span>
+                            </label>
+                            <select id="inv_barang_kategori_id" required>
+                                <option value="">Pilih Kategori</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_tipe_id">
+                                Tipe Barang <span class="required">*</span>
+                            </label>
+                            <select id="inv_barang_tipe_id" required>
+                                <option value="">Pilih Tipe Barang</option>
+                                <option value="1">ASET</option>
+                                <option value="2">NON ASET</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SATUAN BARANG -->
+                <section class="section-box">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Satuan dan Konversi</h3>
+                            <p>Pengaturan satuan pembelian dan satuan terkecil barang.</p>
+                        </div>
+                        <span class="section-step">02</span>
+                    </div>
+
+                    <div class="penerimaan-grid">
+
+                        <div class="form-row">
+                            <label for="inv_barang_satuan_besar_id">
+                                Satuan Besar <span class="required">*</span>
+                            </label>
+                            <select id="inv_barang_satuan_besar_id" required>
+                                <option value="">Pilih Satuan Besar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_satuan_kecil_id">
+                                Satuan Kecil <span class="required">*</span>
+                            </label>
+                            <select id="inv_barang_satuan_kecil_id" required>
+                                <option value="">Pilih Satuan Kecil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_konversi">
+                                Konversi <span class="required">*</span>
+                            </label>
+                            <input type="number"
+                                   id="inv_barang_konversi"
+                                   min="0.0001"
+                                   step="any"
+                                   value="1"
+                                   required>
+                            <small>Jumlah satuan kecil dalam satu satuan besar.</small>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- PENGATURAN ASET -->
+                <section class="section-box" id="inv_sectionAset">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Pengaturan Aset dan Penyusutan</h3>
+                            <p>Pengaturan penyusutan khusus untuk barang bertipe ASET.</p>
+                        </div>
+                        <span class="section-step">03</span>
+                    </div>
+
+                    <div class="penerimaan-grid">
+
+                        <div class="form-row row-2">
+                            <label class="checkbox-label" for="inv_barang_dapat_disusutkan">
+                                <input type="checkbox"
+                                       id="inv_barang_dapat_disusutkan"
+                                       checked>
+                                Barang dapat disusutkan
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_metode_penyusutan_id">
+                                Metode Penyusutan
+                            </label>
+                            <select id="inv_barang_metode_penyusutan_id">
+                                <option value="">Pilih Metode Penyusutan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_umur_ekonomis_id">
+                                Umur Ekonomis
+                            </label>
+                            <select id="inv_barang_umur_ekonomis_id">
+                                <option value="">Pilih Umur Ekonomis</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="inv_barang_nilai_residu_id">
+                                Nilai Residu
+                            </label>
+                            <select id="inv_barang_nilai_residu_id">
+                                <option value="">Pilih Nilai Residu</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-note">
+                        <span class="note-icon">ⓘ</span>
+                        <span>
+                            Pengaturan penyusutan hanya digunakan untuk barang ASET.
+                            Barang NON ASET tidak menggunakan penyusutan.
+                        </span>
+                    </div>
+
+                </section>
+
+                <!-- STATUS BARANG -->
+                <section class="section-box">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Status Barang</h3>
+                            <p>Pengaturan ketersediaan barang pada master inventaris.</p>
+                        </div>
+                        <span class="section-step">04</span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="inv_barang_status">Status</label>
+                        <select id="inv_barang_status">
+                            <option value="true">Aktif</option>
+                            <option value="false">Nonaktif</option>
+                        </select>
+                    </div>
+                </section>
+
+            </form>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button"
+                    id="inv_btnBatal"
+                    class="btn-secondary">
+                Batal
+            </button>
+
+            <button type="button"
+                    id="inv_btnSimpan"
+                    class="btn-primary">
+                💾 Simpan Barang
+            </button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PERMISSIONS_INV_BARANG = {
+        can_add: {{ permissions.can_add | default(false) | tojson }},
+        can_edit: {{ permissions.can_edit | default(false) | tojson }},
+        can_delete: {{ permissions.can_delete | default(false) | tojson }},
+        can_view: {{ permissions.can_view | default(false) | tojson }}
+    };
+</script>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/inventaris/inv_master_barang/inv_master_barang.js'
+) }}?v=1.0.0"></script>
+{% endblock %}

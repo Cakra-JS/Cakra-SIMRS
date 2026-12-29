@@ -1,0 +1,211 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_inap/monitoring_pulang/monitoring_pulang.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="mp-page">
+    <div class="mp-breadcrumb">
+        <span>Rawat Inap</span>
+        <span>/</span>
+        <span>Informasi</span>
+        <span>/</span>
+        <strong>Monitoring Pasien &amp; Rencana Pulang</strong>
+    </div>
+
+    <div class="mp-header-row">
+        <div>
+            <h2 class="mp-title">Monitoring Pasien Pulang &amp; Rencana Pulang</h2>
+            <p class="mp-subtitle">
+                Pantau pasien berinstruksi ACC Pulang DPJP untuk mempercepat koordinasi Farmasi, Kasir, dan Pembersihan Bed (Turnaround Time).
+            </p>
+        </div>
+        <div class="mp-header-actions">
+            <label class="mp-autorefresh-wrap" title="Perbarui otomatis setiap 30 detik">
+                <input type="checkbox" id="mpAutoRefreshChk" checked>
+                <span class="mp-switch"></span>
+                <span id="mpAutoRefreshLabel">Auto-Refresh: 30s</span>
+            </label>
+            <a href="{{ url_for('rawat_inap.ketersediaan_bed') }}" class="mp-btn mp-btn-outline">
+                🛏️ Display Bed
+            </a>
+            <button type="button" class="mp-btn mp-btn-primary" id="btnMpOpenAcc">
+                + Set ACC Pulang DPJP
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. KARTU KPI BOTTLENECK & TURNAROUND TIME (KLIK UNTUK FILTER)
+         ========================================================= -->
+    <section class="mp-kpi-5" aria-label="Ringkasan Antrean Pasien Pulang">
+        <button type="button" class="mp-kpi-card mp-kpi-total is-active" data-stage="">
+            <div class="mp-kpi-icon">📋</div>
+            <div class="mp-kpi-info">
+                <span class="mp-kpi-label">Total ACC / Rencana Pulang</span>
+                <strong class="mp-kpi-val" id="mpKpiTotal">0</strong>
+                <span class="mp-kpi-hint">Tampilkan semua</span>
+            </div>
+        </button>
+
+        <button type="button" class="mp-kpi-card mp-kpi-farmasi" data-stage="MENUNGGU_FARMASI">
+            <div class="mp-kpi-icon">💊</div>
+            <div class="mp-kpi-info">
+                <span class="mp-kpi-label">Menunggu Farmasi</span>
+                <strong class="mp-kpi-val" id="mpKpiFarmasi">0</strong>
+                <span class="mp-kpi-hint">E-Resep pulang diproses</span>
+            </div>
+        </button>
+
+        <button type="button" class="mp-kpi-card mp-kpi-kasir" data-stage="MENUNGGU_KASIR">
+            <div class="mp-kpi-icon">💳</div>
+            <div class="mp-kpi-info">
+                <span class="mp-kpi-label">Menunggu Kasir</span>
+                <strong class="mp-kpi-val" id="mpKpiKasir">0</strong>
+                <span class="mp-kpi-hint">Tagihan / clearance</span>
+            </div>
+        </button>
+
+        <button type="button" class="mp-kpi-card mp-kpi-bed" data-stage="PROSES_BED">
+            <div class="mp-kpi-icon">🧹</div>
+            <div class="mp-kpi-info">
+                <span class="mp-kpi-label">Perlu / Proses Cleaning Bed</span>
+                <strong class="mp-kpi-val" id="mpKpiBed">0</strong>
+                <span class="mp-kpi-hint">Belum tersedia kembali</span>
+            </div>
+        </button>
+
+        <button type="button" class="mp-kpi-card mp-kpi-tat" data-stage="SELESAI">
+            <div class="mp-kpi-icon">⏱️</div>
+            <div class="mp-kpi-info">
+                <span class="mp-kpi-label">Rata-rata Turnaround (TAT)</span>
+                <strong class="mp-kpi-val" id="mpKpiTat">-</strong>
+                <span class="mp-kpi-hint">Selesai: <span id="mpKpiSelesai">0</span> (Target &le; 120 mnt)</span>
+            </div>
+        </button>
+    </section>
+
+    <!-- =========================================================
+         2. PANEL FILTER
+         ========================================================= -->
+    <section class="mp-card mp-filter-card">
+        <form id="mpFilterForm" class="mp-filter-grid">
+            <div class="mp-filter-group">
+                <label for="mpFilterStart">Tanggal Mulai</label>
+                <input type="date" id="mpFilterStart" class="mp-control">
+            </div>
+            <div class="mp-filter-group">
+                <label for="mpFilterEnd">Tanggal Akhir</label>
+                <input type="date" id="mpFilterEnd" class="mp-control">
+            </div>
+            <div class="mp-filter-group">
+                <label for="mpFilterRuangan">Ruangan / Bangsal</label>
+                <select id="mpFilterRuangan" class="mp-control">
+                    <option value="">-- Semua Ruangan --</option>
+                </select>
+            </div>
+            <div class="mp-filter-group">
+                <label for="mpFilterStage">Tahap Proses</label>
+                <select id="mpFilterStage" class="mp-control">
+                    <option value="">Semua Tahap</option>
+                    <option value="MENUNGGU_FARMASI">Menunggu Farmasi (Resep)</option>
+                    <option value="MENUNGGU_KASIR">Menunggu Kasir / Tagihan</option>
+                    <option value="PROSES_BED">Bed Masih Terisi / Cleaning</option>
+                    <option value="CLEANING">Sedang Dibersihkan (CLEANING)</option>
+                    <option value="SELESAI">Selesai (Lunas &amp; Bed Siap)</option>
+                </select>
+            </div>
+            <div class="mp-filter-group mp-filter-search">
+                <label for="mpFilterSearch">Pencarian Cepat</label>
+                <input type="text" id="mpFilterSearch" class="mp-control"
+                    placeholder="No. RM / Kunjungan / Nama Pasien / Kamar / DPJP..." autocomplete="off">
+            </div>
+            <div class="mp-filter-btns">
+                <button type="submit" class="mp-btn mp-btn-primary">🔍 Cari</button>
+                <button type="button" class="mp-btn mp-btn-secondary" id="btnMpReset">↺ Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- =========================================================
+         3. TABEL KOORDINASI PULANG & TURNAROUND TIME
+         ========================================================= -->
+    <section class="mp-card">
+        <div class="mp-card-header">
+            <span>Daftar Koordinasi Pasien Pulang (DPJP &rarr; Farmasi &rarr; Kasir &rarr; Cleaning Bed)</span>
+            <span class="mp-count-pill" id="mpTableCountPill">0 pasien</span>
+        </div>
+        <div class="mp-table-wrap">
+            <table class="mp-table">
+                <thead>
+                    <tr>
+                        <th style="width:42px;">No</th>
+                        <th style="width:225px;">Pasien, Kamar &amp; Bed</th>
+                        <th style="width:230px;">Instruksi ACC DPJP / Rencana</th>
+                        <th style="width:310px;">Status Koordinasi (Farmasi &bull; Kasir &bull; Bed)</th>
+                        <th style="width:115px;">Turnaround</th>
+                        <th style="width:185px;">Aksi Cepat</th>
+                    </tr>
+                </thead>
+                <tbody id="mpTableBody">
+                    <tr>
+                        <td colspan="6" class="mp-empty-cell">Memuat daftar pasien rencana &amp; ACC pulang...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- =========================================================
+     MODAL: SET ACC PULANG DPJP UNTUK PASIEN RAWAT INAP AKTIF
+     ========================================================= -->
+<div class="mp-modal-backdrop" id="modalMpAcc" style="display:none;">
+    <div class="mp-modal">
+        <div class="mp-modal-header">
+            <h3>Set Instruksi ACC Pulang DPJP</h3>
+            <button type="button" class="mp-modal-close" data-close-modal="modalMpAcc">&times;</button>
+        </div>
+        <div class="mp-modal-body">
+            <div class="mp-field">
+                <label for="mpAccSearchPasien">Cari Pasien Rawat Inap Aktif (No. RM / Nama / No. Kunjungan)</label>
+                <div style="display:flex;gap:8px;">
+                    <input type="text" id="mpAccSearchPasien" class="mp-control" placeholder="Ketik nama atau No. RM..." autocomplete="off">
+                    <button type="button" class="mp-btn mp-btn-outline" id="btnMpAccCari">Cari</button>
+                </div>
+            </div>
+
+            <div class="mp-field" style="margin-top:10px;">
+                <label for="mpAccSelectPasien">Pilih Pasien *</label>
+                <select id="mpAccSelectPasien" class="mp-control">
+                    <option value="">-- Memuat daftar pasien rawat inap aktif --</option>
+                </select>
+            </div>
+
+            <div class="mp-field" style="margin-top:10px;">
+                <label class="mp-check-label">
+                    <input type="checkbox" id="mpAccPerluObat" checked>
+                    <span>Pasien membutuhkan E-Resep / Obat Pulang dari Farmasi</span>
+                </label>
+            </div>
+
+            <div class="mp-field" style="margin-top:10px;">
+                <label for="mpAccCatatan">Catatan Koordinasi untuk Farmasi / Kasir / Kebersihan Bed</label>
+                <textarea id="mpAccCatatan" rows="3" class="mp-control"
+                    placeholder="Contoh: ACC pulang jam 13.00 WIB, keluarga tunggu resep pulang & rincian kasir..."></textarea>
+            </div>
+        </div>
+        <div class="mp-modal-footer">
+            <button type="button" class="mp-btn mp-btn-secondary" data-close-modal="modalMpAcc">Batal</button>
+            <button type="button" class="mp-btn mp-btn-primary" id="btnMpAccSubmit">✓ Simpan ACC Pulang</button>
+        </div>
+    </div>
+</div>
+
+<div class="mp-toast" id="mpToast" style="display:none;"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/rawat_inap/monitoring_pulang/monitoring_pulang.js') }}?v=1.0.0"></script>
+{% endblock %}

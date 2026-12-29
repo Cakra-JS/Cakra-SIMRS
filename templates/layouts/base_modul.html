@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>DSmartHealth | Smart Health Digital</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.png') }}?v=2.0.0"
+          type="image/png">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base_modul.css') }}?v=1.2.2">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =====================================================
+         GLOBAL API SECURITY TOKEN
+    ====================================================== -->
+
+    <meta name="csrf-token"
+          content="{{ session.get('_api_csrf_token', '') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+
+<body>
+
+<div id="hover-area"></div>
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <!-- SIDEBAR BRAND -->
+
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-badge">
+            <img src="{{ url_for('static', filename='images/shd.png') }}?v=2.0.0" alt="SmartHealth Digital">
+        </div>
+
+        {% if modul_user is defined %}
+
+            <!-- MODE SINGLE -->
+            <h2>DSmartHealth<span class="brand-dot">.</span></h2>
+
+        {% else %}
+
+            <!-- MODE MULTIPLE -->
+            <h2>{{ modul_nama }}</h2>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         MODE SINGLE
+         MODUL → GROUP → MENU (LAZY LOADING)
+    ====================================================== -->
+
+    {% if modul_user is defined %}
+
+    <div class="sidebar-modules"
+         data-current-endpoint="{{ request.endpoint or '' }}"
+         data-role-id="{{ session.get('role_id', '') }}">
+
+        {% for modul in modul_user %}
+
+        <div class="module-section"
+             data-module-id="{{ modul.modul_id }}">
+
+            <!-- NAMA MODUL -->
+
+            <div class="module-title">
+
+                {% if modul.icon %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='icons/' ~ modul.icon
+                    ) }}"
+                    alt="{{ modul.modul_nama }}"
+                >
+
+                {% endif %}
+
+                <span>
+                    {{ modul.modul_nama }}
+                </span>
+
+            </div>
+
+
+            <!-- MENU DIMUAT OLEH JAVASCRIPT -->
+
+            <div class="module-menu-container"
+                 data-loaded="false">
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         MODE MULTIPLE
+         STRUKTUR LAMA TETAP DIPERTAHANKAN
+    ====================================================== -->
+
+    {% else %}
+
+    {% set current = request.endpoint %}
+
+    <div class="menu-group">
+
+        {% set groups =
+            menu_modul
+            | map(attribute='menu_group')
+            | unique
+            | list
+        %}
+
+        {% for group in groups %}
+
+        <h3>
+            {{ group }}
+        </h3>
+
+        {% for menu in menu_modul
+            if menu.menu_group == group %}
+
+        <a
+            href="{{ url_for(menu.route) }}"
+            class="menu-item {% if current == menu.route %}active{% endif %}"
+            data-tooltip="{{ menu.menu_nama }}"
+        >
+
+            {% if menu.icon %}
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='icons/' ~ menu.icon
+                ) }}"
+                alt="{{ menu.menu_nama }}"
+            >
+
+            {% endif %}
+
+            <span>
+                {{ menu.menu_nama }}
+            </span>
+
+        </a>
+
+        {% endfor %}
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<div class="main" id="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+
+            <!-- COMPACT SIDEBAR -->
+
+            <button
+                class="icon-btn"
+                id="compactBtn"
+                data-tooltip="Compact Sidebar"
+            >
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='icons/chevrons-left.png'
+                    ) }}"
+                    alt="Compact"
+                >
+
+            </button>
+
+
+            <!-- DARK MODE -->
+
+            <button
+                class="icon-btn"
+                id="darkModeToggle"
+                data-tooltip="Dark Mode"
+            >
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='icons/moon.png'
+                    ) }}"
+                    alt="Dark Mode"
+                >
+
+            </button>
+
+
+            <!-- TITLE -->
+
+            <h2 class="topbar-title">
+
+                {% if modul_user is defined %}
+
+                    DSmartHealth
+
+                {% else %}
+
+                    {{ modul_nama }}
+
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+
+        <!-- TOPBAR RIGHT -->
+
+        <div class="topbar-right">
+
+            <button
+                type="button"
+                class="face-topbar-btn"
+                data-tooltip="Daftar / Kelola Face ID Saya"
+                onclick="window.FaceBiometric && window.FaceBiometric.openEnrollModal()"
+            >
+                📷 Face ID
+            </button>
+
+            <span>
+                Halo,
+                <b>
+                    {{ session['display_name'] }}
+                </b>
+            </span>
+
+
+            <!-- MENU UTAMA -->
+
+            <button
+                class="icon-btn"
+                data-tooltip="Menu Utama"
+
+                {% if modul_user is defined %}
+
+                onclick="window.location='{{ url_for('auth.base_modul') }}'"
+
+                {% else %}
+
+                onclick="window.location='{{ url_for('auth.after_login') }}'"
+
+                {% endif %}
+            >
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='icons/home.png'
+                    ) }}"
+                    alt="Menu Utama"
+                >
+
+            </button>
+
+
+            <!-- LOGOUT -->
+
+            <button
+                class="icon-btn"
+                data-tooltip="Logout"
+                onclick="window.location='{{ url_for('auth.logout') }}'"
+            >
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='icons/logout.png'
+                    ) }}"
+                    alt="Logout"
+                >
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+
+    <!-- BRAND LOGO -->
+
+    <div class="brand-logo">
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='icons/SmartHealth.png'
+            ) }}?v=2.0.0"
+            alt="SmartHealth"
+        >
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOOLTIP
+========================================================= -->
+
+<div
+    id="tooltip"
+    class="tooltip"
+></div>
+
+
+<!-- =========================================================
+     JAVASCRIPT GLOBAL API SECURITY
+========================================================= -->
+
+<script>
+(function () {
+
+    const csrfMeta = document.querySelector(
+        'meta[name="csrf-token"]'
+    );
+
+    const csrfToken = csrfMeta
+        ? csrfMeta.content
+        : "";
+
+    if (!csrfToken) return;
+
+
+    // =====================================================
+    // DETEKSI REQUEST API INTERNAL
+    // =====================================================
+
+    function isApiRequest(url) {
+
+        try {
+
+            const parsed = new URL(
+                url,
+                window.location.href
+            );
+
+            return (
+                parsed.origin === window.location.origin &&
+                (
+                    parsed.pathname === "/api" ||
+                    parsed.pathname.startsWith("/api/")
+                )
+            );
+
+        } catch (error) {
+
+            return false;
+
+        }
+    }
+
+
+    // =====================================================
+    // GLOBAL FETCH
+    // =====================================================
+
+    const originalFetch = window.fetch;
+
+    window.fetch = function (input, init = {}) {
+
+        const url = input instanceof Request
+            ? input.url
+            : input;
+
+        if (!isApiRequest(url)) {
+
+            return originalFetch.apply(this, arguments);
+
+        }
+
+        const headers = new Headers(
+            init.headers ||
+            (
+                input instanceof Request
+                    ? input.headers
+                    : undefined
+            )
+        );
+
+        headers.set("X-DSH-REQUEST", "1");
+        headers.set("X-CSRF-Token", csrfToken);
+
+        return originalFetch.call(this, input, {
+
+            ...init,
+
+            headers: headers,
+
+            credentials: "same-origin"
+
+        });
+
+    };
+
+
+    // =====================================================
+    // GLOBAL XMLHttpRequest / AJAX JQUERY
+    // =====================================================
+
+    const originalOpen = XMLHttpRequest.prototype.open;
+    const originalSend = XMLHttpRequest.prototype.send;
+
+
+    XMLHttpRequest.prototype.open = function (
+        method,
+        url,
+        ...args
+    ) {
+
+        this._dshApiRequest = isApiRequest(url);
+
+        return originalOpen.call(
+            this,
+            method,
+            url,
+            ...args
+        );
+
+    };
+
+
+    XMLHttpRequest.prototype.send = function () {
+
+        if (this._dshApiRequest) {
+
+            this.setRequestHeader(
+                "X-DSH-REQUEST",
+                "1"
+            );
+
+            this.setRequestHeader(
+                "X-CSRF-Token",
+                csrfToken
+            );
+
+        }
+
+        return originalSend.apply(
+            this,
+            arguments
+        );
+
+    };
+
+
+})();
+</script>
+
+
+<!-- =========================================================
+     JAVASCRIPT GLOBAL
+========================================================= -->
+
+<!-- SweetAlert2 Lokal -->
+<script src="{{ url_for('static', filename='js/sweetalert2.all.min.js') }}?v=1.0.0"></script>
+
+<!-- Chart.js Lokal -->
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}?v=4.6.1"></script>
+
+<!-- UI Modul -->
+<script src="{{ url_for('static', filename='js/ui_modul.js') }}?v=1.1.0"></script>
+
+<!-- MODAL PENDAFTARAN FACE ID (BIOMETRIK VEKTOR + CONSENT) -->
+<div id="faceEnrollModal" class="face-enroll-overlay hidden">
+    <div class="face-enroll-card">
+        <div class="face-enroll-head">
+            <h3>📷 Pengaturan Face ID Pegawai</h3>
+            <button type="button" class="face-enroll-close" id="btnFaceEnrollClose">✖</button>
+        </div>
+        <div class="face-enroll-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <strong id="faceEnrollTargetLabel" style="color:#0e5a51;font-size:13.5px;">-</strong>
+                <span id="faceEnrollCurrentBadge" class="face-enroll-pill is-empty">Memuat status...</span>
+            </div>
+
+            <div class="face-enroll-video-box">
+                <video id="faceEnrollVideo" autoplay muted playsinline></video>
+            </div>
+
+            <div id="faceEnrollStatusText" class="face-enroll-status">Menyiapkan kamera...</div>
+
+            <label class="face-consent-box">
+                <input type="checkbox" id="faceEnrollConsentChk">
+                <span>
+                    <strong>Persetujuan Data Biometrik (Consent):</strong> Saya menyetujui penyimpanan vektor numerik fitur wajah (128-dimensi, <b>tanpa menyimpan foto mentah</b>) di database SIMRS hanya untuk autentikasi login DSmartHealth.
+                </span>
+            </label>
+
+            <div class="face-enroll-actions">
+                <button type="button" id="btnFaceEnrollRevoke" class="face-enroll-btn is-danger hidden">🗑️ Hapus Face ID</button>
+                <button type="button" id="btnFaceEnrollCancel" class="face-enroll-btn">Tutup</button>
+                <button type="button" id="btnFaceEnrollCapture" class="face-enroll-btn is-primary">📷 Ambil &amp; Simpan Face ID</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script tambahan halaman -->
+<script defer src="{{ url_for('static', filename='vendor/face-api/face-api.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/auth/face_biometric.js') }}?v=1.0.0"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

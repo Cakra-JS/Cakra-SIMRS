@@ -1,0 +1,598 @@
+
+/* =========================================================
+   NERACA SALDO - DSMARTHEALTH
+   ========================================================= */
+
+.neraca-saldo-page {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #173B53;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.neraca-saldo-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.neraca-saldo-page .page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   FILTER
+   ========================================================= */
+
+.neraca-saldo-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.06);
+}
+
+.neraca-saldo-filter .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 170px;
+}
+
+.neraca-saldo-filter .filter-search-group {
+    flex: 1;
+    min-width: 220px;
+}
+
+.neraca-saldo-filter label {
+    color: #34566d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.neraca-saldo-filter input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd9e3;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #173B53;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.neraca-saldo-filter input:focus {
+    border-color: #0EA5E9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.neraca-saldo-filter input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================================
+   FILTER BUTTON
+   ========================================================= */
+
+.neraca-saldo-filter .filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.neraca-saldo-filter button {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.neraca-saldo-filter .btn-filter {
+    background: #084772;
+    color: #ffffff;
+}
+
+.neraca-saldo-filter .btn-filter:hover {
+    background: #063653;
+}
+
+.neraca-saldo-filter .btn-reset {
+    background: #e8eef3;
+    color: #34566d;
+}
+
+.neraca-saldo-filter .btn-reset:hover {
+    background: #d6e1e9;
+}
+
+
+/* =========================================================
+   INFORMASI PERIODE
+   ========================================================= */
+
+.neraca-saldo-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    background: #f0f7fb;
+    border: 1px solid #d9eaf4;
+    border-radius: 9px;
+}
+
+.neraca-saldo-info .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.neraca-saldo-info .info-label {
+    color: #647d90;
+    font-size: 12px;
+}
+
+.neraca-saldo-info strong {
+    color: #084772;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTAINER LAPORAN
+   ========================================================= */
+
+.neraca-saldo-container {
+    position: relative;
+    min-height: 150px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.05);
+}
+
+.neraca-saldo-list {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   TABEL NERACA SALDO
+   Class tabel yang digunakan JS:
+   .neraca-saldo-table
+   ========================================================= */
+
+.neraca-saldo-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: #334e62;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.neraca-saldo-table thead th {
+    padding: 13px 10px;
+    background: #084772;
+    color: #ffffff;
+    border: 1px solid #084772;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.neraca-saldo-table tbody td {
+    padding: 11px 10px;
+    border: 1px solid #e2e8ee;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.neraca-saldo-table tbody tr:nth-child(even) {
+    background: #f8fbfd;
+}
+
+.neraca-saldo-table tbody tr:hover {
+    background: #edf7fc;
+}
+
+.neraca-saldo-table td.text-left {
+    text-align: left;
+}
+
+.neraca-saldo-table td.text-center {
+    text-align: center;
+}
+
+.neraca-saldo-table td.text-right {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.neraca-saldo-table .rekening-kode {
+    font-weight: 700;
+    color: #084772;
+    white-space: nowrap;
+}
+
+.neraca-saldo-table .rekening-nama {
+    min-width: 220px;
+    text-align: left;
+}
+
+
+/* =========================================================
+   FOOTER TABEL
+   ========================================================= */
+
+.neraca-saldo-table tfoot td {
+    padding: 12px 10px;
+    border: 1px solid #d7e5ee;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.neraca-saldo-table tfoot .total-row {
+    background: #e8f2f8;
+    color: #173B53;
+}
+
+.neraca-saldo-table tfoot .saldo-akhir-row {
+    background: #d9e8f2;
+    color: #084772;
+}
+
+.neraca-saldo-table tfoot .text-center {
+    text-align: center;
+}
+
+.neraca-saldo-table tfoot .text-right {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.neraca-saldo-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 160px;
+    color: #647d90;
+    font-size: 13px;
+}
+
+.neraca-saldo-loading .loading-spinner {
+    width: 35px;
+    height: 35px;
+    border: 4px solid #dceaf2;
+    border-top-color: #0EA5E9;
+    border-radius: 50%;
+    animation: neracaSaldoSpin 0.8s linear infinite;
+}
+
+@keyframes neracaSaldoSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.neraca-saldo-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #647d90;
+}
+
+.neraca-saldo-empty .empty-icon {
+    margin-bottom: 15px;
+    color: #8daabd;
+    font-size: 42px;
+}
+
+.neraca-saldo-empty h3 {
+    margin: 0 0 8px;
+    color: #34566d;
+    font-size: 17px;
+}
+
+.neraca-saldo-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RINGKASAN NERACA SALDO
+   ========================================================= */
+
+.neraca-saldo-grand-total {
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(8, 71, 114, 0.05);
+}
+
+.neraca-saldo-grand-total .grand-total-header {
+    padding: 16px 20px;
+    background: #084772;
+    color: #ffffff;
+}
+
+.neraca-saldo-grand-total .grand-total-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.neraca-saldo-grand-total .grand-total-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+}
+
+.neraca-saldo-grand-total .grand-total-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 70px;
+    padding: 14px;
+    box-sizing: border-box;
+    background: #f4f8fb;
+    border: 1px solid #e0eaf0;
+    border-radius: 8px;
+}
+
+.neraca-saldo-grand-total .grand-total-item span {
+    color: #647d90;
+    font-size: 12px;
+}
+
+.neraca-saldo-grand-total .grand-total-item strong {
+    color: #084772;
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.neraca-saldo-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px 5px 20px;
+    color: #647d90;
+    font-size: 12px;
+}
+
+.neraca-saldo-footer .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.neraca-saldo-footer button {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.neraca-saldo-footer .btn-cetak {
+    background: #084772;
+    color: #ffffff;
+}
+
+.neraca-saldo-footer .btn-cetak:hover {
+    background: #063653;
+}
+
+.neraca-saldo-footer .btn-export {
+    background: #087443;
+    color: #ffffff;
+}
+
+.neraca-saldo-footer .btn-export:hover {
+    background: #065c35;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+    .neraca-saldo-grand-total .grand-total-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .neraca-saldo-page {
+        padding: 12px;
+    }
+
+    .neraca-saldo-filter {
+        padding: 15px;
+    }
+
+    .neraca-saldo-filter .filter-group,
+    .neraca-saldo-filter .filter-search-group {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .neraca-saldo-filter .filter-actions {
+        width: 100%;
+    }
+
+    .neraca-saldo-filter .filter-actions button {
+        flex: 1;
+    }
+
+    .neraca-saldo-info {
+        gap: 18px;
+    }
+
+    .neraca-saldo-grand-total .grand-total-content {
+        grid-template-columns: 1fr;
+    }
+
+    .neraca-saldo-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .neraca-saldo-footer .footer-actions {
+        width: 100%;
+    }
+
+    .neraca-saldo-footer button {
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    .neraca-saldo-page {
+        padding: 0;
+    }
+
+    .neraca-saldo-filter,
+    .neraca-saldo-footer,
+    .neraca-saldo-loading,
+    .neraca-saldo-empty {
+        display: none !important;
+    }
+
+    .neraca-saldo-container,
+    .neraca-saldo-grand-total {
+        box-shadow: none;
+        border: none;
+    }
+
+    .neraca-saldo-table {
+        min-width: 0;
+        font-size: 9px;
+    }
+
+    .neraca-saldo-table thead th {
+        background: #084772 !important;
+        color: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .neraca-saldo-table tfoot td {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}
+
+/* =====================================================
+   NERACA SALDO - PERAPIHAN POSISI ANGKA
+===================================================== */
+
+/* Semua kolom angka rata kanan */
+.neraca-saldo-table tbody td:nth-child(n+4),
+.neraca-saldo-table tfoot td:nth-child(n+4) {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Header kolom angka tetap di tengah */
+.neraca-saldo-table thead th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Padding angka agar tidak menempel garis */
+.neraca-saldo-table tbody td:nth-child(n+4),
+.neraca-saldo-table tfoot td:nth-child(n+4) {
+    padding-right: 15px !important;
+    padding-left: 10px !important;
+}
+
+/* Kolom nomor tetap di tengah */
+.neraca-saldo-table tbody td:first-child {
+    text-align: center !important;
+}
+
+/* Kode rekening rata kiri */
+.neraca-saldo-table tbody td:nth-child(2) {
+    text-align: left !important;
+}
+
+/* Nama rekening rata kiri */
+.neraca-saldo-table tbody td:nth-child(3) {
+    text-align: left !important;
+}
+
+/* Angka menggunakan lebar karakter konsisten */
+.neraca-saldo-table tbody td:nth-child(n+4) {
+    font-feature-settings: "tnum";
+}

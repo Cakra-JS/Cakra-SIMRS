@@ -1,0 +1,655 @@
+<!-- ================= MODAL ASESMEN AWAL (TERINTEGRASI TRIASE) ================= -->
+<div id="modalAsesmenAwal" class="ic-modal-overlay hidden">
+    <div class="modal-box ic-modal-box">
+        <div class="modal-header ic-modal-header">
+            <div>
+                <h3 style="margin:0;">Asesmen Awal Keperawatan &amp; Medis Rawat Inap</h3>
+                <small style="opacity:0.85;">Pengkajian Keperawatan &amp; Medis Rawat Inap</small>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseAAModal">✖</button>
+        </div>
+
+        <div class="modal-body ic-modal-body">
+            <input type="hidden" id="aa_kunjungan_id">
+            <input type="hidden" id="aa_pasien_id">
+
+            <div class="ic-patient-banner">
+                <div><strong>No RM:</strong> <span id="aa_no_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="aa_nama">-</span></div>
+                <div><strong>Tgl Lahir / JK:</strong> <span id="aa_tgl_lahir">-</span> (<span id="aa_jk">-</span>)</div>
+                <div><strong>Ruangan / Dokter:</strong> <span id="aa_poli_dokter">-</span></div>
+            </div>
+
+            <div class="aa-top-bar">
+                <div class="ic-form-grid-3" style="flex:1;">
+                    <div class="ic-field">
+                        <label>Tanggal &amp; Jam Asesmen</label>
+                        <input type="datetime-local" id="aa_tanggal_asesmen">
+                    </div>
+                    <div class="ic-field">
+                        <label>Perawat Pengkaji</label>
+                        <select id="aa_perawat_nama">
+                            <option value="">-- Pilih Perawat --</option>
+                        </select>
+                    </div>
+                    <div class="ic-field">
+                        <label>Dokter DPJP</label>
+                        <select id="aa_dokter_nama">
+                            <option value="">-- Pilih Dokter DPJP --</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="btnTarikTriaseAsesmen" class="ic-btn-helper"
+                    style="align-self:flex-end; padding:8px 12px; background:#0369a1;">
+                    ⬇ Tarik Data Triase
+                </button>
+                <button type="button" id="btnTarikSOAPAsesmen" class="ic-btn-helper"
+                    style="align-self:flex-end; padding:8px 12px;">
+                    ⬇ Tarik Data SOAP
+                </button>
+            </div>
+
+            <!-- PILIHAN JENIS ASESMEN POPULASI KHUSUS (STANDAR KEMENKES) -->
+            <div class="aa-jenis-bar">
+                <div class="aa-jenis-header">
+                    <span><strong>Jenis Asesmen Tambahan (Populasi Khusus Kemenkes)</strong></span>
+                    <span id="aaAutoDetectHint" class="aa-autodetect-pill hidden"></span>
+                </div>
+                <div class="aa-jenis-chips">
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="NEONATUS"> 👶
+                        Neonatus (0–28 hr)</label>
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="ANAK"> 🧒 Anak (&lt;
+                        18 thn)</label>
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="MATERNITAS"> 🤰
+                        Maternitas / Kebidanan</label>
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="GERIATRI"> 👴
+                        Geriatri (≥ 60 thn)</label>
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="PENYAKIT_MENULAR"> 🦠
+                        Penyakit Menular / Isolasi</label>
+                    <label class="aa-jenis-chip"><input type="checkbox" class="aa-jenis-cb" value="TERMINAL"> 🕊 Pasien
+                        Terminal / Paliatif</label>
+                </div>
+            </div>
+
+            <!-- I. PENGKAJIAN KEPERAWATAN -->
+            <div class="ic-section-title">I. Pengkajian Keperawatan (Subjektif &amp; Riwayat)</div>
+            <div class="ic-form-grid-2">
+                <div class="ic-field">
+                    <label>Keluhan Utama</label>
+                    <textarea id="aa_keluhan_utama" rows="2" class="aa-textarea"
+                        placeholder="Keluhan utama pasien saat datang..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Riwayat Penyakit Sekarang</label>
+                    <textarea id="aa_rps" rows="2" class="aa-textarea"
+                        placeholder="Onset, durasi, gejala penyerta..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Riwayat Penyakit Dahulu</label>
+                    <textarea id="aa_rpd" rows="2" class="aa-textarea"
+                        placeholder="Hipertensi, DM, asma, operasi..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Riwayat Penyakit Keluarga</label>
+                    <textarea id="aa_rpk" rows="2" class="aa-textarea"
+                        placeholder="Riwayat penyakit keluarga..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Riwayat Alergi</label>
+                    <div style="display:flex; gap:8px;">
+                        <select id="aa_riwayat_alergi" style="width:110px;">
+                            <option value="Tidak">Tidak</option>
+                            <option value="Ya">Ya</option>
+                        </select>
+                        <input type="text" id="aa_detail_alergi"
+                            placeholder="Sebutkan alergi obat/makanan &amp; reaksi..." style="flex:1;">
+                    </div>
+                </div>
+                <div class="ic-field">
+                    <label>Riwayat Pengobatan</label>
+                    <input type="text" id="aa_riwayat_pengobatan" placeholder="Obat yang sedang dikonsumsi rutin...">
+                </div>
+            </div>
+
+            <!-- II. TANDA VITAL & ANTROPOMETRI -->
+            <div class="ic-section-title">II. Tanda Vital &amp; Antropometri</div>
+            <div class="aa-ttv-grid">
+                <div class="ic-field"><label>Kesadaran</label><input type="text" id="aa_kesadaran"
+                        placeholder="Compos Mentis"></div>
+                <div class="ic-field"><label>GCS</label><input type="text" id="aa_gcs" placeholder="E4 V5 M6"></div>
+                <div class="ic-field"><label>TD Sistolik (mmHg)</label><input type="number" id="aa_td_sistolik"
+                        placeholder="120"></div>
+                <div class="ic-field"><label>TD Diastolik (mmHg)</label><input type="number" id="aa_td_diastolik"
+                        placeholder="80"></div>
+                <div class="ic-field"><label>Nadi (x/mnt)</label><input type="number" id="aa_nadi" placeholder="80">
+                </div>
+                <div class="ic-field"><label>RR (x/mnt)</label><input type="number" id="aa_rr" placeholder="20"></div>
+                <div class="ic-field"><label>Suhu (°C)</label><input type="number" step="0.1" id="aa_suhu"
+                        placeholder="36.5"></div>
+                <div class="ic-field"><label>SpO2 (%)</label><input type="number" id="aa_spo2" placeholder="98"></div>
+                <div class="ic-field"><label>BB (kg)</label><input type="number" step="0.1" id="aa_bb" placeholder="60">
+                </div>
+                <div class="ic-field"><label>TB (cm)</label><input type="number" step="0.1" id="aa_tb"
+                        placeholder="165"></div>
+                <div class="ic-field"><label>IMT (kg/m²)</label><input type="text" id="aa_imt" readonly
+                        placeholder="auto"></div>
+            </div>
+
+            <!-- III. PENILAIAN TINGKAT NYERI & SKRINING -->
+            <div class="ic-section-title">III. Penilaian Tingkat Nyeri &amp; Skrining Lainnya</div>
+            <div class="nyeri-box">
+                <div class="nyeri-box-header">PENILAIAN TINGKAT NYERI</div>
+                <div class="nyeri-question-row">
+                    <span class="nyeri-q-label">Apa ada keluhan nyeri?</span>
+                    <div class="nyeri-q-options">
+                        <label class="nyeri-radio-pill">
+                            <input type="radio" name="aa_ada_nyeri" value="Tidak" checked> Tidak
+                        </label>
+                        <label class="nyeri-radio-pill">
+                            <input type="radio" name="aa_ada_nyeri" value="Ya"> Ya, bila Ya bagaimana skala nyerinya :
+                        </label>
+                    </div>
+                </div>
+
+                <div id="aaNyeriDetailWrap" class="nyeri-grid-2">
+                    <div class="nyeri-panel">
+                        <label class="nyeri-method-title">
+                            <input type="radio" name="aa_metode_nyeri" value="NRS / VAS / Wong-Baker FACES" checked>
+                            <strong>Metode NRS / VAS / Wong-Baker FACES</strong>
+                        </label>
+                        <input type="hidden" id="aa_skala_nyeri" value="0">
+                        <div class="nyeri-scale-nums" id="aaScaleNums">
+                            <button type="button" class="nyeri-num-btn c0 active" data-score="0">0</button>
+                            <button type="button" class="nyeri-num-btn c1" data-score="1">1</button>
+                            <button type="button" class="nyeri-num-btn c1" data-score="2">2</button>
+                            <button type="button" class="nyeri-num-btn c2" data-score="3">3</button>
+                            <button type="button" class="nyeri-num-btn c2" data-score="4">4</button>
+                            <button type="button" class="nyeri-num-btn c3" data-score="5">5</button>
+                            <button type="button" class="nyeri-num-btn c3" data-score="6">6</button>
+                            <button type="button" class="nyeri-num-btn c4" data-score="7">7</button>
+                            <button type="button" class="nyeri-num-btn c4" data-score="8">8</button>
+                            <button type="button" class="nyeri-num-btn c5" data-score="9">9</button>
+                            <button type="button" class="nyeri-num-btn c5" data-score="10">10</button>
+                        </div>
+
+                        <div class="nyeri-faces-row" id="aaFacesRow">
+                            <button type="button" class="nyeri-face-card active" data-score="0">
+                                <span class="nyeri-face-title">TIDAK<br>NYERI</span>
+                                <span class="nyeri-face-emoji" style="background:#2e7d32;">😊</span>
+                                <span class="nyeri-face-range">0</span>
+                            </button>
+                            <button type="button" class="nyeri-face-card" data-score="2">
+                                <span class="nyeri-face-title">NYERI<br>RINGAN</span>
+                                <span class="nyeri-face-emoji" style="background:#8bc34a;">🙂</span>
+                                <span class="nyeri-face-range">1 - 2</span>
+                            </button>
+                            <button type="button" class="nyeri-face-card" data-score="4">
+                                <span class="nyeri-face-title">NYERI<br>SEDANG</span>
+                                <span class="nyeri-face-emoji" style="background:#1e3a8a;">😐</span>
+                                <span class="nyeri-face-range">3 - 4</span>
+                            </button>
+                            <button type="button" class="nyeri-face-card" data-score="6">
+                                <span class="nyeri-face-title">NYERI<br>SEDANG</span>
+                                <span class="nyeri-face-emoji" style="background:#6b1d4a;">🙁</span>
+                                <span class="nyeri-face-range">5 - 6</span>
+                            </button>
+                            <button type="button" class="nyeri-face-card" data-score="8">
+                                <span class="nyeri-face-title">NYERI<br>BERAT</span>
+                                <span class="nyeri-face-emoji" style="background:#ea580c;">😣</span>
+                                <span class="nyeri-face-range">7 - 8</span>
+                            </button>
+                            <button type="button" class="nyeri-face-card" data-score="10">
+                                <span class="nyeri-face-title">NYERI<br>SANGAT BERAT</span>
+                                <span class="nyeri-face-emoji" style="background:#dc2626;">😭</span>
+                                <span class="nyeri-face-range">9 - 10</span>
+                            </button>
+                        </div>
+
+                        <div class="nyeri-cat-row">
+                            <label><input type="radio" name="aa_kategori_nyeri" value="Nyeri Ringan (1-3)"> Nyeri Ringan
+                                1-3</label>
+                            <label><input type="radio" name="aa_kategori_nyeri" value="Nyeri Sedang (4-6)"> Nyeri Sedang
+                                4-6</label>
+                            <label><input type="radio" name="aa_kategori_nyeri" value="Nyeri Berat (7-10)"> Nyeri Berat
+                                7-10</label>
+                        </div>
+                    </div>
+
+                    <div class="nyeri-panel">
+                        <label class="nyeri-method-title">
+                            <input type="radio" name="aa_metode_nyeri" value="FLACC">
+                            <strong>Metode FLACC</strong> <small style="color:#64748b;">(untuk Neonatus dan Anak &lt; 3
+                                Tahun)</small>
+                        </label>
+                        <div class="nyeri-cat-row" style="margin-top:6px;">
+                            <label><input type="radio" name="aa_flacc_kategori" value="Nyeri Ringan (1-3)"> Nyeri Ringan
+                                1-3</label>
+                            <label><input type="radio" name="aa_flacc_kategori" value="Nyeri Sedang (4-6)"> Nyeri Sedang
+                                4-6</label>
+                            <label><input type="radio" name="aa_flacc_kategori" value="Nyeri Berat (7-10)"> Nyeri Berat
+                                7-10</label>
+                        </div>
+
+                        <div class="ic-form-grid-2" style="margin-top:10px;">
+                            <div class="ic-field"><label>Lokasi Nyeri (Teks)</label><input type="text"
+                                    id="aa_lokasi_nyeri" placeholder="Misal: Kepala, perut..."></div>
+                            <div class="ic-field"><label>Karakteristik Nyeri</label><input type="text"
+                                    id="aa_karakteristik_nyeri" placeholder="Tumpul / tajam / berdenyut..."></div>
+                        </div>
+                        <div class="ic-field" style="margin-top:8px;">
+                            <label>Keterangan Nyeri</label>
+                            <textarea id="aa_keterangan_nyeri" rows="2" class="aa-textarea"
+                                placeholder="Durasi, faktor pemicu, atau keterangan tambahan..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="nyeri-panel nyeri-bodymap-panel">
+                        <div class="ic-pad-header" style="margin-bottom:6px;">
+                            <strong>Lokasi Nyeri (Depan &amp; Belakang)</strong>
+                            <button type="button" class="ic-btn-clear" id="btnClearBodyMap">Bersihkan Arsiran</button>
+                        </div>
+                        <div class="nyeri-bodymap-wrap">
+                            <svg class="nyeri-bodymap-svg" viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg">
+                                <g stroke="#334155" stroke-width="1.6" fill="#f8fafc">
+                                    <circle cx="65" cy="22" r="13" />
+                                    <path
+                                        d="M58,35 L58,42 L40,48 L26,92 L34,95 L46,60 L48,100 L44,172 L55,172 L62,115 L68,115 L75,172 L86,172 L82,100 L84,60 L96,95 L104,92 L90,48 L72,42 L72,35 Z" />
+                                </g>
+                                <text x="65" y="185" text-anchor="middle" font-size="9" fill="#64748b"
+                                    font-weight="700">DEPAN</text>
+                                <g stroke="#334155" stroke-width="1.6" fill="#f8fafc">
+                                    <circle cx="195" cy="22" r="13" />
+                                    <path
+                                        d="M188,35 L188,42 L170,48 L156,92 L164,95 L176,60 L178,100 L174,172 L185,172 L192,115 L198,115 L205,172 L216,172 L212,100 L214,60 L226,95 L234,92 L220,48 L202,42 L202,35 Z" />
+                                    <line x1="195" y1="42" x2="195" y2="105" stroke="#94a3b8" stroke-dasharray="2,2"
+                                        stroke-width="1" />
+                                </g>
+                                <text x="195" y="185" text-anchor="middle" font-size="9" fill="#64748b"
+                                    font-weight="700">BELAKANG</text>
+                            </svg>
+                            <canvas id="aaPadLokasiNyeri" class="nyeri-bodymap-canvas" width="260"
+                                height="190"></canvas>
+                        </div>
+                        <div class="nyeri-bodymap-caption">Lokasi Nyeri Diberi Tanda Arsiran (klik &amp; geser pada
+                            gambar)</div>
+                    </div>
+
+                    <div class="nyeri-panel nyeri-detail-list">
+                        <div class="nyeri-d-row">
+                            <div class="nyeri-d-q">Apakah nyerinya berpindah dari tempat satu ke tempat lain :</div>
+                            <div class="nyeri-cat-row">
+                                <label><input type="radio" name="aa_nyeri_berpindah" value="Tidak"> Tidak</label>
+                                <label><input type="radio" name="aa_nyeri_berpindah" value="Ya"> Ya</label>
+                            </div>
+                        </div>
+                        <div class="nyeri-d-row">
+                            <div class="nyeri-d-q">Berapa lama nyeri ini ?</div>
+                            <div class="nyeri-cat-row">
+                                <label><input type="radio" name="aa_durasi_nyeri" value="< 3 Bulan = Akut"> &lt; 3 Bulan
+                                    = Akut</label>
+                                <label><input type="radio" name="aa_durasi_nyeri" value="> 3 Bulan = Kronik"> &gt; 3
+                                    Bulan = Kronik</label>
+                            </div>
+                        </div>
+                        <div class="nyeri-d-row">
+                            <div class="nyeri-d-q">Rasa Nyeri :</div>
+                            <div class="nyeri-cat-row">
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Tajam"> Tajam</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Nyeri Tumpul"> Nyeri
+                                    Tumpul</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti ditarik"> Seperti
+                                    ditarik</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti ditusuk"> Seperti
+                                    ditusuk</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti dipukul"> Seperti
+                                    dipukul</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti dibakar"> Seperti
+                                    dibakar</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti berdenyut"> Seperti
+                                    berdenyut</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti kram"> Seperti
+                                    kram</label>
+                                <label><input type="checkbox" name="aa_rasa_nyeri" value="Seperti ditindih"> Seperti
+                                    ditindih</label>
+                            </div>
+                        </div>
+                        <div class="nyeri-d-row">
+                            <div class="nyeri-d-q">Frekuensi :</div>
+                            <div class="nyeri-cat-row">
+                                <label><input type="radio" name="aa_frekuensi_nyeri" value="Jarang"> Jarang</label>
+                                <label><input type="radio" name="aa_frekuensi_nyeri" value="Hilang Timbul"> Hilang
+                                    Timbul</label>
+                                <label><input type="radio" name="aa_frekuensi_nyeri" value="Terus Menerus"> Terus
+                                    Menerus</label>
+                            </div>
+                        </div>
+                        <div class="nyeri-d-row">
+                            <div class="nyeri-d-q">Seberapa sering anda mengalami nyeri ini ? Berapa lama ?</div>
+                            <div class="nyeri-cat-row">
+                                <span style="font-weight:700;">Setiap :</span>
+                                <label><input type="radio" name="aa_sering_nyeri" value="1-2 Jam"> 1-2 Jam</label>
+                                <label><input type="radio" name="aa_sering_nyeri" value="3-4 Jam"> 3-4 Jam</label>
+                            </div>
+                            <div class="nyeri-cat-row" style="margin-top:4px;">
+                                <span style="font-weight:700;">Selama :</span>
+                                <label><input type="radio" name="aa_lama_nyeri" value="< 30 menit"> &lt; 30
+                                    menit</label>
+                                <label><input type="radio" name="aa_lama_nyeri" value="> 30 menit"> &gt; 30
+                                    menit</label>
+                            </div>
+                        </div>
+                        <div class="nyeri-d-row" style="border-bottom:none;">
+                            <div class="nyeri-d-q">Apakah yang membuat nyeri berkurang atau bertambah parah ?</div>
+                            <div class="nyeri-cat-row">
+                                <label><input type="checkbox" name="aa_faktor_nyeri" value="Kompres hangat / dingin">
+                                    Kompres hangat / dingin</label>
+                                <label><input type="checkbox" name="aa_faktor_nyeri"
+                                        value="Aktivitas dikurangi / bertambah"> Aktivitas dikurangi / bertambah</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ic-form-grid-4" style="margin-top:10px;">
+                <div class="ic-field">
+                    <label>Risiko Jatuh</label>
+                    <select id="aa_risiko_jatuh">
+                        <option value="Tidak Berisiko">Tidak Berisiko</option>
+                        <option value="Risiko Rendah">Risiko Rendah</option>
+                        <option value="Risiko Tinggi">Risiko Tinggi</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Status Fungsional</label>
+                    <select id="aa_status_fungsional">
+                        <option value="Mandiri">Mandiri</option>
+                        <option value="Perlu Bantuan Sebagian">Perlu Bantuan Sebagian</option>
+                        <option value="Ketergantungan Total">Ketergantungan Total</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Skrining Gizi</label>
+                    <select id="aa_skrining_gizi">
+                        <option value="Normal">Normal</option>
+                        <option value="Risiko Malnutrisi">Risiko Malnutrisi</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Status Psikososial</label>
+                    <select id="aa_status_psikososial">
+                        <option value="Tenang">Tenang</option>
+                        <option value="Cemas">Cemas</option>
+                        <option value="Takut">Takut</option>
+                        <option value="Marah / Sedih">Marah / Sedih</option>
+                    </select>
+                </div>
+                <div class="ic-field" style="grid-column: span 4;">
+                    <label>Kebutuhan Edukasi</label>
+                    <input type="text" id="aa_edukasi_kebutuhan" placeholder="Diet, obat, perawatan luka...">
+                </div>
+            </div>
+
+            <!-- SUB-FORM KHUSUS POPULASI KEMENKES (KONDISIONAL) -->
+            <div id="aaSecNeonatus" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">👶 Asesmen Awal Neonatus (0–28 Hari)</div>
+                <div class="ic-form-grid-4">
+                    <div class="ic-field"><label>Usia Gestasi (minggu)</label><input type="number" id="aa_neo_gestasi"
+                            placeholder="38"></div>
+                    <div class="ic-field"><label>Cara Lahir</label>
+                        <select id="aa_neo_cara_lahir">
+                            <option value="">-- Pilih --</option>
+                            <option value="Spontan">Spontan</option>
+                            <option value="SC (Sectio Caesarea)">SC (Sectio Caesarea)</option>
+                            <option value="Vakum / Forsep">Vakum / Forsep</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>APGAR Score (1' / 5')</label><input type="text" id="aa_neo_apgar"
+                            placeholder="8 / 9"></div>
+                    <div class="ic-field"><label>Berat Lahir (gram)</label><input type="number" id="aa_neo_bb_lahir"
+                            placeholder="3100"></div>
+                    <div class="ic-field"><label>Ketuban</label><input type="text" id="aa_neo_ketuban"
+                            placeholder="Jernih / Mekonium..."></div>
+                    <div class="ic-field"><label>Refleks Primitif</label><input type="text" id="aa_neo_refleks"
+                            placeholder="Isap (+), Moro (+), Genggam (+)"></div>
+                    <div class="ic-field"><label>Tali Pusat</label><input type="text" id="aa_neo_tali_pusat"
+                            placeholder="Bersih / Kering / Infeksi..."></div>
+                    <div class="ic-field"><label>Ikterus (Kramer)</label><input type="text" id="aa_neo_ikterus"
+                            placeholder="Tidak ada / Kramer I-V"></div>
+                </div>
+            </div>
+
+            <div id="aaSecAnak" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">🧒 Asesmen Awal Anak (&lt; 18 Tahun)</div>
+                <div class="ic-form-grid-2">
+                    <div class="ic-field"><label>Status Imunisasi Dasar</label>
+                        <select id="aa_anak_imunisasi">
+                            <option value="">-- Pilih --</option>
+                            <option value="Lengkap sesuai usia">Lengkap sesuai usia</option>
+                            <option value="Tidak lengkap">Tidak lengkap</option>
+                            <option value="Tidak diketahui">Tidak diketahui</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>Pendamping / Wali Pasien</label><input type="text" id="aa_anak_wali"
+                            placeholder="Nama & hubungan dengan anak..."></div>
+                    <div class="ic-field"><label>Riwayat Tumbuh Kembang</label><input type="text" id="aa_anak_tumbang"
+                            placeholder="Sesuai usia / ada keterlambatan..."></div>
+                    <div class="ic-field"><label>Catatan Gizi / Antropometri Anak</label><input type="text"
+                            id="aa_anak_gizi" placeholder="Gizi baik / kurang / buruk, ASI/MPASI..."></div>
+                </div>
+            </div>
+
+            <div id="aaSecMaternitas" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">🤰 Asesmen Awal Maternitas / Obstetri-Ginekologi</div>
+                <div class="ic-form-grid-4">
+                    <div class="ic-field"><label>Status Obstetri (G-P-A)</label><input type="text" id="aa_mat_gpa"
+                            placeholder="G1P0A0"></div>
+                    <div class="ic-field"><label>HPHT</label><input type="date" id="aa_mat_hpht"></div>
+                    <div class="ic-field"><label>Usia Kehamilan (minggu)</label><input type="number" id="aa_mat_uk"
+                            placeholder="36"></div>
+                    <div class="ic-field"><label>TFU (cm) &amp; DJJ (x/mnt)</label><input type="text"
+                            id="aa_mat_tfu_djj" placeholder="TFU 32 cm / DJJ 144 x/m"></div>
+                    <div class="ic-field"><label>His / Kontraksi</label><input type="text" id="aa_mat_his"
+                            placeholder="Tidak ada / 2x10'x30&quot;"></div>
+                    <div class="ic-field"><label>Ketuban &amp; Perdarahan</label><input type="text" id="aa_mat_ketuban"
+                            placeholder="Utuh / Pecah, perdarahan (-)..."></div>
+                    <div class="ic-field" style="grid-column: span 2;"><label>Pemeriksaan Dalam (VT) / Risiko
+                            Obstetri</label><input type="text" id="aa_mat_vt"
+                            placeholder="Pembukaan, presentasi, faktor risiko PEB/perdarahan..."></div>
+                </div>
+            </div>
+
+            <div id="aaSecGeriatri" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">👴 Asesmen Awal Geriatri (≥ 60 Tahun)</div>
+                <div class="ic-form-grid-2">
+                    <div class="ic-field"><label>Kemandirian / ADL (Barthel)</label>
+                        <select id="aa_ger_adl">
+                            <option value="">-- Pilih --</option>
+                            <option value="Mandiri">Mandiri</option>
+                            <option value="Ketergantungan Ringan">Ketergantungan Ringan</option>
+                            <option value="Ketergantungan Sedang">Ketergantungan Sedang</option>
+                            <option value="Ketergantungan Berat / Total">Ketergantungan Berat / Total</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>Status Kognitif / Delirium</label>
+                        <select id="aa_ger_kognitif">
+                            <option value="">-- Pilih --</option>
+                            <option value="Orientasi Baik">Orientasi Baik</option>
+                            <option value="Gangguan Memori Ringan">Gangguan Memori Ringan</option>
+                            <option value="Disorientasi / Delirium">Disorientasi / Delirium</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>Polifarmasi (≥ 5 Obat Rutin)</label><input type="text"
+                            id="aa_ger_polifarmasi" placeholder="Tidak / Ya, sebutkan obat..."></div>
+                    <div class="ic-field"><label>Caregiver / Pendamping Lansia</label><input type="text"
+                            id="aa_ger_caregiver" placeholder="Nama keluarga/pendamping & kontak..."></div>
+                </div>
+            </div>
+
+            <div id="aaSecMenular" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">🦠 Asesmen Awal Pasien Dengan Penyakit Menular</div>
+                <div class="ic-form-grid-2">
+                    <div class="ic-field"><label>Skrining Gejala Infeksi</label><input type="text" id="aa_men_gejala"
+                            placeholder="Demam, batuk >2 mgg, sesak, ruam, diare akut..."></div>
+                    <div class="ic-field"><label>Riwayat Kontak / Perjalanan</label><input type="text"
+                            id="aa_men_kontak" placeholder="Kontak erat TB/COVID/campak, daerah endemis..."></div>
+                    <div class="ic-field"><label>Kewaspadaan Isolasi</label>
+                        <select id="aa_men_isolasi">
+                            <option value="">-- Pilih --</option>
+                            <option value="Standar">Kewaspadaan Standar</option>
+                            <option value="Kontak">Isolasi Kontak</option>
+                            <option value="Droplet">Isolasi Droplet</option>
+                            <option value="Airborne (Tekanan Negatif)">Isolasi Airborne (Tekanan Negatif)</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>Penempatan Ruang Isolasi</label><input type="text" id="aa_men_ruang"
+                            placeholder="Ruang Isolasi Rawat Inap / Rujukan..."></div>
+                </div>
+            </div>
+
+            <div id="aaSecTerminal" class="aa-khusus-box hidden">
+                <div class="aa-khusus-title">🕊 Asesmen Awal Pasien Terminal / Menjelang Ajal</div>
+                <div class="ic-form-grid-2">
+                    <div class="ic-field"><label>Gejala Fisik Dominan</label><input type="text" id="aa_term_gejala"
+                            placeholder="Nyeri berat, sesak napas, mual, agitasi..."></div>
+                    <div class="ic-field"><label>Status DNR / Advance Directive</label>
+                        <select id="aa_term_dnr">
+                            <option value="">-- Pilih --</option>
+                            <option value="Belum Ada Keputusan">Belum Ada Keputusan</option>
+                            <option value="Resusitasi Penuh (Full Code)">Resusitasi Penuh (Full Code)</option>
+                            <option value="DNR (Do Not Resuscitate)">DNR (Do Not Resuscitate)</option>
+                        </select>
+                    </div>
+                    <div class="ic-field"><label>Dukungan Spiritual / Keagamaan</label><input type="text"
+                            id="aa_term_spiritual" placeholder="Perlu pendampingan rohaniawan / doa..."></div>
+                    <div class="ic-field"><label>Kesiapan Psikologis Pasien &amp; Keluarga</label><input type="text"
+                            id="aa_term_keluarga" placeholder="Penerimaan keluarga, edukasi paliatif..."></div>
+                </div>
+            </div>
+
+            <!-- IV. PENGKAJIAN MEDIS -->
+            <div class="ic-section-title">IV. Pengkajian Medis (Dokter)</div>
+            <div class="ic-form-grid-2">
+                <div class="ic-field">
+                    <label>Pemeriksaan Fisik Medis</label>
+                    <textarea id="aa_pemeriksaan_fisik_medis" rows="3" class="aa-textarea"
+                        placeholder="Temuan pemeriksaan fisik dokter..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Diagnosis Kerja</label>
+                    <textarea id="aa_diagnosis_kerja" rows="3" class="aa-textarea"
+                        placeholder="Diagnosis kerja / ICD-10..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Diagnosis Banding</label>
+                    <textarea id="aa_diagnosis_banding" rows="2" class="aa-textarea"
+                        placeholder="Diagnosis banding..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Rencana Terapi / Tindakan</label>
+                    <textarea id="aa_rencana_terapi" rows="2" class="aa-textarea"
+                        placeholder="Terapi obat / tindakan..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Rencana Penunjang (Lab / Radiologi)</label>
+                    <textarea id="aa_rencana_penunjang" rows="2" class="aa-textarea"
+                        placeholder="Pemeriksaan penunjang..."></textarea>
+                </div>
+                <div class="ic-field">
+                    <label>Edukasi Dokter</label>
+                    <textarea id="aa_edukasi_dokter" rows="2" class="aa-textarea"
+                        placeholder="Edukasi &amp; rencana tindak lanjut..."></textarea>
+                </div>
+            </div>
+
+            <!-- V. TANDA TANGAN -->
+            <div class="ic-sign-pair" style="margin-top:12px;">
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Tanda Tangan Perawat Pengkaji</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="aaPadPerawat">Bersihkan</button>
+                    </div>
+                    <canvas id="aaPadPerawat" class="ic-canvas" width="400" height="95"></canvas>
+                </div>
+                <div class="ic-sign-card">
+                    <div class="ic-pad-header">
+                        <span><strong>Tanda Tangan Dokter DPJP</strong></span>
+                        <button type="button" class="ic-btn-clear" data-clear-pad="aaPadDokter">Bersihkan</button>
+                    </div>
+                    <canvas id="aaPadDokter" class="ic-canvas" width="400" height="95"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer ic-modal-footer">
+            <button type="button" id="btnBatalAA" class="btn-batal-rencana">Batal</button>
+            <button type="button" id="btnPrintAA" class="ic-btn-print">🖨️ Cetak Asesmen Awal</button>
+            <button type="button" id="btnSimpanAA" class="btn-simpan-rencana">💾 Simpan Asesmen Awal</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MODAL INFO & VALIDASI SEP ================= -->
+<div id="modalSEPInfo" class="ic-modal-overlay hidden">
+    <div class="modal-box ic-modal-box" style="max-width:620px;">
+        <div class="modal-header ic-modal-header">
+            <div>
+                <h3 style="margin:0;">Informasi &amp; Validasi SEP</h3>
+                <small style="opacity:0.85;">Pencatatan Nomor SEP Peserta Asuransi / BPJS</small>
+            </div>
+            <button type="button" class="close-btn" id="btnCloseSEPModal">✖</button>
+        </div>
+        <div class="modal-body ic-modal-body">
+            <input type="hidden" id="sep_kunjungan_id">
+            <input type="hidden" id="sep_pasien_id">
+            <div class="ic-patient-banner" style="grid-template-columns: repeat(2, 1fr);">
+                <div><strong>No RM:</strong> <span id="sep_disp_rm">-</span></div>
+                <div><strong>Nama:</strong> <span id="sep_disp_nama">-</span></div>
+                <div><strong>No Kunjungan:</strong> <span id="sep_disp_kunjungan">-</span></div>
+                <div><strong>Penjamin:</strong> <span id="sep_disp_penjamin">-</span></div>
+            </div>
+            <div class="ic-form-grid-2">
+                <div class="ic-field">
+                    <label>Nomor SEP <span style="color:#dc2626;">*</span></label>
+                    <input type="text" id="sep_no_sep" placeholder="Contoh: 1122R0011226V000001">
+                </div>
+                <div class="ic-field">
+                    <label>Tanggal SEP</label>
+                    <input type="date" id="sep_tgl_sep">
+                </div>
+                <div class="ic-field">
+                    <label>No. Kartu BPJS / Asuransi</label>
+                    <input type="text" id="sep_no_kartu" placeholder="13 digit No. Kartu...">
+                </div>
+                <div class="ic-field">
+                    <label>Status Validasi SEP</label>
+                    <select id="sep_status_validasi">
+                        <option value="TERCATAT">TERCATAT</option>
+                        <option value="TERVALIDASI">TERVALIDASI</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Jenis Pelayanan</label>
+                    <select id="sep_jenis_pelayanan">
+                        <option value="Rawat Darurat">Rawat Darurat</option>
+                        <option value="Rawat Jalan">Rawat Jalan</option>
+                        <option value="Rawat Inap">Rawat Inap</option>
+                    </select>
+                </div>
+                <div class="ic-field">
+                    <label>Poli / Ruangan Tujuan</label>
+                    <input type="text" id="sep_poli_tujuan">
+                </div>
+                <div class="ic-field" style="grid-column: span 2;">
+                    <label>Diagnosa Awal / Catatan</label>
+                    <input type="text" id="sep_diagnosa_awal" placeholder="Kode / nama diagnosa awal...">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer ic-modal-footer">
+            <button type="button" id="btnCancelSEPModal" class="btn-batal-rencana">Batal</button>
+            <button type="button" id="btnSimpanSEP" class="btn-simpan-rencana">💾 Simpan SEP</button>
+        </div>
+    </div>
+</div>
+

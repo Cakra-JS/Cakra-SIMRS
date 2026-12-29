@@ -1,0 +1,457 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/akuntansi/mapping_jurnal.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Mapping Jurnal</h2>
+
+<!-- ================= TAB ================= -->
+
+<div class="tab-container">
+
+    <button
+        class="tab-btn active"
+        data-tab="tindakan"
+    >
+        Mapping Tindakan
+    </button>
+
+    <button
+        class="tab-btn"
+        data-tab="persediaan"
+    >
+        Mapping Persediaan
+    </button>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TAB TINDAKAN -->
+<!-- ===================================================== -->
+
+<div id="tab-tindakan" class="tab-content active">
+
+    <div class="top-controls">
+
+        <input
+            type="text"
+            id="searchTindakan"
+            placeholder="Cari tindakan..."
+        >
+
+        <select id="filterRuanganTindakan">
+            <option value="">
+                Semua Ruangan
+            </option>
+        </select>
+
+        <button
+            id="btnTambahTindakan"
+            class="btn-primary"
+            onclick="openTindakanModal()"
+        >
+            + Tambah Mapping
+        </button>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="tarif-table">
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Ruangan</th>
+                    <th>Tindakan</th>
+                    <th>COA Debit</th>
+                    <th>COA Kredit</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyTindakan">
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        Memuat data...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TAB PERSEDIAAN -->
+<!-- ===================================================== -->
+
+<div id="tab-persediaan" class="tab-content">
+
+    <div class="top-controls">
+
+        <select id="filterTransaksiPersediaan">
+            <option value="">Semua Transaksi</option>
+        </select>
+
+        <input
+            type="text"
+            id="searchPersediaan"
+            placeholder="Cari kategori obat..."
+        >
+
+        <button
+            id="btnTambahPersediaan"
+            class="btn-primary"
+            onclick="openPersediaanModal()"
+        >
+            + Tambah Mapping
+        </button>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="tarif-table">
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Transaksi</th>
+                    <th>Ruangan</th>
+                    <th>Kategori Obat</th>
+                    <th>COA Debit</th>
+                    <th>COA Kredit</th>
+                    <th>Status</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tbodyPersediaan">
+                <tr>
+                    <td colspan="8" style="text-align:center;">
+                        Memuat data...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- MODAL MAPPING TINDAKAN -->
+<!-- ===================================================== -->
+
+<div id="popupTindakan" class="popup-overlay hidden">
+
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <h3>Mapping Tindakan</h3>
+
+            <button
+                class="close-btn"
+                onclick="closeTindakanModal()"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="popup-body">
+
+            <div class="form-grid">
+
+                <div class="form-row-horizontal">
+                    <label>Ruangan</label>
+                    <select id="ruangan_id_tindakan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Tindakan</label>
+                    <select id="tindakan_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>COA Debit</label>
+                    <select id="coa_debit_tindakan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>COA Kredit</label>
+                    <select id="coa_kredit_tindakan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Status</label>
+                    <select id="status_tindakan">
+                        <option value="true">Aktif</option>
+                        <option value="false">Nonaktif</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="popup-footer">
+
+            <button
+                class="btn-primary"
+                onclick="saveMappingTindakan()"
+            >
+                Simpan
+            </button>
+
+            <button
+                class="btn-cancel"
+                onclick="closeTindakanModal()"
+            >
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- MODAL MAPPING PERSEDIAAN -->
+<!-- ===================================================== -->
+
+<div id="popupPersediaan" class="popup-overlay hidden">
+
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <h3>Mapping Persediaan</h3>
+
+            <button
+                class="close-btn"
+                onclick="closePersediaanModal()"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="popup-body">
+
+            <div class="form-grid">
+
+                <div class="form-row-horizontal">
+                    <label>Jenis Transaksi</label>
+                    <select id="transaksi_persediaan_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Ruangan</label>
+                    <select id="ruangan_id_persediaan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kategori Obat</label>
+                    <select id="obat_kategori_id"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>COA Debit</label>
+                    <select id="coa_debit_persediaan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>COA Kredit</label>
+                    <select id="coa_kredit_persediaan"></select>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Status</label>
+                    <select id="status_persediaan">
+                        <option value="true">Aktif</option>
+                        <option value="false">Nonaktif</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="popup-footer">
+
+            <button
+                class="btn-primary"
+                onclick="saveMappingPersediaan()"
+            >
+                Simpan
+            </button>
+
+            <button
+                class="btn-cancel"
+                onclick="closePersediaanModal()"
+            >
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- POPUP MAPPING COA TINDAKAN -->
+<!-- ===================================================== -->
+
+<div id="popupCoaTindakan" class="popup-overlay hidden">
+
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <h3>Mapping COA Tindakan</h3>
+
+            <button
+                class="close-btn"
+                onclick="closeMappingCoaTindakan()">
+                ×
+            </button>
+        </div>
+
+        <div class="popup-body">
+
+            <input
+                type="hidden"
+                id="mapping_tindakan_id"
+            >
+
+            <!-- INFO TINDAKAN -->
+            <div class="form-grid">
+
+                <div class="form-row-horizontal">
+                    <label>Ruangan</label>
+                    <input
+                        type="text"
+                        id="mapping_ruangan"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Kode Tindakan</label>
+                    <input
+                        type="text"
+                        id="mapping_kode_tindakan"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Nama Tindakan</label>
+                    <input
+                        type="text"
+                        id="mapping_nama_tindakan"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>Jenis Jurnal</label>
+                                
+                    <select id="mapping_jurnal_jenis_id">
+                        <option value="">Pilih Jenis Jurnal</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <hr style="margin:15px 0;">
+
+            <!-- COA -->
+            <div class="form-grid">
+
+                <div class="form-row-horizontal">
+                    <label>COA Debit</label>
+
+                    <input
+                        type="text"
+                        id="coa_debit_input"
+                        autocomplete="off"
+                        placeholder="Cari kode / nama COA"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="mapping_coa_debit"
+                    >
+
+                    <div
+                        id="coa_debit_suggestions"
+                        class="suggest-box">
+                    </div>
+                </div>
+
+                <div class="form-row-horizontal">
+                    <label>COA Kredit</label>
+
+                    <input
+                        type="text"
+                        id="coa_kredit_input"
+                        autocomplete="off"
+                        placeholder="Cari kode / nama COA"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="mapping_coa_kredit"
+                    >
+
+                    <div
+                        id="coa_kredit_suggestions"
+                        class="suggest-box">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="popup-footer">
+
+            <button
+                class="btn-primary"
+                onclick="saveMappingCoaTindakan()">
+                Simpan
+            </button>
+
+            <button
+                class="btn-cancel"
+                onclick="closeMappingCoaTindakan()">
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const ICON_PENCIL = "{{ url_for('static', filename='icons/pencil.png') }}";
+    const ICON_HAPUS  = "{{ url_for('static', filename='icons/hapus.png') }}";
+
+    const CAN_ADD    = {{ permissions.can_add | default(false) | tojson }};
+    const CAN_EDIT   = {{ permissions.can_edit | default(false) | tojson }};
+    const CAN_DELETE = {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/akuntansi/mapping_jurnal/mapping_jurnal.js') }}?v=1.0.0"></script>
+
+{% endblock %}

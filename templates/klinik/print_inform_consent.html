@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informed Consent — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 16px;
+        }
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 10mm 12mm;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        }
+        .form-code {
+            text-align: right;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+        }
+        .doc-table td, .doc-table th {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8.5px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 2.5px 5px;
+            font-size: 10px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-band {
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            line-height: 1.3;
+            padding: 5px !important;
+        }
+        .sub-band {
+            background: #d9d9d9;
+            text-align: center;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 4px !important;
+        }
+        .note-row {
+            font-size: 9px;
+            font-style: italic;
+            padding: 3px 6px !important;
+        }
+        .info-head th {
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: #f8fafc;
+        }
+        .tc { text-align: center; }
+        .ttd-img-sm {
+            max-height: 42px;
+            max-width: 110px;
+            display: block;
+            margin: 2px auto 0 auto;
+        }
+        .ttd-img-md {
+            max-height: 55px;
+            max-width: 130px;
+            display: block;
+            margin: 4px auto;
+        }
+        .consent-body {
+            padding: 8px 10px !important;
+            line-height: 1.55;
+            font-size: 10.5px;
+        }
+        .fill-val {
+            display: inline-block;
+            border-bottom: 1px dotted #000;
+            min-width: 90px;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+        .sig-4col {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+        .sig-4col td {
+            border: none !important;
+            width: 25%;
+            text-align: center;
+            vertical-align: top;
+            padding: 4px;
+            font-size: 10px;
+        }
+        .sig-space {
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-tagline {
+            text-align: right;
+            color: #0284c7;
+            font-style: italic;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 8mm 10mm; width: auto; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+    {% set email_instansi = (profil.email or profil.email_rs) if profil else '' %}
+    {% set web_instansi = (profil.website or profil.website_rs) if profil else '' %}
+
+    <div class="page">
+        <div class="form-code">RM. 029/FORM/RM/VI/2022</div>
+
+        <table class="doc-table">
+            <!-- Header RS + Identitas Pasien -->
+            <tr>
+                <td style="width: 62%; padding: 6px 8px;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp: {{ telp_instansi }}{% endif %}
+                                {% if telp_instansi and email_instansi %} | {% endif %}
+                                {% if email_instansi %}Email: {{ email_instansi }}{% endif %}
+                                {% if (telp_instansi or email_instansi) and web_instansi %} | {% endif %}
+                                {% if web_instansi %}Website: {{ web_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 38%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 68px;">No RM</td>
+                            <td>: {{ pasien.no_rm }}</td>
+                        </tr>
+                        <tr>
+                            <td>Nama</td>
+                            <td>: {{ pasien.nama_lengkap }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tgl Lahir</td>
+                            <td>: {{ pasien.tanggal_lahir }} <span style="float:right; font-weight:700;">{{ pasien.jenis_kelamin }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>: {{ pasien.alamat }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <!-- Judul -->
+            <tr>
+                <td colspan="2" class="title-band">
+                    INFORMED CONSENT<br>
+                    <span style="font-size:10.5px;">TINDAKAN KEDOKTERAN</span>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="sub-band">Pemberian Informasi</td>
+            </tr>
+        </table>
+
+        <table class="doc-table" style="border-top:none;">
+            <tr>
+                <td style="width: 28%;">DPJP</td>
+                <td colspan="3">: {{ consent.dpjp or pasien.nama_dokter or '-' }}</td>
+            </tr>
+            <tr>
+                <td>Pemberi Informasi</td>
+                <td colspan="3">: {{ consent.pemberi_informasi or '-' }}</td>
+            </tr>
+            <tr>
+                <td>Penerima Informasi*</td>
+                <td colspan="3">: {{ consent.penerima_informasi or '-' }}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="note-row">
+                    * Bila pasien tidak kompeten atau tidak mau menerima informasi, maka penerima informasi adalah wali/keluarga terdekat.
+                </td>
+            </tr>
+            <tr class="info-head">
+                <th style="width: 34px;">No.</th>
+                <th style="width: 170px;">Jenis Informasi</th>
+                <th>Isi Informasi</th>
+                <th style="width: 72px;">Tanda ( √ )</th>
+            </tr>
+            {% set rows = [
+                ('1', 'Diagnosa', consent.info_diagnosa, consent.cek_diagnosa),
+                ('2', 'Dasar Diagnosa', consent.info_dasar_diagnosa, consent.cek_dasar_diagnosa),
+                ('3', 'Tindakan Kedokteran', consent.info_tindakan, consent.cek_tindakan),
+                ('4', 'Indikasi Tindakan', consent.info_indikasi, consent.cek_indikasi),
+                ('5', 'Tata Cara', consent.info_tata_cara, consent.cek_tata_cara),
+                ('6', 'Tujuan', consent.info_tujuan, consent.cek_tujuan),
+                ('7', 'Risiko', consent.info_risiko, consent.cek_risiko),
+                ('8', 'Komplikasi', consent.info_komplikasi, consent.cek_komplikasi),
+                ('9', 'Prognosis', consent.info_prognosis, consent.cek_prognosis),
+                ('10', 'Alternatif dan Risiko', consent.info_alternatif, consent.cek_alternatif),
+                ('', 'Lain - lain', consent.info_lain_lain, consent.cek_lain_lain),
+            ] %}
+            {% for no, label, isi, cek in rows %}
+            <tr>
+                <td class="tc">{{ no }}</td>
+                <td>{{ label }}</td>
+                <td>{{ isi or '' }}</td>
+                <td class="tc" style="font-weight:700; font-size:13px;">{{ '✓' if cek else '' }}</td>
+            </tr>
+            {% endfor %}
+
+            <!-- Pernyataan Dokter & Pasien -->
+            <tr>
+                <td colspan="3" style="padding: 8px 6px;">
+                    Dengan ini menyatakan bahwa saya telah menerangkan hal-hal di atas secara benar dan jelas memberikan kesempatan untuk bertanya dan atau berdiskusi.
+                </td>
+                <td class="tc" style="font-size:9px; width: 120px;">
+                    Tanda Tangan Dokter
+                    {% if consent.ttd_info_dokter %}
+                    <img src="{{ consent.ttd_info_dokter }}" class="ttd-img-sm" alt="TTD Dokter">
+                    {% else %}
+                    <div style="height:36px;"></div>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="padding: 8px 6px;">
+                    Dengan ini menyatakan bahwa saya telah menerima informasi sebagaimana di atas dan telah memahaminya.
+                </td>
+                <td class="tc" style="font-size:9px;">
+                    Tanda Tangan Pasien
+                    {% if consent.ttd_info_pasien %}
+                    <img src="{{ consent.ttd_info_pasien }}" class="ttd-img-sm" alt="TTD Pasien">
+                    {% else %}
+                    <div style="height:36px;"></div>
+                    {% endif %}
+                </td>
+            </tr>
+
+            <!-- Persetujuan Tindakan Medis -->
+            <tr>
+                <td colspan="4" class="sub-band">PERSETUJUAN TINDAKAN MEDIS</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="consent-body">
+                    <p>
+                        Yang bertandatangan di bawah ini, saya nama :
+                        <span class="fill-val" style="min-width:190px;">{{ consent.penyetuju_nama or '' }}</span>,
+                        umur : <span class="fill-val" style="min-width:45px; text-align:center;">{{ consent.penyetuju_umur or '' }}</span> tahun,
+                        {{ consent.penyetuju_jk or 'Laki-laki / Perempuan*' }},
+                        Alamat : <span class="fill-val" style="min-width:260px;">{{ consent.penyetuju_alamat or '' }}</span>
+                    </p>
+                    <p style="margin-top:4px;">
+                        Dengan ini menyatakan persetujuan untuk dilakukan tindakan :
+                        <span class="fill-val" style="min-width:200px;">{{ consent.persetujuan_tindakan or '' }}</span>,
+                        terhadap saya / <span class="fill-val" style="min-width:110px;">{{ consent.terhadap_hubungan or '' }}</span>,
+                        saya bernama : <span class="fill-val" style="min-width:170px;">{{ consent.pasien_tindakan_nama or '' }}</span>,
+                        umur : <span class="fill-val" style="min-width:45px; text-align:center;">{{ consent.pasien_tindakan_umur or '' }}</span> tahun,
+                        {{ consent.pasien_tindakan_jk or 'Laki-laki / Perempuan*' }},
+                        Alamat : <span class="fill-val" style="min-width:260px;">{{ consent.pasien_tindakan_alamat or '' }}</span>
+                    </p>
+                    <p style="margin-top:6px;">
+                        Saya memahami perlunya dan manfaat tindakan tersebut sebagaimana telah dijelaskan di atas kepada saya, termasuk risiko dan komplikasi yang timbul.<br>
+                        Saya menyadari bahwa tindakan kedokteran ini semata-mata sebuah upaya penyembuhan, maka keberhasilan tindakan kedokteran melibatkan banyak faktor dan izin Tuhan Yang Maha Kuasa.
+                    </p>
+                    <p style="margin-top:8px;">
+                        Cilacap, Tanggal <span class="fill-val" style="min-width:110px;">{{ consent.tanggal_persetujuan or '' }}</span>,
+                        Pukul <span class="fill-val" style="min-width:60px; text-align:center;">{{ consent.pukul_persetujuan or '' }}</span> wib<br>
+                        Yang Menyatakan,
+                    </p>
+
+                    <table class="sig-4col">
+                        <tr>
+                            <td>
+                                Dokter
+                                <div class="sig-space">
+                                    {% if consent.ttd_dokter %}
+                                    <img src="{{ consent.ttd_dokter }}" class="ttd-img-md" alt="TTD Dokter">
+                                    {% endif %}
+                                </div>
+                                ({{ consent.nama_dokter_ttd or '____________________' }})
+                            </td>
+                            <td>
+                                Pasien/Wali
+                                <div class="sig-space">
+                                    {% if consent.ttd_pasien_wali %}
+                                    <img src="{{ consent.ttd_pasien_wali }}" class="ttd-img-md" alt="TTD Pasien/Wali">
+                                    {% endif %}
+                                </div>
+                                ({{ consent.nama_pasien_wali_ttd or '____________________' }})<br>
+                                Hub Kel {{ consent.hub_kel_pasien_wali or '____________' }}
+                            </td>
+                            <td>
+                                Saksi I
+                                <div class="sig-space">
+                                    {% if consent.ttd_saksi_1 %}
+                                    <img src="{{ consent.ttd_saksi_1 }}" class="ttd-img-md" alt="TTD Saksi I">
+                                    {% endif %}
+                                </div>
+                                ({{ consent.nama_saksi_1 or '____________________' }})<br>
+                                Hub kel {{ consent.hub_kel_saksi_1 or '____________' }}
+                            </td>
+                            <td>
+                                Saksi II
+                                <div class="sig-space">
+                                    {% if consent.ttd_saksi_2 %}
+                                    <img src="{{ consent.ttd_saksi_2 }}" class="ttd-img-md" alt="TTD Saksi II">
+                                    {% endif %}
+                                </div>
+                                ({{ consent.nama_saksi_2 or '____________________' }})<br>
+                                Perawat {{ consent.perawat_saksi_2 or '____________' }}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Pelaksanaan Tindakan Medis — {{ pasien.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            background: #f1f5f9;
+            padding: 16px;
+        }
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 10mm 13mm;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        }
+        .form-code {
+            text-align: right;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+        }
+        .doc-table td, .doc-table th {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+        .rs-name {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .rs-addr {
+            font-size: 8.5px;
+            text-align: center;
+            line-height: 1.35;
+        }
+        .patient-mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .patient-mini-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 3px 6px;
+            font-size: 10.5px;
+        }
+        .patient-mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .title-bar {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 6px;
+            margin: 8px 0;
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            font-size: 10.5px;
+        }
+        .report-table td {
+            border: 1px solid #000;
+            padding: 5px 7px;
+            vertical-align: top;
+        }
+        .cell-label {
+            font-size: 10px;
+            margin-bottom: 3px;
+            color: #111;
+        }
+        .cell-val {
+            font-size: 11px;
+            font-weight: 600;
+            min-height: 16px;
+            line-height: 1.4;
+        }
+        .sig-footer {
+            width: 100%;
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sig-box {
+            width: 260px;
+            text-align: center;
+            font-size: 10.5px;
+            line-height: 1.45;
+        }
+        .sig-space {
+            height: 64px;
+        }
+        .footer-tagline {
+            text-align: right;
+            color: #0284c7;
+            font-style: italic;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            margin-top: 12px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                padding: 6mm 10mm;
+            }
+            .title-bar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak RM. 077</button>
+    </div>
+
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'Priscilla Medical Center' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+
+    <div class="page">
+        <div class="form-code">RM. 077/FORM/RM/VI/2023</div>
+
+        <!-- KOP & IDENTITAS PASIEN -->
+        <table class="doc-table">
+            <tr>
+                <td style="width: 62%; padding: 6px 8px;">
+                    <div class="header-left">
+                        <img src="{{ logo_url }}" alt="Logo">
+                        <div style="flex:1;">
+                            <div class="rs-name">{{ nama_instansi }}</div>
+                            <div class="rs-addr">
+                                {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                                {% if telp_instansi %}Telp. {{ telp_instansi }}{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td style="width: 38%; padding: 0;">
+                    <table class="patient-mini-table">
+                        <tr>
+                            <td style="width: 82px;">No. RM</td>
+                            <td>: {{ pasien.no_rm }}</td>
+                        </tr>
+                        <tr>
+                            <td>Nama</td>
+                            <td>: {{ pasien.nama_lengkap }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tgl. Lahir/Umur</td>
+                            <td style="display:flex; justify-content:space-between;">
+                                <span>: {{ pasien.tanggal_lahir }}</span>
+                                <span>( {{ 'L' if pasien.jk_code == 'L' else ('P' if pasien.jk_code == 'P' else 'L / P') }} )</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Alamat</td>
+                            <td>: {{ pasien.alamat }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="title-bar">LAPORAN PELAKSANAAN TINDAKAN MEDIS</div>
+
+        <table class="report-table">
+            <tr>
+                <td style="width: 33.33%;">
+                    <div class="cell-label">Tanggal Dimulai Tindakan :</div>
+                    <div class="cell-val">{{ laporan.tanggal_mulai_fmt or '' }}</div>
+                </td>
+                <td style="width: 33.33%;">
+                    <div class="cell-label">Waktu Dimulai Tindakan :</div>
+                    <div class="cell-val">{{ laporan.waktu_mulai or '' }}</div>
+                </td>
+                <td style="width: 33.34%;">
+                    <div class="cell-label">Ruang/Tempat Tindakan :</div>
+                    <div class="cell-val">{{ laporan.ruang_tindakan or '' }}</div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="cell-label">Tanggal Selesai Tindakan :</div>
+                    <div class="cell-val">{{ laporan.tanggal_selesai_fmt or '' }}</div>
+                </td>
+                <td>
+                    <div class="cell-label">Waktu Selesai Tindakan :</div>
+                    <div class="cell-val">{{ laporan.waktu_selesai or '' }}</div>
+                </td>
+                <td>
+                    <div class="cell-label">Durasi ( menit / jam / hari )* :</div>
+                    <div class="cell-val">{{ laporan.durasi or '' }}</div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="cell-label">Pelaksana Tindakan :</div>
+                    <div class="cell-val" style="min-height: 28px;">{{ laporan.pelaksana_tindakan or '' }}</div>
+                </td>
+                <td>
+                    <div class="cell-label">Asisten Pelaksana Tindakan :</div>
+                    <div class="cell-val" style="min-height: 28px;">{{ laporan.asisten_tindakan or '' }}</div>
+                </td>
+                <td>
+                    <div class="cell-label">Nama/Jenis Tindakan :</div>
+                    <div class="cell-val" style="min-height: 28px;">{{ laporan.nama_tindakan or '' }}</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="padding: 0;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 52%; border: none; border-right: 1px solid #000; padding: 6px 8px; height: 64px; vertical-align: top;">
+                                <div class="cell-label">Diagnosis/Indikasi Tindakan :</div>
+                                <div class="cell-val" style="white-space: pre-line;">{{ laporan.diagnosis_indikasi or '' }}</div>
+                            </td>
+                            <td style="width: 48%; border: none; padding: 6px 8px; height: 64px; vertical-align: top;">
+                                <div class="cell-label">Komplikasi :</div>
+                                <div class="cell-val" style="white-space: pre-line;">{{ laporan.komplikasi or '' }}</div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="height: 410px; padding: 8px 9px; vertical-align: top;">
+                    <div class="cell-label" style="margin-bottom: 6px;">Laporan Pelaksanaan Tindakan Medis :</div>
+                    <div style="font-size: 11px; line-height: 1.55; white-space: pre-line;">{{ laporan.laporan_tindakan or '' }}</div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="sig-footer">
+            <div class="sig-box">
+                <div>Cilacap, {{ laporan.tanggal_cetak or '.....................................' }}</div>
+                <div>Pelaksana Tindakan</div>
+                <div class="sig-space"></div>
+                <div>({{ laporan.pelaksana_tindakan or '..............................................' }})</div>
+                <div>Nama terang, tanda tangan &amp; gelar</div>
+            </div>
+        </div>
+
+        <div class="footer-tagline">Merawat dengan Kasih Sayang</div>
+    </div>
+</body>
+</html>

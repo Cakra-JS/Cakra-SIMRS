@@ -1,0 +1,948 @@
+/* =========================================================
+   DSMARTHEALTH - BEDAH CENTRAL
+   RM 037 - CHECKLIST PRE OPERASI
+========================================================= */
+
+/* =========================================================
+   OVERLAY DAN MODAL
+========================================================= */
+
+.ok-checklist-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.ok-checklist-overlay.show {
+    display: flex;
+}
+
+body.ok-checklist-open {
+    overflow: hidden;
+}
+
+.ok-checklist-modal {
+    width: min(1250px, 98vw);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+    animation: okChecklistModalIn 0.2s ease-out;
+}
+
+@keyframes okChecklistModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ok-checklist-header {
+    min-height: 76px;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #084772 0%, #0EA5E9 100%);
+    flex-shrink: 0;
+}
+
+.ok-checklist-header-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ok-checklist-header-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.17);
+    font-size: 21px;
+}
+
+.ok-checklist-header h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ok-checklist-header span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.ok-checklist-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+.ok-checklist-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.ok-checklist-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    background: #f5f8fc;
+}
+
+.ok-checklist-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ok-checklist-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.ok-checklist-section {
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.025);
+}
+
+.ok-checklist-section:last-child {
+    margin-bottom: 0;
+}
+
+.ok-checklist-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8eef5;
+    color: #084772;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ok-checklist-section-title i {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #0284c7;
+    background: #e0f2fe;
+    font-size: 14px;
+}
+
+/* =========================================================
+   IDENTITAS PASIEN
+========================================================= */
+
+.ok-checklist-identity-grid,
+.ok-checklist-operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 18px;
+}
+
+.ok-checklist-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ok-checklist-field.full {
+    grid-column: 1 / -1;
+}
+
+.ok-checklist-field label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-checklist-field input {
+    width: 100%;
+    min-height: 39px;
+    padding: 9px 12px;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.ok-checklist-field input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.ok-checklist-field input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+    cursor: default;
+}
+
+/* =========================================================
+   DAFTAR CHECKLIST
+========================================================= */
+
+.ok-checklist-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ok-checklist-row {
+    display: grid;
+    grid-template-columns: minmax(230px, 34%) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #edf1f5;
+    transition: background 0.15s;
+}
+
+.ok-checklist-row:hover {
+    background: #f8fbff;
+}
+
+.ok-checklist-row:last-child {
+    border-bottom: none;
+}
+
+.ok-checklist-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.ok-checklist-number {
+    flex-shrink: 0;
+    color: #0284c7;
+    font-weight: 700;
+}
+
+.ok-checklist-label label {
+    cursor: default;
+}
+
+/* =========================================================
+   PILIHAN YA / TIDAK
+========================================================= */
+
+.ok-checklist-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ok-checklist-choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.ok-check-option {
+    min-width: 76px;
+    min-height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ok-check-option:hover {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+}
+
+.ok-check-option input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+.ok-check-option:has(input:checked) {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #075985;
+}
+
+/* =========================================================
+   INPUT KETERANGAN
+========================================================= */
+
+.ok-checklist-detail {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ok-checklist-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 35px;
+    padding: 7px 10px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.ok-checklist-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.08);
+}
+
+.ok-checklist-input::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   INPUT TANDA VITAL
+========================================================= */
+
+.ok-checklist-vital-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+}
+
+.ok-checklist-vital-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ok-checklist-vital-grid input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    padding: 6px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.ok-checklist-vital-grid input:focus {
+    border-color: #0ea5e9;
+}
+
+/* =========================================================
+   SERAH TERIMA
+========================================================= */
+
+.ok-checklist-handover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ok-checklist-handover-card {
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ok-checklist-handover-card h4 {
+    margin: 0 0 5px;
+    color: #084772;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ok-checklist-handover-card label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ok-checklist-handover-card input {
+    width: 100%;
+    height: 37px;
+    padding: 8px 10px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    background: #ffffff;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.ok-checklist-handover-card input:focus {
+    border-color: #0ea5e9;
+}
+
+.ok-checklist-signature {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+}
+
+.ok-checklist-signature span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ok-checklist-signature-space {
+    height: 75px;
+    margin-top: 7px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+.ok-checklist-date-place {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.ok-checklist-date-place label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-checklist-date-place input {
+    width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.ok-checklist-footer {
+    min-height: 65px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.ok-checklist-footer-note {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-checklist-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-checklist-secondary,
+.btn-checklist-primary {
+    min-height: 39px;
+    padding: 9px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-checklist-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-checklist-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-checklist-primary {
+    background: linear-gradient(110deg, #084772, #0ea5e9);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(14, 165, 233, 0.2);
+}
+
+.btn-checklist-primary:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .ok-checklist-modal {
+        width: 98vw;
+        max-height: 96vh;
+    }
+
+    .ok-checklist-row {
+        grid-template-columns: minmax(170px, 30%) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ok-checklist-controls {
+        flex-wrap: wrap;
+    }
+
+    .ok-checklist-choice {
+        width: 100%;
+    }
+
+    .ok-checklist-detail {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .ok-checklist-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .ok-checklist-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+    }
+
+    .ok-checklist-header {
+        padding: 12px 15px;
+    }
+
+    .ok-checklist-header h3 {
+        font-size: 16px;
+    }
+
+    .ok-checklist-body {
+        padding: 12px;
+    }
+
+    .ok-checklist-section {
+        padding: 13px;
+    }
+
+    .ok-checklist-identity-grid,
+    .ok-checklist-operation-grid,
+    .ok-checklist-handover-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-checklist-row {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 13px 5px;
+    }
+
+    .ok-checklist-label {
+        font-size: 12px;
+    }
+
+    .ok-checklist-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ok-checklist-choice {
+        width: 100%;
+    }
+
+    .ok-check-option {
+        flex: 1;
+    }
+
+    .ok-checklist-detail {
+        width: 100%;
+    }
+
+    .ok-checklist-vital-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ok-checklist-date-place {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .ok-checklist-footer {
+        padding: 10px 13px;
+    }
+
+    .ok-checklist-footer-note {
+        display: none;
+    }
+
+    .ok-checklist-footer-actions {
+        width: 100%;
+    }
+
+    .btn-checklist-secondary,
+    .btn-checklist-primary {
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================================
+   CHECKLIST PRE OPERASI
+   LABEL DAN INPUT BERDAMPINGAN
+   ========================================================= */
+
+/* Pertahankan kelompok 2 kolom kiri dan kanan */
+.ok-checklist-identity-grid,
+.ok-checklist-operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 18px;
+}
+
+/* Label dan input sejajar horizontal */
+.ok-checklist-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Label di sebelah kiri */
+.ok-checklist-field label {
+    flex: 0 0 155px;
+    width: 155px;
+    margin: 0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Input di sebelah kanan */
+.ok-checklist-field input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    min-height: 39px;
+    padding: 9px 12px;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+/* Field full tetap menggunakan satu kolom penuh */
+.ok-checklist-field.full {
+    grid-column: 1 / -1;
+}
+
+/* Input readonly */
+.ok-checklist-field input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Fokus input */
+.ok-checklist-field input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .ok-checklist-identity-grid,
+    .ok-checklist-operation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-checklist-field {
+        gap: 8px;
+    }
+
+    .ok-checklist-field label {
+        flex: 0 0 120px;
+        width: 120px;
+    }
+}
+
+
+/* =========================================================
+   SERAH TERIMA - NAMA PETUGAS HORIZONTAL
+========================================================= */
+
+.ok-checklist-handover-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.ok-checklist-handover-field label {
+    flex: 0 0 105px;
+    width: 105px;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ok-checklist-handover-field input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    height: 37px;
+    padding: 8px 10px;
+    border: 1px solid #dbe3ed;
+    border-radius: 7px;
+    background: #ffffff;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.ok-checklist-handover-field input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.08);
+}
+
+
+
+/* =========================================================
+   KHUSUS LAB, RADIOLOGI DAN EKG
+   KETERANGAN DI BARIS BAWAH
+========================================================= */
+
+.ok-checklist-row-detail-below .ok-checklist-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px 12px;
+    width: 100%;
+}
+
+/* Pilihan Ya / Tidak tetap di baris pertama */
+.ok-checklist-row-detail-below .ok-checklist-choice {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Area detail */
+.ok-checklist-row-detail-below .ok-checklist-detail {
+    display: contents;
+}
+
+/* Input tanggal EKG di samping Ya/Tidak */
+.ok-checklist-row-detail-below .ok-checklist-extra {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Keterangan di bawah pilihan */
+.ok-checklist-row-detail-below .ok-checklist-detail > .ok-checklist-input:not(.ok-checklist-extra) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 65px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+}
+
+/* Khusus tampilan mobile */
+@media (max-width: 600px) {
+    .ok-checklist-row-detail-below .ok-checklist-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-checklist-row-detail-below .ok-checklist-choice {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .ok-checklist-row-detail-below .ok-checklist-extra {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .ok-checklist-row-detail-below .ok-checklist-detail > .ok-checklist-input:not(.ok-checklist-extra) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+/* =========================================================
+   KHUSUS CHECKLIST NOMOR 7 - TANDA VITAL
+   INPUT SEJAJAR, KETERANGAN DI BAWAH
+========================================================= */
+
+.ok-checklist-row[data-checklist-key="tanda_vital"] {
+    align-items: start;
+}
+
+.ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+    width: 100%;
+}
+
+/* Pilihan Ya / Tidak */
+.ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-choice {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Input tanda vital */
+.ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-vital-grid {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+}
+
+/* Keterangan di bawah */
+.ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-detail {
+    display: contents;
+}
+
+.ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-detail > .ok-checklist-input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-height: 38px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-choice,
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-vital-grid,
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-detail > .ok-checklist-input {
+        grid-column: 1;
+    }
+
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-vital-grid {
+        grid-row: 2;
+    }
+
+    .ok-checklist-row[data-checklist-key="tanda_vital"] .ok-checklist-detail > .ok-checklist-input {
+        grid-row: 3;
+    }
+}

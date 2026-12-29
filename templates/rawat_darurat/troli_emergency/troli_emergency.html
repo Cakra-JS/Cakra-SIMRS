@@ -1,0 +1,252 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rawat_darurat/troli_emergency/troli_emergency.css') }}?v=1.0.0">
+{% endblock %}
+
+{% block content %}
+<div class="te-header-row">
+    <div>
+        <h2 class="page-title" style="margin-bottom:4px;">Troli Emergency IGD</h2>
+        <small style="color:#64748b;">Kontrol stok obat/BMHP darurat, tanggal kedaluwarsa (ED), segel kesiapan &amp; log pemakaian pasien</small>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btnTambahTroli" class="te-btn-primary">+ Tambah Troli</button>
+        <button type="button" id="btnRefreshTroli" class="te-btn-secondary">🔄 Refresh</button>
+    </div>
+</div>
+
+<!-- KARTU PILIHAN TROLI -->
+<div id="troliCardsGrid" class="te-cards-grid">
+    <div class="te-empty-card">Memuat daftar troli emergency...</div>
+</div>
+
+<!-- PANEL DETAIL TROLI TERPILIH -->
+<div id="troliDetailPanel" class="te-detail-card hidden">
+    <div class="te-detail-header">
+        <div>
+            <strong id="teSelectedTitle" style="font-size:15px;">-</strong>
+            <span id="teSelectedSegelBadge" class="te-badge">TERSEGEL</span>
+            <div style="font-size:12px; color:#64748b; margin-top:2px;">
+                Nomor Segel: <strong id="teSelectedNoSegel">-</strong> | Cek Terakhir: <span id="teSelectedLastCheck">-</span>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnEditTroli" class="te-btn-secondary">✏️ Edit Troli</button>
+            <button type="button" id="btnCekSegel" class="te-btn-warning">🔒 Cek Kesiapan &amp; Segel</button>
+            <button type="button" id="btnAddItemTroli" class="te-btn-primary">+ Tambah Item ke Troli</button>
+        </div>
+    </div>
+
+    <div class="te-tabs">
+        <button type="button" class="te-tab active" data-tetab="tePaneItems">📦 Daftar Item &amp; Stok Troli</button>
+        <button type="button" class="te-tab" data-tetab="tePaneLogs">📜 Log Transaksi &amp; Audit Segel</button>
+    </div>
+
+    <!-- PANE 1: DAFTAR ITEM -->
+    <div id="tePaneItems" class="te-pane">
+        <div style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="teItemSearch" class="te-input-search" placeholder="Cari nama obat, kode, atau no batch...">
+            <div style="font-size:12px; color:#475569;">
+                <span class="te-dot te-dot-red"></span> Expired / Stok Habis &nbsp;
+                <span class="te-dot te-dot-amber"></span> Mendekati ED (&le; 90 hr) / Stok Minimal &nbsp;
+                <span class="te-dot te-dot-green"></span> Aman
+            </div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="te-table">
+                <thead>
+                    <tr>
+                        <th style="width:45px; text-align:center;">No</th>
+                        <th style="width:100px;">Kode</th>
+                        <th>Nama Obat / BMHP</th>
+                        <th style="width:110px;">No. Batch</th>
+                        <th style="width:125px;">Tgl. Expired</th>
+                        <th style="width:85px; text-align:right;">Standar</th>
+                        <th style="width:85px; text-align:right;">Minimal</th>
+                        <th style="width:95px; text-align:right;">Tersedia</th>
+                        <th style="width:130px;">Status</th>
+                        <th style="width:170px; text-align:center;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyTroliItems"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PANE 2: LOG TRANSAKSI -->
+    <div id="tePaneLogs" class="te-pane hidden">
+        <div style="overflow-x:auto;">
+            <table class="te-table">
+                <thead>
+                    <tr>
+                        <th style="width:135px;">Waktu</th>
+                        <th style="width:110px;">Jenis</th>
+                        <th style="width:130px;">No. Kunjungan</th>
+                        <th>Pasien</th>
+                        <th>Rincian Item</th>
+                        <th style="width:110px;">Segel Baru</th>
+                        <th style="width:100px;">Petugas</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyTroliLogs"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH / EDIT MASTER TROLI -->
+<div id="modalTroliMaster" class="te-modal-overlay hidden">
+    <div class="te-modal-box">
+        <div class="te-modal-header">
+            <h3 id="modalTroliTitle" style="margin:0;">Tambah Troli Emergency</h3>
+            <button type="button" class="te-close-btn" data-close-modal="modalTroliMaster">✖</button>
+        </div>
+        <div class="te-modal-body">
+            <input type="hidden" id="tm_troli_id">
+            <div class="te-field">
+                <label>Kode Troli *</label>
+                <input type="text" id="tm_kode" placeholder="Contoh: TRL-IGD-01" style="text-transform:uppercase;">
+            </div>
+            <div class="te-field">
+                <label>Nama Troli *</label>
+                <input type="text" id="tm_nama" placeholder="Contoh: Troli Emergency Resusitasi IGD">
+            </div>
+            <div class="te-field">
+                <label>Nomor Segel</label>
+                <input type="text" id="tm_segel" placeholder="Contoh: SGL-2026-001">
+            </div>
+            <div class="te-field">
+                <label>Status Segel</label>
+                <select id="tm_status_segel">
+                    <option value="TERSEGEL">TERSEGEL (Siap Pakai)</option>
+                    <option value="TERBUKA">TERBUKA (Perlu Cek/Restock)</option>
+                    <option value="PERLU_CEK">PERLU_CEK</option>
+                </select>
+            </div>
+        </div>
+        <div class="te-modal-footer">
+            <button type="button" class="te-btn-secondary" data-close-modal="modalTroliMaster">Batal</button>
+            <button type="button" id="btnSaveMasterTroli" class="te-btn-primary">💾 Simpan Troli</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CEK KESIAPAN & SEGEL -->
+<div id="modalCekSegel" class="te-modal-overlay hidden">
+    <div class="te-modal-box">
+        <div class="te-modal-header">
+            <h3 style="margin:0;">Cek Kesiapan &amp; Segel Troli</h3>
+            <button type="button" class="te-close-btn" data-close-modal="modalCekSegel">✖</button>
+        </div>
+        <div class="te-modal-body">
+            <div class="te-field">
+                <label>Status Segel</label>
+                <select id="cek_status_segel">
+                    <option value="TERSEGEL">TERSEGEL (Lengkap &amp; Siap)</option>
+                    <option value="TERBUKA">TERBUKA</option>
+                    <option value="PERLU_CEK">PERLU_CEK</option>
+                </select>
+            </div>
+            <div class="te-field">
+                <label>Nomor Segel Baru (opsional)</label>
+                <input type="text" id="cek_nomor_segel" placeholder="Isi jika mengganti segel baru...">
+            </div>
+            <div class="te-field">
+                <label>Catatan Pengecekan</label>
+                <textarea id="cek_keterangan" rows="3" placeholder="Contoh: Pengecekan shift pagi, kondisi lengkap dan siap pakai."></textarea>
+            </div>
+        </div>
+        <div class="te-modal-footer">
+            <button type="button" class="te-btn-secondary" data-close-modal="modalCekSegel">Batal</button>
+            <button type="button" id="btnSaveCekSegel" class="te-btn-primary">✔ Simpan Cek Segel</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH ITEM KE TROLI -->
+<div id="modalAddTroliItem" class="te-modal-overlay hidden">
+    <div class="te-modal-box" style="width:min(560px, 95vw);">
+        <div class="te-modal-header">
+            <h3 style="margin:0;">Tambah Item ke Troli Emergency</h3>
+            <button type="button" class="te-close-btn" data-close-modal="modalAddTroliItem">✖</button>
+        </div>
+        <div class="te-modal-body">
+            <input type="hidden" id="ai_obat_id">
+            <input type="hidden" id="ai_batch_id">
+            <div class="te-field" style="position:relative;">
+                <label>Cari Obat / BMHP (ketik min. 2 huruf) *</label>
+                <input type="text" id="ai_search_obat" placeholder="Contoh: Epinephrine, Atropin, Lidocaine..." autocomplete="off">
+                <div id="ai_obat_dropdown" class="te-dropdown hidden"></div>
+            </div>
+            <div class="te-grid-2">
+                <div class="te-field">
+                    <label>No. Batch</label>
+                    <input type="text" id="ai_no_batch" placeholder="No. Batch">
+                </div>
+                <div class="te-field">
+                    <label>Tanggal Expired (ED)</label>
+                    <input type="date" id="ai_tgl_expired">
+                </div>
+            </div>
+            <div class="te-grid-3">
+                <div class="te-field">
+                    <label>Qty Standar</label>
+                    <input type="number" step="1" min="0" id="ai_qty_standar" value="5">
+                </div>
+                <div class="te-field">
+                    <label>Qty Minimal</label>
+                    <input type="number" step="1" min="0" id="ai_qty_min" value="2">
+                </div>
+                <div class="te-field">
+                    <label>Qty Tersedia Awal *</label>
+                    <input type="number" step="1" min="0" id="ai_qty_tersedia" value="5">
+                </div>
+            </div>
+        </div>
+        <div class="te-modal-footer">
+            <button type="button" class="te-btn-secondary" data-close-modal="modalAddTroliItem">Batal</button>
+            <button type="button" id="btnSaveAddItem" class="te-btn-primary">💾 Tambahkan Item</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RESTOCK ITEM -->
+<div id="modalRestockItem" class="te-modal-overlay hidden">
+    <div class="te-modal-box">
+        <div class="te-modal-header">
+            <h3 style="margin:0;">Restock Item Troli</h3>
+            <button type="button" class="te-close-btn" data-close-modal="modalRestockItem">✖</button>
+        </div>
+        <div class="te-modal-body">
+            <input type="hidden" id="rs_troli_detail_id">
+            <div style="font-size:13px; color:#1e293b;">Item: <strong id="rs_nama_obat">-</strong></div>
+            <div class="te-field">
+                <label>Jumlah Tambahan (Restock) *</label>
+                <input type="number" step="1" min="1" id="rs_qty_tambah" value="1">
+            </div>
+            <div class="te-grid-2">
+                <div class="te-field">
+                    <label>No. Batch Baru (opsional)</label>
+                    <input type="text" id="rs_no_batch" placeholder="Biarkan kosong jika sama">
+                </div>
+                <div class="te-field">
+                    <label>Tgl. Expired Baru (opsional)</label>
+                    <input type="date" id="rs_tgl_expired">
+                </div>
+            </div>
+            <div class="te-field">
+                <label>Keterangan</label>
+                <input type="text" id="rs_keterangan" placeholder="Restock dari farmasi / gudang...">
+            </div>
+        </div>
+        <div class="te-modal-footer">
+            <button type="button" class="te-btn-secondary" data-close-modal="modalRestockItem">Batal</button>
+            <button type="button" id="btnSaveRestock" class="te-btn-primary">✔ Simpan Restock</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/rawat_darurat/troli_emergency/troli_emergency.js') }}?v=1.0.0"></script>
+{% endblock %}

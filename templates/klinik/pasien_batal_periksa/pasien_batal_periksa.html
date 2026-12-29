@@ -1,0 +1,181 @@
+{% extends "layouts/base_modul.html" %}
+
+{% block content %}
+<div class="bp-page-wrap">
+    <h2 class="page-title" style="color:#182848; margin-bottom:14px;">Informasi Pasien Batal Periksa</h2>
+
+    <div class="bp-filter-bar">
+        <div class="bp-filter-group">
+            <label>Periode Batal:</label>
+            <input type="date" id="bpFilterStart">
+            <span>s/d</span>
+            <input type="date" id="bpFilterEnd">
+        </div>
+        <input type="text" id="bpFilterSearch" placeholder="Cari No RM / Nama Pasien / No Kunjungan / Alasan...">
+        <button type="button" id="btnBpCari" class="bp-btn-primary">Cari</button>
+    </div>
+
+    <div class="bp-table-wrap">
+        <table class="bp-table">
+            <thead>
+                <tr>
+                    <th style="width:45px; text-align:center;">No</th>
+                    <th>Tgl Batal</th>
+                    <th>Tgl Kunjungan</th>
+                    <th>No Kunjungan</th>
+                    <th>No RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Ruangan</th>
+                    <th>Dokter</th>
+                    <th>Alasan Batal</th>
+                    <th>Approval Atasan</th>
+                    <th>Petugas Input</th>
+                </tr>
+            </thead>
+            <tbody id="bpTableBody">
+                <tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+.bp-page-wrap { padding: 12px 18px; }
+.bp-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    background: #ffffff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+.bp-filter-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #334155; }
+.bp-filter-bar input[type="date"],
+.bp-filter-bar input[type="text"] {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+}
+#bpFilterSearch { min-width: 280px; flex: 1; }
+.bp-btn-primary {
+    background: #182848;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.bp-table-wrap {
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.bp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 980px;
+}
+.bp-table thead th {
+    background: #182848;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 2px solid #e88b4f;
+    font-weight: 700;
+}
+.bp-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    color: #1e293b;
+}
+.bp-table tbody tr:hover { background: #f8fafc; }
+.bp-approver-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const startEl = document.getElementById("bpFilterStart");
+    const endEl = document.getElementById("bpFilterEnd");
+    const searchEl = document.getElementById("bpFilterSearch");
+    const tbody = document.getElementById("bpTableBody");
+
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    startEl.value = `${y}-${m}-01`;
+    endEl.value = `${y}-${m}-${d}`;
+
+    const esc = (s) => {
+        const div = document.createElement("div");
+        div.textContent = s ?? "";
+        return div.innerHTML;
+    };
+
+    async function loadBatalList() {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:20px; color:#64748b;">Memuat data...</td></tr>';
+        try {
+            const params = new URLSearchParams({
+                start_date: startEl.value,
+                end_date: endEl.value,
+                search: searchEl.value.trim(),
+            });
+            const res = await fetch(`/api/klinik/batal-periksa/list?${params}`);
+            const json = await res.json();
+            if (!json.success) {
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:#dc2626;">Gagal memuat data.</td></tr>';
+                return;
+            }
+            const rows = json.data || [];
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">Tidak ada data pasien batal periksa pada periode ini.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map((r, idx) => `
+                <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td>${esc(r.tanggal_batal)}</td>
+                    <td>${esc(r.tanggal_kunjungan)}</td>
+                    <td><b>${esc(r.nomor_kunjungan)}</b></td>
+                    <td>${esc(r.no_rm)}</td>
+                    <td><b>${esc(r.nama_lengkap)}</b></td>
+                    <td>${esc(r.ruangan_nama)}</td>
+                    <td>${esc(r.nama_dokter)}</td>
+                    <td>${esc(r.alasan)}</td>
+                    <td><span class="bp-approver-badge">✔ ${esc(r.approver_nama)} (${esc(r.approver_jabatan)})</span></td>
+                    <td>${esc(r.petugas_input)}</td>
+                </tr>
+            `).join("");
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:#dc2626;">Terjadi kesalahan jaringan.</td></tr>';
+        }
+    }
+
+    document.getElementById("btnBpCari").addEventListener("click", loadBatalList);
+    searchEl.addEventListener("keydown", (e) => { if (e.key === "Enter") loadBatalList(); });
+    startEl.addEventListener("change", loadBatalList);
+    endEl.addEventListener("change", loadBatalList);
+    loadBatalList();
+});
+</script>
+{% endblock %}

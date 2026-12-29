@@ -1,0 +1,493 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/akuntansi/master_coa.css') }}?v=1.0.0"
+>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="master-coa-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Master COA (Chart of Accounts)</h2>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         KONTEN UTAMA
+    ====================================================== -->
+
+    <div class="master-coa-container">
+
+        <!-- =================================================
+             PANEL KIRI - STRUKTUR AKUN
+        ================================================== -->
+
+        <div class="coa-tree-panel">
+
+            <div class="coa-tree-header">
+
+                <div class="coa-tree-title">
+                    <i class="fas fa-sitemap"></i>
+                    <span>Struktur Akun</span>
+                </div>
+
+                <div class="coa-tree-actions">
+
+                    {% if permissions.can_add %}
+                    <button
+                        type="button"
+                        id="btnTambahCoaRoot"
+                        class="btn-coa-icon"
+                        title="Tambah Akun Utama"
+                    >
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- PENCARIAN AKUN -->
+
+            <div class="coa-search-wrapper">
+
+                <div class="coa-search-box">
+
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchCoa"
+                        placeholder="Cari kode atau nama akun..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        id="btnClearSearchCoa"
+                        title="Hapus pencarian"
+                    >
+                        <i class="fas fa-times"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTER STATUS -->
+
+            <div class="coa-filter-wrapper">
+
+                <select id="filterStatusCoa">
+                    <option value="all">Semua Status</option>
+                    <option value="aktif">Aktif</option>
+                    <option value="nonaktif">Tidak Aktif</option>
+                </select>
+
+            </div>
+
+
+            <!-- TREE AKUN -->
+
+            <div class="coa-tree-content">
+
+                <div
+                    id="coaTreeLoading"
+                    class="coa-tree-loading"
+                >
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Memuat struktur akun...
+                </div>
+
+
+                <div
+                    id="coaTreeEmpty"
+                    class="coa-tree-empty"
+                    style="display:none;"
+                >
+                    <i class="fas fa-folder-open"></i>
+
+                    <span>
+                        Belum ada struktur akun.
+                    </span>
+                </div>
+
+
+                <div
+                    id="coaTreeError"
+                    class="coa-tree-error"
+                    style="display:none;"
+                >
+                    <i class="fas fa-exclamation-circle"></i>
+
+                    <span id="coaTreeErrorMessage">
+                        Gagal memuat struktur akun.
+                    </span>
+
+                    <button
+                        type="button"
+                        id="btnReloadCoa"
+                    >
+                        Coba Lagi
+                    </button>
+                </div>
+
+
+                <div
+                    id="coaTree"
+                    class="coa-tree"
+                >
+                    <!--
+                        Struktur COA akan dirender oleh JavaScript.
+
+                        Hierarki terdiri dari 5 level:
+
+                        Level 1 : Kelompok utama
+                        Level 2 : Kelompok akun
+                        Level 3 : Subkelompok akun
+                        Level 4 : Kelompok rekening
+                        Level 5 : Rekening transaksi
+                    -->
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER TREE -->
+
+            <div class="coa-tree-footer">
+
+                <span id="coaTreeTotal">
+                    0 akun
+                </span>
+
+                <span id="coaTreeLevel">
+                    Maksimal 5 Level
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PANEL KANAN - FORM TAMBAH / EDIT
+        ================================================== -->
+
+        <div
+            id="coaFormPanel"
+            class="coa-form-panel"
+            style="display:none;"
+        >
+
+            <!-- HEADER FORM -->
+
+            <div
+                id="coaFormHeader"
+                class="coa-form-header"
+            >
+
+                <div class="coa-form-title">
+
+                    <i
+                        id="coaFormIcon"
+                        class="fas fa-edit"
+                    ></i>
+
+                    <span id="coaFormTitle">
+                        Edit Akun
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="btnCloseCoaForm"
+                    class="btn-close-coa"
+                    title="Tutup Form"
+                >
+                    <i class="fas fa-times"></i>
+                </button>
+
+            </div>
+
+
+            <!-- BODY FORM -->
+
+            <div class="coa-form-body">
+
+                <form
+                    id="formCoa"
+                    autocomplete="off"
+                >
+
+                    <!-- ID AKUN -->
+
+                    <input
+                        type="hidden"
+                        id="coaId"
+                        name="jurnal_coa_id"
+                    >
+
+
+                    <!-- PARENT AKUN -->
+
+                    <input
+                        type="hidden"
+                        id="coaParentId"
+                        name="parent_id"
+                    >
+
+
+                    <!-- MODE FORM -->
+
+                    <input
+                        type="hidden"
+                        id="coaFormMode"
+                        name="mode"
+                        value="create"
+                    >
+
+
+                    <!-- KODE AKUN -->
+
+                    <div class="coa-form-group">
+
+                        <label for="coaKode">
+                            Kode Akun
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="coaKode"
+                            name="jurnal_coa_code"
+                            placeholder="Masukkan kode akun"
+                            maxlength="30"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- NAMA AKUN -->
+
+                    <div class="coa-form-group">
+
+                        <label for="coaNama">
+                            Nama Akun
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="coaNama"
+                            name="jurnal_coa_nama"
+                            placeholder="Masukkan nama akun"
+                            maxlength="200"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SALDO NORMAL -->
+
+                    <div class="coa-form-group">
+
+                        <label for="coaSaldoNormal">
+                            Saldo Normal
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="coaSaldoNormal"
+                            name="normal_balance"
+                            required
+                        >
+                            <option value="D">Debit</option>
+                            <option value="K">Kredit</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="coa-form-group">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <div class="coa-status-options">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="status"
+                                    id="coaStatusTidak"
+                                    value="0"
+                                >
+
+                                Tidak Aktif
+                            </label>
+
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="status"
+                                    id="coaStatusAktif"
+                                    value="1"
+                                    checked
+                                >
+
+                                Aktif
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMASI LEVEL -->
+
+                    <div
+                        id="coaLevelInfo"
+                        class="coa-level-info"
+                    >
+
+                        <i class="fas fa-info-circle"></i>
+
+                        <span id="coaLevelInfoText">
+                            Akun maksimal memiliki 5 level.
+                        </span>
+
+                    </div>
+
+
+                    <!-- BUTTON FORM -->
+
+                    <div class="coa-form-actions">
+
+                        <button
+                            type="submit"
+                            id="btnSimpanCoa"
+                            class="btn-simpan-coa"
+                        >
+                            <i class="fas fa-check"></i>
+                            Simpan
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="btnBatalCoa"
+                            class="btn-batal-coa"
+                        >
+                            <i class="fas fa-times"></i>
+                            Batal
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PANEL KANAN - INFORMASI AWAL
+             DITAMPILKAN SAAT FORM BELUM DIBUKA
+        ================================================== -->
+
+        <div
+            id="coaFormPlaceholder"
+            class="coa-form-placeholder"
+        >
+
+            <div class="coa-placeholder-icon">
+                <i class="fas fa-folder-tree"></i>
+            </div>
+
+            <h3>Struktur Akun COA</h3>
+
+            <p>
+                Pilih akun pada struktur di sebelah kiri
+                untuk melihat atau mengelola rekening.
+            </p>
+
+            <div class="coa-placeholder-guide">
+
+                {% if permissions.can_add %}
+                <div>
+                    <i class="fas fa-plus-circle"></i>
+                    Klik tombol tambah untuk membuat akun baru.
+                </div>
+                {% endif %}
+
+                {% if permissions.can_edit %}
+                <div>
+                    <i class="fas fa-edit"></i>
+                    Klik ikon pensil untuk mengubah akun.
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     KONFIGURASI PERMISSION
+====================================================== -->
+
+<script>
+    const CAN_VIEW_COA =
+        {{ permissions.can_view | default(false) | tojson }};
+
+    const CAN_ADD_COA =
+        {{ permissions.can_add | default(false) | tojson }};
+
+    const CAN_EDIT_COA =
+        {{ permissions.can_edit | default(false) | tojson }};
+
+    const CAN_DELETE_COA =
+        {{ permissions.can_delete | default(false) | tojson }};
+</script>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/master_coa/master_coa.js'
+) }}?v=1.0.0"></script>
+
+
+{% endblock %}

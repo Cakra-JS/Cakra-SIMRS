@@ -1,0 +1,82 @@
+{% extends "layouts/base_display_antrian_pendaftaran.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pendaftaran/antrian/display_antrian_pendaftaran.css') }}?v=2.0.0">
+{% endblock %}
+
+{% block content %}
+
+<div class="da-layout">
+
+    <!-- =============================================
+         PANEL KIRI — NOMOR DIPANGGIL
+    ============================================= -->
+    <div class="da-left">
+
+        <!-- Badge memanggil -->
+        <div class="da-calling-header">
+            <span class="da-icon-bell">🔔</span>
+            <div>
+                <div class="da-calling-title">MEMANGGIL</div>
+                <div class="da-calling-sub">Silakan segera menuju ke loket pelayanan</div>
+            </div>
+            <button class="da-btn-recall" id="btnPanggilUlang" onclick="recallVoice()">
+                🔊 Panggil Ulang Suara
+            </button>
+        </div>
+
+        <!-- Nomor → Loket -->
+        <div class="da-call-display">
+            <div class="da-number-box">
+                <div class="da-number-label">NOMOR</div>
+                <div class="da-number-val" id="nomor_sekarang">---</div>
+            </div>
+            <div class="da-arrow">→</div>
+            <div class="da-loket-box">
+                <div class="da-loket-val" id="loket_nomor">-</div>
+                <div class="da-number-label">LOKET</div>
+            </div>
+        </div>
+
+        <!-- Info loket bawah -->
+        <div class="da-info-row">
+            <div class="da-info-left">
+                <span class="da-loket-badge" id="loket_badge">L1</span>
+                <span class="da-loket-nama" id="loket_sekarang">— Menunggu Panggilan —</span>
+            </div>
+            <div class="da-info-right" id="petugas_nama"></div>
+        </div>
+
+    </div>
+
+    <!-- =============================================
+         PANEL KANAN — ANTRIAN BERIKUTNYA
+    ============================================= -->
+    <div class="da-right">
+
+        <div class="da-next-header">
+            <span>📋 Antrian Berikutnya</span>
+        </div>
+
+        <div class="da-next-list" id="list_antrian">
+            <!-- diisi JS -->
+            <div class="da-next-empty">Belum ada antrian</div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =============================================
+     BARIS LOKET (BOTTOM)
+============================================= -->
+<div class="da-lokets" id="da-lokets-row">
+    <!-- diisi JS -->
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/pendaftaran/antrian/display_antrian_pendaftaran.js') }}?v=2.0.0"></script>
+{% endblock %}

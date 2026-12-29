@@ -1,0 +1,665 @@
+
+{% extends "layouts/base_modul.html" %}
+
+{% block title %}Laporan Arus Kas{% endblock %}
+
+{% block content %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/akuntansi/arus_kas.css') }}?v=1.0.0"
+>
+
+<div class="arus-kas-page">
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <div class="arus-kas-header">
+        <div>
+            <h2>Laporan Arus Kas</h2>
+            <p>
+                Laporan penerimaan dan pengeluaran kas dan bank
+                berdasarkan aktivitas operasi, investasi, dan pendanaan.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =================================================
+         FILTER LAPORAN
+    ================================================== -->
+
+    <div class="arus-kas-filter-card">
+
+        <div class="arus-kas-filter-group">
+
+            <label for="tanggal_awal">
+                Tanggal Awal
+            </label>
+
+            <input
+                type="date"
+                id="tanggal_awal"
+                class="form-control"
+            >
+
+        </div>
+
+
+        <div class="arus-kas-filter-group">
+
+            <label for="tanggal_akhir">
+                Tanggal Akhir
+            </label>
+
+            <input
+                type="date"
+                id="tanggal_akhir"
+                class="form-control"
+            >
+
+        </div>
+
+
+        <div class="arus-kas-filter-actions">
+
+            <button
+                type="button"
+                id="btnTampilkanArusKas"
+                class="btn-arus-kas-primary"
+            >
+                <i class="fas fa-search"></i>
+                Tampilkan
+            </button>
+
+            <button
+                type="button"
+                id="btnResetArusKas"
+                class="btn-arus-kas-secondary"
+            >
+                <i class="fas fa-sync-alt"></i>
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         INFORMASI PERIODE
+    ================================================== -->
+
+    <div class="arus-kas-info-card">
+
+        <div class="arus-kas-info-item">
+
+            <span>Periode Awal</span>
+
+            <strong id="infoTanggalAwalArusKas">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="arus-kas-info-item">
+
+            <span>Periode Akhir</span>
+
+            <strong id="infoTanggalAkhirArusKas">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="arus-kas-info-item">
+
+            <span>Saldo Kas Awal</span>
+
+            <strong id="saldoKasAwal">
+                Rp 0
+            </strong>
+
+        </div>
+
+
+        <div class="arus-kas-info-item">
+
+            <span>Saldo Kas Akhir</span>
+
+            <strong id="saldoKasAkhir">
+                Rp 0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
+    <div
+        id="loadingArusKas"
+        class="arus-kas-loading"
+        style="display:none;"
+    >
+
+        <div class="arus-kas-spinner"></div>
+
+        <p>
+            Memuat laporan arus kas...
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         DATA KOSONG
+    ================================================== -->
+
+    <div
+        id="emptyArusKas"
+        class="arus-kas-empty"
+    >
+
+        <i class="fas fa-money-bill-wave"></i>
+
+        <p>
+            Silakan pilih periode laporan,
+            kemudian klik Tampilkan.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         LAPORAN ARUS KAS
+    ================================================== -->
+
+    <div
+        id="listArusKas"
+        class="arus-kas-report-card"
+        style="display:none;"
+    >
+
+        <!-- HEADER LAPORAN -->
+
+        <div class="arus-kas-report-header">
+
+            <div>
+                <h3>Laporan Arus Kas</h3>
+
+                <p>
+                    Periode:
+                    <strong id="periodeArusKas">-</strong>
+                </p>
+            </div>
+
+            <div class="arus-kas-report-status">
+                <span id="statusArusKas">
+                    -
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             AKTIVITAS OPERASI
+        ================================================== -->
+
+        <div class="arus-kas-section">
+
+            <div class="arus-kas-section-title">
+
+                <span class="section-number">1</span>
+
+                <h4>
+                    ARUS KAS DARI AKTIVITAS OPERASI
+                </h4>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="arus-kas-table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                Uraian
+                            </th>
+
+                            <th class="text-end">
+                                Jumlah (Rp)
+                            </th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="tbodyArusKasOperasi">
+
+                        <!-- DATA DARI JAVASCRIPT -->
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr class="arus-kas-total-row">
+
+                            <td>
+                                Jumlah Arus Kas Bersih dari Aktivitas Operasi
+                            </td>
+
+                            <td
+                                id="totalArusKasOperasi"
+                                class="text-end"
+                            >
+                                Rp 0
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             AKTIVITAS INVESTASI
+        ================================================== -->
+
+        <div class="arus-kas-section">
+
+            <div class="arus-kas-section-title">
+
+                <span class="section-number">2</span>
+
+                <h4>
+                    ARUS KAS DARI AKTIVITAS INVESTASI
+                </h4>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="arus-kas-table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                Uraian
+                            </th>
+
+                            <th class="text-end">
+                                Jumlah (Rp)
+                            </th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="tbodyArusKasInvestasi">
+
+                        <!-- DATA DARI JAVASCRIPT -->
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr class="arus-kas-total-row">
+
+                            <td>
+                                Jumlah Arus Kas Bersih dari Aktivitas Investasi
+                            </td>
+
+                            <td
+                                id="totalArusKasInvestasi"
+                                class="text-end"
+                            >
+                                Rp 0
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             AKTIVITAS PENDANAAN
+        ================================================== -->
+
+        <div class="arus-kas-section">
+
+            <div class="arus-kas-section-title">
+
+                <span class="section-number">3</span>
+
+                <h4>
+                    ARUS KAS DARI AKTIVITAS PENDANAAN
+                </h4>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="arus-kas-table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                Uraian
+                            </th>
+
+                            <th class="text-end">
+                                Jumlah (Rp)
+                            </th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="tbodyArusKasPendanaan">
+
+                        <!-- DATA DARI JAVASCRIPT -->
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr class="arus-kas-total-row">
+
+                            <td>
+                                Jumlah Arus Kas Bersih dari Aktivitas Pendanaan
+                            </td>
+
+                            <td
+                                id="totalArusKasPendanaan"
+                                class="text-end"
+                            >
+                                Rp 0
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RINGKASAN ARUS KAS
+        ================================================== -->
+
+        <div class="arus-kas-summary-card">
+
+            <div class="arus-kas-summary-header">
+
+                <h3>
+                    <i class="fas fa-chart-pie"></i>
+                    Ringkasan Arus Kas
+                </h3>
+
+            </div>
+
+
+            <div class="arus-kas-summary-body">
+
+                <div class="arus-kas-summary-grid">
+
+                    <!-- KAS MASUK -->
+
+                    <div class="arus-kas-summary-item">
+
+                        <span>Total Kas Masuk</span>
+
+                        <strong id="totalKasMasuk">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Total penerimaan kas dan bank
+                        </small>
+
+                    </div>
+
+
+                    <!-- KAS KELUAR -->
+
+                    <div class="arus-kas-summary-item">
+
+                        <span>Total Kas Keluar</span>
+
+                        <strong id="totalKasKeluar">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Total pengeluaran kas dan bank
+                        </small>
+
+                    </div>
+
+
+                    <!-- ARUS OPERASI -->
+
+                    <div class="arus-kas-summary-item">
+
+                        <span>Arus Kas Operasi</span>
+
+                        <strong id="rekapOperasi">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Aktivitas operasional
+                        </small>
+
+                    </div>
+
+
+                    <!-- ARUS INVESTASI -->
+
+                    <div class="arus-kas-summary-item">
+
+                        <span>Arus Kas Investasi</span>
+
+                        <strong id="rekapInvestasi">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Aktivitas investasi
+                        </small>
+
+                    </div>
+
+
+                    <!-- ARUS PENDANAAN -->
+
+                    <div class="arus-kas-summary-item">
+
+                        <span>Arus Kas Pendanaan</span>
+
+                        <strong id="rekapPendanaan">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Aktivitas pendanaan
+                        </small>
+
+                    </div>
+
+
+                    <!-- KENAIKAN / PENURUNAN -->
+
+                    <div class="arus-kas-summary-item arus-kas-summary-highlight">
+
+                        <span>
+                            Kenaikan / Penurunan Kas
+                        </span>
+
+                        <strong id="kenaikanPenurunanKas">
+                            Rp 0
+                        </strong>
+
+                        <small>
+                            Perubahan kas selama periode
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SALDO AKHIR
+        ================================================== -->
+
+        <div class="arus-kas-final-total">
+
+            <div class="arus-kas-final-row">
+
+                <span>
+                    Saldo Kas dan Setara Kas Awal Periode
+                </span>
+
+                <strong id="rekapSaldoAwal">
+                    Rp 0
+                </strong>
+
+            </div>
+
+
+            <div class="arus-kas-final-row">
+
+                <span>
+                    Kenaikan / (Penurunan) Kas
+                </span>
+
+                <strong id="rekapKenaikanPenurunanKas">
+                    Rp 0
+                </strong>
+
+            </div>
+
+
+            <div class="arus-kas-final-row arus-kas-grand-total">
+
+                <span>
+                    SALDO KAS DAN SETARA KAS AKHIR PERIODE
+                </span>
+
+                <strong id="rekapSaldoAkhir">
+                    Rp 0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CATATAN
+        ================================================== -->
+
+        <div class="arus-kas-note">
+
+            <i class="fas fa-info-circle"></i>
+
+            Laporan ini dihitung berdasarkan transaksi jurnal
+            yang sudah berstatus POSTED dan menggunakan rekening
+            kas atau bank.
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         FOOTER / ACTION
+    ================================================== -->
+
+    <div class="arus-kas-footer-card">
+
+        <div class="arus-kas-footer-info">
+
+            <span>
+                Periode laporan:
+            </span>
+
+            <strong id="footerPeriodeArusKas">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="arus-kas-footer-actions">
+
+            <button
+                type="button"
+                id="btnPrintArusKas"
+                class="btn-arus-kas-secondary"
+            >
+                <i class="fas fa-print"></i>
+                Cetak
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERMISSION
+====================================================== -->
+
+<script>
+    const CAN_VIEW_ARUS_KAS =
+        {{ permissions.can_view | default(false) | tojson }};
+</script>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for(
+    'static',
+    filename='js/akuntansi/arus_kas/arus_kas.js'
+) }}?v=1.0.0"></script>
+
+{% endblock %}

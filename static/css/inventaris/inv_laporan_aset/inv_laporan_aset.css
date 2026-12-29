@@ -1,0 +1,719 @@
+
+/* =========================================================
+   DSMARTHEALTH - LAPORAN PERSEDIAAN BARANG
+   File: inv_laporan_persediaan.css
+   ========================================================= */
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.laporan-aset-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.laporan-aset-page-header .page-title {
+    margin: 0;
+    color: #084772;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.laporan-aset-page-header .page-subtitle {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.laporan-aset-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.laporan-aset-page-header .btn-primary,
+.laporan-aset-page-header .btn-outline,
+.laporan-aset-filter-actions .btn-primary,
+.laporan-aset-filter-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.laporan-aset-page-header .btn-primary,
+.laporan-aset-filter-actions .btn-primary {
+    color: #fff;
+    background: #084772;
+    border: 1px solid #084772;
+}
+
+.laporan-aset-page-header .btn-primary:hover,
+.laporan-aset-filter-actions .btn-primary:hover {
+    background: #063653;
+    border-color: #063653;
+}
+
+.laporan-aset-page-header .btn-outline {
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.laporan-aset-page-header .btn-outline:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.laporan-aset-filter-actions .btn-secondary {
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+}
+
+.laporan-aset-filter-actions .btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.laporan-aset-header-actions button:disabled,
+.laporan-aset-filter-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   SUMMARY CARD
+========================= */
+
+.laporan-aset-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.laporan-aset-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.035);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.laporan-aset-summary-card:hover {
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+    transform: translateY(-2px);
+}
+
+.summary-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.summary-card-icon.icon-barang {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.summary-card-icon.icon-batch {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.summary-card-icon.icon-nilai {
+    color: #059669;
+    background: #d1fae5;
+}
+
+.summary-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.summary-card-info span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.summary-card-info strong {
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.summary-card-info small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.summary-card-value .summary-card-info strong {
+    color: #047857;
+}
+
+/* =========================
+   PANEL
+========================= */
+
+.laporan-aset-filter-panel,
+.laporan-aset-table-panel {
+    padding: 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.035);
+}
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.laporan-aset-section-heading,
+.laporan-aset-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.laporan-aset-section-heading h3,
+.laporan-aset-table-heading h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.laporan-aset-section-heading p,
+.laporan-aset-table-heading p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================
+   FILTER GRID
+========================= */
+
+.laporan-aset-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    padding: 18px;
+}
+
+.laporan-aset-filter-grid .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.laporan-aset-filter-grid .filter-group label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.laporan-aset-filter-grid .filter-group select,
+.laporan-aset-filter-grid .filter-group input {
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.laporan-aset-filter-grid .filter-group select:focus,
+.laporan-aset-filter-grid .filter-group input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+.laporan-aset-filter-grid .filter-group input::placeholder {
+    color: #a0aec0;
+}
+
+.laporan-aset-filter-grid .filter-search {
+    grid-column: span 2;
+}
+
+/* =========================
+   FILTER ACTIONS
+========================= */
+
+.laporan-aset-filter-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    grid-column: span 2;
+}
+
+.laporan-aset-filter-actions button {
+    flex: 1;
+}
+
+/* =========================
+   TABLE HEADING
+========================= */
+
+.laporan-aset-table-heading {
+    min-height: 65px;
+}
+
+.laporan-aset-table-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    color: #0369a1;
+    background: #e0f2fe;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.laporan-aset-table-panel .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.laporan-aset-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 12px;
+}
+
+.laporan-aset-table thead th {
+    padding: 11px 10px;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.laporan-aset-table thead tr:first-child th {
+    background: #eaf1f7;
+}
+
+.laporan-aset-table thead th[colspan="3"] {
+    color: #084772;
+    background: #dcecf8;
+}
+
+.laporan-aset-table tbody td {
+    padding: 10px;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.laporan-aset-table tbody tr:nth-child(even) {
+    background: #fafcff;
+}
+
+.laporan-aset-table tbody tr:hover {
+    background: #f0f9ff;
+}
+
+.laporan-aset-table tbody td:first-child {
+    text-align: center;
+}
+
+.laporan-aset-table tbody td:nth-child(2) {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.laporan-aset-table tbody td:nth-child(3) {
+    color: #1e293b;
+    font-weight: 600;
+    min-width: 160px;
+}
+
+.laporan-aset-table tbody td:nth-child(8),
+.laporan-aset-table tbody td:nth-child(9),
+.laporan-aset-table tbody td:nth-child(10) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.laporan-aset-table tbody td:last-child {
+    color: #084772;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.laporan-aset-table .text-center {
+    text-align: center !important;
+}
+
+.laporan-aset-table .text-right {
+    text-align: right !important;
+}
+
+.laporan-aset-table .text-left {
+    text-align: left !important;
+}
+
+/* =========================
+   TABLE FOOTER
+========================= */
+
+.laporan-aset-table tfoot td,
+.laporan-aset-table tfoot th {
+    padding: 13px 10px;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.laporan-aset-table tfoot td,
+.laporan-aset-table tfoot th:last-child {
+    color: #047857;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+#invLaporanAset_kondisiKosong {
+    padding: 35px 15px;
+    text-align: center;
+    color: #64748b;
+}
+
+#invLaporanAset_kondisiKosong .empty-icon {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+#invLaporanAset_kondisiKosong strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 14px;
+}
+
+#invLaporanAset_kondisiKosong span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.laporan-aset-table .loading-row td {
+    padding: 25px 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* =========================
+   SCROLLBAR TABLE
+========================= */
+
+.laporan-aset-table-panel .table-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.laporan-aset-table-panel .table-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.laporan-aset-table-panel .table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.laporan-aset-table-panel .table-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 992px) {
+    .laporan-aset-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .laporan-aset-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .laporan-aset-filter-grid .filter-search,
+    .laporan-aset-filter-actions {
+        grid-column: span 2;
+    }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 576px) {
+    .laporan-aset-page-header {
+        align-items: flex-start;
+    }
+
+    .laporan-aset-page-header .page-title {
+        font-size: 19px;
+    }
+
+    .laporan-aset-header-actions {
+        width: 100%;
+    }
+
+    .laporan-aset-header-actions button {
+        flex: 1;
+    }
+
+    .laporan-aset-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .laporan-aset-summary-card {
+        padding: 14px;
+    }
+
+    .summary-card-info strong {
+        font-size: 19px;
+    }
+
+    .laporan-aset-filter-grid {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .laporan-aset-filter-grid .filter-search,
+    .laporan-aset-filter-actions {
+        grid-column: span 1;
+    }
+
+    .laporan-aset-filter-actions {
+        flex-direction: row;
+    }
+
+    .laporan-aset-section-heading,
+    .laporan-aset-table-heading {
+        align-items: flex-start;
+    }
+
+    .laporan-aset-table-heading {
+        flex-direction: column;
+    }
+
+    .laporan-aset-table-info {
+        align-self: flex-start;
+    }
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .laporan-aset-page-header {
+        margin-bottom: 15px;
+    }
+
+    .laporan-aset-header-actions,
+    .laporan-aset-filter-panel {
+        display: none !important;
+    }
+
+    .laporan-aset-summary {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .laporan-aset-summary-card,
+    .laporan-aset-table-panel {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .laporan-aset-table-panel .table-container {
+        overflow: visible;
+    }
+
+    .laporan-aset-table {
+        min-width: 100%;
+        font-size: 9px;
+    }
+
+    .laporan-aset-table thead th,
+    .laporan-aset-table tbody td,
+    .laporan-aset-table tfoot td,
+.laporan-aset-table tfoot th {
+        padding: 6px;
+    }
+
+    .laporan-aset-table tbody tr {
+        break-inside: avoid;
+    }
+
+    #invLaporanAset_kondisiKosong {
+        display: none !important;
+    }
+}
+
+
+/* =========================
+   PAGINATION
+========================= */
+
+.laporan-aset-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.laporan-aset-pagination-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.laporan-aset-pagination button {
+    min-height: 32px;
+    padding: 6px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.laporan-aset-pagination button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.laporan-aset-table {
+    min-width: 1350px;
+}
+
+.laporan-aset-table tbody td:nth-child(2),
+.laporan-aset-table tbody td:nth-child(3),
+.laporan-aset-table tbody td:nth-child(6) {
+    white-space: nowrap;
+}
+
+.laporan-aset-table tbody td:nth-child(4) {
+    min-width: 170px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.laporan-aset-table tbody td:nth-child(7),
+.laporan-aset-table tbody td:nth-child(9),
+.laporan-aset-table tbody td:nth-child(10),
+.laporan-aset-table tbody td:nth-child(11) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.laporan-aset-table tbody td:last-child {
+    color: #047857;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    .laporan-aset-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .laporan-aset-pagination-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media print {
+    .laporan-aset-pagination {
+        display: none !important;
+    }
+}

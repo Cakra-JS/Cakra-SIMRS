@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Pasien Intra RS — {{ tr.nama_lengkap }}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; color: #000; background: #f1f5f9; padding: 14px; }
+        .no-print { max-width: 210mm; margin: 0 auto 10px auto; display: flex; justify-content: flex-end; gap: 8px; }
+        .btn-action { padding: 7px 14px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-print { background: #182848; color: #fff; }
+        .btn-close { background: #e2e8f0; color: #1e293b; }
+        .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 8mm 11mm; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+        .form-code { text-align: right; font-size: 9.5px; margin-bottom: 2px; }
+        .outer-box { border: 1.5px solid #000; }
+        .kop-header { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1.5px solid #000; }
+        .kop-header img { width: 46px; height: 46px; object-fit: contain; }
+        .kop-text { flex: 1; text-align: center; }
+        .kop-title { font-size: 14px; font-weight: 700; }
+        .kop-addr { font-size: 8.5px; line-height: 1.3; }
+        .doc-title { text-align: center; font-weight: 700; font-size: 12px; padding: 4px; border-bottom: 1px solid #000; }
+        .two-col-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 8px; border-bottom: 1.5px solid #000; }
+        .mini-box { border: 1px solid #000; padding: 4px 6px; }
+        .mini-tbl { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .mini-tbl td { padding: 1.5px 3px; vertical-align: top; }
+        .mini-tbl td.lbl { width: 105px; }
+        .rm-cells { display: inline-flex; }
+        .rm-cell { width: 16px; height: 16px; border: 1px solid #000; text-align: center; line-height: 15px; font-weight: 700; font-size: 10px; margin-right: -1px; }
+        .sec-body { padding: 6px 10px; }
+        .sec-title { font-weight: 700; font-size: 10.5px; margin-top: 6px; margin-bottom: 3px; }
+        .sub-tbl { width: 100%; border-collapse: collapse; font-size: 10px; margin-left: 12px; width: calc(100% - 12px); }
+        .sub-tbl td { padding: 1.5px 3px; vertical-align: top; }
+        .sub-tbl td.lbl { width: 145px; }
+        .dotted { border-bottom: 1px dotted #000; }
+        .kat-tbl, .ringkas-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 4px; }
+        .kat-tbl th, .kat-tbl td, .ringkas-tbl th, .ringkas-tbl td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; }
+        .kat-tbl th, .ringkas-tbl th { background: #f1f5f9; text-align: center; font-weight: 700; }
+        .band-gray { background: #cbd5e1; text-align: center; font-weight: 700; font-size: 10.5px; padding: 3px; border-top: 1px solid #000; border-bottom: 1px solid #000; margin-top: 6px; }
+        .sig-row { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 20px; }
+        .sig-box { width: 200px; border: 1px solid #000; text-align: center; padding: 5px 8px; }
+        .sig-space { height: 48px; display: flex; align-items: center; justify-content: center; }
+        .sig-img { max-height: 44px; max-width: 140px; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .page { box-shadow: none; margin: 0; padding: 6mm 8mm; width: auto; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    {% set logo_raw = (profil.logo_icon or profil.logo_full) if profil else '' %}
+    {% if logo_raw %}
+        {% if logo_raw.startswith('http://') or logo_raw.startswith('https://') or logo_raw.startswith('/') %}
+            {% set logo_url = logo_raw %}
+        {% else %}
+            {% set logo_url = url_for('static', filename=logo_raw.lstrip('/')) %}
+        {% endif %}
+    {% else %}
+        {% set logo_url = url_for('static', filename='images/shd.png') %}
+    {% endif %}
+    {% set nama_instansi = (profil.nama_rs or profil.nama_klinik) if profil else 'D - SMART HEALTH' %}
+    {% set alamat_instansi = (profil.alamat or profil.alamat_rs) if profil else '' %}
+    {% set telp_instansi = (profil.no_telp or profil.telepon_rs) if profil else '' %}
+    {% set email_instansi = (profil.email or profil.email_rs) if profil else '' %}
+
+    <div class="no-print">
+        <button class="btn-action btn-close" onclick="window.close()">Tutup</button>
+        <button class="btn-action btn-print" onclick="window.print()">🖨️ Cetak Dokumen</button>
+    </div>
+
+    <div class="page">
+        <div class="form-code">RM. 016/FORM/RM/VI/2022</div>
+        <div class="outer-box">
+            <div class="kop-header">
+                <img src="{{ logo_url }}" alt="Logo">
+                <div class="kop-text">
+                    <div class="kop-title">{{ nama_instansi }}</div>
+                    <div class="kop-addr">
+                        {% if alamat_instansi %}{{ alamat_instansi }}<br>{% endif %}
+                        {% if telp_instansi %}Telepon : {{ telp_instansi }}{% endif %}
+                        {% if telp_instansi and email_instansi %} | {% endif %}
+                        {% if email_instansi %}Email : {{ email_instansi }}{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="doc-title">FORMULIR TRANSFER PASIEN INTRA RUMAH SAKIT</div>
+
+            <div class="two-col-info">
+                <div class="mini-box">
+                    <table class="mini-tbl">
+                        <tr><td class="lbl">Nama Pasien</td><td>: {{ tr.nama_lengkap }}</td></tr>
+                        <tr><td class="lbl">Jenis Kelamin</td><td>: {{ tr.jenis_kelamin }}</td></tr>
+                        <tr><td class="lbl">Tgl Lahir/Umur</td><td>: {{ tr.tanggal_lahir }} / {{ tr.umur }}</td></tr>
+                        <tr><td class="lbl">DPJP</td><td>: {{ tr.dpjp or '-' }}</td></tr>
+                        <tr><td class="lbl">Dokter Konsulen 1</td><td>: {{ tr.dokter_konsulen_1 or '-' }}</td></tr>
+                        <tr><td class="lbl">Dokter Konsulen 2</td><td>: {{ tr.dokter_konsulen_2 or '-' }}</td></tr>
+                        <tr><td class="lbl">Diagnosa masuk</td><td>: {{ tr.diagnosa_masuk or '-' }}</td></tr>
+                    </table>
+                </div>
+                <div class="mini-box">
+                    <table class="mini-tbl">
+                        <tr>
+                            <td class="lbl">No Rekam Medik</td>
+                            <td>:
+                                <span class="rm-cells">
+                                    {% for ch in (tr.no_rm or '').rjust(6) %}
+                                    <span class="rm-cell">{{ ch if ch != ' ' else '&nbsp;'|safe }}</span>
+                                    {% endfor %}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr><td class="lbl">Tgl Masuk</td><td>: {{ tr.tgl_masuk or '-' }}</td></tr>
+                        <tr><td class="lbl">Ruang / Kamar</td><td>: {{ tr.ruang_asal or '-' }}</td></tr>
+                        <tr><td class="lbl">Tgl &amp; Jam Pindah</td><td>: {{ tr.tgl_jam_pindah or '-' }}</td></tr>
+                        <tr><td class="lbl">Pindah ke Ruang</td><td>: {{ tr.pindah_ke_ruang or '-' }}</td></tr>
+                        <tr><td class="lbl">Diagnosa sekarang</td><td>: {{ tr.diagnosa_sekarang or '-' }}</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="sec-body">
+                <div class="sec-title">I. ANAMNESA</div>
+                <table class="sub-tbl">
+                    <tr><td class="lbl">Keluhan</td><td>: {{ tr.keluhan or '-' }}</td></tr>
+                    <tr><td class="lbl">Riwayat Penyakit Sekarang</td><td>: {{ tr.riwayat_penyakit_sekarang or '-' }}</td></tr>
+                    <tr><td class="lbl">Riwayat Alergi</td><td>: {{ tr.riwayat_alergi or '-' }}</td></tr>
+                </table>
+
+                <div class="sec-title">II. PEMERIKSAAN FISIK</div>
+                <table class="sub-tbl">
+                    <tr>
+                        <td class="lbl">Keadaan Umum</td>
+                        <td>: {{ tr.keadaan_umum or '-' }} &nbsp;&nbsp;&nbsp; <b>Kesadaran :</b> {{ tr.kesadaran or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Tanda Vital</td>
+                        <td>: TD : {{ tr.td or '-' }} &nbsp; Pernapasan : {{ tr.pernapasan or '-' }} &nbsp; Nadi : {{ tr.nadi or '-' }} &nbsp; Suhu : {{ tr.suhu or '-' }} &nbsp; SpO2 : {{ tr.spo2 or '-' }}</td>
+                    </tr>
+                    <tr><td class="lbl">Alasan pindah Ruangan</td><td>: {{ tr.alasan_pindah or '-' }}</td></tr>
+                </table>
+
+                <div class="sec-title">III. PEMERIKSAAN DIAGNOSTIK YANG SUDAH DILAKUKAN</div>
+                <div style="margin-left:12px; border-bottom:1px dotted #000; padding-bottom:2px;">{{ tr.pemeriksaan_diagnostik or '-' }}</div>
+
+                <div class="sec-title">IV. TINDAKAN MEDIS YANG SUDAH DILAKUKAN</div>
+                <div style="margin-left:12px; border-bottom:1px dotted #000; padding-bottom:2px;">{{ tr.tindakan_medis or '-' }}</div>
+
+                <div class="sec-title">V. PEMBERIAN TERAPI</div>
+                <table class="sub-tbl">
+                    <tr><td class="lbl">Infus</td><td>: {{ tr.terapi_infus or '-' }}</td></tr>
+                    <tr><td class="lbl">Obat Injeksi</td><td>: {{ tr.terapi_injeksi or '-' }}</td></tr>
+                    <tr><td class="lbl">Obat Oral</td><td>: {{ tr.terapi_oral or '-' }}</td></tr>
+                </table>
+
+                <div style="margin-top:8px; font-weight:700;">
+                    Kategori Pasien Transfer :
+                    {% for lvl in ['Level 0', 'Level 1', 'Level 2', 'Level 3'] %}
+                        <span style="margin-left:14px;">{{ '◉' if tr.kategori_transfer == lvl else '○' }} {{ lvl }}</span>
+                    {% endfor %}
+                </div>
+
+                <div style="text-align:center; font-weight:700; margin-top:4px;">Kategori Pasien</div>
+                <table class="kat-tbl">
+                    <thead>
+                        <tr><th style="width:35px;">Level</th><th>Kategori</th><th style="width:160px;">Pendamping</th><th style="width:200px;">Peralatan</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="text-align:center;">0</td><td>Pasien yang hanya membutuhkan ruang perawatan biasa</td><td>Perawat/Bidan dengan kemampuan BHD</td><td>Status rekam medis pasien, hasil pemeriksaan penunjang, form transfer pasien</td></tr>
+                        <tr><td style="text-align:center;">1</td><td>Kondisi pasien yang berisiko mengalami perburukan, baru dipindahkan dari ICU, pasien yang akan dirawat di ruang perawatan biasa dengan pengawasan tim perawatan khusus (HND)</td><td>Perawat bidan dengan kemampuan BHD dan BTCLS</td><td>Peralatan Level 0 + tabung oksigen dan kanul, standar infus, suction (jika diperlukan), pompa infus dengan baterai (jika diperlukan)</td></tr>
+                        <tr><td style="text-align:center;">2</td><td>Pasien yang memerlukan observasi ketat atau intervensi khusus misalnya pada pasien yang mengalami kegagalan satu sistem organ, pasien perawatan post operatif</td><td>Perawat/Bidan pengalaman 2 tahun di perawatan intensif</td><td>Peralatan level 1 + alat bantu pernafasan</td></tr>
+                        <tr><td style="text-align:center;">3</td><td>Pasien yang mengalami kegagalan multi organ dan memerlukan bantuan hidup jangka panjang ditambah dengan kebutuhan akan alat bantu pernafasan</td><td>Dokter, Perawat/Bidan</td><td>Peralatan level 2 + ventilator portable &amp; monitor lengkap</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="band-gray">RINGKASAN KONDISI PASIEN</div>
+                <table class="ringkas-tbl">
+                    <thead>
+                        <tr>
+                            <th>STATUS PASIEN</th><th>KU</th><th>T/D (mmHg)</th><th>NADI x/mnt</th><th>RR x/mnt</th><th>SUHU °C</th><th>SPO2</th><th>GDS</th><th>GCS</th><th>CATATAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>SEBELUM TRANSFER</b></td>
+                            <td>{{ tr.sebelum_ku or '' }}</td><td>{{ tr.sebelum_td or '' }}</td><td>{{ tr.sebelum_nadi or '' }}</td><td>{{ tr.sebelum_rr or '' }}</td><td>{{ tr.sebelum_suhu or '' }}</td><td>{{ tr.sebelum_spo2 or '' }}</td><td>{{ tr.sebelum_gds or '' }}</td><td>{{ tr.sebelum_gcs or '' }}</td><td>{{ tr.sebelum_catatan or '' }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>SETELAH TRANSFER</b></td>
+                            <td>{{ tr.sesudah_ku or '' }}</td><td>{{ tr.sesudah_td or '' }}</td><td>{{ tr.sesudah_nadi or '' }}</td><td>{{ tr.sesudah_rr or '' }}</td><td>{{ tr.sesudah_suhu or '' }}</td><td>{{ tr.sesudah_spo2 or '' }}</td><td>{{ tr.sesudah_gds or '' }}</td><td>{{ tr.sesudah_gcs or '' }}</td><td>{{ tr.sesudah_catatan or '' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="sig-row">
+                    <div class="sig-box">
+                        <div>Yang Menyerahkan</div>
+                        <div class="sig-space">
+                            {% if tr.ttd_menyerahkan %}<img src="{{ tr.ttd_menyerahkan }}" class="sig-img" alt="TTD Menyerahkan">{% endif %}
+                        </div>
+                        <div style="border-top:1px dotted #000; padding-top:2px;">{{ tr.yang_menyerahkan_nama or '' }}</div>
+                    </div>
+                    <div class="sig-box">
+                        <div>Menerima</div>
+                        <div class="sig-space">
+                            {% if tr.ttd_menerima %}<img src="{{ tr.ttd_menerima }}" class="sig-img" alt="TTD Menerima">{% endif %}
+                        </div>
+                        <div style="border-top:1px dotted #000; padding-top:2px;">{{ tr.yang_menerima_nama or '' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
